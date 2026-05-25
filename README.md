@@ -75,3 +75,7 @@ export default defineConfig([
 ## 官方资料基线
 
 本项目的官方资料基线说明请参见：[docs/OFFICIAL_BASELINE.md](docs/OFFICIAL_BASELINE.md)
+
+## v1.1 GameState / DataAdapter 架构
+
+v1.1 建立了官方接入骨架，详见：[docs/V1_1_GAMESTATE_ADAPTER.md](docs/V1_1_GAMESTATE_ADAPTER.md)
