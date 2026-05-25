@@ -1,6 +1,6 @@
 import type { CSSProperties, MouseEvent } from "react";
 import { CommandArea } from "../CommandArea/CommandArea";
-import { useMockPreviewFrame } from "../../mock/useMockPreviewFrame";
+import { useGameState } from "../../state/game/useGameState";
 import { useCommandStore } from "../../state/useCommandStore";
 import { useUiConfigStore } from "../../state/useUiConfigStore";
 
@@ -22,12 +22,14 @@ function connectionText(value: string) {
 
 export function PreviewShell() {
   const config = useUiConfigStore((store) => store.config);
-  const frame = useMockPreviewFrame();
+  const gameState = useGameState();
 
   const addCommand = useCommandStore((store) => store.addCommand);
   const updateCommandStatus = useCommandStore((store) => store.updateCommandStatus);
 
-  const hero = frame.robots[0];
+  const hero = gameState.robots.hero;
+
+  const robotsArray = Object.values(gameState.robots);
 
   const style = {
     "--theme": config.themeColor,
@@ -57,29 +59,33 @@ export function PreviewShell() {
     }, 350);
   };
 
+  const phaseText = gameState.match.phase === "running" ? "比赛中" : gameState.match.phase === "preparing" ? "准备中" : "结算中";
+  const mqttStatus = gameState.link.mqtt === "online" ? "online" : gameState.link.mqtt === "connecting" ? "unstable" : "offline";
+  const videoStatus = gameState.link.video === "online" ? "online" : gameState.link.video === "connecting" ? "unstable" : "offline";
+
   return (
     <section className={`preview-shell ${config.layoutMode}`} style={style}>
       {config.showTopBar && (
         <header className="preview-topbar">
           <div className="metric-card">
             <span>比赛阶段</span>
-            <strong>{frame.match.phase}</strong>
+            <strong>{phaseText}</strong>
           </div>
           <div className="metric-card time-card">
             <span>剩余时间</span>
-            <strong>{formatTime(frame.match.remainingSeconds)}</strong>
+            <strong>{formatTime(gameState.match.remainingSeconds)}</strong>
           </div>
           <div className="metric-card">
             <span>己方经济</span>
-            <strong>{frame.match.economy}</strong>
+            <strong>{gameState.match.economy}</strong>
           </div>
-          <div className={`metric-card link-card ${frame.connection.mqtt}`}>
+          <div className={`metric-card link-card ${mqttStatus}`}>
             <span>链路状态</span>
             <strong>
-              MQTT {connectionText(frame.connection.mqtt)} · Video{" "}
-              {connectionText(frame.connection.video)}
+              MQTT {connectionText(mqttStatus)} · Video{" "}
+              {connectionText(videoStatus)}
             </strong>
-            <em>{frame.connection.latencyMs}ms</em>
+            <em>{gameState.link.latencyMs ?? 0}ms</em>
           </div>
         </header>
       )}
@@ -98,7 +104,7 @@ export function PreviewShell() {
               <div className="map-base red">红方基地</div>
               <div className="map-base blue">蓝方基地</div>
 
-              {frame.robots.map((robot) => (
+              {robotsArray.map((robot) => (
                 <div
                   className={`map-robot ${robot.online ? "" : "offline"}`}
                   key={robot.id}
@@ -123,7 +129,7 @@ export function PreviewShell() {
               <span>Mock UDP Video</span>
             </div>
 
-            <div className={`video-placeholder ${frame.connection.video}`}>
+            <div className={`video-placeholder ${videoStatus}`}>
               <div className="crosshair" />
               <div className="video-hud top-left">
                 HP {hero.hp} / {hero.maxHp}
@@ -132,7 +138,7 @@ export function PreviewShell() {
                 HEAT {hero.heat} / {hero.heatLimit}
               </div>
               <div className="video-hud bottom-left">
-                {frame.connection.video === "unstable" ? "VIDEO 波动" : "BUFF 补给区"}
+                {videoStatus === "unstable" ? "VIDEO 波动" : "BUFF 补给区"}
               </div>
               <div className="video-hud bottom-right">AMMO {hero.ammo}</div>
               <strong>VIDEO PLACEHOLDER</strong>
@@ -149,7 +155,7 @@ export function PreviewShell() {
             </div>
 
             <div className="robot-list">
-              {frame.robots.map((robot) => (
+              {robotsArray.map((robot) => (
                 <article className="robot-card" key={robot.id}>
                   <div className="robot-head">
                     <strong>{robot.name}</strong>
@@ -189,8 +195,8 @@ export function PreviewShell() {
             </div>
 
             <div className="event-list">
-              {frame.events.map((event, index) => (
-                <div className={`event-item ${event.level}`} key={index}>
+              {gameState.events.map((event) => (
+                <div className={`event-item ${event.level}`} key={event.id}>
                   {event.text}
                 </div>
               ))}

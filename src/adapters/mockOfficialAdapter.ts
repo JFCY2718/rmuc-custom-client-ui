@@ -1,24 +1,24 @@
 import type { GameState } from "../state/game/gameState";
-import { defaultGameState } from "../state/game/defaultGameState";
 import type { DataAdapter } from "./dataAdapter";
+import { generateMockGameState } from "./mockGameStateGenerator";
 
 /**
  * MockOfficialAdapter
  *
- * 不替换现有 useMockPreviewFrame，仅作为从 MockPreviewData 迁移到 GameState 的桥。
- * 后续可复用或模拟 defaultGameState。
+ * 生成动态 GameState，复用 mockPreviewData 的逻辑。
+ * 后续 OfficialMqttProtoAdapter 可以替换此适配器。
  */
 export class MockOfficialAdapter implements DataAdapter {
   name = "mock-official";
-  private state: GameState = { ...defaultGameState, updatedAt: Date.now() };
+  private state: GameState = generateMockGameState();
   private listeners: Array<(state: GameState) => void> = [];
   private timer: ReturnType<typeof setInterval> | undefined;
 
   async connect(): Promise<void> {
     this.timer = setInterval(() => {
-      this.state = { ...defaultGameState, updatedAt: Date.now() };
+      this.state = generateMockGameState();
       this.listeners.forEach((fn) => fn(this.state));
-    }, 100);
+    }, 120);
   }
 
   async disconnect(): Promise<void> {

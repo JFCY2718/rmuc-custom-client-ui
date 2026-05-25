@@ -79,3 +79,7 @@ export default defineConfig([
 ## v1.1 GameState / DataAdapter 架构
 
 v1.1 建立了官方接入骨架，详见：[docs/V1_1_GAMESTATE_ADAPTER.md](docs/V1_1_GAMESTATE_ADAPTER.md)
+
+## v1.2 Mock 数据迁移
+
+v1.2 将 Mock 数据迁移到 GameState 数据模型，详见：[docs/V1_2_MOCK_GAMESTATE_MIGRATION.md](docs/V1_2_MOCK_GAMESTATE_MIGRATION.md)
