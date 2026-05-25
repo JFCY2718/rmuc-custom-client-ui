@@ -1,0 +1,369 @@
+import { useRef, useState } from "react";
+import { layoutModeText, type LayoutMode } from "../../state/uiConfig";
+import { useUiConfigStore } from "../../state/useUiConfigStore";
+import {
+  isProfileBundleJson,
+  parseUiConfigJson,
+  parseUiProfileBundleJson,
+} from "../../utils/uiConfigValidation";
+import {
+  downloadJsonFile,
+  makeExportFilename,
+  readTextFile,
+} from "../../utils/fileTransfer";
+
+type ConfigPanelProps = {
+  onEnterPreviewMode: () => void;
+};
+
+function formatTime(time: number) {
+  return new Date(time).toLocaleString("zh-CN", {
+    month: "2-digit",
+    day: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+  });
+}
+
+export function ConfigPanel({ onEnterPreviewMode }: ConfigPanelProps) {
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
+
+  const [importText, setImportText] = useState("");
+  const [importError, setImportError] = useState("");
+  const [profileName, setProfileName] = useState("指挥默认方案");
+
+  const config = useUiConfigStore((store) => store.config);
+  const profiles = useUiConfigStore((store) => store.profiles);
+
+  const updateConfig = useUiConfigStore((store) => store.updateConfig);
+  const replaceConfig = useUiConfigStore((store) => store.replaceConfig);
+  const resetConfig = useUiConfigStore((store) => store.resetConfig);
+  const applyPreset = useUiConfigStore((store) => store.applyPreset);
+
+  const saveProfile = useUiConfigStore((store) => store.saveProfile);
+  const loadProfile = useUiConfigStore((store) => store.loadProfile);
+  const deleteProfile = useUiConfigStore((store) => store.deleteProfile);
+  const clearProfiles = useUiConfigStore((store) => store.clearProfiles);
+  const importProfiles = useUiConfigStore((store) => store.importProfiles);
+
+  const exportConfig = async () => {
+    const text = JSON.stringify(config, null, 2);
+
+    try {
+      await navigator.clipboard.writeText(text);
+      alert("当前配置已复制到剪贴板");
+    } catch {
+      setImportText(text);
+      alert("剪贴板不可用，配置已填入导入框");
+    }
+  };
+
+  const exportProfiles = async () => {
+    const text = JSON.stringify(
+      {
+        version: "rmuc-ui-customizer-v0.8",
+        exportedAt: Date.now(),
+        profiles,
+      },
+      null,
+      2
+    );
+
+    try {
+      await navigator.clipboard.writeText(text);
+      alert("全部方案已复制到剪贴板");
+    } catch {
+      setImportText(text);
+      alert("剪贴板不可用，全部方案已填入导入框");
+    }
+  };
+
+  const downloadCurrentConfig = () => {
+    downloadJsonFile(makeExportFilename("rmuc-ui-config"), config);
+  };
+
+  const downloadAllProfiles = () => {
+    downloadJsonFile(makeExportFilename("rmuc-ui-profiles"), {
+      version: "rmuc-ui-customizer-v0.8",
+      exportedAt: Date.now(),
+      profiles,
+    });
+  };
+
+  const importFromText = (text: string) => {
+    if (!text.trim()) {
+      setImportError("请先粘贴 JSON 或选择 .json 文件");
+      return;
+    }
+
+    try {
+      if (isProfileBundleJson(text)) {
+        const importedProfiles = parseUiProfileBundleJson(text);
+        importProfiles(importedProfiles);
+        setImportError("");
+        alert(`方案合集导入成功，共 ${importedProfiles.length} 个方案`);
+        return;
+      }
+
+      const normalized = parseUiConfigJson(text);
+      replaceConfig(normalized);
+      setImportError("");
+      alert("单个配置导入成功");
+    } catch {
+      setImportError("JSON 格式或字段结构错误，请检查后再导入");
+    }
+  };
+
+  const importConfig = () => {
+    importFromText(importText);
+  };
+
+  const handleFileImport = async (file: File | undefined) => {
+    if (!file) return;
+
+    try {
+      const text = await readTextFile(file);
+      setImportText(text);
+      importFromText(text);
+    } catch {
+      setImportError("文件读取失败，请重新选择 .json 文件");
+    }
+  };
+
+  const handleSaveProfile = () => {
+    saveProfile(profileName);
+    alert(`已保存方案：${profileName.trim() || "未命名方案"}`);
+  };
+
+  return (
+    <aside className="config-panel">
+      <div className="config-header">
+        <h1>RMUC UI Customizer</h1>
+        <p>v1.0 · UI 客户端壳基线版</p>
+      </div>
+
+      <section className="config-section">
+        <h2>运行模式</h2>
+        <button className="wide-action primary" onClick={onEnterPreviewMode}>
+          进入实战预览模式
+        </button>
+      </section>
+
+      <section className="config-section">
+        <h2>布局预设</h2>
+        <div className="preset-grid">
+          {(Object.keys(layoutModeText) as LayoutMode[]).map((mode) => (
+            <button
+              key={mode}
+              className={config.layoutMode === mode ? "active" : ""}
+              onClick={() => applyPreset(mode)}
+            >
+              {layoutModeText[mode]}
+            </button>
+          ))}
+        </div>
+      </section>
+
+      <section className="config-section">
+        <h2>方案保存</h2>
+
+        <label className="control-row">
+          <span>方案名称</span>
+          <input
+            className="text-input"
+            value={profileName}
+            onChange={(event) => setProfileName(event.target.value)}
+            placeholder="例如：指挥默认方案"
+          />
+        </label>
+
+        <button className="wide-action" onClick={handleSaveProfile}>
+          保存当前 UI 为方案
+        </button>
+
+        <div className="profile-list">
+          {profiles.length === 0 && (
+            <p className="empty-profile">还没有保存方案</p>
+          )}
+
+          {profiles.map((profile) => (
+            <article className="profile-item" key={profile.id}>
+              <div>
+                <strong>{profile.name}</strong>
+                <span>更新：{formatTime(profile.updatedAt)}</span>
+              </div>
+
+              <div className="profile-actions">
+                <button onClick={() => loadProfile(profile.id)}>加载</button>
+                <button
+                  className="danger-mini"
+                  onClick={() => deleteProfile(profile.id)}
+                >
+                  删除
+                </button>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="config-section">
+        <h2>视觉风格</h2>
+
+        <label className="control-row">
+          <span>主题色</span>
+          <input
+            type="color"
+            value={config.themeColor}
+            onChange={(event) => updateConfig({ themeColor: event.target.value })}
+          />
+        </label>
+
+        <label className="control-row">
+          <span>背景亮度：{config.backgroundLevel}</span>
+          <input
+            type="range"
+            min="0"
+            max="30"
+            value={config.backgroundLevel}
+            onChange={(event) =>
+              updateConfig({ backgroundLevel: Number(event.target.value) })
+            }
+          />
+        </label>
+
+        <label className="control-row">
+          <span>卡片圆角：{config.cardRadius}px</span>
+          <input
+            type="range"
+            min="0"
+            max="32"
+            value={config.cardRadius}
+            onChange={(event) =>
+              updateConfig({ cardRadius: Number(event.target.value) })
+            }
+          />
+        </label>
+
+        <label className="control-row">
+          <span>字体缩放：{config.fontScale.toFixed(2)}</span>
+          <input
+            type="range"
+            min="0.8"
+            max="1.25"
+            step="0.05"
+            value={config.fontScale}
+            onChange={(event) =>
+              updateConfig({ fontScale: Number(event.target.value) })
+            }
+          />
+        </label>
+      </section>
+
+      <section className="config-section">
+        <h2>模块显示</h2>
+
+        <label className="toggle-row">
+          <input
+            type="checkbox"
+            checked={config.showTopBar}
+            onChange={(event) => updateConfig({ showTopBar: event.target.checked })}
+          />
+          <span>顶部比赛状态栏</span>
+        </label>
+
+        <label className="toggle-row">
+          <input
+            type="checkbox"
+            checked={config.showMiniMap}
+            onChange={(event) => updateConfig({ showMiniMap: event.target.checked })}
+          />
+          <span>小地图</span>
+        </label>
+
+        <label className="toggle-row">
+          <input
+            type="checkbox"
+            checked={config.showRobotStatus}
+            onChange={(event) =>
+              updateConfig({ showRobotStatus: event.target.checked })
+            }
+          />
+          <span>机器人状态</span>
+        </label>
+
+        <label className="toggle-row">
+          <input
+            type="checkbox"
+            checked={config.showVideoPanel}
+            onChange={(event) =>
+              updateConfig({ showVideoPanel: event.target.checked })
+            }
+          />
+          <span>图传 HUD 占位</span>
+        </label>
+
+        <label className="toggle-row">
+          <input
+            type="checkbox"
+            checked={config.showCommandPanel}
+            onChange={(event) =>
+              updateConfig({ showCommandPanel: event.target.checked })
+            }
+          />
+          <span>指令面板</span>
+        </label>
+
+        <label className="toggle-row">
+          <input
+            type="checkbox"
+            checked={config.showEventLog}
+            onChange={(event) => updateConfig({ showEventLog: event.target.checked })}
+          />
+          <span>事件流</span>
+        </label>
+      </section>
+
+      <section className="config-section">
+        <h2>配置导入 / 导出</h2>
+
+        <input
+          ref={fileInputRef}
+          className="hidden-file-input"
+          type="file"
+          accept="application/json,.json"
+          onChange={(event) => {
+            handleFileImport(event.target.files?.[0]);
+            event.currentTarget.value = "";
+          }}
+        />
+
+        <textarea
+          className="json-box"
+          placeholder="可粘贴单个 UI 配置 JSON，也可粘贴全部方案 JSON"
+          value={importText}
+          onChange={(event) => setImportText(event.target.value)}
+        />
+
+        {importError && <p className="import-error">{importError}</p>}
+
+        <div className="config-actions">
+          <button onClick={exportConfig}>复制当前配置 JSON</button>
+          <button onClick={downloadCurrentConfig}>下载当前配置 .json</button>
+          <button onClick={importConfig}>导入文本框 JSON</button>
+          <button onClick={() => fileInputRef.current?.click()}>
+            从 .json 文件导入
+          </button>
+          <button onClick={exportProfiles}>复制全部方案 JSON</button>
+          <button onClick={downloadAllProfiles}>下载全部方案 .json</button>
+          <button className="danger" onClick={resetConfig}>
+            重置当前配置
+          </button>
+          <button className="danger" onClick={clearProfiles}>
+            清空保存方案
+          </button>
+        </div>
+      </section>
+    </aside>
+  );
+}

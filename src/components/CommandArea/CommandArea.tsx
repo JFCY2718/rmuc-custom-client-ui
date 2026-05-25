@@ -1,0 +1,200 @@
+import { useState } from "react";
+import type { CommandIntent, CommandType } from "../../commands/commandIntent";
+import { useCommandStore } from "../../state/useCommandStore";
+
+type CommandButton = {
+  type: CommandType;
+  label: string;
+  description: string;
+  payload: Record<string, string | number | boolean>;
+  highRisk: boolean;
+};
+
+const commandButtons: CommandButton[] = [
+  {
+    type: "PERFORMANCE_SELECT",
+    label: "性能选择",
+    description: "模拟赛前/赛中机器人性能体系选择入口",
+    payload: { robot: "hero", mode: "balanced" },
+    highRisk: true,
+  },
+  {
+    type: "PROJECTILE_EXCHANGE",
+    label: "兑换弹量",
+    description: "模拟兑换允许发弹量",
+    payload: { robot: "infantry1", amount: 50 },
+    highRisk: true,
+  },
+  {
+    type: "AIR_SUPPORT",
+    label: "空中支援",
+    description: "模拟发起空中支援指令",
+    payload: { action: "request" },
+    highRisk: true,
+  },
+  {
+    type: "DART_COMMAND",
+    label: "飞镖目标",
+    description: "模拟选择飞镖攻击目标",
+    payload: { target: "outpost" },
+    highRisk: true,
+  },
+  {
+    type: "SENTRY_CONTROL",
+    label: "哨兵控制",
+    description: "模拟哨兵控制指令",
+    payload: { mode: "defense" },
+    highRisk: true,
+  },
+  {
+    type: "MAP_CLICK",
+    label: "地图点击",
+    description: "模拟小地图点击交互",
+    payload: { x: 42, y: 58, source: "button" },
+    highRisk: false,
+  },
+];
+
+function statusText(status: string) {
+  if (status === "pending") return "发送中";
+  if (status === "success") return "成功";
+  return "失败";
+}
+
+function typeText(type: CommandType) {
+  const map: Record<CommandType, string> = {
+    PERFORMANCE_SELECT: "性能选择",
+    PROJECTILE_EXCHANGE: "兑换弹量",
+    AIR_SUPPORT: "空中支援",
+    DART_COMMAND: "飞镖目标",
+    SENTRY_CONTROL: "哨兵控制",
+    MAP_CLICK: "地图点击",
+  };
+
+  return map[type];
+}
+
+function formatTime(time: number) {
+  return new Date(time).toLocaleTimeString("zh-CN", {
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+  });
+}
+
+async function copyCommand(command: CommandIntent) {
+  const text = JSON.stringify(command, null, 2);
+
+  try {
+    await navigator.clipboard.writeText(text);
+    alert("单条指令 JSON 已复制");
+  } catch {
+    alert(text);
+  }
+}
+
+export function CommandArea() {
+  const [confirmCommand, setConfirmCommand] = useState<CommandButton | null>(null);
+
+  const commands = useCommandStore((store) => store.commands);
+  const addCommand = useCommandStore((store) => store.addCommand);
+  const updateCommandStatus = useCommandStore((store) => store.updateCommandStatus);
+  const clearCommands = useCommandStore((store) => store.clearCommands);
+
+  const submitCommand = (command: CommandButton) => {
+    const id = addCommand({
+      type: command.type,
+      label: command.label,
+      payload: command.payload,
+    });
+
+    window.setTimeout(() => {
+      updateCommandStatus(id, "success");
+    }, 650);
+
+    setConfirmCommand(null);
+  };
+
+  const handleClick = (command: CommandButton) => {
+    if (command.highRisk) {
+      setConfirmCommand(command);
+      return;
+    }
+
+    submitCommand(command);
+  };
+
+  return (
+    <>
+      <section className="preview-card command-card">
+        <div className="card-title">
+          <h2>指令面板</h2>
+          <span>CommandIntent v1.0</span>
+        </div>
+
+        <div className="command-grid">
+          {commandButtons.map((command) => (
+            <button key={command.type} onClick={() => handleClick(command)}>
+              {command.label}
+            </button>
+          ))}
+        </div>
+
+        <div className="command-log-header">
+          <strong>指令日志</strong>
+          <button onClick={clearCommands}>清空</button>
+        </div>
+
+        <div className="command-log">
+          {commands.length === 0 && (
+            <p className="empty-command">暂无指令记录</p>
+          )}
+
+          {commands.slice(0, 6).map((command) => (
+            <article className={`command-log-item ${command.status}`} key={command.id}>
+              <div className="command-main-row">
+                <div>
+                  <strong>{command.label}</strong>
+                  <span>
+                    {formatTime(command.createdAt)} · {typeText(command.type)}
+                  </span>
+                </div>
+                <em>{statusText(command.status)}</em>
+              </div>
+
+              <details className="command-detail">
+                <summary>查看 payload</summary>
+                <pre>{JSON.stringify(command.payload, null, 2)}</pre>
+              </details>
+
+              <button className="copy-command-button" onClick={() => copyCommand(command)}>
+                复制此指令 JSON
+              </button>
+            </article>
+          ))}
+        </div>
+
+        <p className="hint">
+          v1.0：本地 CommandIntent 调试完成；后续接入 MQTT publish。
+        </p>
+      </section>
+
+      {confirmCommand && (
+        <div className="confirm-mask">
+          <div className="confirm-dialog">
+            <h3>确认发送高风险指令？</h3>
+            <p>{confirmCommand.description}</p>
+            <pre>{JSON.stringify(confirmCommand.payload, null, 2)}</pre>
+
+            <div className="confirm-actions">
+              <button onClick={() => setConfirmCommand(null)}>取消</button>
+              <button className="danger-confirm" onClick={() => submitCommand(confirmCommand)}>
+                确认发送
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+    </>
+  );
+}
