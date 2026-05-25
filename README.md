@@ -71,3 +71,7 @@ export default defineConfig([
   },
 ])
 ```
+
+## 官方资料基线
+
+本项目的官方资料基线说明请参见：[docs/OFFICIAL_BASELINE.md](docs/OFFICIAL_BASELINE.md)
