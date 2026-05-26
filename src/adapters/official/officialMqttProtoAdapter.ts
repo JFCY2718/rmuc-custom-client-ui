@@ -19,6 +19,7 @@ import { TOPICS } from "../../protocol/topics";
 // 这些 topic 未经官方确认，仅用于本地 FakeMqttClient 调试。
 const TOPIC_TO_MESSAGE_NAME: Record<string, ProtoMessageName> = {
   [TOPICS.GameStatus]: "GameStatus",
+  [TOPICS.GlobalUnitStatus]: "GlobalUnitStatus",
   [TOPICS.RobotDynamicStatus]: "RobotDynamicStatus",
   [TOPICS.RobotPosition]: "RobotPosition",
   [TOPICS.Event]: "Event",

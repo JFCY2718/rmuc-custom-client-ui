@@ -140,3 +140,4 @@ v1.8 建立了开发调试用协议集成（FakeMqttClient、DevJsonProtoCodec�
 v2.0 建立了运行时数据源模式管理（Mock / DevOfficial / OfficialLocked 三模式）：
 
 - 详见：[docs/V2_0_MINIMAL_CLIENT_RUNTIME.md](docs/V2_0_MINIMAL_CLIENT_RUNTIME.md)
+- Runtime QA 验收：[docs/V2_0_RUNTIME_QA.md](docs/V2_0_RUNTIME_QA.md)

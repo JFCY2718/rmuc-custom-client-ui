@@ -62,7 +62,7 @@ export function ProtocolDebugPanel() {
     });
 
   const injectGlobalUnitStatus = () =>
-    inject(TOPICS.GameStatus, {
+    inject(TOPICS.GlobalUnitStatus, {
       teamSide: "red",
       economy: 250,
       baseHp: 1200,

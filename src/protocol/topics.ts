@@ -39,6 +39,9 @@ export const TOPICS = {
   /** 空中支援命令 */
   AirSupportCommand: "rmuc/cmd/airsupport",
 
+  /** 全局单位状态 — DEV ONLY: 占位 topic，用于本地调试 */
+  GlobalUnitStatus: "rmuc/global/status",
+
   /**
    * 弹药兑换命令 — UNVERIFIED
    *
