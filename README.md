@@ -87,3 +87,7 @@ v1.2 将 Mock 数据迁移到 GameState 数据模型，详见：[docs/V1_2_MOCK_
 ## v1.3 命令映射调度骨架
 
 v1.3 建立了 CommandIntent 到官方命令的映射层、频率限制和调度器骨架，详见：[docs/V1_3_COMMAND_MAPPING.md](docs/V1_3_COMMAND_MAPPING.md)
+
+## v1.4 MQTT / ProtoBuf 占位层
+
+v1.4 建立了 MQTT 和 ProtoBuf 的抽象接口与占位适配器，详见：[docs/V1_4_MQTT_PROTOBUF_SKELETON.md](docs/V1_4_MQTT_PROTOBUF_SKELETON.md)
