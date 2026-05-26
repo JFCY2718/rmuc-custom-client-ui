@@ -1,6 +1,7 @@
 import { useState } from "react";
 import type { CommandIntent, CommandType } from "../../commands/commandIntent";
 import { useCommandStore } from "../../state/useCommandStore";
+import { CommandDispatcher } from "../../protocol/commands/commandDispatcher";
 
 type CommandButton = {
   type: CommandType;
@@ -93,6 +94,8 @@ async function copyCommand(command: CommandIntent) {
   }
 }
 
+const dispatcher = new CommandDispatcher();
+
 export function CommandArea() {
   const [confirmCommand, setConfirmCommand] = useState<CommandButton | null>(null);
 
@@ -101,16 +104,32 @@ export function CommandArea() {
   const updateCommandStatus = useCommandStore((store) => store.updateCommandStatus);
   const clearCommands = useCommandStore((store) => store.clearCommands);
 
-  const submitCommand = (command: CommandButton) => {
+  const submitCommand = async (command: CommandButton) => {
     const id = addCommand({
       type: command.type,
       label: command.label,
       payload: command.payload,
     });
 
-    window.setTimeout(() => {
+    // 构造 CommandIntent 供 dispatcher 使用
+    const intent: CommandIntent = {
+      id,
+      type: command.type,
+      label: command.label,
+      payload: command.payload,
+      status: "pending",
+      createdAt: Date.now(),
+      updatedAt: Date.now(),
+    };
+
+    const result = await dispatcher.dispatch(intent);
+
+    if (result.ok) {
       updateCommandStatus(id, "success");
-    }, 650);
+    } else {
+      updateCommandStatus(id, "failed");
+      console.debug("[CommandArea] dispatch failed:", result.reason);
+    }
 
     setConfirmCommand(null);
   };
