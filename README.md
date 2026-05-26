@@ -141,3 +141,17 @@ v2.0 建立了运行时数据源模式管理（Mock / DevOfficial / OfficialLock
 
 - 详见：[docs/V2_0_MINIMAL_CLIENT_RUNTIME.md](docs/V2_0_MINIMAL_CLIENT_RUNTIME.md)
 - Runtime QA 验收：[docs/V2_0_RUNTIME_QA.md](docs/V2_0_RUNTIME_QA.md)
+
+## v2.1 Official Protocol Asset Grounding
+
+v2.1 建立了官方协议资料管理体系（审计工作表、资料清单、Grounding 工作流）：
+
+- 详见：[docs/protocol/OFFICIAL_PROTOCOL_GROUNDING.md](docs/protocol/OFFICIAL_PROTOCOL_GROUNDING.md)
+- 官方资料管理：[docs/official/](docs/official/)
+
+### 可用脚本
+
+```bash
+npm run protocol:check  # 检查官方 .proto 文件基线状态
+npm run protocol:assets # 检查官方协议资料完整性
+```

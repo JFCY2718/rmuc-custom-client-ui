@@ -8,7 +8,8 @@
     "build": "tsc -b && vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "protocol:check": "node scripts/verify-proto-baseline.mjs"
+    "protocol:check": "node scripts/verify-proto-baseline.mjs",
+    "protocol:assets": "node scripts/protocol/verify-official-assets.mjs"
   },
   "dependencies": {
     "react": "^19.2.6",

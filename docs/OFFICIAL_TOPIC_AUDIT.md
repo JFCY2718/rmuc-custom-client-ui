@@ -1,6 +1,6 @@
 # 官方 Topic 审计文档 (Official Topic Audit)
 
-> 最后更新：v1.5.0
+> 最后更新：v2.1.0
 
 ## 当前结论
 
@@ -57,6 +57,10 @@
 1. **在 topicStatus 不是 CONFIRMED 前，不允许 OfficialMqttProtoAdapter 连接真实服务器**
 2. **ProjectileExchangeCommand_UNVERIFIED 不能用于正式发送** — 命令名、topic、字段均未确认
 3. **UDP_HEVC_VIDEO_STREAM 不是 MQTT 消息** — 需要独立的 UDP 3334 接收层
+
+## 审计工作表
+
+详细审计工作表见：[docs/official/worksheets/TOPIC_AUDIT_WORKSHEET.md](official/worksheets/TOPIC_AUDIT_WORKSHEET.md)
 
 ## 下一步
 

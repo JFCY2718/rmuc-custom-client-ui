@@ -1,6 +1,6 @@
 # 协议差距清单 (Protocol Gap Register)
 
-> 最后更新：v2.0.0
+> 最后更新：v2.1.0
 
 ## 项目协议实现度评估
 
@@ -104,6 +104,19 @@ v2.0 建立了运行时数据源模式管理：
 - `ProtocolDebugPanel` 使用共享 runtime，非 dev_official 时提示切换
 
 **official 真实连接仍锁定**，officialConnectionAllowed 永远为 false。
+
+## v2.1 Official Protocol Asset Grounding 状态
+
+v2.1 建立了官方协议资料管理体系：
+
+- `docs/official/` — 官方协议资料管理目录
+- `docs/official/assets/OFFICIAL_ASSET_INVENTORY.md` — 资料清单
+- `docs/official/worksheets/` — 审计工作表（Topic / Proto / Mapper）
+- `docs/protocol/OFFICIAL_PROTOCOL_GROUNDING.md` — Grounding 工作流文档
+- `scripts/protocol/verify-official-assets.mjs` — 资料完整性检查脚本
+- `npm run protocol:assets` — 运行资料完整性检查
+
+**官方资料尚未获取**，所有工作表状态为 TODO。下一步需获取官方协议 PDF 和 .proto 文件。
 
 ## 下一阶段建议优先级
 
