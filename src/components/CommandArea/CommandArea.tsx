@@ -1,7 +1,9 @@
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import type { CommandIntent, CommandType } from "../../commands/commandIntent";
 import { useCommandStore } from "../../state/useCommandStore";
 import { CommandDispatcher } from "../../protocol/commands/commandDispatcher";
+import { useClientRuntimeStore } from "../../state/runtime/useClientRuntimeStore";
+import { getDevOfficialRuntime } from "../../state/runtime/devOfficialRuntime";
 
 type CommandButton = {
   type: CommandType;
@@ -94,10 +96,22 @@ async function copyCommand(command: CommandIntent) {
   }
 }
 
-const dispatcher = new CommandDispatcher();
-
 export function CommandArea() {
   const [confirmCommand, setConfirmCommand] = useState<CommandButton | null>(null);
+  const mode = useClientRuntimeStore((store) => store.runtime.mode);
+
+  // 根据 runtime mode 创建 dispatcher
+  const dispatcher = useMemo(() => {
+    if (mode === "dev_official") {
+      const { fakeMqttClient, codec } = getDevOfficialRuntime();
+      return new CommandDispatcher({
+        publish: (topic, payload) => fakeMqttClient.publish(topic, payload),
+        encode: (messageName, value) => codec.encode(messageName as never, value),
+      });
+    }
+    // mock 和 official_locked 模式使用本地模拟
+    return new CommandDispatcher();
+  }, [mode]);
 
   const commands = useCommandStore((store) => store.commands);
   const addCommand = useCommandStore((store) => store.addCommand);

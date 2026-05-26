@@ -1,6 +1,8 @@
 import { useRef, useState } from "react";
 import { ProtocolDebugPanel } from "../ProtocolDebugPanel/ProtocolDebugPanel";
 import { layoutModeText, type LayoutMode } from "../../state/uiConfig";
+import { useClientRuntimeStore } from "../../state/runtime/useClientRuntimeStore";
+import { MODE_LABELS, MODE_DESCRIPTIONS, type ClientDataSourceMode } from "../../state/runtime/clientRuntime";
 import { useUiConfigStore } from "../../state/useUiConfigStore";
 import {
   isProfileBundleJson,
@@ -32,6 +34,9 @@ export function ConfigPanel({ onEnterPreviewMode }: ConfigPanelProps) {
   const [importText, setImportText] = useState("");
   const [importError, setImportError] = useState("");
   const [profileName, setProfileName] = useState("指挥默认方案");
+
+  const runtime = useClientRuntimeStore((store) => store.runtime);
+  const setMode = useClientRuntimeStore((store) => store.setMode);
 
   const config = useUiConfigStore((store) => store.config);
   const profiles = useUiConfigStore((store) => store.profiles);
@@ -148,6 +153,29 @@ export function ConfigPanel({ onEnterPreviewMode }: ConfigPanelProps) {
         <button className="wide-action primary" onClick={onEnterPreviewMode}>
           进入实战预览模式
         </button>
+      </section>
+
+      <section className="config-section">
+        <h2>数据源模式</h2>
+        <div className="preset-grid">
+          {(["mock", "dev_official", "official_locked"] as ClientDataSourceMode[]).map((mode) => (
+            <button
+              key={mode}
+              className={runtime.mode === mode ? "active" : ""}
+              onClick={() => setMode(mode)}
+            >
+              {MODE_LABELS[mode]}
+            </button>
+          ))}
+        </div>
+        <p style={{ fontSize: "0.85em", color: "#999", margin: "6px 0 0" }}>
+          {MODE_DESCRIPTIONS[runtime.mode]}
+        </p>
+        {runtime.mode === "official_locked" && (
+          <p style={{ color: "#e74c3c", fontWeight: "bold", fontSize: "0.85em", margin: "4px 0 0" }}>
+            真实官方连接未启用：topic/proto/mapper 未确认
+          </p>
+        )}
       </section>
 
       <section className="config-section">

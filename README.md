@@ -1,6 +1,6 @@
 # RMUC 自定义客户端 UI
 
-> ⚠️ **当前项目状态**：UI 原型 + 协议骨架，**不能用于比赛**。官方协议层（MQTT / ProtoBuf）均为占位实现。
+> ⚠️ **当前项目状态**：已具备 Mock / DevOfficial / OfficialLocked 三模式运行框架，但 Official 真实连接仍未开放，**不能用于比赛**。
 
 ## 协议差距清单
 
@@ -134,3 +134,9 @@ v1.7 扩展了 GameState 数据模型，新增 GlobalUnitState（基地、前哨
 v1.8 建立了开发调试用协议集成（FakeMqttClient、DevJsonProtoCodec、ProtocolDebugPanel）：
 
 - 详见：[docs/V1_8_DEV_PROTOCOL_INTEGRATION.md](docs/V1_8_DEV_PROTOCOL_INTEGRATION.md)
+
+## v2.0 Minimal Client Runtime
+
+v2.0 建立了运行时数据源模式管理（Mock / DevOfficial / OfficialLocked 三模式）：
+
+- 详见：[docs/V2_0_MINIMAL_CLIENT_RUNTIME.md](docs/V2_0_MINIMAL_CLIENT_RUNTIME.md)

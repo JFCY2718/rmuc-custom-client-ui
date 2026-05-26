@@ -1,6 +1,6 @@
 # 协议差距清单 (Protocol Gap Register)
 
-> 最后更新：v1.8.0
+> 最后更新：v2.0.0
 
 ## 项目协议实现度评估
 
@@ -90,6 +90,20 @@ v1.8 建立了开发调试用协议集成：
 
 **fake mqtt 只能用于开发验证，不能用于比赛。**
 真实 topic、真实 protobuf、真实 UDP 仍未实现。
+
+## v2.0 Minimal Client Runtime 状态
+
+v2.0 建立了运行时数据源模式管理：
+
+- `ClientDataSourceMode` — mock / dev_official / official_locked 三模式
+- `useClientRuntimeStore` — zustand 状态管理，persist 到 localStorage
+- `devOfficialRuntime` — 开发态单例，共享 FakeMqttClient 实例
+- `useGameState` 根据 runtime mode 选择数据源
+- `ConfigPanel` 增加数据源模式切换 UI
+- `CommandArea` 在 dev_official 模式下走 fake publish
+- `ProtocolDebugPanel` 使用共享 runtime，非 dev_official 时提示切换
+
+**official 真实连接仍锁定**，officialConnectionAllowed 永远为 false。
 
 ## 下一阶段建议优先级
 
