@@ -101,3 +101,10 @@ v1.3 建立了 CommandIntent 到官方命令的映射层、频率限制和调度
 ## v1.4 MQTT / ProtoBuf 占位层
 
 v1.4 建立了 MQTT 和 ProtoBuf 的抽象接口与占位适配器，详见：[docs/V1_4_MQTT_PROTOBUF_SKELETON.md](docs/V1_4_MQTT_PROTOBUF_SKELETON.md)
+
+## v1.5 官方 Topic 审计状态
+
+v1.5 建立了官方协议核对状态表和审计文档：
+
+- Topic 审计文档：[docs/OFFICIAL_TOPIC_AUDIT.md](docs/OFFICIAL_TOPIC_AUDIT.md)
+- 协议核对状态数据：`src/protocol/official/officialProtocolStatus.ts`

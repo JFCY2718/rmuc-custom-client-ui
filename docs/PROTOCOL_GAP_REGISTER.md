@@ -1,6 +1,6 @@
 # 协议差距清单 (Protocol Gap Register)
 
-> 最后更新：v1.4.1
+> 最后更新：v1.5.0
 
 ## 项目协议实现度评估
 
@@ -44,6 +44,16 @@
 2. **ProjectileExchangeCommand_UNVERIFIED 未核对**：此命令的 topic 为 `TODO_UNVERIFIED/ProjectileExchangeCommand`，需要对照协议确认
 3. **当前不能连接官方系统**：PlaceholderProtoCodec 会抛出错误，无法进行真实通信
 4. **当前不能用于比赛**：所有协议层均为占位或骨架状态
+
+## v1.5 topic audit 状态
+
+v1.5 建立了官方协议核对状态表和审计文档：
+
+- `src/protocol/official/officialProtocolStatus.ts` — 协议核对状态数据
+- `docs/OFFICIAL_TOPIC_AUDIT.md` — Topic 审计文档，含完整核对状态表
+
+**当前 topic 表仍未确认**，所有 topic 为 TODO_VERIFY 或 UNVERIFIED 状态。
+已建立核对清单，下一步需人工对照 2026 通信协议 V1.3.1 PDF 逐项确认。
 
 ## 下一阶段建议优先级
 
