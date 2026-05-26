@@ -108,3 +108,17 @@ v1.5 建立了官方协议核对状态表和审计文档：
 
 - Topic 审计文档：[docs/OFFICIAL_TOPIC_AUDIT.md](docs/OFFICIAL_TOPIC_AUDIT.md)
 - 协议核对状态数据：`src/protocol/official/officialProtocolStatus.ts`
+
+## v1.6 ProtoBuf 工作流准备
+
+v1.6 建立了 ProtoBuf 文件管理目录、生成流程占位和校验脚本：
+
+- ProtoBuf 工作流文档：[docs/protocol/PROTOBUF_WORKFLOW.md](docs/protocol/PROTOBUF_WORKFLOW.md)
+- 官方 .proto 目录：`src/protocol/protobuf/official/`（当前为空，需人工导入）
+- 生成代码目录：`src/protocol/protobuf/generated/`
+
+### 可用脚本
+
+```bash
+npm run protocol:check  # 检查官方 .proto 文件基线状态
+```

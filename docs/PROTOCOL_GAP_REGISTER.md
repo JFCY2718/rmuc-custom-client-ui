@@ -1,6 +1,6 @@
 # 协议差距清单 (Protocol Gap Register)
 
-> 最后更新：v1.5.0
+> 最后更新：v1.6.0
 
 ## 项目协议实现度评估
 
@@ -54,6 +54,17 @@ v1.5 建立了官方协议核对状态表和审计文档：
 
 **当前 topic 表仍未确认**，所有 topic 为 TODO_VERIFY 或 UNVERIFIED 状态。
 已建立核对清单，下一步需人工对照 2026 通信协议 V1.3.1 PDF 逐项确认。
+
+## v1.6 proto workflow 状态
+
+v1.6 建立了 ProtoBuf 文件管理目录和生成流程准备：
+
+- `src/protocol/protobuf/official/` — 官方 .proto 文件存放目录（当前为空）
+- `src/protocol/protobuf/generated/` — 生成代码存放目录（当前为空）
+- `scripts/verify-proto-baseline.mjs` — 基线检查脚本
+- `docs/protocol/PROTOBUF_WORKFLOW.md` — ProtoBuf 工作流文档，含候选路线分析
+
+**官方 .proto 文件尚未导入**，需要人工获取并核对后方可进行下一步。
 
 ## 下一阶段建议优先级
 
