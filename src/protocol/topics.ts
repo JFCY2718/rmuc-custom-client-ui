@@ -1,7 +1,8 @@
 /**
- * MQTT Topic 占位
+ * ⚠️ MQTT Topic 占位 — 全部 topic 当前仍为占位符，不能用于真实官方连接。
  *
- * 实际 topic 名称后续以 2026 通信协议 V1.3.1 为准核对。
+ * 后续必须逐项对照 RoboMaster 2026 通信协议 V1.3.1 进行核对。
+ * 任何带 UNVERIFIED 后缀的 topic 尤其需要确认，不得直接用于正式发送。
  */
 
 export const TOPICS = {
@@ -37,4 +38,12 @@ export const TOPICS = {
 
   /** 空中支援命令 */
   AirSupportCommand: "rmuc/cmd/airsupport",
+
+  /**
+   * 弹药兑换命令 — UNVERIFIED
+   *
+   * ⚠️ 此 topic 为占位符，需要根据 2026 通信协议 V1.3.1 进一步核对。
+   * 不得用于正式发送。
+   */
+  ProjectileExchangeCommand_UNVERIFIED: "TODO_UNVERIFIED/ProjectileExchangeCommand",
 } as const;

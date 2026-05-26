@@ -20,7 +20,8 @@ const INTENT_TO_OFFICIAL_TYPE: Record<string, OfficialCommandType> = {
 
 const OFFICIAL_TOPIC_MAP: Record<OfficialCommandType, string> = {
   RobotPerformanceSelectionCommand: TOPICS.RobotPerformanceSelectionCommand,
-  ProjectileExchangeCommand_UNVERIFIED: TOPICS.RobotPerformanceSelectionCommand, // TODO: 确认实际 topic
+  // ⚠️ UNVERIFIED: 需要根据 2026 通信协议 V1.3.1 核对实际 topic，不得用于正式发送
+  ProjectileExchangeCommand_UNVERIFIED: TOPICS.ProjectileExchangeCommand_UNVERIFIED,
   AirSupportCommand: TOPICS.AirSupportCommand,
   DartCommand: TOPICS.DartCommand,
   SentryCtrlCommand: TOPICS.SentryCtrlCommand,

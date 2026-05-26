@@ -1,0 +1,56 @@
+# 协议差距清单 (Protocol Gap Register)
+
+> 最后更新：v1.4.1
+
+## 项目协议实现度评估
+
+| 层级 | 状态 | 说明 |
+|------|------|------|
+| UI 层 | 较完整 | v1.0.0 基线可用，UI 组件正常运行 |
+| Mock 层 | 较完整 | v1.2.0 Mock 数据已迁移到 GameState |
+| CommandIntent | 骨架 | v1.3.0 内部指令抽象已建立 |
+| Command Mapping | 骨架 | v1.4.0 Intent -> 官方命令映射骨架 |
+| MQTT 协议层 | 占位 | MqttClientLike 抽象接口已定义，无真实实现 |
+| ProtoBuf 编解码 | 占位 | PlaceholderProtoCodec 会抛出错误 |
+| officialMessageMapper | 空壳 | 只返回 current，不做真实字段映射 |
+| UDP 图传 | 未开始 | 3334 HEVC 图传接收与解码未实现 |
+
+**结论：当前项目是 UI 原型 + 协议骨架，不能用于真实比赛。**
+
+## 已完成
+
+1. GameState 统一状态模型骨架 (`src/state/game/gameState.ts`)
+2. DataAdapter 接口 (`src/adapters/adapterTypes.ts`)
+3. CommandIntent 内部指令抽象 (`src/commands/commandIntent.ts`)
+4. Command mapping skeleton (`src/protocol/commands/commandMapping.ts`)
+5. MqttClientLike / ProtoCodec 抽象接口 (`src/protocol/mqtt/`, `src/protocol/protobuf/`)
+
+## 未完成且必须完成
+
+| # | 项目 | 优先级 | 说明 |
+|---|------|--------|------|
+| 1 | 官方 topic 表核对 | P0 | 当前全部 topic 为占位符，必须逐项对照 2026 通信协议 V1.3.1 |
+| 2 | 官方 .proto 文件引入 | P1 | 获取官方 .proto 定义，生成 TypeScript 类型 |
+| 3 | 真实 ProtoBuf encode/decode | P1 | 实现 ProtoCodec 接口，替换 PlaceholderProtoCodec |
+| 4 | officialMessageMapper 字段映射 | P2 | 实现 GameStatus / GlobalUnitStatus / RobotDynamicStatus 等消息到 GameState 的映射 |
+| 5 | GlobalUnitStatus -> GameState 映射 | P2 | 基地血量、前哨站血量、经济等字段映射到 match 状态 |
+| 6 | UDP 3334 HEVC 图传接收与解码 | P4 | 视频流适配层 |
+| 7 | 指令回执与失败处理 | P2 | 命令发送后的 ACK / NACK 处理机制 |
+| 8 | 真实频率限制 | P3 | 按官方协议配置命令发送频率限制 |
+
+## 已知风险
+
+1. **topic 仍为占位**：当前 `TOPICS` 中的 topic 名称未经官方确认，不能直接使用
+2. **ProjectileExchangeCommand_UNVERIFIED 未核对**：此命令的 topic 为 `TODO_UNVERIFIED/ProjectileExchangeCommand`，需要对照协议确认
+3. **当前不能连接官方系统**：PlaceholderProtoCodec 会抛出错误，无法进行真实通信
+4. **当前不能用于比赛**：所有协议层均为占位或骨架状态
+
+## 下一阶段建议优先级
+
+| 优先级 | 任务 | 预计版本 |
+|--------|------|----------|
+| P0 | 官方 topic 表核对 | v1.5 |
+| P1 | 官方 .proto / ProtoCodec 实现 | v1.6 |
+| P2 | officialMessageMapper 字段映射 | v1.6 |
+| P3 | FakeMqttClient 测试面板 | v1.5 |
+| P4 | UDP 图传 | v1.7+ |

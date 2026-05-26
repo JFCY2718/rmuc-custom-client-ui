@@ -1,6 +1,16 @@
-# React + TypeScript + Vite
+# RMUC 自定义客户端 UI
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+> ⚠️ **当前项目状态**：UI 原型 + 协议骨架，**不能用于比赛**。官方协议层（MQTT / ProtoBuf）均为占位实现。
+
+## 协议差距清单
+
+当前协议实现度评估与待办事项详见：[docs/PROTOCOL_GAP_REGISTER.md](docs/PROTOCOL_GAP_REGISTER.md)
+
+---
+
+## 技术栈
+
+React + TypeScript + Vite
 
 Currently, two official plugins are available:
 
