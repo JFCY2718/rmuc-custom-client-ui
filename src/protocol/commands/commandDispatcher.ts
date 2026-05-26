@@ -1,8 +1,9 @@
 /**
- * 命令调度器（本地模拟）
+ * 命令调度器
  *
  * 接收 CommandIntent，经映射和频率限制后返回 OfficialCommandEnvelope。
  * 当前只做本地模拟，不发送真实 MQTT。
+ * 可选注入 publish/encode 依赖用于 dev 本地 publish 模拟。
  */
 
 import type { CommandIntent } from "../../commands/commandIntent";
@@ -20,6 +21,21 @@ export type DispatchResult = {
 
 export class CommandDispatcher {
   private limiter = new RateLimiter();
+  private publish?: (topic: string, payload: Uint8Array) => Promise<void>;
+  private encode?: (messageName: string, value: unknown) => Uint8Array;
+
+  /**
+   * 可选注入 publish/encode 依赖。
+   * 如果提供，dispatch 成功后会调用 publish(envelope.topic, encodedPayload)。
+   * 如果未提供，保持本地模拟行为。
+   */
+  constructor(params?: {
+    publish?: (topic: string, payload: Uint8Array) => Promise<void>;
+    encode?: (messageName: string, value: unknown) => Uint8Array;
+  }) {
+    this.publish = params?.publish;
+    this.encode = params?.encode;
+  }
 
   async dispatch(intent: CommandIntent): Promise<DispatchResult> {
     const mapping = mapIntentToEnvelope(intent);
@@ -36,8 +52,18 @@ export class CommandDispatcher {
 
     this.limiter.markSent(envelope.type);
 
-    // 本地模拟，不发 MQTT
-    console.debug("[CommandDispatcher] 本地模拟调度", envelope);
+    // 如果注入了 publish/encode，尝试发送
+    if (this.publish && this.encode) {
+      try {
+        const payload = this.encode(envelope.type, envelope.payload);
+        await this.publish(envelope.topic, payload);
+        console.debug("[CommandDispatcher] 已 publish 到 topic", envelope.topic);
+      } catch (err) {
+        console.debug("[CommandDispatcher] publish 失败，降级为本地模拟", err);
+      }
+    } else {
+      console.debug("[CommandDispatcher] 本地模拟调度", envelope);
+    }
 
     return { ok: true, envelope };
   }

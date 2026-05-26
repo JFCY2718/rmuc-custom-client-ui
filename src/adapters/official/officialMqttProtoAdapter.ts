@@ -1,30 +1,29 @@
 /**
  * OfficialMqttProtoAdapter
  *
- * 官方 MQTT + ProtoBuf 数据适配器占位。
- * 当前不连接真实服务器，只建立结构。
+ * 官方 MQTT + ProtoBuf 数据适配器。
+ * 当前使用占位 topic，不连接真实服务器。
+ * 支持 FakeMqttClient 本地调试。
  */
 
 import type { GameState } from "../../state/game/gameState";
 import { defaultGameState } from "../../state/game/defaultGameState";
 import type { DataAdapter } from "../dataAdapter";
-import type { MqttClientLike } from "../../protocol/mqtt/mqttTypes";
+import type { MqttClientLike, MqttMessage } from "../../protocol/mqtt/mqttTypes";
 import type { ProtoCodec, ProtoMessageName } from "../../protocol/protobuf/protoCodec";
 import type { OfficialMqttConfig } from "../../protocol/mqtt/officialMqttConfig";
 import { applyOfficialMessageToGameState } from "../../protocol/official/officialMessageMapper";
+import { TOPICS } from "../../protocol/topics";
 
-// TODO: topic -> ProtoMessageName 映射需要以 2026 通信协议 V1.3.1 为准核对
+// DEV ONLY：topic -> ProtoMessageName 映射，基于 topics.ts 中的占位 topic。
+// 这些 topic 未经官方确认，仅用于本地 FakeMqttClient 调试。
 const TOPIC_TO_MESSAGE_NAME: Record<string, ProtoMessageName> = {
-  // "rmuc/game/status": "GameStatus",
-  // "rmuc/robot/dynamic": "RobotDynamicStatus",
-  // "rmuc/robot/position": "RobotPosition",
-  // "rmuc/event": "Event",
-  // "rmuc/penalty": "PenaltyInfo",
+  [TOPICS.GameStatus]: "GameStatus",
+  [TOPICS.RobotDynamicStatus]: "RobotDynamicStatus",
+  [TOPICS.RobotPosition]: "RobotPosition",
+  [TOPICS.Event]: "Event",
+  [TOPICS.PenaltyInfo]: "PenaltyInfo",
 };
-
-// 占位引用：后续接入真实 topic 订阅时启用
-void applyOfficialMessageToGameState;
-void TOPIC_TO_MESSAGE_NAME;
 
 export class OfficialMqttProtoAdapter implements DataAdapter {
   name = "official-mqtt-proto";
@@ -50,17 +49,16 @@ export class OfficialMqttProtoAdapter implements DataAdapter {
   async connect(): Promise<void> {
     await this.mqttClient.connect();
 
-    // TODO: 为真实 topics 订阅，当前只预留结构
-    // const topics = Object.keys(TOPIC_TO_MESSAGE_NAME);
-    // for (const topic of topics) {
-    //   const unsub = await this.mqttClient.subscribe(topic, (msg) =>
-    //     this.handleMqttMessage(topic, msg)
-    //   );
-    //   this.unsubscribers.push(unsub);
-    // }
+    // 订阅当前 topics.ts 中的占位 topic，用于 FakeMqttClient 本地测试。
+    // ⚠️ 这些 topic 未经官方确认，真实接入时必须替换为官方 topic。
+    for (const [topic, messageName] of Object.entries(TOPIC_TO_MESSAGE_NAME)) {
+      const unsub = await this.mqttClient.subscribe(topic, (msg) =>
+        this.handleMqttMessage(messageName, msg)
+      );
+      this.unsubscribers.push(unsub);
+    }
 
     void this._config;
-    void this._codec;
     this._notifyListeners();
   }
 
@@ -83,18 +81,15 @@ export class OfficialMqttProtoAdapter implements DataAdapter {
     };
   }
 
-  // TODO: 接入真实 topic 订阅时启用
-  // private handleMqttMessage(topic: string, message: MqttMessage): void {
-  //   const messageName = TOPIC_TO_MESSAGE_NAME[topic];
-  //   if (!messageName) return;
-  //   const decoded = this._codec.decode(messageName, message.payload);
-  //   this.snapshot = applyOfficialMessageToGameState({
-  //     current: this.snapshot,
-  //     messageName,
-  //     decoded,
-  //   });
-  //   this._notifyListeners();
-  // }
+  private handleMqttMessage(messageName: ProtoMessageName, message: MqttMessage): void {
+    const decoded = this._codec.decode(messageName, message.payload);
+    this.snapshot = applyOfficialMessageToGameState({
+      current: this.snapshot,
+      messageName,
+      decoded,
+    });
+    this._notifyListeners();
+  }
 
   private _notifyListeners(): void {
     for (const fn of this.listeners) {

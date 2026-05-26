@@ -1,4 +1,5 @@
 import { useRef, useState } from "react";
+import { ProtocolDebugPanel } from "../ProtocolDebugPanel/ProtocolDebugPanel";
 import { layoutModeText, type LayoutMode } from "../../state/uiConfig";
 import { useUiConfigStore } from "../../state/useUiConfigStore";
 import {
@@ -363,6 +364,15 @@ export function ConfigPanel({ onEnterPreviewMode }: ConfigPanelProps) {
             清空保存方案
           </button>
         </div>
+      </section>
+
+      <section className="config-section">
+        <details>
+          <summary style={{ cursor: "pointer", fontWeight: "bold" }}>
+            协议调试面板（Dev Only）
+          </summary>
+          <ProtocolDebugPanel />
+        </details>
       </section>
     </aside>
   );

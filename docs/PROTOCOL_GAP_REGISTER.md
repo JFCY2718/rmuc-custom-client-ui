@@ -1,6 +1,6 @@
 # 协议差距清单 (Protocol Gap Register)
 
-> 最后更新：v1.7.0
+> 最后更新：v1.8.0
 
 ## 项目协议实现度评估
 
@@ -77,6 +77,19 @@ v1.7 扩展了 GameState 数据模型，新增 `GlobalUnitState`：
 
 GlobalUnitStatus 的承载位置已准备就绪（`GameState.global`），但字段映射仍未实现。
 需要等官方 .proto 导入后，由 `officialMessageMapper` 实现真实映射。
+
+## v1.8 Dev Protocol Integration 状态
+
+v1.8 建立了开发调试用协议集成：
+
+- `FakeMqttClient` — 本地 MQTT 模拟，不连接网络
+- `DevJsonProtoCodec` — JSON 编解码，不是真实 ProtoBuf
+- `ProtocolDebugPanel` — 协议调试 UI 面板
+- `CommandDispatcher` 支持可选 publish/encode 注入
+- `createDevOfficialAdapter` — 一键创建调试适配器
+
+**fake mqtt 只能用于开发验证，不能用于比赛。**
+真实 topic、真实 protobuf、真实 UDP 仍未实现。
 
 ## 下一阶段建议优先级
 

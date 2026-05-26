@@ -128,3 +128,9 @@ npm run protocol:check  # 检查官方 .proto 文件基线状态
 v1.7 扩展了 GameState 数据模型，新增 GlobalUnitState（基地、前哨站、空中机器人、经济）：
 
 - 详见：[docs/V1_7_GAMESTATE_GLOBAL_EXTENSION.md](docs/V1_7_GAMESTATE_GLOBAL_EXTENSION.md)
+
+## v1.8 Dev Protocol Integration
+
+v1.8 建立了开发调试用协议集成（FakeMqttClient、DevJsonProtoCodec、ProtocolDebugPanel）：
+
+- 详见：[docs/V1_8_DEV_PROTOCOL_INTEGRATION.md](docs/V1_8_DEV_PROTOCOL_INTEGRATION.md)
