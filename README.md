@@ -122,3 +122,9 @@ v1.6 建立了 ProtoBuf 文件管理目录、生成流程占位和校验脚本�
 ```bash
 npm run protocol:check  # 检查官方 .proto 文件基线状态
 ```
+
+## v1.7 GameState 全局状态扩展
+
+v1.7 扩展了 GameState 数据模型，新增 GlobalUnitState（基地、前哨站、空中机器人、经济）：
+
+- 详见：[docs/V1_7_GAMESTATE_GLOBAL_EXTENSION.md](docs/V1_7_GAMESTATE_GLOBAL_EXTENSION.md)

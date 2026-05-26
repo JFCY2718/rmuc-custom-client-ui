@@ -14,6 +14,38 @@ export type RobotId =
   | "sentry"
   | "aerial";
 
+export type TeamSide = "red" | "blue" | "unknown";
+
+export type BaseState = {
+  hp: number;
+  maxHp: number;
+  shieldHp?: number;
+  status: "normal" | "warning" | "destroyed" | "unknown";
+};
+
+export type OutpostState = {
+  hp: number;
+  maxHp: number;
+  status: "normal" | "warning" | "destroyed" | "unknown";
+};
+
+export type AerialState = {
+  available: boolean;
+  remainingFlightSeconds: number;
+  supportCount: number;
+  maxSupportCount: number;
+  status: "ready" | "flying" | "cooldown" | "unavailable" | "unknown";
+};
+
+export type GlobalUnitState = {
+  teamSide: TeamSide;
+  base: BaseState;
+  outpost: OutpostState;
+  aerial: AerialState;
+  economy: number;
+  updatedAt: number;
+};
+
 export type MatchPhase =
   | "preparing"
   | "self_check"
@@ -71,5 +103,6 @@ export type GameState = {
   link: LinkState;
   robots: Record<RobotId, RobotState>;
   events: GameEvent[];
+  global: GlobalUnitState;
   updatedAt: number;
 };

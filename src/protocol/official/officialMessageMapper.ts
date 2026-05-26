@@ -11,11 +11,17 @@
  *    - phase（比赛阶段）
  *    - remainingSeconds（剩余时间）
  *
- * 2. GlobalUnitStatus -> economy / base hp / outpost hp / team global state
- *    - redBaseHp / blueBaseHp -> match.redBaseHp / match.blueBaseHp
- *    - redOutpostHp / blueOutpostHp -> match.redOutpostHp / match.blueOutpostHp
- *    - economy -> match.economy
+ * 2. GlobalUnitStatus -> GameState.global
+ *    - redBaseHp / blueBaseHp -> global.base.hp（己方）/ 对手基地
+ *    - redOutpostHp / blueOutpostHp -> global.outpost.hp（己方）/ 对手前哨站
+ *    - economy -> global.economy（必要时同步 match.economy）
+ *    - aerial 相关字段 -> global.aerial
+ *    - teamSide -> global.teamSide
  *    - 其他队伍全局状态待核对
+ *
+ *    注意：economy 同时存在于 match 和 global 是过渡状态。
+ *    match.economy 保留兼容现有 UI；global.economy 作为官方映射目标。
+ *    后续官方接入时统一到 global.economy。
  *
  * 3. RobotDynamicStatus -> robot hp / heat / level / buffs
  *    - hp -> robots[id].hp

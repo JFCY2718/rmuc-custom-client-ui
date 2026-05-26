@@ -1,4 +1,4 @@
-import type { GameState, RobotId, RobotState, GameEvent } from "../state/game/gameState";
+import type { GameState, RobotId, RobotState, GameEvent, GlobalUnitState } from "../state/game/gameState";
 
 const robotBaseData: Array<{
   id: RobotId;
@@ -58,6 +58,41 @@ function makeRobot(base: typeof robotBaseData[0], t: number, elapsed: number): R
   };
 }
 
+function makeGlobal(_t: number, elapsed: number, economy: number): GlobalUnitState {
+  const aerialCycle = elapsed % 30;
+  let aerialStatus: GlobalUnitState["aerial"]["status"];
+  if (aerialCycle < 10) aerialStatus = "ready";
+  else if (aerialCycle < 20) aerialStatus = "flying";
+  else aerialStatus = "cooldown";
+
+  const baseHp = Math.max(0, 1500 - Math.floor(elapsed * 1.2));
+  const outpostHp = Math.max(0, 750 - Math.floor(elapsed * 0.5));
+
+  return {
+    teamSide: "red",
+    base: {
+      hp: baseHp,
+      maxHp: 1500,
+      shieldHp: Math.max(0, 200 - Math.floor(elapsed * 0.3)),
+      status: baseHp > 500 ? "normal" : baseHp > 0 ? "warning" : "destroyed",
+    },
+    outpost: {
+      hp: outpostHp,
+      maxHp: 750,
+      status: outpostHp > 300 ? "normal" : outpostHp > 0 ? "warning" : "destroyed",
+    },
+    aerial: {
+      available: true,
+      remainingFlightSeconds: aerialStatus === "flying" ? Math.max(0, 10 - (aerialCycle - 10)) : 0,
+      supportCount: Math.floor(elapsed / 30),
+      maxSupportCount: 3,
+      status: aerialStatus,
+    },
+    economy,
+    updatedAt: Date.now(),
+  };
+}
+
 function makeEvents(elapsed: number, now: number): GameEvent[] {
   const events: GameEvent[] = [
     { id: "evt-1", timestamp: now - 3000, level: "info", text: "比赛数据模拟运行中" },
@@ -88,6 +123,8 @@ export function generateMockGameState(now = Date.now()): GameState {
     robotBaseData.map((base) => [base.id, makeRobot(base, t, elapsed)])
   ) as GameState["robots"];
 
+  const economy = 120 + Math.floor(elapsed / 3);
+
   return {
     match: {
       phase: "running",
@@ -96,7 +133,7 @@ export function generateMockGameState(now = Date.now()): GameState {
       blueBaseHp: Math.max(0, 1500 - Math.floor(elapsed * 0.9)),
       redOutpostHp: Math.max(0, 750 - Math.floor(elapsed * 0.5)),
       blueOutpostHp: Math.max(0, 750 - Math.floor(elapsed * 0.7)),
-      economy: 120 + Math.floor(elapsed / 3),
+      economy,
     },
     link: {
       mqtt: unstableWindow ? "connecting" : "online",
@@ -107,6 +144,7 @@ export function generateMockGameState(now = Date.now()): GameState {
     },
     robots,
     events: makeEvents(elapsed, now),
+    global: makeGlobal(t, elapsed, economy),
     updatedAt: now,
   };
 }

@@ -49,5 +49,28 @@ export const defaultGameState: GameState = {
     aerial: defaultRobot("aerial"),
   },
   events: [],
+  global: {
+    teamSide: "unknown",
+    base: {
+      hp: 1500,
+      maxHp: 1500,
+      shieldHp: 0,
+      status: "unknown",
+    },
+    outpost: {
+      hp: 750,
+      maxHp: 750,
+      status: "unknown",
+    },
+    aerial: {
+      available: false,
+      remainingFlightSeconds: 0,
+      supportCount: 0,
+      maxSupportCount: 0,
+      status: "unknown",
+    },
+    economy: 0,
+    updatedAt: 0,
+  },
   updatedAt: 0,
 };

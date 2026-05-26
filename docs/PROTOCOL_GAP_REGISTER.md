@@ -1,6 +1,6 @@
 # 协议差距清单 (Protocol Gap Register)
 
-> 最后更新：v1.6.0
+> 最后更新：v1.7.0
 
 ## 项目协议实现度评估
 
@@ -65,6 +65,18 @@ v1.6 建立了 ProtoBuf 文件管理目录和生成流程准备：
 - `docs/protocol/PROTOBUF_WORKFLOW.md` — ProtoBuf 工作流文档，含候选路线分析
 
 **官方 .proto 文件尚未导入**，需要人工获取并核对后方可进行下一步。
+
+## v1.7 GameState global extension 状态
+
+v1.7 扩展了 GameState 数据模型，新增 `GlobalUnitState`：
+
+- `BaseState` — 基地血量、护盾、状态
+- `OutpostState` — 前哨站血量、状态
+- `AerialState` — 空中机器人可用性、飞行时间、支援次数
+- `GlobalUnitState` — 包含上述状态 + economy + teamSide
+
+GlobalUnitStatus 的承载位置已准备就绪（`GameState.global`），但字段映射仍未实现。
+需要等官方 .proto 导入后，由 `officialMessageMapper` 实现真实映射。
 
 ## 下一阶段建议优先级
 
