@@ -6,6 +6,10 @@ import { MODE_LABELS, MODE_DESCRIPTIONS, type ClientDataSourceMode } from "../..
 import { useUiConfigStore } from "../../state/useUiConfigStore";
 import { evaluateOfficialReadiness } from "../../protocol/official/officialReadiness";
 import {
+  createDefaultOfficialLabGateState,
+  evaluateOfficialLabGate,
+} from "../../state/runtime/officialLabGate";
+import {
   isProfileBundleJson,
   parseUiConfigJson,
   parseUiProfileBundleJson,
@@ -35,6 +39,8 @@ export function ConfigPanel({ onEnterPreviewMode }: ConfigPanelProps) {
   const [importText, setImportText] = useState("");
   const [importError, setImportError] = useState("");
   const [profileName, setProfileName] = useState("指挥默认方案");
+  const labGateState = createDefaultOfficialLabGateState();
+  const [labGateResult, setLabGateResult] = useState<string>("");
 
   const runtime = useClientRuntimeStore((store) => store.runtime);
   const setMode = useClientRuntimeStore((store) => store.setMode);
@@ -195,6 +201,47 @@ export function ConfigPanel({ onEnterPreviewMode }: ConfigPanelProps) {
                   ))}
                   {readiness.blockingReasons.length > 3 && <li>...</li>}
                 </ul>
+              )}
+            </div>
+          );
+        })()}
+      </section>
+
+      <section className="config-section">
+        <h2>Official Lab Gate</h2>
+        <p style={{ fontSize: "0.8em", color: "#999", margin: "0 0 8px" }}>
+          ⚠️ Dry-run only, no network. 实验室门禁，不是比赛认证。
+        </p>
+        {(() => {
+          const readiness = evaluateOfficialReadiness();
+          const gateResult = evaluateOfficialLabGate(readiness, labGateState);
+          return (
+            <div style={{ fontSize: "0.85em" }}>
+              <p><strong>Readiness:</strong> {readiness.status}</p>
+              <p><strong>canConnectOfficial:</strong> {readiness.canConnectOfficial ? "是" : "否"}</p>
+              <p><strong>Gate enabled:</strong> {labGateState.enabled ? "是" : "否"}</p>
+              <p><strong>dryRunOnly:</strong> {labGateState.dryRunOnly ? "是" : "否"}</p>
+              <p><strong>Gate 结果:</strong> {gateResult.allowed ? `允许 (${gateResult.mode})` : `阻断`}</p>
+              {!gateResult.allowed && (
+                <p style={{ color: "#e74c3c" }}>{gateResult.reason}</p>
+              )}
+              <button
+                className="wide-action"
+                onClick={() => {
+                  const result = evaluateOfficialLabGate(readiness, labGateState);
+                  setLabGateResult(
+                    `Gate: ${result.allowed ? "允许" : "阻断"} (${result.mode})\n` +
+                    `Reason: ${result.reason}\n` +
+                    `Blocking: ${result.blockingReasons.length} 个`
+                  );
+                }}
+              >
+                Run Official Dry-run Check
+              </button>
+              {labGateResult && (
+                <pre style={{ fontSize: "0.8em", background: "#f5f5f5", padding: "8px", marginTop: "8px", whiteSpace: "pre-wrap" }}>
+                  {labGateResult}
+                </pre>
               )}
             </div>
           );

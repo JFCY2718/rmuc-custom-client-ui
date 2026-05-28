@@ -15,7 +15,8 @@
     "protocol:dev-binary-flow": "node scripts/protocol/verify-dev-official-binary-flow.mjs",
     "protocol:dev-mapper": "node scripts/protocol/verify-dev-mapper-coverage.mjs",
     "protocol:dev-command": "node scripts/protocol/verify-dev-command-binary-publish.mjs",
-    "protocol:readiness": "node scripts/protocol/verify-official-readiness.mjs"
+    "protocol:readiness": "node scripts/protocol/verify-official-readiness.mjs",
+    "protocol:lab-gate": "node scripts/protocol/verify-official-lab-gate.mjs"
   },
   "dependencies": {
     "protobufjs": "^8.4.2",

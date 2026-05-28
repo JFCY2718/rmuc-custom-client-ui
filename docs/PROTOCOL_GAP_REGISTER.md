@@ -285,6 +285,28 @@ v2.9 建立了官方 topic、QoS、频率、方向的守卫层：
 - OfficialLocked 继续锁定
 - 不把占位 topic 当 official topic
 
+## v3.0 Official Adapter Lab Gate 状态
+
+v3.0 建立了 Official Adapter 的实验室接入门禁结构：
+
+- `src/state/runtime/officialLabGate.ts` — Official Lab Gate 状态和评估逻辑
+- `src/protocol/mqtt/dryRunMqttClient.ts` — DryRun MQTT 客户端，不触网
+- `src/adapters/official/createOfficialAdapterFactory.ts` — Official adapter 工厂
+- `src/components/ConfigPanel/ConfigPanel.tsx` — 添加 Official Lab Gate 区域
+- `scripts/protocol/verify-official-lab-gate.mjs` — Lab Gate 验证脚本
+- `npm run protocol:lab-gate` — 运行 Lab Gate 验证
+
+**当前状态：**
+- Official Lab Gate 默认未启用 (enabled=false)
+- dryRunOnly=true，只允许 dry-run 模式
+- 真实 MQTT client 尚未实现
+- 不连接真实官方服务器
+
+**关键限制：**
+- 真实 MQTT client 尚未实现
+- OfficialLocked 继续锁定
+- 不得默认启用真实 MQTT
+
 ## 下一阶段建议优先级
 
 | 优先级 | 任务 | 预计版本 |

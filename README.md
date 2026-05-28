@@ -160,6 +160,7 @@ npm run protocol:dev-binary-flow # dev binary protocol integration test
 npm run protocol:dev-mapper      # dev mapper coverage test
 npm run protocol:dev-command     # dev command binary publish test
 npm run protocol:readiness       # official readiness verification
+npm run protocol:lab-gate        # official lab gate verification
 ```
 
 ## v2.2 Communication Protocol Extraction
@@ -240,3 +241,15 @@ v2.9 建立了官方 topic、QoS、频率、方向的守卫层：
 - 详细说明：[docs/protocol/V2_9_OFFICIAL_TOPIC_RATE_GUARD.md](docs/protocol/V2_9_OFFICIAL_TOPIC_RATE_GUARD.md)
 
 **⚠️ 当前 OfficialReadinessStatus = LOCKED，canConnectOfficial = false。所有 topic 未确认，不得 official connect。不得用于比赛。** OfficialLocked 继续锁定。
+
+## v3.0 Official Adapter Lab Gate
+
+v3.0 建立了 Official Adapter 的实验室接入门禁结构：
+
+- Official Lab Gate：`src/state/runtime/officialLabGate.ts`
+- DryRun MQTT 客户端：`src/protocol/mqtt/dryRunMqttClient.ts`
+- Official adapter 工厂：`src/adapters/official/createOfficialAdapterFactory.ts`
+- Lab Gate 验证脚本：`scripts/protocol/verify-official-lab-gate.mjs`
+- 详细说明：[docs/protocol/V3_0_OFFICIAL_ADAPTER_LAB_GATE.md](docs/protocol/V3_0_OFFICIAL_ADAPTER_LAB_GATE.md)
+
+**⚠️ 当前 Official Lab Gate 默认未启用，dryRunOnly=true。真实 MQTT client 尚未实现。不得用于比赛。** OfficialLocked 继续锁定。
