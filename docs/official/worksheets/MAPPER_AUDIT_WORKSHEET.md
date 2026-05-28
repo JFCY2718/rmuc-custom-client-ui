@@ -43,22 +43,25 @@
 |---|---------|----------|---------|------|
 | 1 | KeyboardMouseControl | 2.2.1 | buildKeyboardMouseControl | NOT_IMPLEMENTED |
 | 2 | CustomControl | 2.2.2 | buildCustomControl | NOT_IMPLEMENTED |
-| 3 | MapClickCmd | 2.2.18 | buildMapClickCmd | NOT_IMPLEMENTED |
+| 3 | MapClickCmd | 2.2.18 | devNormalizeCommandPayload | DEV_PUBLISH_TESTED |
 | 4 | CustomByteBlock | 2.2.20 | buildCustomByteBlock | NOT_IMPLEMENTED |
 | 5 | AssemblyCommand | 2.2.21 | buildAssemblyCommand | NOT_IMPLEMENTED |
-| 6 | RobotPerformanceSelectionCommand | 2.2.23 | buildRobotPerformanceSelectionCommand | NOT_IMPLEMENTED |
+| 6 | RobotPerformanceSelectionCommand | 2.2.23 | devNormalizeCommandPayload | DEV_PUBLISH_TESTED |
 | 7 | CommonCommand | 2.2.25 | buildCommonCommand | NOT_IMPLEMENTED |
 | 8 | HeroDeployModeEventCommand | 2.2.26 | buildHeroDeployModeEventCommand | NOT_IMPLEMENTED |
 | 9 | RuneActivateCommand | 2.2.28 | buildRuneActivateCommand | NOT_IMPLEMENTED |
-| 10 | DartCommand | 2.2.31 | buildDartCommand | NOT_IMPLEMENTED |
-| 11 | SentryCtrlCommand | 2.2.33 | buildSentryCtrlCommand | NOT_IMPLEMENTED |
-| 12 | AirSupportCommand | 2.2.35 | buildAirSupportCommand | NOT_IMPLEMENTED |
+| 10 | DartCommand | 2.2.31 | devNormalizeCommandPayload | DEV_PUBLISH_TESTED |
+| 11 | SentryCtrlCommand | 2.2.33 | devNormalizeCommandPayload | DEV_PUBLISH_TESTED |
+| 12 | AirSupportCommand | 2.2.35 | devNormalizeCommandPayload | DEV_PUBLISH_TESTED |
 
 ## 状态说明
 
 - **NOT_IMPLEMENTED** — 映射函数未实现
 - **DEV_MAPPED** — dev-only 映射已实现（基于 PDF 字段审计推导，非官方确认）
+- **DEV_PUBLISH_TESTED** — dev-only 命令构造 + protobuf binary publish 已验证
 - **TODO_MAP** — 已知需要映射，但尚未实现
+- **TODO_VERIFY** — 待核对，PDF 未明确提供信息
+- **UNVERIFIED** — 消息名称或字段本身不确定
 - **IMPLEMENTED** — 映射函数已实现但未测试
 - **TESTED** — 映射函数已实现并通过单元测试
 - **VERIFIED** — 映射函数已在真实官方数据上验证

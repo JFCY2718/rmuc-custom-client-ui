@@ -13,7 +13,8 @@
     "protocol:field-audit": "node scripts/protocol/verify-protobuf-field-audit.mjs",
     "protocol:dev-proto": "node scripts/protocol/verify-dev-proto-codec.mjs",
     "protocol:dev-binary-flow": "node scripts/protocol/verify-dev-official-binary-flow.mjs",
-    "protocol:dev-mapper": "node scripts/protocol/verify-dev-mapper-coverage.mjs"
+    "protocol:dev-mapper": "node scripts/protocol/verify-dev-mapper-coverage.mjs",
+    "protocol:dev-command": "node scripts/protocol/verify-dev-command-binary-publish.mjs"
   },
   "dependencies": {
     "protobufjs": "^8.4.2",

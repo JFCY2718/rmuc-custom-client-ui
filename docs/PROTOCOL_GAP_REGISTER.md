@@ -235,6 +235,32 @@ v2.7 扩展了 officialMessageMapper 的 dev-only 字段覆盖：
 - mapperStatus 仍为 NOT_IMPLEMENTED
 - OfficialLocked 继续锁定
 
+## v2.8 Command Binary Publish 状态
+
+v2.8 将 C->S 指令链路从 CommandIntent 到 protobuf binary publish 跑通：
+
+- `src/protocol/commands/devCommandPayloadNormalizer.ts` — dev-only 命令 payload normalizer
+- `src/protocol/commands/commandDispatcher.ts` — 增强，支持 dev proto encode + 拦截 UNVERIFIED 命令
+- `src/components/CommandArea/CommandArea.tsx` — official_locked 模式不发送
+- `src/components/ProtocolDebugPanel/ProtocolDebugPanel.tsx` — 显示 publishedMessages + MapClickCmd 测试
+- `scripts/protocol/verify-dev-command-binary-publish.mjs` — 端到端命令 publish 测试
+- `npm run protocol:dev-command` — 运行命令 publish 测试
+- `docs/protocol/V2_8_COMMAND_BINARY_PUBLISH.md` — v2.8 版本说明
+
+**已覆盖命令（5 个）：**
+- MapClickCmd → DEV_PUBLISH_TESTED
+- RobotPerformanceSelectionCommand → DEV_PUBLISH_TESTED
+- DartCommand → DEV_PUBLISH_TESTED
+- SentryCtrlCommand → DEV_PUBLISH_TESTED
+- AirSupportCommand → DEV_PUBLISH_TESTED
+
+**ProjectileExchangeCommand_UNVERIFIED 已拦截：** normalize 返回 null，dispatcher 返回 failed。
+
+**关键限制：**
+- dev proto 不是官方协议，encode 的二进制官方服务器无法解析
+- topic 为占位符，未经官方确认
+- OfficialLocked 继续锁定
+
 ## 下一阶段建议优先级
 
 | 优先级 | 任务 | 预计版本 |

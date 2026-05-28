@@ -7,7 +7,7 @@
  * 支持 JSON Dev Codec / Protobuf Dev Codec 切换。
  */
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useCallback } from "react";
 import {
   getDevOfficialRuntime,
   getDevOfficialCodecMode,
@@ -18,6 +18,7 @@ import type { GameState } from "../../state/game/gameState";
 import { TOPICS } from "../../protocol/topics";
 import { MODE_LABELS } from "../../state/runtime/clientRuntime";
 import type { DevCodecMode } from "../../adapters/official/dev/createDevOfficialAdapter";
+import { CommandDispatcher } from "../../protocol/commands/commandDispatcher";
 
 // JSON codec 使用的 normalized payload
 const JSON_PAYLOADS: Record<string, Record<string, unknown>> = {
@@ -69,6 +70,8 @@ export function ProtocolDebugPanel() {
   const [snapshot, setSnapshot] = useState<GameState | null>(null);
   const [connected, setConnected] = useState(false);
   const [publishedCount, setPublishedCount] = useState(0);
+  const [lastTopic, setLastTopic] = useState<string>("");
+  const [lastPayloadLen, setLastPayloadLen] = useState(0);
   const [codecMode, setCodecModeState] = useState<DevCodecMode>(getDevOfficialCodecMode());
 
   // 只在 dev_official 模式下连接共享 runtime
@@ -124,7 +127,13 @@ export function ProtocolDebugPanel() {
 
     const encoded = codec.encode(messageName as never, payload);
     fakeMqttClient.injectMessage(topic, encoded);
-    setPublishedCount(fakeMqttClient.getPublishedMessages().length);
+    const msgs = fakeMqttClient.getPublishedMessages();
+    setPublishedCount(msgs.length);
+    if (msgs.length > 0) {
+      const last = msgs[msgs.length - 1];
+      setLastTopic(last.topic);
+      setLastPayloadLen(last.payload.length);
+    }
   };
 
   const handleClearPublished = () => {
@@ -132,7 +141,35 @@ export function ProtocolDebugPanel() {
     const { fakeMqttClient } = getDevOfficialRuntime({ codecMode });
     fakeMqttClient.clearPublishedMessages();
     setPublishedCount(0);
+    setLastTopic("");
+    setLastPayloadLen(0);
   };
+
+  const handleTestMapClickCmd = useCallback(async () => {
+    if (!isDevOfficial) return;
+    const { fakeMqttClient, codec } = getDevOfficialRuntime({ codecMode });
+    const dispatcher = new CommandDispatcher({
+      publish: (topic, payload) => fakeMqttClient.publish(topic, payload),
+      encode: (messageName, value) => codec.encode(messageName as never, value),
+    });
+    const result = await dispatcher.dispatch({
+      id: `test-map-${Date.now()}`,
+      type: "MAP_CLICK",
+      label: "测试地图点击",
+      payload: { x: 42, y: 58, source: "debug-panel" },
+      status: "pending",
+      createdAt: Date.now(),
+      updatedAt: Date.now(),
+    });
+    const msgs = fakeMqttClient.getPublishedMessages();
+    setPublishedCount(msgs.length);
+    if (msgs.length > 0) {
+      const last = msgs[msgs.length - 1];
+      setLastTopic(last.topic);
+      setLastPayloadLen(last.payload.length);
+    }
+    console.debug("[ProtocolDebugPanel] MapClickCmd test result:", result);
+  }, [isDevOfficial, codecMode]);
 
   if (!isDevOfficial) {
     return (
@@ -190,6 +227,7 @@ export function ProtocolDebugPanel() {
         <button onClick={() => inject("RobotPosition")} disabled={!connected}>注入 RobotPosition</button>
         <button onClick={() => inject("RobotDynamicStatus")} disabled={!connected}>注入 RobotDynamicStatus</button>
         <button onClick={() => inject("Event")} disabled={!connected}>注入 Event</button>
+        <button onClick={handleTestMapClickCmd} disabled={!connected} style={{ color: "#3498db" }}>测试 MapClickCmd</button>
         <button onClick={handleClearPublished}>清空已发布</button>
       </div>
 
@@ -206,7 +244,7 @@ export function ProtocolDebugPanel() {
             <div>事件: {snapshot.events.length} 条</div>
           </>
         )}
-        <div>已发布消息: {publishedCount} 条</div>
+        <div>已发布消息: {publishedCount} 条{lastTopic ? ` · 最近 topic: ${lastTopic}` : ""}{lastPayloadLen ? ` · payload: ${lastPayloadLen}B` : ""}</div>
       </div>
     </div>
   );

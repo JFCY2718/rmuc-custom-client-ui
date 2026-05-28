@@ -109,7 +109,7 @@ export function CommandArea() {
         encode: (messageName, value) => codec.encode(messageName as never, value),
       });
     }
-    // mock 和 official_locked 模式使用本地模拟
+    // mock 模式使用本地模拟
     return new CommandDispatcher();
   }, [mode]);
 
@@ -124,6 +124,14 @@ export function CommandArea() {
       label: command.label,
       payload: command.payload,
     });
+
+    // official_locked 模式：不发送，直接返回 failed
+    if (mode === "official_locked") {
+      updateCommandStatus(id, "failed");
+      console.debug("[CommandArea] official_locked 模式，命令未发送");
+      setConfirmCommand(null);
+      return;
+    }
 
     // 构造 CommandIntent 供 dispatcher 使用
     const intent: CommandIntent = {

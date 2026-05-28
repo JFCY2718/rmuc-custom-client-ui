@@ -158,6 +158,7 @@ npm run protocol:field-audit # 检查 ProtoBuf 字段审计一致性
 npm run protocol:dev-proto   # dev proto encode/decode smoke test
 npm run protocol:dev-binary-flow # dev binary protocol integration test
 npm run protocol:dev-mapper      # dev mapper coverage test
+npm run protocol:dev-command     # dev command binary publish test
 ```
 
 ## v2.2 Communication Protocol Extraction
@@ -215,3 +216,14 @@ v2.7 扩展了 officialMessageMapper 的 dev-only 字段覆盖，支持 13 个�
 - 详细说明：[docs/protocol/V2_7_DEV_MAPPER_COVERAGE.md](docs/protocol/V2_7_DEV_MAPPER_COVERAGE.md)
 
 **⚠️ 所有映射均为 dev-only，不代表官方字段映射。不得用于比赛。** OfficialLocked 继续锁定。
+
+## v2.8 Command Binary Publish
+
+v2.8 将 C->S 指令链路从 CommandIntent 到 protobuf binary publish 跑通：
+
+- 命令 normalizer：`src/protocol/commands/devCommandPayloadNormalizer.ts`
+- 命令调度器增强：`src/protocol/commands/commandDispatcher.ts`
+- 端到端测试：`scripts/protocol/verify-dev-command-binary-publish.mjs`
+- 详细说明：[docs/protocol/V2_8_COMMAND_BINARY_PUBLISH.md](docs/protocol/V2_8_COMMAND_BINARY_PUBLISH.md)
+
+**⚠️ 仍然不是官方协议，不得用于比赛。** OfficialLocked 继续锁定。ProjectileExchangeCommand_UNVERIFIED 已拦截。
