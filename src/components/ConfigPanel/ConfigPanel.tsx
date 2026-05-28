@@ -1,5 +1,6 @@
 import { useRef, useState } from "react";
 import { ProtocolDebugPanel } from "../ProtocolDebugPanel/ProtocolDebugPanel";
+import { VideoStreamPanel } from "../VideoStreamPanel/VideoStreamPanel";
 import { layoutModeText, type LayoutMode } from "../../state/uiConfig";
 import { useClientRuntimeStore } from "../../state/runtime/useClientRuntimeStore";
 import { MODE_LABELS, MODE_DESCRIPTIONS, type ClientDataSourceMode } from "../../state/runtime/clientRuntime";
@@ -677,6 +678,15 @@ export function ConfigPanel({ onEnterPreviewMode }: ConfigPanelProps) {
             协议调试面板（Dev Only）
           </summary>
           <ProtocolDebugPanel />
+        </details>
+      </section>
+
+      <section className="config-section">
+        <details>
+          <summary style={{ cursor: "pointer", fontWeight: "bold" }}>
+            Video Stream Panel（Dry Run）
+          </summary>
+          <VideoStreamPanel />
         </details>
       </section>
     </aside>

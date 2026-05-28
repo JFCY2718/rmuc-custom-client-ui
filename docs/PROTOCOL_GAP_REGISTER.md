@@ -421,6 +421,32 @@ v3.4 建立了 MQTT TCP、UDP 3334、HEVC 图传的 Rust bridge dry-run channels
 - 不连接真实官方服务器
 - 不打开任何 socket
 
+## v3.5 Video Stream State Placeholder 状态
+
+v3.5 建立了 UDP 3334 / HEVC 图传链路的前端数据模型、状态管理、占位 UI：
+
+- `src/state/video/videoStreamState.ts` — 视频流状态定义
+- `src/state/video/useVideoStreamStore.ts` — Zustand 状态管理
+- `src/platform/tauri/video/videoBridgeEvents.ts` — Tauri event channel 事件类型
+- `src/platform/tauri/video/useVideoBridgeEvents.ts` — React hook 监听事件
+- `src/components/VideoStreamPanel/VideoStreamPanel.tsx` — 占位 UI 面板
+- `src-tauri/src/lib.rs` — 新增 `dry_run_video_event_payload()` 命令
+- `scripts/platform/verify-video-stream-scaffold.mjs` — 验证脚本
+- `npm run platform:video-scaffold` — 运行验证
+
+**当前状态：**
+- 前端数据模型已建立
+- 占位 UI 已集成到 ConfigPanel
+- Tauri event channel 形状已定义
+- 所有操作仍为 dry-run
+
+**关键限制：**
+- 真实 UDP socket 未打开
+- 真实 HEVC 解码未实现
+- 浏览器 capability check 只是 hint
+- OfficialLocked 继续锁定
+- 不连接真实官方服务器
+
 ## 下一阶段建议优先级
 
 | 优先级 | 任务 | 预计版本 |

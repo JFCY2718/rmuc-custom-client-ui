@@ -165,6 +165,7 @@ npm run protocol:mqtt-eval       # mqtt client evaluation verification
 npm run platform:tauri-check     # tauri bridge scaffold verification
 npm run platform:tauri-shell     # tauri minimal shell verification
 npm run platform:tauri-network   # tauri network bridge verification
+npm run platform:video-scaffold  # video stream scaffold verification
 npm run tauri:dev                # 启动 Tauri 开发模式
 npm run tauri:build              # 构建 Tauri 应用
 ```
@@ -304,3 +305,18 @@ v3.4 建立了 MQTT TCP、UDP 3334、HEVC 图传的 Rust bridge dry-run channels
 - 详细说明：[docs/platform/V3_4_TAURI_NETWORK_BRIDGE_DRY_RUN.md](docs/platform/V3_4_TAURI_NETWORK_BRIDGE_DRY_RUN.md)
 
 **⚠️ 当前所有 commands 只返回计划，不打开 socket。真实 TCP/UDP/HEVC 仍未实现。不得用于比赛。** OfficialLocked 继续锁定。
+
+## v3.5 Video Stream State Placeholder
+
+v3.5 建立了 UDP 3334 / HEVC 图传链路的前端数据模型、状态管理、占位 UI：
+
+- 视频流状态定义：`src/state/video/videoStreamState.ts`
+- Zustand 状态管理：`src/state/video/useVideoStreamStore.ts`
+- Tauri event channel 类型：`src/platform/tauri/video/videoBridgeEvents.ts`
+- React hook：`src/platform/tauri/video/useVideoBridgeEvents.ts`
+- 占位 UI 面板：`src/components/VideoStreamPanel/VideoStreamPanel.tsx`
+- Rust dry-run command：`src-tauri/src/lib.rs`（新增 `dry_run_video_event_payload`）
+- 验证脚本：`scripts/platform/verify-video-stream-scaffold.mjs`
+- 详细说明：[docs/platform/V3_5_VIDEO_STREAM_STATE_PLACEHOLDER.md](docs/platform/V3_5_VIDEO_STREAM_STATE_PLACEHOLDER.md)
+
+**⚠️ 当前 UDP socket 未打开，HEVC 解码未实现，capability check 只是 hint。不得用于比赛。** OfficialLocked 继续锁定。

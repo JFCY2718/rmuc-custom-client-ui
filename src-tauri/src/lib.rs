@@ -227,6 +227,73 @@ pub fn dry_run_bridge_event_plan() -> NetworkBridgePlanResponse {
     }
 }
 
+/// 视频事件 payload 样例响应
+#[derive(Serialize)]
+pub struct VideoEventPayloadResponse {
+    pub ok: bool,
+    pub dry_run: bool,
+    pub status_event: VideoEventSample,
+    pub frame_event: VideoEventSample,
+    pub decode_event: VideoEventSample,
+    pub notes: Vec<String>,
+}
+
+/// 视频事件样例
+#[derive(Serialize)]
+pub struct VideoEventSample {
+    pub event_name: String,
+    pub payload_keys: Vec<String>,
+}
+
+/// 视频事件 payload 样例 - dry-run only
+///
+/// 只返回样例 payload 形状，不 emit 真实事件。
+/// 不打开 socket，不解码 HEVC。
+#[tauri::command]
+pub fn dry_run_video_event_payload() -> VideoEventPayloadResponse {
+    VideoEventPayloadResponse {
+        ok: true,
+        dry_run: true,
+        status_event: VideoEventSample {
+            event_name: "video-bridge-status".to_string(),
+            payload_keys: vec![
+                "transportStatus".to_string(),
+                "source".to_string(),
+                "plannedPort".to_string(),
+                "dryRun".to_string(),
+                "timestamp".to_string(),
+                "notes".to_string(),
+            ],
+        },
+        frame_event: VideoEventSample {
+            event_name: "video-frame-dry-run".to_string(),
+            payload_keys: vec![
+                "frameNumber".to_string(),
+                "timestamp".to_string(),
+                "sizeBytes".to_string(),
+                "dryRun".to_string(),
+            ],
+        },
+        decode_event: VideoEventSample {
+            event_name: "video-decode-status".to_string(),
+            payload_keys: vec![
+                "decodeStatus".to_string(),
+                "codec".to_string(),
+                "supported".to_string(),
+                "dryRun".to_string(),
+                "timestamp".to_string(),
+                "notes".to_string(),
+            ],
+        },
+        notes: vec![
+            "Dry-run only, no events emitted".to_string(),
+            "These are sample payload shapes for future Tauri event channels".to_string(),
+            "No real UDP socket opened".to_string(),
+            "No real HEVC decode performed".to_string(),
+        ],
+    }
+}
+
 /// Tauri 入口
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
@@ -239,7 +306,8 @@ pub fn run() {
             dry_run_mqtt_tcp_plan,
             dry_run_udp_video_plan,
             dry_run_hevc_decode_plan,
-            dry_run_bridge_event_plan
+            dry_run_bridge_event_plan,
+            dry_run_video_event_payload
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");
