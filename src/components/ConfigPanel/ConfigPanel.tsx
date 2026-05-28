@@ -2,6 +2,7 @@ import { useRef, useState } from "react";
 import { ProtocolDebugPanel } from "../ProtocolDebugPanel/ProtocolDebugPanel";
 import { VideoStreamPanel } from "../VideoStreamPanel/VideoStreamPanel";
 import { DiagnosticsPanel } from "../DiagnosticsPanel/DiagnosticsPanel";
+import { useDiagnosticsStore } from "../../state/diagnostics/useDiagnosticsStore";
 import { layoutModeText, type LayoutMode } from "../../state/uiConfig";
 import { useClientRuntimeStore } from "../../state/runtime/useClientRuntimeStore";
 import { MODE_LABELS, MODE_DESCRIPTIONS, type ClientDataSourceMode } from "../../state/runtime/clientRuntime";
@@ -774,6 +775,56 @@ export function ConfigPanel({ onEnterPreviewMode }: ConfigPanelProps) {
             Diagnostics Panel
           </summary>
           <DiagnosticsPanel />
+        </details>
+      </section>
+
+      <section className="config-section">
+        <details>
+          <summary style={{ cursor: "pointer", fontWeight: "bold" }}>
+            Lab Readiness / Release QC
+          </summary>
+          <p style={{ fontSize: "0.8em", color: "#e74c3c", margin: "0 0 8px" }}>
+            ⚠️ 当前仍不能用于比赛。所有网络操作 dry-run only。
+          </p>
+          {(() => {
+            const readiness = evaluateOfficialReadiness();
+            return (
+              <div style={{ fontSize: "0.85em" }}>
+                <p><strong>Official readiness:</strong> {readiness.status}</p>
+                <p><strong>canConnectOfficial:</strong> {readiness.canConnectOfficial ? "是" : "否"}</p>
+                <p><strong>Official lab gate:</strong> 默认锁定 (enabled=false)</p>
+                <p><strong>Tauri env:</strong> 需手动检查 (npm run qc:tauri-env)</p>
+                <p><strong>Diagnostics export:</strong> 可用 (Export JSON / Copy Summary)</p>
+                <p><strong>Video:</strong> 仍为 dry-run，不接真实 UDP/HEVC</p>
+                <button
+                  className="wide-action"
+                  onClick={() => {
+                    const addDiagnostic = useDiagnosticsStore.getState().addDiagnostic;
+                    addDiagnostic({
+                      level: "warning",
+                      category: "official-lock",
+                      message: "Lab readiness check: still not competition-ready",
+                      details: `OfficialReadiness=${readiness.status}, canConnectOfficial=${readiness.canConnectOfficial}, blockingReasons=${readiness.blockingReasons.length}`,
+                    });
+                    addDiagnostic({
+                      level: "info",
+                      category: "build",
+                      message: "Lab readiness check: run qc:tauri-env for Tauri build env",
+                      details: "npm run qc:tauri-env to check Rust/Cargo/WebKitGTK availability",
+                    });
+                    addDiagnostic({
+                      level: "info",
+                      category: "video",
+                      message: "Lab readiness check: video still dry-run",
+                      details: "No real UDP socket opened, no HEVC decode active",
+                    });
+                  }}
+                >
+                  Add Lab Readiness Demo Diagnostics
+                </button>
+              </div>
+            );
+          })()}
         </details>
       </section>
     </aside>

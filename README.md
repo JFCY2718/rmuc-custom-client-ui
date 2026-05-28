@@ -167,6 +167,9 @@ npm run platform:tauri-shell     # tauri minimal shell verification
 npm run platform:tauri-network   # tauri network bridge verification
 npm run platform:video-scaffold  # video stream scaffold verification
 npm run qc:desktop-runtime       # desktop runtime QC
+npm run qc:tauri-env             # tauri build environment QC
+npm run qc:release-sanity        # release sanity check
+npm run qc:full-local            # full local QC summary
 npm run tauri:dev                # 启动 Tauri 开发模式
 npm run tauri:build              # 构建 Tauri 应用
 ```
@@ -339,3 +342,19 @@ v3.6 建立了桌面运行时安全门禁、Rust UDP/MQTT lab-disabled scaffold�
 - 详细说明：[docs/platform/V3_6_DESKTOP_RUNTIME_GUARD_DIAGNOSTICS.md](docs/platform/V3_6_DESKTOP_RUNTIME_GUARD_DIAGNOSTICS.md)
 
 **⚠️ 当前所有网络操作 lab-disabled，UDP/MQTT socket 未打开，HEVC 解码未实现。不得用于比赛。** OfficialLocked 继续锁定。
+
+## v3.7 Packaging + Lab Readiness + Diagnostics Export
+
+v3.7 建立了 Tauri 打包环境检查、实验室测试前置清单、诊断导出能力、发布前 QC 汇总：
+
+- Tauri build env QC：`scripts/qc/tauri-build-env-qc.mjs`
+- Release sanity QC：`scripts/qc/release-sanity-qc.mjs`
+- Full local QC：`scripts/qc/full-local-qc-summary.mjs`
+- Diagnostics export：`src/state/diagnostics/diagnosticsExport.ts`
+- Diagnostics self-test：`src/state/diagnostics/diagnosticsSelfTest.ts`
+- Lab readiness checklist：`docs/qc/LAB_TEST_READINESS_CHECKLIST.md`
+- Desktop packaging QC：`docs/qc/DESKTOP_PACKAGING_QC.md`
+- Release sanity check：`docs/qc/RELEASE_SANITY_CHECK.md`
+- 详细说明：[docs/platform/V3_7_PACKAGING_LAB_READINESS_DIAGNOSTICS.md](docs/platform/V3_7_PACKAGING_LAB_READINESS_DIAGNOSTICS.md)
+
+**⚠️ 当前仍不能用于比赛。所有网络操作 dry-run only。OfficialLocked 继续锁定。**

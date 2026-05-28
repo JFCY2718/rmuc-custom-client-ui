@@ -477,6 +477,37 @@ v3.6 建立了桌面运行时安全门禁、Rust UDP/MQTT lab-disabled scaffold�
 - OfficialLocked 继续锁定
 - 不连接真实官方服务器
 
+## v3.7 Packaging + Lab Readiness + Diagnostics Export 状态
+
+v3.7 建立了 Tauri 打包环境检查、实验室测试前置清单、诊断导出能力、发布前 QC 汇总：
+
+- `scripts/qc/tauri-build-env-qc.mjs` — Tauri 构建环境 QC
+- `scripts/qc/release-sanity-qc.mjs` — 发布前 sanity check
+- `scripts/qc/full-local-qc-summary.mjs` — 完整本地 QC 汇总
+- `src/state/diagnostics/diagnosticsExport.ts` — 诊断导出工具
+- `src/state/diagnostics/diagnosticsSelfTest.ts` — 诊断自测工具
+- `src/components/DiagnosticsPanel/DiagnosticsPanel.tsx` — 新增 Export / Copy 按钮
+- `src/components/ConfigPanel/ConfigPanel.tsx` — 新增 Lab Readiness 区域
+- `docs/qc/LAB_TEST_READINESS_CHECKLIST.md` — 实验室测试前置清单
+- `docs/qc/DESKTOP_PACKAGING_QC.md` — 桌面打包 QC 文档
+- `docs/qc/RELEASE_SANITY_CHECK.md` — 发布前 sanity check 文档
+- `npm run qc:tauri-env` — 运行 Tauri 环境 QC
+- `npm run qc:release-sanity` — 运行发布前 sanity check
+- `npm run qc:full-local` — 运行完整本地 QC
+
+**当前状态：**
+- Diagnostics export 可用
+- Lab readiness checklist 已建立
+- Release sanity QC 已建立
+- Tauri build env QC 已建立（系统依赖缺失只 warning）
+
+**关键限制：**
+- 真实 UDP socket 未打开
+- 真实 MQTT TCP 未连接
+- 真实 HEVC 解码未实现
+- OfficialLocked 继续锁定
+- 不连接真实官方服务器
+
 ## 下一阶段建议优先级
 
 | 优先级 | 任务 | 预计版本 |

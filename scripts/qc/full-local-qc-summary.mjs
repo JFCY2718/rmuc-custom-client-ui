@@ -1,0 +1,105 @@
+/**
+ * full-local-qc-summary.mjs
+ *
+ * 完整本地 QC 汇总脚本。
+ * 不依赖第三方库，不运行其他 npm 脚本，不连接网络。
+ * 只做文件和配置层面的快速汇总。
+ */
+
+import { readFileSync, existsSync } from "node:fs";
+import { resolve, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const __dirname = dirname(fileURLToPath(import.meta.url));
+const root = resolve(__dirname, "../..");
+
+let passed = 0;
+let failed = 0;
+let warnings = 0;
+
+function check(name, condition) {
+  if (condition) {
+    console.log(`  PASS: ${name}`);
+    passed++;
+  } else {
+    console.log(`  FAIL: ${name}`);
+    failed++;
+  }
+}
+
+function warn(name, message) {
+  console.log(`  WARNING: ${name} — ${message}`);
+  warnings++;
+}
+
+console.log("=== Full Local QC Summary ===\n");
+
+// 1. 关键脚本存在性
+console.log("[Critical Scripts in package.json]");
+const pkgPath = resolve(root, "package.json");
+if (existsSync(pkgPath)) {
+  const pkg = JSON.parse(readFileSync(pkgPath, "utf-8"));
+  const requiredScripts = [
+    "protocol:check",
+    "protocol:assets",
+    "protocol:field-audit",
+    "protocol:dev-proto",
+    "protocol:dev-binary-flow",
+    "protocol:dev-mapper",
+    "protocol:dev-command",
+    "protocol:readiness",
+    "protocol:lab-gate",
+    "protocol:mqtt-eval",
+    "platform:tauri-check",
+    "platform:tauri-shell",
+    "platform:tauri-network",
+    "qc:desktop-runtime",
+    "qc:tauri-env",
+    "qc:release-sanity",
+  ];
+
+  for (const script of requiredScripts) {
+    check(`script "${script}" exists`, !!pkg.scripts?.[script]);
+  }
+
+  // 检查视频脚本（可能名称不同）
+  if (pkg.scripts?.["platform:video-scaffold"]) {
+    check('script "platform:video-scaffold" exists', true);
+  } else if (pkg.scripts?.["platform:video-pipeline"]) {
+    check('script "platform:video-pipeline" exists', true);
+  } else {
+    warn("video script", "Neither platform:video-scaffold nor platform:video-pipeline found");
+  }
+} else {
+  check("package.json exists", false);
+}
+
+// 2. 关键文档
+console.log("\n[Critical Documents]");
+check("LAB_TEST_READINESS_CHECKLIST.md exists", existsSync(resolve(root, "docs/qc/LAB_TEST_READINESS_CHECKLIST.md")));
+check("DESKTOP_PACKAGING_QC.md exists", existsSync(resolve(root, "docs/qc/DESKTOP_PACKAGING_QC.md")));
+check("RELEASE_SANITY_CHECK.md exists", existsSync(resolve(root, "docs/qc/RELEASE_SANITY_CHECK.md")));
+
+// 3. 关键组件
+console.log("\n[Critical Components]");
+check("DiagnosticsPanel.tsx exists", existsSync(resolve(root, "src/components/DiagnosticsPanel/DiagnosticsPanel.tsx")));
+check("VideoStreamPanel.tsx exists", existsSync(resolve(root, "src/components/VideoStreamPanel/VideoStreamPanel.tsx")));
+check("diagnosticsExport.ts exists", existsSync(resolve(root, "src/state/diagnostics/diagnosticsExport.ts")));
+check("diagnosticsSelfTest.ts exists", existsSync(resolve(root, "src/state/diagnostics/diagnosticsSelfTest.ts")));
+
+// 4. QC 脚本
+console.log("\n[QC Scripts]");
+check("tauri-build-env-qc.mjs exists", existsSync(resolve(root, "scripts/qc/tauri-build-env-qc.mjs")));
+check("release-sanity-qc.mjs exists", existsSync(resolve(root, "scripts/qc/release-sanity-qc.mjs")));
+check("desktop-runtime-qc.mjs exists", existsSync(resolve(root, "scripts/qc/desktop-runtime-qc.mjs")));
+
+// 总结
+console.log(`\n=== Results: ${passed} PASS, ${failed} FAIL, ${warnings} WARNING ===`);
+
+if (failed > 0) {
+  console.log("\nFAILED: Some checks did not pass.");
+  process.exit(1);
+} else {
+  console.log("\nPASSED: Full local QC summary passed.");
+  process.exit(0);
+}

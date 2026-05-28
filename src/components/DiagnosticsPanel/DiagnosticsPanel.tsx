@@ -6,6 +6,8 @@
  */
 
 import { useDiagnosticsStore } from "../../state/diagnostics/useDiagnosticsStore";
+import { exportDiagnosticsAsJson, createDiagnosticsSummary } from "../../state/diagnostics/diagnosticsExport";
+import { createDemoDiagnosticsBatch } from "../../state/diagnostics/diagnosticsSelfTest";
 
 const levelColors: Record<string, string> = {
   info: "#3498db",
@@ -25,23 +27,55 @@ function formatTime(ts: number) {
 export function DiagnosticsPanel() {
   const events = useDiagnosticsStore((s) => s.events);
   const clearDiagnostics = useDiagnosticsStore((s) => s.clearDiagnostics);
-  const addInfo = useDiagnosticsStore((s) => s.addInfo);
+  const addDiagnostic = useDiagnosticsStore((s) => s.addDiagnostic);
   const addWarning = useDiagnosticsStore((s) => s.addWarning);
   const addError = useDiagnosticsStore((s) => s.addError);
   const addSuccess = useDiagnosticsStore((s) => s.addSuccess);
 
   const handleAddDemo = () => {
-    addInfo("runtime", "Runtime diagnostic demo", "This is a demo info event");
-    addWarning("protocol", "Protocol warning demo", "This is a demo warning");
-    addError("tauri", "Tauri error demo", "This is a demo error");
-    addSuccess("build", "Build success demo", "This is a demo success");
+    const batch = createDemoDiagnosticsBatch();
+    for (const event of batch) {
+      addDiagnostic(event);
+    }
+  };
+
+  const handleExportJson = () => {
+    try {
+      const json = exportDiagnosticsAsJson(events);
+      const blob = new Blob([json], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `rmuc-diagnostics-${Date.now()}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    } catch (err) {
+      addError("build", "Failed to export diagnostics JSON", String(err));
+    }
+  };
+
+  const handleCopySummary = async () => {
+    try {
+      const summary = createDiagnosticsSummary(events);
+      const text = JSON.stringify(summary, null, 2);
+      await navigator.clipboard.writeText(text);
+      addSuccess("build", "Diagnostics summary copied to clipboard");
+    } catch {
+      addWarning("build", "Clipboard not available, summary not copied");
+    }
   };
 
   return (
     <div style={{ fontSize: "0.85em" }}>
-      <div style={{ display: "flex", gap: "4px", marginBottom: "8px" }}>
+      <div style={{ display: "flex", gap: "4px", marginBottom: "8px", flexWrap: "wrap" }}>
         <button className="wide-action" onClick={handleAddDemo}>
           Add Demo Diagnostics
+        </button>
+        <button className="wide-action" onClick={handleExportJson}>
+          Export Diagnostics JSON
+        </button>
+        <button className="wide-action" onClick={handleCopySummary}>
+          Copy Diagnostics Summary
         </button>
         <button className="wide-action danger" onClick={clearDiagnostics}>
           Clear
