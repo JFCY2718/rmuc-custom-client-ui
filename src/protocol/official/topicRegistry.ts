@@ -62,7 +62,7 @@ export function buildTopicRegistry(): TopicRegistryItem[] {
         topicStatus: item.topicStatus,
         qos: 1, // 默认 QoS 1，待确认
         frequency: "TODO_VERIFY",
-        source: "Communication Protocol V1.3.1",
+        source: "Communication Protocol V1.3.1; ref: OFFICIAL_PROTOCOL_CONFIRMATION_MATRIX.md",
         allowedInDev: !!devTopic && item.topicStatus !== "UNVERIFIED",
         allowedInOfficial: false, // 当前全部不允许 official
       };

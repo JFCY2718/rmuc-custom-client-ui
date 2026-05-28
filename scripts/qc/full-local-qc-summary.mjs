@@ -82,6 +82,11 @@ if (existsSync(pkgPath)) {
 
   // v4.1 新增脚本
   check('script "qc:tauri-actual-build" exists', !!pkg.scripts?.["qc:tauri-actual-build"]);
+
+  // v4.2 新增脚本
+  check('script "official:matrix" exists', !!pkg.scripts?.["official:matrix"]);
+  check('script "official:candidate-proto" exists', !!pkg.scripts?.["official:candidate-proto"]);
+  check('script "official:compare-schema" exists', !!pkg.scripts?.["official:compare-schema"]);
 } else {
   check("package.json exists", false);
 }

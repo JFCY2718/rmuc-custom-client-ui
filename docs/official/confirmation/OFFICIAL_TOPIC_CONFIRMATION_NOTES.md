@@ -1,0 +1,52 @@
+# Official Topic Confirmation Notes
+
+> v4.2 — 当前 topic 确认状态说明
+
+## 当前 topic 未完全确认
+
+**所有 MQTT topic 当前为 UNKNOWN。** RoboMaster 2026 通信协议 V1.3.1 PDF 未提供实际 MQTT topic 字符串。
+
+## PDF 提供了什么
+
+PDF V1.3.1 提供了：
+
+1. **36 个 ProtoBuf message 定义**（Section 2.2.1 - 2.2.36）— 字段名、类型、编号、枚举值
+2. **通信方向** — Server-to-Client (22) 和 Client-to-Server (12)，部分双向
+3. **C# MQTT 示例代码**（Section 3）— 展示了 MQTT 连接模式，但**未暴露 topic 字符串**
+4. **UDP HEVC 视频流**（Section 2.3）— port 6001，raw HEVC，不是 MQTT
+
+## PDF 未提供什么
+
+1. **MQTT topic 字符串** — 未明确给出任何 topic
+2. **MQTT QoS 级别** — 未指定
+3. **消息频率** — 未指定
+4. **topic 命名规则** — 未给出
+
+## 不能转成 src/protocol/topics.ts 的原因
+
+1. **没有官方 topic 字符串** — PDF 只给了 message name，没有 topic
+2. **message name ≠ MQTT topic** — 不能假设 topic 和 message name 相同
+3. **dev placeholder topics 是推测** — `rmuc/game/status` 等是开发用占位符
+4. **官方可能使用不同命名规则** — 如 `referee/game_status` 或完全不同的格式
+
+## 解锁 Official 之前 topic 必须满足的条件
+
+1. **获取官方 topic 字符串** — 来自官方 .proto 文件、官方文档、或官方确认
+2. **确认 QoS 级别** — 0, 1, 或 2
+3. **确认消息频率** — 发送频率限制
+4. **确认通信方向** — S->C, C->S, 或 bidirectional
+5. **交叉验证** — 至少两个独立来源确认
+6. **人工审核** — 逐项确认后标记为 CONFIRMED
+
+## 当前状态
+
+| 条件 | 状态 |
+|------|------|
+| 官方 topic 字符串 | ❌ 未获取 |
+| QoS 级别 | ❌ 未确认 |
+| 消息频率 | ❌ 未确认 |
+| 通信方向 | ✅ PDF 已确认 |
+| 交叉验证 | ❌ 未完成 |
+| 人工审核 | ❌ 未完成 |
+
+**结论：当前不能解锁 Official。** 所有 topic 保持 TODO_VERIFY / UNKNOWN。

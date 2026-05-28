@@ -416,6 +416,17 @@ v4.1 修复了 Tauri/Rust 配置问题，验证了 tauri:build 能在 Ubuntu 22.
 
 **⚠️ 当前仍不能用于比赛。OfficialLocked 继续锁定。所有 commands 仍为 dry-run。**
 
+## v4.2 Official Protocol Confirmation + Official Candidate Schema
+
+v4.2 把现有官方 PDF 抽取、ProtoBuf 字段审计升级成可追溯的 official-candidate 协议确认体系：
+
+- Official confirmation matrix：`docs/official/confirmation/OFFICIAL_PROTOCOL_CONFIRMATION_MATRIX.md`
+- Official-candidate proto：`src/protocol/protobuf/schema-draft/official-candidate/rmuc_official_candidate.proto`
+- Verification scripts：`npm run official:matrix`, `npm run official:candidate-proto`, `npm run official:compare-schema`
+- 详细说明：[docs/protocol/V4_2_OFFICIAL_PROTOCOL_CONFIRMATION.md](docs/protocol/V4_2_OFFICIAL_PROTOCOL_CONFIRMATION.md)
+
+**⚠️ official-candidate proto 不是官方 .proto 文件，不得用于比赛。当前仍不能用于比赛。OfficialLocked 继续锁定。**
+
 ## Continuation / Handoff
 
 如需继续开发，请参考：[docs/HANDOFF_TO_NEXT_CC_SESSION.md](docs/HANDOFF_TO_NEXT_CC_SESSION.md)

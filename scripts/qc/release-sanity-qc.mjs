@@ -83,6 +83,11 @@ check("V4_0_TAURI_RUNTIME_DESKTOP_RC.md exists", existsSync(resolve(root, "docs/
 console.log("\n[v4.1 Tauri Activation Documents]");
 check("V4_1_TAURI_RUNTIME_ACTIVATION.md exists", existsSync(resolve(root, "docs/platform/V4_1_TAURI_RUNTIME_ACTIVATION.md")));
 
+// 8. v4.2 Official protocol confirmation documents
+console.log("\n[v4.2 Official Protocol Confirmation Documents]");
+check("OFFICIAL_PROTOCOL_CONFIRMATION_MATRIX.md exists", existsSync(resolve(root, "docs/official/confirmation/OFFICIAL_PROTOCOL_CONFIRMATION_MATRIX.md")));
+check("rmuc_official_candidate.proto exists", existsSync(resolve(root, "src/protocol/protobuf/schema-draft/official-candidate/rmuc_official_candidate.proto")));
+
 // 总结
 console.log(`\n=== Results: ${passed} PASS, ${failed} FAIL ===`);
 

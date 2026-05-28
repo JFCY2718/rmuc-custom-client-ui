@@ -43,37 +43,49 @@ export function evaluateOfficialReadiness(
   const blockingReasons: string[] = [];
   const warnings: string[] = [];
 
-  // 检查 topic 状态
-  const unconfirmedTopics = items.filter(
+  // v4.2: 更精细的阻断原因
+
+  // 1. missing official topic — 所有 MQTT 消息的 topic 未确认
+  const mqttItems = items.filter((item) => item.transport === "mqtt");
+  const unconfirmedTopics = mqttItems.filter(
     (item) => item.topicStatus !== "CONFIRMED"
   );
   if (unconfirmedTopics.length > 0) {
     blockingReasons.push(
-      `${unconfirmedTopics.length} 个 topic 未确认 (status != CONFIRMED)`
+      `missing official topic — ${unconfirmedTopics.length} 个 MQTT topic 未确认`
     );
   }
 
-  // 检查 proto 状态
+  // 2. official proto not attached — 无官方 .proto 文件
   const unconfirmedProtos = items.filter(
-    (item) => item.protoStatus !== "CONFIRMED"
+    (item) => item.protoStatus !== "CONFIRMED" && item.transport === "mqtt"
   );
   if (unconfirmedProtos.length > 0) {
     blockingReasons.push(
-      `${unconfirmedProtos.length} 个 ProtoBuf message 未确认`
+      `official proto not attached — ${unconfirmedProtos.length} 个 ProtoBuf message 未确认`
     );
   }
 
-  // 检查 mapper 状态
+  // 3. official codec not implemented
+  blockingReasons.push("official codec not implemented — PlaceholderProtoCodec 仍为占位");
+
+  // 4. official mapper not implemented
   const unimplementedMappers = items.filter(
-    (item) => item.mapperStatus !== "CONFIRMED"
+    (item) => item.mapperStatus !== "CONFIRMED" && item.transport === "mqtt"
   );
   if (unimplementedMappers.length > 0) {
-    warnings.push(
-      `${unimplementedMappers.length} 个 message mapper 未实现`
+    blockingReasons.push(
+      `official mapper not implemented — ${unimplementedMappers.length} 个 mapper 未实现`
     );
   }
 
-  // UNVERIFIED 消息额外警告
+  // 5. UDP/HEVC not implemented
+  const udpItems = items.filter((item) => item.transport === "udp");
+  if (udpItems.length > 0) {
+    blockingReasons.push("UDP/HEVC not implemented — 视频流未实现");
+  }
+
+  // UNVERIFIED 消息额外阻断
   const unverifiedItems = items.filter(
     (item) =>
       item.topicStatus === "UNVERIFIED" ||
@@ -81,7 +93,7 @@ export function evaluateOfficialReadiness(
   );
   if (unverifiedItems.length > 0) {
     blockingReasons.push(
-      `${unverifiedItems.length} 个消息为 UNVERIFIED 状态`
+      `no official source — ${unverifiedItems.length} 个消息为 UNVERIFIED`
     );
   }
 

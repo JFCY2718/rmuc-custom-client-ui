@@ -615,6 +615,39 @@ v4.1 修复了 Tauri/Rust 配置问题，验证了 tauri:build 能在 Ubuntu 22.
 - OfficialLocked 继续锁定
 - 不连接真实官方服务器
 
+## v4.2 Official Protocol Confirmation + Official Candidate Schema 状态
+
+v4.2 把现有官方 PDF 抽取、ProtoBuf 字段审计升级成可追溯的 official-candidate 协议确认体系：
+
+- `docs/official/confirmation/OFFICIAL_PROTOCOL_CONFIRMATION_MATRIX.md` — 40 个消息确认矩阵
+- `docs/official/confirmation/OFFICIAL_TOPIC_CONFIRMATION_NOTES.md` — topic 确认说明
+- `docs/official/confirmation/OFFICIAL_PROTO_CONFIRMATION_NOTES.md` — proto 确认说明
+- `src/protocol/protobuf/schema-draft/official-candidate/rmuc_official_candidate.proto` — 22 个消息 official-candidate schema
+- `scripts/official/verify-official-confirmation-matrix.mjs` — 矩阵验证
+- `scripts/official/verify-official-candidate-proto.mjs` — proto 验证
+- `scripts/official/compare-dev-and-official-candidate-proto.mjs` — schema 比较
+- `docs/protocol/V4_2_OFFICIAL_PROTOCOL_CONFIRMATION.md` — v4.2 版本说明
+- `npm run official:matrix` — 运行矩阵验证
+- `npm run official:candidate-proto` — 运行 proto 验证
+- `npm run official:compare-schema` — 运行 schema 比较
+- officialProtocolStatus.ts 从 20 个消息扩展到 36 个
+- officialReadiness.ts 更精细的阻断原因
+- topicRegistry.ts source 引用 confirmation matrix
+
+**当前状态：**
+- 40 个消息确认矩阵建立
+- 33 个 FIELD_AUDITED, 4 个 CANDIDATE_ONLY, 1 个 UNVERIFIED, 1 个 NOT_APPLICABLE, 1 个 NOT_PROTOBUF
+- official-candidate proto 包含 22 个消息
+- 所有 topic 仍为 UNKNOWN / TODO_VERIFY
+- canConnectOfficial 仍为 false
+
+**关键限制：**
+- official-candidate proto 不是官方 .proto 文件
+- 所有 topic 未确认
+- OfficialLocked 继续锁定
+- 不连接真实官方服务器
+- 真实 UDP/TCP/HEVC 仍未自动启用
+
 ## 下一阶段建议优先级
 
 | 优先级 | 任务 | 预计版本 |

@@ -33,6 +33,9 @@
     "qc:tauri-runtime": "node scripts/qc/tauri-runtime-validation-qc.mjs",
     "qc:desktop-rc-gate": "node scripts/qc/desktop-rc-gate-qc.mjs",
     "qc:tauri-actual-build": "node scripts/qc/tauri-actual-build-qc.mjs",
+    "official:matrix": "node scripts/official/verify-official-confirmation-matrix.mjs",
+    "official:candidate-proto": "node scripts/official/verify-official-candidate-proto.mjs",
+    "official:compare-schema": "node scripts/official/compare-dev-and-official-candidate-proto.mjs",
     "tauri:dev": "tauri dev",
     "tauri:build": "tauri build"
   },
