@@ -27,6 +27,9 @@
     "qc:release-sanity": "node scripts/qc/release-sanity-qc.mjs",
     "qc:full-local": "node scripts/qc/full-local-qc-summary.mjs",
     "qc:network-gate": "node scripts/qc/network-gate-safety-qc.mjs",
+    "qc:tauri-install-hint": "node scripts/qc/tauri-env-install-hint.mjs",
+    "lab:env-check": "node scripts/lab/manual-lab-env-check.mjs",
+    "lab:preflight": "node scripts/lab/manual-lab-preflight.mjs",
     "tauri:dev": "tauri dev",
     "tauri:build": "tauri build"
   },

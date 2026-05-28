@@ -70,6 +70,13 @@ npm run build
 - lib.rs 不包含直接无条件 socket 调用
 - ConfigPanel 不包含真实连接按钮
 
+## v3.9+ Lab 脚本检查
+
+- `npm run lab:preflight` 通过
+- `npm run lab:env-check` 可用
+- `npm run qc:tauri-install-hint` 可用
+- 手动网络测试不得纳入自动 release sanity
+
 ## Git tag / push 检查
 
 ```bash

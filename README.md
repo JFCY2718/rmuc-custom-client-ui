@@ -171,6 +171,9 @@ npm run qc:tauri-env             # tauri build environment QC
 npm run qc:release-sanity        # release sanity check
 npm run qc:full-local            # full local QC summary
 npm run qc:network-gate          # network gate safety QC
+npm run qc:tauri-install-hint    # tauri install hint
+npm run lab:env-check            # lab environment check
+npm run lab:preflight            # lab preflight check
 npm run tauri:dev                # 启动 Tauri 开发模式
 npm run tauri:build              # 构建 Tauri 应用
 ```
@@ -376,3 +379,18 @@ v3.8 开始建立真实 Rust socket 代码路径的"受控实验室骨架"，默
 - 详细说明：[docs/platform/V3_8_GATED_RUST_NETWORKING.md](docs/platform/V3_8_GATED_RUST_NETWORKING.md)
 
 **⚠️ Gated socket code exists but is disabled by default。当前仍不能用于比赛。OfficialLocked 继续锁定。**
+
+## v3.9 Manual Lab Harness + Tauri Build Environment Fix
+
+v3.9 建立了手动实验室网络测试框架和 Tauri 构建环境修复流程：
+
+- Manual lab harness：`docs/lab/MANUAL_LAB_NETWORK_TEST_HARNESS.md`
+- Lab test log template：`docs/lab/LAB_TEST_LOG_TEMPLATE.md`
+- Lab network rollback plan：`docs/lab/LAB_NETWORK_ROLLBACK_PLAN.md`
+- Tauri Ubuntu 22.04 setup：`docs/platform/TAURI_UBUNTU_22_04_SETUP.md`
+- Lab env check：`scripts/lab/manual-lab-env-check.mjs`
+- Lab preflight：`scripts/lab/manual-lab-preflight.mjs`
+- Tauri install hint：`scripts/qc/tauri-env-install-hint.mjs`
+- 详细说明：[docs/platform/V3_9_MANUAL_LAB_HARNESS_TAURI_ENV.md](docs/platform/V3_9_MANUAL_LAB_HARNESS_TAURI_ENV.md)
+
+**⚠️ 所有 lab scripts 只做检查，不执行真实网络。当前仍不能用于比赛。OfficialLocked 继续锁定。**

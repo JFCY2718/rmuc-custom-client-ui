@@ -70,6 +70,11 @@ if (existsSync(topicsPath)) {
   console.log("  INFO: topics.ts not found (may be expected)");
 }
 
+// 5. v3.9 Manual lab documents
+console.log("\n[Manual Lab Documents]");
+check("MANUAL_LAB_NETWORK_TEST_HARNESS.md exists", existsSync(resolve(root, "docs/lab/MANUAL_LAB_NETWORK_TEST_HARNESS.md")));
+check("LAB_NETWORK_ROLLBACK_PLAN.md exists", existsSync(resolve(root, "docs/lab/LAB_NETWORK_ROLLBACK_PLAN.md")));
+
 // 总结
 console.log(`\n=== Results: ${passed} PASS, ${failed} FAIL ===`);
 

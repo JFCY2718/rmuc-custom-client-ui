@@ -70,6 +70,11 @@ if (existsSync(pkgPath)) {
   } else {
     warn("video script", "Neither platform:video-scaffold nor platform:video-pipeline found");
   }
+
+  // v3.9 新增脚本
+  check('script "lab:env-check" exists', !!pkg.scripts?.["lab:env-check"]);
+  check('script "lab:preflight" exists', !!pkg.scripts?.["lab:preflight"]);
+  check('script "qc:tauri-install-hint" exists', !!pkg.scripts?.["qc:tauri-install-hint"]);
 } else {
   check("package.json exists", false);
 }
@@ -79,6 +84,14 @@ console.log("\n[Critical Documents]");
 check("LAB_TEST_READINESS_CHECKLIST.md exists", existsSync(resolve(root, "docs/qc/LAB_TEST_READINESS_CHECKLIST.md")));
 check("DESKTOP_PACKAGING_QC.md exists", existsSync(resolve(root, "docs/qc/DESKTOP_PACKAGING_QC.md")));
 check("RELEASE_SANITY_CHECK.md exists", existsSync(resolve(root, "docs/qc/RELEASE_SANITY_CHECK.md")));
+
+// v3.9 新增文档
+console.log("\n[v3.9 Lab Documents]");
+check("MANUAL_LAB_NETWORK_TEST_HARNESS.md exists", existsSync(resolve(root, "docs/lab/MANUAL_LAB_NETWORK_TEST_HARNESS.md")));
+check("LAB_TEST_LOG_TEMPLATE.md exists", existsSync(resolve(root, "docs/lab/LAB_TEST_LOG_TEMPLATE.md")));
+check("LAB_NETWORK_ROLLBACK_PLAN.md exists", existsSync(resolve(root, "docs/lab/LAB_NETWORK_ROLLBACK_PLAN.md")));
+check("TAURI_UBUNTU_22_04_SETUP.md exists", existsSync(resolve(root, "docs/platform/TAURI_UBUNTU_22_04_SETUP.md")));
+check("V3_9_MANUAL_LAB_HARNESS_TAURI_ENV.md exists", existsSync(resolve(root, "docs/platform/V3_9_MANUAL_LAB_HARNESS_TAURI_ENV.md")));
 
 // 3. 关键组件
 console.log("\n[Critical Components]");

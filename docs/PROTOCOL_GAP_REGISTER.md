@@ -536,6 +536,34 @@ v3.8 开始建立真实 Rust socket 代码路径的"受控实验室骨架"：
 - OfficialLocked 继续锁定
 - 不连接真实官方服务器
 
+## v3.9 Manual Lab Harness + Tauri Build Environment Fix 状态
+
+v3.9 建立了手动实验室网络测试框架和 Tauri 构建环境修复流程：
+
+- `docs/lab/MANUAL_LAB_NETWORK_TEST_HARNESS.md` — 手动测试手册
+- `docs/lab/LAB_TEST_LOG_TEMPLATE.md` — 测试日志模板
+- `docs/lab/LAB_NETWORK_ROLLBACK_PLAN.md` — 回滚计划
+- `docs/platform/TAURI_UBUNTU_22_04_SETUP.md` — Ubuntu 22.04 安装指南
+- `scripts/lab/manual-lab-env-check.mjs` — 检查 lab 环境变量
+- `scripts/lab/manual-lab-preflight.mjs` — 实验室预检
+- `scripts/qc/tauri-env-install-hint.mjs` — 安装提示脚本
+- `npm run lab:env-check` — 运行 lab 环境检查
+- `npm run lab:preflight` — 运行实验室预检
+- `npm run qc:tauri-install-hint` — 获取安装提示
+
+**当前状态：**
+- Manual lab harness 已建立
+- Tauri 环境修复指南已建立
+- 所有 lab scripts 只做检查，不执行真实网络
+- RMUC_ALLOW_LAB_NETWORK 默认未设置
+
+**关键限制：**
+- 真实 UDP socket 默认不打开
+- 真实 MQTT TCP 默认不连接
+- 真实 HEVC 解码未实现
+- OfficialLocked 继续锁定
+- 不连接真实官方服务器
+
 ## 下一阶段建议优先级
 
 | 优先级 | 任务 | 预计版本 |

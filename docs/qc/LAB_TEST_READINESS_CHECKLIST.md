@@ -71,6 +71,25 @@ v3.8 新增了 gated 的 Rust socket 代码路径：
 
 **gated socket code exists but is disabled by default。**
 
+## v3.9 Manual Lab Harness
+
+v3.9 新增了手动实验室测试框架：
+
+- `docs/lab/MANUAL_LAB_NETWORK_TEST_HARNESS.md` — 手动测试手册
+- `docs/lab/LAB_TEST_LOG_TEMPLATE.md` — 测试日志模板
+- `docs/lab/LAB_NETWORK_ROLLBACK_PLAN.md` — 回滚计划
+- `docs/platform/TAURI_UBUNTU_22_04_SETUP.md` — Tauri 环境修复指南
+- `npm run lab:env-check` — 检查 lab 环境变量
+- `npm run lab:preflight` — 实验室预检
+- `npm run qc:tauri-install-hint` — Tauri 安装提示
+
+**手动网络测试要求：**
+- RMUC_ALLOW_LAB_NETWORK=I_UNDERSTAND_THIS_IS_LAB_ONLY
+- 隔离实验室网络
+- 测试日志已开启
+- 回滚计划已准备
+- Diagnostics export 已保存
+
 ## 明确禁止
 
 - **不得在 topic/proto/mapper 未确认时连接官方服务器**

@@ -79,3 +79,20 @@ npm run tauri:build
 - QC 脚本输出 WARNING 而非 FAIL
 - tauri:dev / tauri:build 可能失败，这是预期的
 - 前端 build (npm run build) 不受影响
+
+## Tauri 环境修复指南
+
+详见：[TAURI_UBUNTU_22_04_SETUP.md](../platform/TAURI_UBUNTU_22_04_SETUP.md)
+
+```bash
+# 获取安装提示
+npm run qc:tauri-install-hint
+```
+
+## Rust/Cargo/WebKitGTK 缺失时的处理步骤
+
+1. 运行 `npm run qc:tauri-install-hint` 获取建议命令
+2. 按照 [TAURI_UBUNTU_22_04_SETUP.md](../platform/TAURI_UBUNTU_22_04_SETUP.md) 安装依赖
+3. 运行 `npm run qc:tauri-env` 验证
+4. 运行 `npm run build` 确认前端 build 正常
+5. 运行 `npm run tauri:dev` 尝试 Tauri 开发模式
