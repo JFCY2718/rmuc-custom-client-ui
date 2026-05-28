@@ -39,6 +39,8 @@ check("V3_6 doc exists", existsSync(resolve(root, "docs/platform/V3_6_DESKTOP_RU
 // v4.5 release docs
 check("DESKTOP_LAB_CANDIDATE_MANIFEST.md exists", existsSync(resolve(root, "docs/release/DESKTOP_LAB_CANDIDATE_MANIFEST.md")));
 check("V4_5_LOCKED_DESKTOP_LAB_CANDIDATE.md exists", existsSync(resolve(root, "docs/release/V4_5_LOCKED_DESKTOP_LAB_CANDIDATE.md")));
+check("V4_6_DEMO_REVIEW_CANDIDATE.md exists", existsSync(resolve(root, "docs/release/V4_6_DEMO_REVIEW_CANDIDATE.md")));
+check("DEMO_REVIEW_SCRIPT.md exists", existsSync(resolve(root, "docs/review/DEMO_REVIEW_SCRIPT.md")));
 
 // 2. README 包含比赛警告
 console.log("\n[Competition Warning]");

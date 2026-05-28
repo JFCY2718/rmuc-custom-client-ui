@@ -45,6 +45,10 @@
     "release:artifact-inventory": "node scripts/release/collect-release-artifact-inventory.mjs",
     "release:locked-candidate": "node scripts/release/verify-locked-lab-candidate.mjs",
     "release:locked-summary": "node scripts/release/locked-candidate-qc-summary.mjs",
+    "release:artifact-integrity": "node scripts/release/generate-artifact-integrity-report.mjs",
+    "release:verify-artifact-integrity": "node scripts/release/verify-artifact-integrity-report.mjs",
+    "review:demo-candidate": "node scripts/review/verify-demo-review-candidate.mjs",
+    "review:summary": "node scripts/review/review-candidate-summary.mjs",
     "tauri:dev": "tauri dev",
     "tauri:build": "tauri build"
   },

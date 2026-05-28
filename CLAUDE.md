@@ -59,6 +59,10 @@ npm run official:topic-safety
 npm run release:artifact-inventory
 npm run release:locked-candidate
 npm run release:locked-summary
+npm run release:artifact-integrity
+npm run release:verify-artifact-integrity
+npm run review:demo-candidate
+npm run review:summary
 npm run lab:env-check
 npm run lab:preflight
 npm run build
@@ -74,7 +78,7 @@ npm run build
 
 ## 当前最新版本
 
-v4.5.0 — Locked Desktop Lab Candidate
+v4.6.0 — Demo / Review Candidate Polish
 
 ## 交接文档
 

@@ -863,6 +863,46 @@ export function ConfigPanel({ onEnterPreviewMode }: ConfigPanelProps) {
       <section className="config-section">
         <details>
           <summary style={{ cursor: "pointer", fontWeight: "bold" }}>
+            Demo / Review Candidate Summary
+          </summary>
+          <p style={{ fontSize: "0.8em", color: "#999", margin: "0 0 8px" }}>
+            Demo/review only. Official remains locked.
+          </p>
+          {(() => {
+            const readiness = evaluateOfficialReadiness();
+            return (
+              <div style={{ fontSize: "0.85em" }}>
+                <p><strong>Review status:</strong> DEMO_READY_LOCKED</p>
+                <p><strong>demoReady:</strong> 是</p>
+                <p><strong>reviewReady:</strong> 是</p>
+                <p><strong>competitionReady:</strong> 否</p>
+                <p><strong>officialLocked:</strong> 是</p>
+                <p><strong>topicsConfirmed:</strong> 否</p>
+                <p><strong>desktopArtifactsDetected:</strong> 是</p>
+                <p><strong>blockingReasons:</strong> {readiness.blockingReasons.length} 个</p>
+                <button
+                  className="wide-action"
+                  onClick={() => {
+                    const addDiagnostic = useDiagnosticsStore.getState().addDiagnostic;
+                    addDiagnostic({
+                      level: "info",
+                      category: "official-lock",
+                      message: "Demo/review candidate status: DEMO_READY_LOCKED",
+                      details: `competitionReady=false, officialLocked=true, topicsConfirmed=false, blockingReasons=${readiness.blockingReasons.length}`,
+                    });
+                  }}
+                >
+                  Add Demo Review Diagnostics
+                </button>
+              </div>
+            );
+          })()}
+        </details>
+      </section>
+
+      <section className="config-section">
+        <details>
+          <summary style={{ cursor: "pointer", fontWeight: "bold" }}>
             Lab Readiness / Release QC
           </summary>
           <p style={{ fontSize: "0.8em", color: "#e74c3c", margin: "0 0 8px" }}>

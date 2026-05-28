@@ -1,23 +1,24 @@
 # RMUC Custom Client UI - Handoff to Next Claude Code Session
 
-> 最后更新：v4.5.0
+> 最后更新：v4.6.0
 
 ## Current Version
 
-* 当前最新 tag：v4.5.0
+* 当前最新 tag：v4.6.0
 * 当前分支：main
 * 远程：origin/main (https://github.com/JFCY2718/rmuc-custom-client-ui.git)
 * 工作区预期：clean
 
 ## Current Status Summary
 
-v4.5.0 已完成 Locked Desktop Lab Candidate：
+v4.6.0 已完成 Demo / Review Candidate Polish：
 
-* LabCandidateStatus 状态模型
-* Desktop Lab Candidate Manifest
-* Operator Dry-Run Runbook
-* Locked Candidate Rollback & Recovery
-* 3 个 release 验证脚本
+* ReviewCandidateStatus 状态模型
+* Artifact integrity report（sha256）
+* Demo / Review Script（10 步演示流程）
+* Reviewer Checklist（7 类审查）
+* Known Limitations and Blockers
+* 2 个 review 验证脚本
 * topic 仍 UNKNOWN / TODO_VERIFY（PDF 未提供 topic 字符串）
 * canConnectOfficial 仍 false
 * OfficialLocked 仍锁定
@@ -62,6 +63,7 @@ v4.5.0 已完成 Locked Desktop Lab Candidate：
 | v4.3.0 | Official-candidate codec + mapper candidate |
 | v4.4.0 | Official topic evidence + lab unlock criteria |
 | v4.5.0 | Locked desktop lab candidate release |
+| v4.6.0 | Demo / review candidate polish |
 
 ## Absolute Safety Rules
 
@@ -79,6 +81,21 @@ v4.5.0 已完成 Locked Desktop Lab Candidate：
 * 不自动连接官方服务器
 * 不做真实 HEVC 解码
 * 所有真实网络只能 manual-only，并要求 `RMUC_ALLOW_LAB_NETWORK=I_UNDERSTAND_THIS_IS_LAB_ONLY`
+
+## Key v4.6 Files
+
+```
+src/state/review/reviewCandidateStatus.ts                          — ReviewCandidateStatus 状态模型
+docs/review/DEMO_REVIEW_SCRIPT.md                                  — 演示脚本
+docs/review/REVIEWER_CHECKLIST.md                                  — 审查清单
+docs/review/KNOWN_LIMITATIONS_AND_BLOCKERS.md                      — 已知限制
+docs/release/V4_6_DEMO_REVIEW_CANDIDATE.md                         — v4.6 版本说明
+docs/release/ARTIFACT_INTEGRITY_REPORT.md                          — 产物完整性报告
+scripts/release/generate-artifact-integrity-report.mjs              — 完整性报告生成
+scripts/release/verify-artifact-integrity-report.mjs               — 完整性报告验证
+scripts/review/verify-demo-review-candidate.mjs                    — 演示候选验证
+scripts/review/review-candidate-summary.mjs                        — 审查候选 QC 汇总
+```
 
 ## Key v4.5 Files
 
@@ -191,6 +208,10 @@ npm run official:topic-safety
 npm run release:artifact-inventory
 npm run release:locked-candidate
 npm run release:locked-summary
+npm run release:artifact-integrity
+npm run release:verify-artifact-integrity
+npm run review:demo-candidate
+npm run review:summary
 
 # Platform 层
 npm run platform:tauri-check
@@ -219,12 +240,12 @@ npm run build
 
 ## Next Recommended Sprint
 
-建议下一版：**v4.6.0 Topic Confirmation Patch 或 Integrated Manual Review / Demo Candidate**
+建议下一版：**v4.7.0 Topic Confirmation Patch 或 UI/UX Polish / Reviewer Feedback Iteration**
 
 目标：
 
 * 如果官方 topic 证据补齐：做 Topic Confirmation Patch
-* 如果没有 topic 证据：做 Integrated Manual Review / Demo Candidate
+* 如果没有 topic 证据：做 UI/UX polish 或 reviewer feedback iteration
 * readiness 仍 LOCKED（直到所有 topic + proto + mapper 都 CONFIRMED）
 
 ## New Session Boot Instructions

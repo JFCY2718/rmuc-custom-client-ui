@@ -102,6 +102,12 @@ if (existsSync(pkgPath)) {
   check('script "release:artifact-inventory" exists', !!pkg.scripts?.["release:artifact-inventory"]);
   check('script "release:locked-candidate" exists', !!pkg.scripts?.["release:locked-candidate"]);
   check('script "release:locked-summary" exists', !!pkg.scripts?.["release:locked-summary"]);
+
+  // v4.6 新增脚本
+  check('script "release:artifact-integrity" exists', !!pkg.scripts?.["release:artifact-integrity"]);
+  check('script "release:verify-artifact-integrity" exists', !!pkg.scripts?.["release:verify-artifact-integrity"]);
+  check('script "review:demo-candidate" exists', !!pkg.scripts?.["review:demo-candidate"]);
+  check('script "review:summary" exists', !!pkg.scripts?.["review:summary"]);
 } else {
   check("package.json exists", false);
 }
@@ -116,6 +122,11 @@ check("RELEASE_SANITY_CHECK.md exists", existsSync(resolve(root, "docs/qc/RELEAS
 check("DESKTOP_LAB_CANDIDATE_MANIFEST.md exists", existsSync(resolve(root, "docs/release/DESKTOP_LAB_CANDIDATE_MANIFEST.md")));
 check("OPERATOR_DRY_RUN_RUNBOOK.md exists", existsSync(resolve(root, "docs/release/OPERATOR_DRY_RUN_RUNBOOK.md")));
 check("LOCKED_CANDIDATE_ROLLBACK_AND_RECOVERY.md exists", existsSync(resolve(root, "docs/release/LOCKED_CANDIDATE_ROLLBACK_AND_RECOVERY.md")));
+
+// v4.6 review docs
+check("DEMO_REVIEW_SCRIPT.md exists", existsSync(resolve(root, "docs/review/DEMO_REVIEW_SCRIPT.md")));
+check("REVIEWER_CHECKLIST.md exists", existsSync(resolve(root, "docs/review/REVIEWER_CHECKLIST.md")));
+check("KNOWN_LIMITATIONS_AND_BLOCKERS.md exists", existsSync(resolve(root, "docs/review/KNOWN_LIMITATIONS_AND_BLOCKERS.md")));
 
 // v3.9 新增文档
 console.log("\n[v3.9 Lab Documents]");

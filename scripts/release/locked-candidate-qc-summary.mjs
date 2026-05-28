@@ -55,8 +55,14 @@ for (const s of criticalScripts) {
 }
 
 // Release scripts
-const releaseScripts = ["release:artifact-inventory", "release:locked-candidate", "release:locked-summary"];
+const releaseScripts = ["release:artifact-inventory", "release:locked-candidate", "release:locked-summary", "release:artifact-integrity", "release:verify-artifact-integrity"];
 for (const s of releaseScripts) {
+  check(`script "${s}" exists`, !!pkg.scripts?.[s]);
+}
+
+// v4.6 review scripts
+const reviewScripts = ["review:demo-candidate", "review:summary"];
+for (const s of reviewScripts) {
   check(`script "${s}" exists`, !!pkg.scripts?.[s]);
 }
 
