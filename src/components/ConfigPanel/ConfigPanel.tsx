@@ -360,6 +360,91 @@ export function ConfigPanel({ onEnterPreviewMode }: ConfigPanelProps) {
               >
                 Show Network Plan
               </button>
+              <button
+                className="wide-action"
+                onClick={async () => {
+                  const client = createTauriBridgeClient();
+                  const result = await client.getNetworkBridgeStatus();
+                  setTauriEvalResult(
+                    `Network Bridge Status (Dry-run only, no socket opened)\n` +
+                    `OK: ${result.ok}\n` +
+                    `MQTT TCP: port ${result.mqtt_tcp.planned_port} (${result.mqtt_tcp.status})\n` +
+                    `UDP Video: port ${result.udp_video.planned_port} (${result.udp_video.status})\n` +
+                    `HEVC Decode: ${result.hevc_decode.status}\n` +
+                    `Event Channel: ${result.event_channel.status}\n` +
+                    `Blocking: ${result.blocking_reasons.length} reasons\n` +
+                    `Notes:\n${result.notes.map(n => `  - ${n}`).join("\n")}`
+                  );
+                }}
+              >
+                Check Network Bridge Status
+              </button>
+              <button
+                className="wide-action"
+                onClick={async () => {
+                  const client = createTauriBridgeClient();
+                  const result = await client.dryRunMqttTcpPlan();
+                  setTauriEvalResult(
+                    `MQTT TCP Plan (Dry-run only, no socket opened)\n` +
+                    `OK: ${result.ok}\n` +
+                    `Transport: ${result.transport}\n` +
+                    `Planned Port: ${result.planned_port}\n` +
+                    `Blocking: ${result.blocking_reasons.join(", ")}\n` +
+                    `Notes:\n${result.notes.map(n => `  - ${n}`).join("\n")}`
+                  );
+                }}
+              >
+                MQTT TCP Plan
+              </button>
+              <button
+                className="wide-action"
+                onClick={async () => {
+                  const client = createTauriBridgeClient();
+                  const result = await client.dryRunUdpVideoPlan();
+                  setTauriEvalResult(
+                    `UDP Video Plan (Dry-run only, no socket opened)\n` +
+                    `OK: ${result.ok}\n` +
+                    `Transport: ${result.transport}\n` +
+                    `Planned Port: ${result.planned_port}\n` +
+                    `Blocking: ${result.blocking_reasons.join(", ")}\n` +
+                    `Notes:\n${result.notes.map(n => `  - ${n}`).join("\n")}`
+                  );
+                }}
+              >
+                UDP Video Plan
+              </button>
+              <button
+                className="wide-action"
+                onClick={async () => {
+                  const client = createTauriBridgeClient();
+                  const result = await client.dryRunHevcDecodePlan();
+                  setTauriEvalResult(
+                    `HEVC Decode Plan (Dry-run only, no decode performed)\n` +
+                    `OK: ${result.ok}\n` +
+                    `Transport: ${result.transport}\n` +
+                    `Blocking: ${result.blocking_reasons.join(", ")}\n` +
+                    `Notes:\n${result.notes.map(n => `  - ${n}`).join("\n")}`
+                  );
+                }}
+              >
+                HEVC Decode Plan
+              </button>
+              <button
+                className="wide-action"
+                onClick={async () => {
+                  const client = createTauriBridgeClient();
+                  const result = await client.dryRunBridgeEventPlan();
+                  setTauriEvalResult(
+                    `Bridge Event Plan (Dry-run only, no events sent)\n` +
+                    `OK: ${result.ok}\n` +
+                    `Transport: ${result.transport}\n` +
+                    `Blocking: ${result.blocking_reasons.join(", ")}\n` +
+                    `Notes:\n${result.notes.map(n => `  - ${n}`).join("\n")}`
+                  );
+                }}
+              >
+                Bridge Event Plan
+              </button>
               {tauriEvalResult && (
                 <pre style={{ fontSize: "0.8em", background: "#f5f5f5", padding: "8px", marginTop: "8px", whiteSpace: "pre-wrap" }}>
                   {tauriEvalResult}

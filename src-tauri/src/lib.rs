@@ -3,6 +3,7 @@
  *
  * 提供 dry-run Tauri commands。
  * 不连接真实网络，不实现真实 TCP/UDP/MQTT。
+ * 所有 command 不得触网，不得 bind/listen/connect socket。
  */
 
 use serde::Serialize;
@@ -23,6 +24,41 @@ pub struct NetworkPlanResponse {
     pub transport: String,
     pub notes: Vec<String>,
     pub dry_run: bool,
+}
+
+/// 网络桥接状态响应
+#[derive(Serialize)]
+pub struct NetworkBridgeStatusResponse {
+    pub ok: bool,
+    pub dry_run_only: bool,
+    pub no_network: bool,
+    pub mqtt_tcp: BridgeComponentStatus,
+    pub udp_video: BridgeComponentStatus,
+    pub hevc_decode: BridgeComponentStatus,
+    pub event_channel: BridgeComponentStatus,
+    pub blocking_reasons: Vec<String>,
+    pub notes: Vec<String>,
+}
+
+/// 桥接组件状态
+#[derive(Serialize)]
+pub struct BridgeComponentStatus {
+    pub transport: String,
+    pub planned_port: u16,
+    pub status: String,
+    pub dry_run: bool,
+}
+
+/// 网络桥接计划响应
+#[derive(Serialize)]
+pub struct NetworkBridgePlanResponse {
+    pub ok: bool,
+    pub dry_run_only: bool,
+    pub no_network: bool,
+    pub transport: String,
+    pub planned_port: u16,
+    pub blocking_reasons: Vec<String>,
+    pub notes: Vec<String>,
 }
 
 /// Tauri bridge ping - dry-run only
@@ -53,6 +89,144 @@ pub fn get_bridge_network_plan() -> NetworkPlanResponse {
     }
 }
 
+/// 获取网络桥接状态 - dry-run only
+#[tauri::command]
+pub fn get_network_bridge_status() -> NetworkBridgeStatusResponse {
+    NetworkBridgeStatusResponse {
+        ok: true,
+        dry_run_only: true,
+        no_network: true,
+        mqtt_tcp: BridgeComponentStatus {
+            transport: "mqtt-tcp".to_string(),
+            planned_port: 3333,
+            status: "planned".to_string(),
+            dry_run: true,
+        },
+        udp_video: BridgeComponentStatus {
+            transport: "udp-video".to_string(),
+            planned_port: 3334,
+            status: "planned".to_string(),
+            dry_run: true,
+        },
+        hevc_decode: BridgeComponentStatus {
+            transport: "hevc-decode".to_string(),
+            planned_port: 0,
+            status: "planned".to_string(),
+            dry_run: true,
+        },
+        event_channel: BridgeComponentStatus {
+            transport: "event-channel".to_string(),
+            planned_port: 0,
+            status: "planned".to_string(),
+            dry_run: true,
+        },
+        blocking_reasons: vec![
+            "Official locked".to_string(),
+            "Topic not confirmed".to_string(),
+            "Proto not confirmed".to_string(),
+            "Real socket not implemented".to_string(),
+        ],
+        notes: vec![
+            "Dry-run only, no socket opened".to_string(),
+            "MQTT TCP planned for 192.168.12.1:3333".to_string(),
+            "UDP video planned for port 3334".to_string(),
+            "HEVC decode planned but not implemented".to_string(),
+            "Event channel planned for future video frame/state events".to_string(),
+        ],
+    }
+}
+
+/// MQTT TCP 计划 - dry-run only
+#[tauri::command]
+pub fn dry_run_mqtt_tcp_plan() -> NetworkBridgePlanResponse {
+    NetworkBridgePlanResponse {
+        ok: true,
+        dry_run_only: true,
+        no_network: true,
+        transport: "mqtt-tcp".to_string(),
+        planned_port: 3333,
+        blocking_reasons: vec![
+            "Official locked".to_string(),
+            "Topic not confirmed".to_string(),
+            "Real TCP connection not implemented".to_string(),
+        ],
+        notes: vec![
+            "Dry-run only, no socket opened".to_string(),
+            "MQTT TCP bridge planned for 192.168.12.1:3333".to_string(),
+            "Browser mode cannot use raw TCP".to_string(),
+            "Tauri/Rust bridge required for raw TCP".to_string(),
+        ],
+    }
+}
+
+/// UDP 视频计划 - dry-run only
+#[tauri::command]
+pub fn dry_run_udp_video_plan() -> NetworkBridgePlanResponse {
+    NetworkBridgePlanResponse {
+        ok: true,
+        dry_run_only: true,
+        no_network: true,
+        transport: "udp-video".to_string(),
+        planned_port: 3334,
+        blocking_reasons: vec![
+            "Official locked".to_string(),
+            "Real UDP socket not implemented".to_string(),
+            "HEVC decoder not implemented".to_string(),
+        ],
+        notes: vec![
+            "Dry-run only, no socket opened".to_string(),
+            "UDP video stream planned for port 3334".to_string(),
+            "Browser mode cannot use raw UDP".to_string(),
+            "Tauri/Rust bridge required for raw UDP".to_string(),
+        ],
+    }
+}
+
+/// HEVC 解码计划 - dry-run only
+#[tauri::command]
+pub fn dry_run_hevc_decode_plan() -> NetworkBridgePlanResponse {
+    NetworkBridgePlanResponse {
+        ok: true,
+        dry_run_only: true,
+        no_network: true,
+        transport: "hevc-decode".to_string(),
+        planned_port: 0,
+        blocking_reasons: vec![
+            "HEVC decoder not implemented".to_string(),
+            "FFmpeg integration not added".to_string(),
+            "Hardware acceleration not configured".to_string(),
+        ],
+        notes: vec![
+            "Dry-run only, no decode performed".to_string(),
+            "HEVC decode planned for UDP video stream".to_string(),
+            "Current implementation: planning only".to_string(),
+            "Future: Rust FFmpeg binding or hardware decoder".to_string(),
+        ],
+    }
+}
+
+/// 桥接事件计划 - dry-run only
+#[tauri::command]
+pub fn dry_run_bridge_event_plan() -> NetworkBridgePlanResponse {
+    NetworkBridgePlanResponse {
+        ok: true,
+        dry_run_only: true,
+        no_network: true,
+        transport: "event-channel".to_string(),
+        planned_port: 0,
+        blocking_reasons: vec![
+            "Tauri event channel not implemented".to_string(),
+            "Video frame events not implemented".to_string(),
+        ],
+        notes: vec![
+            "Dry-run only, no events sent".to_string(),
+            "Tauri event channel planned for video frame/state events".to_string(),
+            "Future: emit video frames from Rust to frontend".to_string(),
+            "Future: emit MQTT state updates from Rust to frontend".to_string(),
+        ],
+    }
+}
+
 /// Tauri 入口
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
@@ -60,7 +234,12 @@ pub fn run() {
         .plugin(tauri_plugin_shell::init())
         .invoke_handler(tauri::generate_handler![
             tauri_bridge_ping,
-            get_bridge_network_plan
+            get_bridge_network_plan,
+            get_network_bridge_status,
+            dry_run_mqtt_tcp_plan,
+            dry_run_udp_video_plan,
+            dry_run_hevc_decode_plan,
+            dry_run_bridge_event_plan
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");

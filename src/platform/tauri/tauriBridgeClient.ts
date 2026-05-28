@@ -9,6 +9,8 @@
  * 这是 bridge scaffold，不是真实 Tauri backend。
  */
 
+import type { NetworkBridgeStatus, NetworkBridgePlan } from "./networkBridgeTypes";
+
 export interface TauriBridgeClient {
   /**
    * 检查 Tauri bridge 是否可用。
@@ -24,6 +26,31 @@ export interface TauriBridgeClient {
    * 获取网络计划。
    */
   getNetworkPlan(): Promise<{ ok: boolean; transport: string; notes: string[] }>;
+
+  /**
+   * 获取网络桥接状态。
+   */
+  getNetworkBridgeStatus(): Promise<NetworkBridgeStatus>;
+
+  /**
+   * MQTT TCP 计划。
+   */
+  dryRunMqttTcpPlan(): Promise<NetworkBridgePlan>;
+
+  /**
+   * UDP 视频计划。
+   */
+  dryRunUdpVideoPlan(): Promise<NetworkBridgePlan>;
+
+  /**
+   * HEVC 解码计划。
+   */
+  dryRunHevcDecodePlan(): Promise<NetworkBridgePlan>;
+
+  /**
+   * 桥接事件计划。
+   */
+  dryRunBridgeEventPlan(): Promise<NetworkBridgePlan>;
 }
 
 /**
@@ -57,6 +84,68 @@ export class BrowserFallbackTauriBridgeClient implements TauriBridgeClient {
         "Tauri bridge 需要初始化 src-tauri/ 并实现 Rust 后端命令",
         "当前 Tauri 未初始化，此为规划建议",
       ],
+    };
+  }
+
+  async getNetworkBridgeStatus(): Promise<NetworkBridgeStatus> {
+    return {
+      ok: true,
+      dry_run_only: true,
+      no_network: true,
+      mqtt_tcp: { transport: "mqtt-tcp", planned_port: 3333, status: "planned", dry_run: true },
+      udp_video: { transport: "udp-video", planned_port: 3334, status: "planned", dry_run: true },
+      hevc_decode: { transport: "hevc-decode", planned_port: 0, status: "planned", dry_run: true },
+      event_channel: { transport: "event-channel", planned_port: 0, status: "planned", dry_run: true },
+      blocking_reasons: ["Tauri 未初始化，浏览器模式"],
+      notes: ["浏览器模式不支持原生 TCP/UDP，需要 Tauri/Rust bridge"],
+    };
+  }
+
+  async dryRunMqttTcpPlan(): Promise<NetworkBridgePlan> {
+    return {
+      ok: true,
+      dry_run_only: true,
+      no_network: true,
+      transport: "mqtt-tcp",
+      planned_port: 3333,
+      blocking_reasons: ["Tauri 未初始化，浏览器模式不支持 raw TCP"],
+      notes: ["需要 Tauri/Rust bridge 承载 MQTT TCP 连接"],
+    };
+  }
+
+  async dryRunUdpVideoPlan(): Promise<NetworkBridgePlan> {
+    return {
+      ok: true,
+      dry_run_only: true,
+      no_network: true,
+      transport: "udp-video",
+      planned_port: 3334,
+      blocking_reasons: ["Tauri 未初始化，浏览器模式不支持 raw UDP"],
+      notes: ["需要 Tauri/Rust bridge 承载 UDP 视频流"],
+    };
+  }
+
+  async dryRunHevcDecodePlan(): Promise<NetworkBridgePlan> {
+    return {
+      ok: true,
+      dry_run_only: true,
+      no_network: true,
+      transport: "hevc-decode",
+      planned_port: 0,
+      blocking_reasons: ["HEVC 解码器未实现"],
+      notes: ["当前只做规划，不执行真实解码"],
+    };
+  }
+
+  async dryRunBridgeEventPlan(): Promise<NetworkBridgePlan> {
+    return {
+      ok: true,
+      dry_run_only: true,
+      no_network: true,
+      transport: "event-channel",
+      planned_port: 0,
+      blocking_reasons: ["Tauri event channel 未实现"],
+      notes: ["规划用于视频帧/状态事件传输"],
     };
   }
 }
@@ -136,6 +225,165 @@ export class TauriApiBridgeClient implements TauriBridgeClient {
         ok: false,
         transport: "unknown",
         notes: [`获取网络计划失败: ${err}`],
+      };
+    }
+  }
+
+  async getNetworkBridgeStatus(): Promise<NetworkBridgeStatus> {
+    await this.init();
+
+    if (!this.invoke) {
+      return {
+        ok: true,
+        dry_run_only: true,
+        no_network: true,
+        mqtt_tcp: { transport: "mqtt-tcp", planned_port: 3333, status: "planned", dry_run: true },
+        udp_video: { transport: "udp-video", planned_port: 3334, status: "planned", dry_run: true },
+        hevc_decode: { transport: "hevc-decode", planned_port: 0, status: "planned", dry_run: true },
+        event_channel: { transport: "event-channel", planned_port: 0, status: "planned", dry_run: true },
+        blocking_reasons: ["Tauri API 不可用"],
+        notes: ["浏览器模式，需要 Tauri/Rust bridge"],
+      };
+    }
+
+    try {
+      const result = await this.invoke("get_network_bridge_status");
+      return result as NetworkBridgeStatus;
+    } catch (err) {
+      return {
+        ok: false,
+        dry_run_only: true,
+        no_network: true,
+        mqtt_tcp: { transport: "mqtt-tcp", planned_port: 0, status: "error", dry_run: true },
+        udp_video: { transport: "udp-video", planned_port: 0, status: "error", dry_run: true },
+        hevc_decode: { transport: "hevc-decode", planned_port: 0, status: "error", dry_run: true },
+        event_channel: { transport: "event-channel", planned_port: 0, status: "error", dry_run: true },
+        blocking_reasons: [`获取状态失败: ${err}`],
+        notes: [],
+      };
+    }
+  }
+
+  async dryRunMqttTcpPlan(): Promise<NetworkBridgePlan> {
+    await this.init();
+
+    if (!this.invoke) {
+      return {
+        ok: true,
+        dry_run_only: true,
+        no_network: true,
+        transport: "mqtt-tcp",
+        planned_port: 3333,
+        blocking_reasons: ["Tauri API 不可用"],
+        notes: ["浏览器模式不支持 raw TCP"],
+      };
+    }
+
+    try {
+      const result = await this.invoke("dry_run_mqtt_tcp_plan");
+      return result as NetworkBridgePlan;
+    } catch (err) {
+      return {
+        ok: false,
+        dry_run_only: true,
+        no_network: true,
+        transport: "mqtt-tcp",
+        planned_port: 0,
+        blocking_reasons: [`获取计划失败: ${err}`],
+        notes: [],
+      };
+    }
+  }
+
+  async dryRunUdpVideoPlan(): Promise<NetworkBridgePlan> {
+    await this.init();
+
+    if (!this.invoke) {
+      return {
+        ok: true,
+        dry_run_only: true,
+        no_network: true,
+        transport: "udp-video",
+        planned_port: 3334,
+        blocking_reasons: ["Tauri API 不可用"],
+        notes: ["浏览器模式不支持 raw UDP"],
+      };
+    }
+
+    try {
+      const result = await this.invoke("dry_run_udp_video_plan");
+      return result as NetworkBridgePlan;
+    } catch (err) {
+      return {
+        ok: false,
+        dry_run_only: true,
+        no_network: true,
+        transport: "udp-video",
+        planned_port: 0,
+        blocking_reasons: [`获取计划失败: ${err}`],
+        notes: [],
+      };
+    }
+  }
+
+  async dryRunHevcDecodePlan(): Promise<NetworkBridgePlan> {
+    await this.init();
+
+    if (!this.invoke) {
+      return {
+        ok: true,
+        dry_run_only: true,
+        no_network: true,
+        transport: "hevc-decode",
+        planned_port: 0,
+        blocking_reasons: ["HEVC 解码器未实现"],
+        notes: ["当前只做规划"],
+      };
+    }
+
+    try {
+      const result = await this.invoke("dry_run_hevc_decode_plan");
+      return result as NetworkBridgePlan;
+    } catch (err) {
+      return {
+        ok: false,
+        dry_run_only: true,
+        no_network: true,
+        transport: "hevc-decode",
+        planned_port: 0,
+        blocking_reasons: [`获取计划失败: ${err}`],
+        notes: [],
+      };
+    }
+  }
+
+  async dryRunBridgeEventPlan(): Promise<NetworkBridgePlan> {
+    await this.init();
+
+    if (!this.invoke) {
+      return {
+        ok: true,
+        dry_run_only: true,
+        no_network: true,
+        transport: "event-channel",
+        planned_port: 0,
+        blocking_reasons: ["Tauri event channel 未实现"],
+        notes: ["规划用于视频帧/状态事件"],
+      };
+    }
+
+    try {
+      const result = await this.invoke("dry_run_bridge_event_plan");
+      return result as NetworkBridgePlan;
+    } catch (err) {
+      return {
+        ok: false,
+        dry_run_only: true,
+        no_network: true,
+        transport: "event-channel",
+        planned_port: 0,
+        blocking_reasons: [`获取计划失败: ${err}`],
+        notes: [],
       };
     }
   }

@@ -164,6 +164,7 @@ npm run protocol:lab-gate        # official lab gate verification
 npm run protocol:mqtt-eval       # mqtt client evaluation verification
 npm run platform:tauri-check     # tauri bridge scaffold verification
 npm run platform:tauri-shell     # tauri minimal shell verification
+npm run platform:tauri-network   # tauri network bridge verification
 npm run tauri:dev                # 启动 Tauri 开发模式
 npm run tauri:build              # 构建 Tauri 应用
 ```
@@ -292,3 +293,14 @@ v3.3 初始化了最小 Tauri v2 桌面壳：
 - 详细说明：[docs/platform/V3_3_TAURI_MINIMAL_DESKTOP_SHELL.md](docs/platform/V3_3_TAURI_MINIMAL_DESKTOP_SHELL.md)
 
 **⚠️ 当前 Tauri 已初始化，但 Rust/Cargo 需要手动安装。真实 TCP/UDP 仍未实现。不得用于比赛。** OfficialLocked 继续锁定。
+
+## v3.4 Tauri Network Bridge Dry-run Channels
+
+v3.4 建立了 MQTT TCP、UDP 3334、HEVC 图传的 Rust bridge dry-run channels：
+
+- Rust dry-run commands：`src-tauri/src/lib.rs`（5 个新 commands）
+- 网络桥接类型：`src/platform/tauri/networkBridgeTypes.ts`
+- 网络桥接验证脚本：`scripts/platform/verify-tauri-network-bridge.mjs`
+- 详细说明：[docs/platform/V3_4_TAURI_NETWORK_BRIDGE_DRY_RUN.md](docs/platform/V3_4_TAURI_NETWORK_BRIDGE_DRY_RUN.md)
+
+**⚠️ 当前所有 commands 只返回计划，不打开 socket。真实 TCP/UDP/HEVC 仍未实现。不得用于比赛。** OfficialLocked 继续锁定。

@@ -20,6 +20,7 @@
     "protocol:mqtt-eval": "node scripts/protocol/verify-mqtt-client-evaluation.mjs",
     "platform:tauri-check": "node scripts/protocol/verify-tauri-bridge-scaffold.mjs",
     "platform:tauri-shell": "node scripts/platform/verify-tauri-minimal-shell.mjs",
+    "platform:tauri-network": "node scripts/platform/verify-tauri-network-bridge.mjs",
     "tauri:dev": "tauri dev",
     "tauri:build": "tauri build"
   },

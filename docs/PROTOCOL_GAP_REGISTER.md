@@ -389,6 +389,38 @@ v3.3 初始化了最小 Tauri v2 桌面壳：
 - 不连接真实官方服务器
 - Rust/Cargo 需要手动安装
 
+## v3.4 Tauri Network Bridge Dry-run 状态
+
+v3.4 建立了 MQTT TCP、UDP 3334、HEVC 图传的 Rust bridge dry-run channels：
+
+- `src-tauri/src/lib.rs` — 新增 5 个 dry-run commands
+- `src/platform/tauri/networkBridgeTypes.ts` — 前后端共享的 TS 类型
+- `src/platform/tauri/tauriBridgeClient.ts` — 新增 5 个方法
+- `src-tauri/capabilities/default.json` — 最小权限，移除 shell
+- `src/components/ConfigPanel/ConfigPanel.tsx` — 新增 5 个按钮
+- `scripts/platform/verify-tauri-network-bridge.mjs` — 网络桥接验证脚本
+- `npm run platform:tauri-network` — 运行网络桥接验证
+
+**新增 dry-run commands：**
+- `get_network_bridge_status()` — 获取网络桥接状态
+- `dry_run_mqtt_tcp_plan()` — MQTT TCP 计划（端口 3333）
+- `dry_run_udp_video_plan()` — UDP 视频计划（端口 3334）
+- `dry_run_hevc_decode_plan()` — HEVC 解码计划
+- `dry_run_bridge_event_plan()` — 桥接事件计划
+
+**当前状态：**
+- 所有 commands 只返回计划，不打开 socket
+- MQTT TCP 计划端口 3333
+- UDP 视频计划端口 3334
+- HEVC 解码只做规划
+- Event channel 规划用于视频帧/状态事件
+
+**关键限制：**
+- 真实 TCP/UDP/HEVC 仍未实现
+- OfficialLocked 继续锁定
+- 不连接真实官方服务器
+- 不打开任何 socket
+
 ## 下一阶段建议优先级
 
 | 优先级 | 任务 | 预计版本 |
