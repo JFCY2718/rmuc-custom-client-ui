@@ -53,6 +53,9 @@ npm run official:compare-schema
 npm run official:candidate-codec
 npm run official:candidate-binary-flow
 npm run official:candidate-mapper
+npm run official:topic-evidence
+npm run official:unlock-criteria
+npm run official:topic-safety
 npm run lab:env-check
 npm run lab:preflight
 npm run build
@@ -68,7 +71,7 @@ npm run build
 
 ## 当前最新版本
 
-v4.3.0 — Official-Candidate Codec + Mapper
+v4.4.0 — Official Topic Evidence + Lab Unlock Criteria
 
 ## 交接文档
 

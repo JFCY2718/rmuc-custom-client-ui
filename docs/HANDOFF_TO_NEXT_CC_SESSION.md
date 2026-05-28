@@ -1,24 +1,24 @@
 # RMUC Custom Client UI - Handoff to Next Claude Code Session
 
-> 最后更新：v4.3.0
+> 最后更新：v4.4.0
 
 ## Current Version
 
-* 当前最新 tag：v4.3.0
+* 当前最新 tag：v4.4.0
 * 当前分支：main
 * 远程：origin/main (https://github.com/JFCY2718/rmuc-custom-client-ui.git)
 * 工作区预期：clean
 
 ## Current Status Summary
 
-v4.3.0 已完成 Official-Candidate Codec + Mapper：
+v4.4.0 已完成 Official Topic Evidence + Lab Unlock Criteria：
 
-* official-candidate codec（22 个消息 encode/decode）
-* official-candidate normalizer（22 个消息 snake_case → normalized）
-* official-candidate mapper 覆盖率 100%（19 个消息）
-* ProtoMessageName 扩展到 25 个（+6 新消息）
-* DevCodecMode 新增 protobuf-official-candidate 模式
-* officialProtocolStatus 22 个消息升级为 OFFICIAL_CANDIDATE
+* topic evidence register（37 条消息证据登记表）
+* READY_FOR_LAB_TEST 10 项解锁条件定义
+* getOfficialUnlockCriteriaReport() 函数
+* topicRegistry / ratePolicy 新增 evidenceStatus / evidenceSource 字段
+* 3 个新验证脚本（topic-evidence / unlock-criteria / topic-safety）
+* ConfigPanel 新增 Official Lab Unlock Criteria 摘要区域
 * topic 仍 UNKNOWN / TODO_VERIFY（PDF 未提供 topic 字符串）
 * canConnectOfficial 仍 false
 * OfficialLocked 仍锁定
@@ -61,6 +61,7 @@ v4.3.0 已完成 Official-Candidate Codec + Mapper：
 | v4.1.0 | Tauri build passed（.deb / .rpm / .AppImage） |
 | v4.2.0 | Official confirmation matrix + official-candidate schema |
 | v4.3.0 | Official-candidate codec + mapper candidate |
+| v4.4.0 | Official topic evidence + lab unlock criteria |
 
 ## Absolute Safety Rules
 
@@ -78,6 +79,21 @@ v4.3.0 已完成 Official-Candidate Codec + Mapper：
 * 不自动连接官方服务器
 * 不做真实 HEVC 解码
 * 所有真实网络只能 manual-only，并要求 `RMUC_ALLOW_LAB_NETWORK=I_UNDERSTAND_THIS_IS_LAB_ONLY`
+
+## Key v4.4 Files
+
+```
+docs/official/topic-evidence/OFFICIAL_TOPIC_EVIDENCE_REGISTER.md   — topic 证据登记表
+docs/official/topic-evidence/TOPIC_GAP_ACTION_PLAN.md              — topic 缺口行动计划
+docs/official/confirmation/READY_FOR_LAB_TEST_CRITERIA.md          — 解锁条件定义
+src/protocol/official/officialReadiness.ts                         — getOfficialUnlockCriteriaReport()
+src/protocol/official/topicRegistry.ts                             — evidenceStatus / evidenceSource
+src/protocol/official/ratePolicy.ts                                — evidenceStatus / evidenceSource
+scripts/official/verify-topic-evidence-register.mjs                — topic 证据验证
+scripts/official/verify-lab-unlock-criteria.mjs                    — 解锁条件验证
+scripts/official/verify-topic-registry-safety.mjs                  — topic 安全验证
+docs/protocol/V4_4_OFFICIAL_TOPIC_EVIDENCE_UNLOCK_CRITERIA.md     — v4.4 版本说明
+```
 
 ## Key v4.3 Files
 
@@ -154,6 +170,9 @@ npm run official:compare-schema
 npm run official:candidate-codec
 npm run official:candidate-binary-flow
 npm run official:candidate-mapper
+npm run official:topic-evidence
+npm run official:unlock-criteria
+npm run official:topic-safety
 
 # Platform 层
 npm run platform:tauri-check
@@ -182,13 +201,12 @@ npm run build
 
 ## Next Recommended Sprint
 
-建议下一版：**v4.4.0 Official Source Acquisition**
+建议下一版：**v4.5.0 Topic Confirmation Patch 或 Integrated Desktop Lab Candidate QC**
 
 目标：
 
-* 人工补充官方 .proto 文件（如有）
-* 确认 MQTT topic 字符串
-* 交叉验证后标记为 CONFIRMED
+* 如果 topic 证据补齐：进入 Topic Confirmation Patch
+* 否则：先做 Integrated Desktop Lab Candidate QC
 * readiness 仍 LOCKED（直到所有 topic + proto + mapper 都 CONFIRMED）
 
 ## New Session Boot Instructions

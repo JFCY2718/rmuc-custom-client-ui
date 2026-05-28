@@ -4,6 +4,9 @@
  * 从 officialProtocolStatus.ts 导出受控 topic 表。
  * 对 topic 未确认项，topic = "UNKNOWN"，allowedInOfficial = false。
  * 不要把占位 topic 当 official topic。
+ *
+ * v4.4: 增加 evidenceStatus / evidenceSource 字段。
+ * 参照：docs/official/topic-evidence/OFFICIAL_TOPIC_EVIDENCE_REGISTER.md
  */
 
 import type { VerificationStatus } from "./officialProtocolStatus";
@@ -24,6 +27,8 @@ export type TopicRegistryItem = {
   source: string;
   allowedInDev: boolean;
   allowedInOfficial: boolean;
+  evidenceStatus: string;
+  evidenceSource: string;
 };
 
 // 从 topics.ts 占位值获取 dev topic
@@ -54,6 +59,12 @@ export function buildTopicRegistry(): TopicRegistryItem[] {
       const topicConfirmed = item.topicStatus === "CONFIRMED";
       const devTopic = DEV_TOPIC_MAP[item.name];
 
+      // v4.4: evidence status — 当前全部 UNKNOWN（无官方 topic 字符串）
+      const evidenceStatus = topicConfirmed ? "CONFIRMED" : "UNKNOWN";
+      const evidenceSource = topicConfirmed
+        ? "official source"
+        : "docs/official/topic-evidence/OFFICIAL_TOPIC_EVIDENCE_REGISTER.md";
+
       return {
         name: item.name,
         direction: item.direction as TopicDirection,
@@ -65,6 +76,8 @@ export function buildTopicRegistry(): TopicRegistryItem[] {
         source: "Communication Protocol V1.3.1; ref: OFFICIAL_PROTOCOL_CONFIRMATION_MATRIX.md",
         allowedInDev: !!devTopic && item.topicStatus !== "UNVERIFIED",
         allowedInOfficial: false, // 当前全部不允许 official
+        evidenceStatus,
+        evidenceSource,
       };
     });
 }

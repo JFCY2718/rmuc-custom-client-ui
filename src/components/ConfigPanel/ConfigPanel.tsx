@@ -7,7 +7,7 @@ import { layoutModeText, type LayoutMode } from "../../state/uiConfig";
 import { useClientRuntimeStore } from "../../state/runtime/useClientRuntimeStore";
 import { MODE_LABELS, MODE_DESCRIPTIONS, type ClientDataSourceMode } from "../../state/runtime/clientRuntime";
 import { useUiConfigStore } from "../../state/useUiConfigStore";
-import { evaluateOfficialReadiness } from "../../protocol/official/officialReadiness";
+import { evaluateOfficialReadiness, getOfficialUnlockCriteriaReport } from "../../protocol/official/officialReadiness";
 import {
   createDefaultOfficialLabGateState,
   evaluateOfficialLabGate,
@@ -211,6 +211,34 @@ export function ConfigPanel({ onEnterPreviewMode }: ConfigPanelProps) {
                   {readiness.blockingReasons.length > 3 && <li>...</li>}
                 </ul>
               )}
+            </div>
+          );
+        })()}
+      </section>
+
+      <section className="config-section">
+        <h2>Official Lab Unlock Criteria</h2>
+        <p style={{ fontSize: "0.8em", color: "#999", margin: "0 0 8px" }}>
+          Lab criteria only, Official remains locked.
+        </p>
+        {(() => {
+          const criteriaReport = getOfficialUnlockCriteriaReport();
+          return (
+            <div style={{ fontSize: "0.85em" }}>
+              <p><strong>Readiness:</strong> LOCKED</p>
+              <p><strong>canConnectOfficial:</strong> 否</p>
+              <p><strong>Criteria passed:</strong> {criteriaReport.passedCount}/{criteriaReport.totalCount}</p>
+              <p><strong>Blocking reasons:</strong> {criteriaReport.blockingReasons.length} 个</p>
+              <details style={{ marginTop: "4px" }}>
+                <summary style={{ cursor: "pointer", color: "#3498db" }}>Show criteria details</summary>
+                <ul style={{ margin: "4px 0", paddingLeft: "18px", fontSize: "0.8em" }}>
+                  {criteriaReport.criteria.map((c) => (
+                    <li key={c.id} style={{ color: c.passed ? "#2ecc71" : "#e74c3c" }}>
+                      {c.passed ? "✅" : "❌"} {c.label} — {c.detail}
+                    </li>
+                  ))}
+                </ul>
+              </details>
             </div>
           );
         })()}

@@ -87,6 +87,16 @@ if (existsSync(pkgPath)) {
   check('script "official:matrix" exists', !!pkg.scripts?.["official:matrix"]);
   check('script "official:candidate-proto" exists', !!pkg.scripts?.["official:candidate-proto"]);
   check('script "official:compare-schema" exists', !!pkg.scripts?.["official:compare-schema"]);
+
+  // v4.3 新增脚本
+  check('script "official:candidate-codec" exists', !!pkg.scripts?.["official:candidate-codec"]);
+  check('script "official:candidate-binary-flow" exists', !!pkg.scripts?.["official:candidate-binary-flow"]);
+  check('script "official:candidate-mapper" exists', !!pkg.scripts?.["official:candidate-mapper"]);
+
+  // v4.4 新增脚本
+  check('script "official:topic-evidence" exists', !!pkg.scripts?.["official:topic-evidence"]);
+  check('script "official:unlock-criteria" exists', !!pkg.scripts?.["official:unlock-criteria"]);
+  check('script "official:topic-safety" exists', !!pkg.scripts?.["official:topic-safety"]);
 } else {
   check("package.json exists", false);
 }

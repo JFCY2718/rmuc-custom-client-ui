@@ -1,10 +1,17 @@
 # Official Topic Confirmation Notes
 
-> v4.2 — 当前 topic 确认状态说明
+> v4.4 — 当前 topic 确认状态说明
+>
+> 相关文档：
+> - [Topic Evidence Register](../topic-evidence/OFFICIAL_TOPIC_EVIDENCE_REGISTER.md)
+> - [Topic Gap Action Plan](../topic-evidence/TOPIC_GAP_ACTION_PLAN.md)
+> - [READY_FOR_LAB_TEST Criteria](READY_FOR_LAB_TEST_CRITERIA.md)
 
 ## 当前 topic 未完全确认
 
 **所有 MQTT topic 当前为 UNKNOWN。** RoboMaster 2026 通信协议 V1.3.1 PDF 未提供实际 MQTT topic 字符串。
+
+**不能把 message name 直接当 topic。** topics.ts 暂不更新，直到有明确官方 topic 字符串。
 
 ## PDF 提供了什么
 

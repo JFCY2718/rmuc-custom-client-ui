@@ -31,6 +31,23 @@ export type ReadinessCheckItem = {
   mapperStatus: VerificationStatus;
 };
 
+// --- v4.4: Unlock Criteria ---
+
+export type UnlockCriterion = {
+  id: string;
+  label: string;
+  passed: boolean;
+  detail: string;
+};
+
+export type UnlockCriteriaReport = {
+  criteria: UnlockCriterion[];
+  passedCount: number;
+  totalCount: number;
+  blockingReasons: string[];
+  warnings: string[];
+};
+
 /**
  * 评估官方连接就绪状态。
  *
@@ -114,5 +131,104 @@ export function evaluateOfficialReadiness(
     canSubscribeState: false, // 当前永远为 false
     blockingReasons,
     warnings,
+  };
+}
+
+/**
+ * v4.4: 获取 Official 解锁条件报告。
+ *
+ * 返回每项解锁条件的当前状态。
+ * 大多数条件当前为 false 或 candidate-only。
+ * 不得让 canConnectOfficial 变 true。
+ */
+export function getOfficialUnlockCriteriaReport(
+  items: OfficialProtocolItem[] = officialProtocolItems
+): UnlockCriteriaReport {
+  const mqttItems = items.filter((item) => item.transport === "mqtt");
+  const confirmedTopics = mqttItems.filter((item) => item.topicStatus === "CONFIRMED");
+  const candidateProtos = items.filter(
+    (item) => (item.protoStatus === "OFFICIAL_CANDIDATE" || item.protoStatus === "CONFIRMED") && item.transport === "mqtt"
+  );
+
+  const criteria: UnlockCriterion[] = [
+    {
+      id: "officialTopicsConfirmed",
+      label: "Official topics confirmed",
+      passed: confirmedTopics.length === mqttItems.length && mqttItems.length > 0,
+      detail: `${confirmedTopics.length}/${mqttItems.length} MQTT topics confirmed`,
+    },
+    {
+      id: "officialQoSConfirmed",
+      label: "Official QoS confirmed",
+      passed: false,
+      detail: "QoS 未确认 — PDF 未提供",
+    },
+    {
+      id: "officialFrequencyConfirmed",
+      label: "Official frequency confirmed",
+      passed: false,
+      detail: "频率未确认 — PDF 未提供",
+    },
+    {
+      id: "officialProtoAttachedOrCandidateAccepted",
+      label: "Official proto attached or candidate accepted",
+      passed: candidateProtos.length > 0,
+      detail: `${candidateProtos.length} messages have OFFICIAL_CANDIDATE proto (not official .proto)`,
+    },
+    {
+      id: "officialCodecCandidateReady",
+      label: "Official codec candidate ready",
+      passed: true,
+      detail: "v4.3 official-candidate codec passes 22-message smoke test",
+    },
+    {
+      id: "officialMapperCandidateReady",
+      label: "Official mapper candidate ready",
+      passed: true,
+      detail: "v4.3 official-candidate mapper passes 19-message coverage test",
+    },
+    {
+      id: "labGateReady",
+      label: "Lab gate ready",
+      passed: false,
+      detail: "OfficialLabGate default enabled=false",
+    },
+    {
+      id: "manualLabHarnessReady",
+      label: "Manual lab harness ready",
+      passed: true,
+      detail: "docs/lab/MANUAL_LAB_NETWORK_TEST_HARNESS.md exists",
+    },
+    {
+      id: "diagnosticsReady",
+      label: "Diagnostics ready",
+      passed: true,
+      detail: "DiagnosticsPanel export available",
+    },
+    {
+      id: "rollbackReady",
+      label: "Rollback plan ready",
+      passed: true,
+      detail: "docs/lab/LAB_NETWORK_ROLLBACK_PLAN.md exists",
+    },
+  ];
+
+  const passedCount = criteria.filter((c) => c.passed).length;
+  const blockingReasons: string[] = [];
+
+  if (confirmedTopics.length < mqttItems.length) {
+    blockingReasons.push(`missing official topic — ${mqttItems.length - confirmedTopics.length} topics unconfirmed`);
+  }
+  blockingReasons.push("official QoS not confirmed");
+  blockingReasons.push("official frequency not confirmed");
+  blockingReasons.push("official proto not attached — only candidate available");
+  blockingReasons.push("PlaceholderProtoCodec still in use");
+
+  return {
+    criteria,
+    passedCount,
+    totalCount: criteria.length,
+    blockingReasons,
+    warnings: [],
   };
 }

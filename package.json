@@ -39,6 +39,9 @@
     "official:candidate-codec": "node scripts/official/verify-official-candidate-codec.mjs",
     "official:candidate-binary-flow": "node scripts/official/verify-official-candidate-binary-flow.mjs",
     "official:candidate-mapper": "node scripts/official/verify-official-candidate-mapper.mjs",
+    "official:topic-evidence": "node scripts/official/verify-topic-evidence-register.mjs",
+    "official:unlock-criteria": "node scripts/official/verify-lab-unlock-criteria.mjs",
+    "official:topic-safety": "node scripts/official/verify-topic-registry-safety.mjs",
     "tauri:dev": "tauri dev",
     "tauri:build": "tauri build"
   },
