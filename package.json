@@ -18,9 +18,13 @@
     "protocol:readiness": "node scripts/protocol/verify-official-readiness.mjs",
     "protocol:lab-gate": "node scripts/protocol/verify-official-lab-gate.mjs",
     "protocol:mqtt-eval": "node scripts/protocol/verify-mqtt-client-evaluation.mjs",
-    "platform:tauri-check": "node scripts/protocol/verify-tauri-bridge-scaffold.mjs"
+    "platform:tauri-check": "node scripts/protocol/verify-tauri-bridge-scaffold.mjs",
+    "platform:tauri-shell": "node scripts/platform/verify-tauri-minimal-shell.mjs",
+    "tauri:dev": "tauri dev",
+    "tauri:build": "tauri build"
   },
   "dependencies": {
+    "@tauri-apps/api": "^2.11.0",
     "protobufjs": "^8.4.2",
     "react": "^19.2.6",
     "react-dom": "^19.2.6",
@@ -28,6 +32,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@tauri-apps/cli": "^2.11.2",
     "@types/node": "^24.12.3",
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",

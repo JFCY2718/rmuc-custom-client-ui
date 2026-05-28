@@ -11,6 +11,7 @@ import {
 } from "../../state/runtime/officialLabGate";
 import { getMqttClientEvaluation } from "../../protocol/mqtt/realMqttClientStatus";
 import { evaluateTauriBridgeStatus } from "../../platform/tauri/tauriBridgeStatus";
+import { createTauriBridgeClient } from "../../platform/tauri/tauriBridgeClient";
 import {
   isProfileBundleJson,
   parseUiConfigJson,
@@ -328,6 +329,36 @@ export function ConfigPanel({ onEnterPreviewMode }: ConfigPanelProps) {
                 }}
               >
                 Run Tauri Bridge Evaluation
+              </button>
+              <button
+                className="wide-action"
+                onClick={async () => {
+                  const client = createTauriBridgeClient();
+                  const result = await client.dryRunPing();
+                  setTauriEvalResult(
+                    `Tauri Bridge Ping (Dry-run)\n` +
+                    `Available: ${client.isAvailable()}\n` +
+                    `OK: ${result.ok}\n` +
+                    `Message: ${result.message}`
+                  );
+                }}
+              >
+                Run Tauri Bridge Ping
+              </button>
+              <button
+                className="wide-action"
+                onClick={async () => {
+                  const client = createTauriBridgeClient();
+                  const result = await client.getNetworkPlan();
+                  setTauriEvalResult(
+                    `Network Plan\n` +
+                    `OK: ${result.ok}\n` +
+                    `Transport: ${result.transport}\n` +
+                    `Notes:\n${result.notes.map(n => `  - ${n}`).join("\n")}`
+                  );
+                }}
+              >
+                Show Network Plan
               </button>
               {tauriEvalResult && (
                 <pre style={{ fontSize: "0.8em", background: "#f5f5f5", padding: "8px", marginTop: "8px", whiteSpace: "pre-wrap" }}>

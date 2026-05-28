@@ -356,6 +356,39 @@ v3.2 验证并搭建了 Tauri/Rust bridge 的可行性脚手架：
 - OfficialLocked 继续锁定
 - 不连接真实官方服务器
 
+## v3.3 Tauri Minimal Desktop Shell 状态
+
+v3.3 初始化了最小 Tauri v2 桌面壳：
+
+- `src-tauri/` — Tauri 项目结构
+- `src-tauri/Cargo.toml` — Rust 项目配置
+- `src-tauri/tauri.conf.json` — Tauri 应用配置
+- `src-tauri/src/lib.rs` — Rust dry-run commands
+- `src-tauri/src/main.rs` — Rust 入口
+- `src-tauri/capabilities/default.json` — 权限配置
+- `@tauri-apps/api` — 前端 API 依赖
+- `@tauri-apps/cli` — CLI 工具依赖
+- `src/platform/tauri/tauriBridgeClient.ts` — 增强，支持动态 Tauri API 调用
+- `src/platform/tauri/tauriBridgeStatus.ts` — 增强，运行时 Tauri 环境检测
+- `src/components/ConfigPanel/ConfigPanel.tsx` — 添加 Tauri Bridge Ping 和 Network Plan 按钮
+- `scripts/platform/verify-tauri-minimal-shell.mjs` — Tauri shell 验证脚本
+- `npm run platform:tauri-shell` — 运行 Tauri shell 验证
+- `npm run tauri:dev` — 启动 Tauri 开发模式
+- `npm run tauri:build` — 构建 Tauri 应用
+
+**当前状态：**
+- Tauri 项目结构已初始化
+- @tauri-apps/api 和 @tauri-apps/cli 已安装
+- Rust dry-run commands 已实现
+- 前端支持动态 Tauri API 调用
+- 系统可能缺少 Rust/Cargo（需要手动安装）
+
+**关键限制：**
+- 真实 TCP/UDP 仍未实现
+- OfficialLocked 继续锁定
+- 不连接真实官方服务器
+- Rust/Cargo 需要手动安装
+
 ## 下一阶段建议优先级
 
 | 优先级 | 任务 | 预计版本 |

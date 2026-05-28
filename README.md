@@ -163,6 +163,9 @@ npm run protocol:readiness       # official readiness verification
 npm run protocol:lab-gate        # official lab gate verification
 npm run protocol:mqtt-eval       # mqtt client evaluation verification
 npm run platform:tauri-check     # tauri bridge scaffold verification
+npm run platform:tauri-shell     # tauri minimal shell verification
+npm run tauri:dev                # 启动 Tauri 开发模式
+npm run tauri:build              # 构建 Tauri 应用
 ```
 
 ## v2.2 Communication Protocol Extraction
@@ -277,3 +280,15 @@ v3.2 验证并搭建了 Tauri/Rust bridge 的可行性脚手架：
 - 详细说明：[docs/platform/V3_2_TAURI_BRIDGE_FEASIBILITY.md](docs/platform/V3_2_TAURI_BRIDGE_FEASIBILITY.md)
 
 **⚠️ 当前 Tauri 未初始化，浏览器模式不支持原生 TCP/UDP。真实 TCP/UDP 仍未实现。不得用于比赛。** OfficialLocked 继续锁定。
+
+## v3.3 Tauri Minimal Desktop Shell
+
+v3.3 初始化了最小 Tauri v2 桌面壳：
+
+- Tauri 项目结构：`src-tauri/`
+- Rust dry-run commands：`src-tauri/src/lib.rs`
+- Tauri CLI：`npm run tauri:dev` / `npm run tauri:build`
+- Tauri shell 验证脚本：`scripts/platform/verify-tauri-minimal-shell.mjs`
+- 详细说明：[docs/platform/V3_3_TAURI_MINIMAL_DESKTOP_SHELL.md](docs/platform/V3_3_TAURI_MINIMAL_DESKTOP_SHELL.md)
+
+**⚠️ 当前 Tauri 已初始化，但 Rust/Cargo 需要手动安装。真实 TCP/UDP 仍未实现。不得用于比赛。** OfficialLocked 继续锁定。

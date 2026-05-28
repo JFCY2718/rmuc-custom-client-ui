@@ -26,18 +26,28 @@ export type TauriBridgeEvaluation = {
 };
 
 /**
+ * 检测是否在 Tauri 环境中运行。
+ */
+function detectTauriEnvironment(): boolean {
+  if (typeof window === "undefined") return false;
+  return "__TAURI_INTERNALS__" in window;
+}
+
+/**
  * 评估 Tauri bridge 状态。
  *
- * 当前项目没有 Tauri，返回 SCAFFOLD_ONLY。
  * 前端运行时不能依赖 Node fs，所以 hasSrcTauri 和 hasTauriApiDependency
- * 由外部（scripts 或 build 时）注入。
+ * 由外部（scripts 或 build 时）注入，或通过运行时检测。
  */
 export function evaluateTauriBridgeStatus(options?: {
   hasSrcTauri?: boolean;
   hasTauriApiDependency?: boolean;
 }): TauriBridgeEvaluation {
-  const hasSrcTauri = options?.hasSrcTauri ?? false;
-  const hasTauriApiDependency = options?.hasTauriApiDependency ?? false;
+  // 运行时检测
+  const inTauri = detectTauriEnvironment();
+
+  const hasSrcTauri = options?.hasSrcTauri ?? inTauri;
+  const hasTauriApiDependency = options?.hasTauriApiDependency ?? inTauri;
 
   const notes: string[] = [];
 
@@ -49,11 +59,18 @@ export function evaluateTauriBridgeStatus(options?: {
     notes.push("@tauri-apps/api 未安装");
   }
 
+  if (inTauri) {
+    notes.push("检测到 Tauri 环境");
+  }
+
   // 确定状态
   let status: TauriBridgeStatus;
   let recommendedNextStep: TauriBridgeEvaluation["recommendedNextStep"];
 
-  if (!hasSrcTauri) {
+  if (inTauri) {
+    status = "DRY_RUN_READY";
+    recommendedNextStep = "none";
+  } else if (!hasSrcTauri) {
     status = "NOT_INITIALIZED";
     recommendedNextStep = "manual-init";
   } else if (!hasTauriApiDependency) {
