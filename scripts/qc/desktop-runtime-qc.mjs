@@ -127,6 +127,19 @@ if (existsSync(libRsPath)) {
   check("lib.rs exists for safety check", false);
 }
 
+const cmdRsPath = resolve(root, "src-tauri/src/commands.rs");
+if (existsSync(cmdRsPath)) {
+  const cmdContent = readFileSync(cmdRsPath, "utf-8");
+  check(
+    "commands.rs does not contain real UdpSocket::bind usage",
+    !hasRealUsage(cmdContent, "UdpSocket::bind")
+  );
+  check(
+    "commands.rs does not contain real TcpStream::connect usage",
+    !hasRealUsage(cmdContent, "TcpStream::connect")
+  );
+}
+
 // mqtt_tcp_lab.rs 和 udp_video_lab.rs 仍不允许真实 socket 调用
 const mqttLabPath = resolve(root, "src-tauri/src/mqtt_tcp_lab.rs");
 if (existsSync(mqttLabPath)) {

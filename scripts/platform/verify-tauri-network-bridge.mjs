@@ -24,10 +24,13 @@ console.log("=== Tauri Network Bridge Verification ===\n");
 let passed = 0;
 let failed = 0;
 
-// 1. 检查 lib.rs 中的 commands
-console.log("[1] Checking src-tauri/src/lib.rs...");
+// 1. 检查 lib.rs 和 commands.rs 中的 commands
+console.log("[1] Checking src-tauri/src/lib.rs and commands.rs...");
 const libRsPath = resolve(ROOT, "src-tauri/src/lib.rs");
 const libRsContent = readFileSync(libRsPath, "utf-8");
+const cmdRsPath = resolve(ROOT, "src-tauri/src/commands.rs");
+const cmdRsContent = existsSync(cmdRsPath) ? readFileSync(cmdRsPath, "utf-8") : "";
+const allRustContent = libRsContent + "\n" + cmdRsContent;
 
 const requiredCommands = [
   "get_network_bridge_status",
@@ -38,7 +41,7 @@ const requiredCommands = [
 ];
 
 for (const cmd of requiredCommands) {
-  if (libRsContent.includes(cmd)) {
+  if (allRustContent.includes(cmd)) {
     console.log(`  PASS: ${cmd} exists`);
     passed++;
   } else {
@@ -92,9 +95,9 @@ if (existsSync(capabilitiesPath)) {
   failed++;
 }
 
-// 5. 检查 lib.rs 中的 dry_run 标记
-console.log("\n[5] Checking dry_run markers in lib.rs...");
-if (libRsContent.includes("dry_run_only: true")) {
+// 5. 检查 dry_run 标记（lib.rs 或 commands.rs）
+console.log("\n[5] Checking dry_run markers in Rust source...");
+if (allRustContent.includes("dry_run_only: true")) {
   console.log("  PASS: dry_run_only: true exists");
   passed++;
 } else {
@@ -102,7 +105,7 @@ if (libRsContent.includes("dry_run_only: true")) {
   failed++;
 }
 
-if (libRsContent.includes("no_network: true")) {
+if (allRustContent.includes("no_network: true")) {
   console.log("  PASS: no_network: true exists");
   passed++;
 } else {
@@ -110,9 +113,9 @@ if (libRsContent.includes("no_network: true")) {
   failed++;
 }
 
-// 6. 检查 lib.rs 中的端口号
-console.log("\n[6] Checking planned ports in lib.rs...");
-if (libRsContent.includes("planned_port: 3333")) {
+// 6. 检查端口号（lib.rs 或 commands.rs）
+console.log("\n[6] Checking planned ports in Rust source...");
+if (allRustContent.includes("planned_port: 3333")) {
   console.log("  PASS: MQTT TCP port 3333 planned");
   passed++;
 } else {
@@ -120,7 +123,7 @@ if (libRsContent.includes("planned_port: 3333")) {
   failed++;
 }
 
-if (libRsContent.includes("planned_port: 3334")) {
+if (allRustContent.includes("planned_port: 3334")) {
   console.log("  PASS: UDP video port 3334 planned");
   passed++;
 } else {

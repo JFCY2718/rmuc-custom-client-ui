@@ -403,7 +403,18 @@ v4.0 验证了 Tauri 桌面运行环境，建立了 Desktop Release Candidate Ga
 - Desktop RC gate QC：`scripts/qc/desktop-rc-gate-qc.mjs`
 - 详细说明：[docs/platform/V4_0_TAURI_RUNTIME_DESKTOP_RC.md](docs/platform/V4_0_TAURI_RUNTIME_DESKTOP_RC.md)
 
-**⚠️ 当前 Rust/Cargo/WebKitGTK 未安装，tauri:dev / tauri:build 未验证。当前仍不能用于比赛。OfficialLocked 继续锁定。**
+**⚠️ 当前仍不能用于比赛。OfficialLocked 继续锁定。**
+
+## v4.1 Tauri Runtime Activation + Desktop Build Validation
+
+v4.1 修复了 Tauri/Rust 配置问题，验证了 tauri:build 能在 Ubuntu 22.04 上成功构建：
+
+- Tauri actual build QC：`scripts/qc/tauri-actual-build-qc.mjs`
+- 修复：tauri.conf.json 兼容性、icon RGBA 格式、E0255 宏冲突、Cargo.toml crate-type
+- 构建产物：.deb / .rpm / .AppImage
+- 详细说明：[docs/platform/V4_1_TAURI_RUNTIME_ACTIVATION.md](docs/platform/V4_1_TAURI_RUNTIME_ACTIVATION.md)
+
+**⚠️ 当前仍不能用于比赛。OfficialLocked 继续锁定。所有 commands 仍为 dry-run。**
 
 ## Continuation / Handoff
 

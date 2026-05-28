@@ -73,16 +73,22 @@ if (existsSync(mqttImplPath)) {
   check("mqtt_tcp_lab_impl.rs exists", false);
 }
 
-// 4. lib.rs 安全检查
-console.log("\n[lib.rs Safety]");
+// 4. lib.rs + commands.rs 安全检查
+console.log("\n[lib.rs + commands.rs Safety]");
 const libPath = resolve(root, "src-tauri/src/lib.rs");
+const cmdPath = resolve(root, "src-tauri/src/commands.rs");
+const allRustContent = (existsSync(libPath) ? readFileSync(libPath, "utf-8") : "") + "\n" + (existsSync(cmdPath) ? readFileSync(cmdPath, "utf-8") : "");
 if (existsSync(libPath)) {
-  const content = readFileSync(libPath, "utf-8");
-  // lib.rs 不得包含直接无条件的 UdpSocket::bind 或 TcpStream::connect
-  check("no direct UdpSocket::bind in lib.rs", !content.includes("UdpSocket::bind"));
-  check("no direct TcpStream::connect in lib.rs", !content.includes("TcpStream::connect"));
+  check("no direct UdpSocket::bind in lib.rs", !readFileSync(libPath, "utf-8").includes("UdpSocket::bind"));
+  check("no direct TcpStream::connect in lib.rs", !readFileSync(libPath, "utf-8").includes("TcpStream::connect"));
 } else {
   check("lib.rs exists", false);
+}
+if (existsSync(cmdPath)) {
+  check("no direct UdpSocket::bind in commands.rs", !readFileSync(cmdPath, "utf-8").includes("UdpSocket::bind"));
+  check("no direct TcpStream::connect in commands.rs", !readFileSync(cmdPath, "utf-8").includes("TcpStream::connect"));
+} else {
+  check("commands.rs exists", false);
 }
 
 // 5. ConfigPanel 安全检查

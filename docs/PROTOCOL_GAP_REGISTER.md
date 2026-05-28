@@ -589,6 +589,32 @@ v4.0 验证了 Tauri 桌面运行环境，建立了 Desktop Release Candidate Ga
 - OfficialLocked 继续锁定
 - 不连接真实官方服务器
 
+## v4.1 Tauri Runtime Activation + Desktop Build Validation 状态
+
+v4.1 修复了 Tauri/Rust 配置问题，验证了 tauri:build 能在 Ubuntu 22.04 上成功构建：
+
+- `scripts/qc/tauri-actual-build-qc.mjs` — Tauri 实际构建验证脚本
+- `docs/platform/V4_1_TAURI_RUNTIME_ACTIVATION.md` — v4.1 版本说明
+- `npm run qc:tauri-actual-build` — 运行 Tauri 实际构建验证
+- tauri.conf.json 修复（移除不兼容字段，RGBA icon）
+- lib.rs 重构（commands 模块化，修复 E0255 宏冲突）
+- tauri:build 成功（.deb / .rpm / .AppImage）
+
+**当前状态：**
+- Rust 1.96.0 / Cargo 1.96.0 已安装
+- webkit2gtk-4.1 2.50.4 / javascriptcoregtk-4.1 2.50.4 已安装
+- cargo check 通过（dead_code warnings）
+- tauri:build 通过
+- 所有 Tauri commands 仍为 dry-run
+- 前端 build 正常
+
+**关键限制：**
+- 真实 UDP socket 默认不打开
+- 真实 MQTT TCP 默认不连接
+- 真实 HEVC 解码未实现
+- OfficialLocked 继续锁定
+- 不连接真实官方服务器
+
 ## 下一阶段建议优先级
 
 | 优先级 | 任务 | 预计版本 |

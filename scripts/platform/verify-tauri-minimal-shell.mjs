@@ -160,11 +160,14 @@ try {
   warnings++;
 }
 
-// 11. 检查 Rust commands 存在
+// 11. 检查 Rust commands 存在（lib.rs 或 commands.rs）
 console.log("\n[11] Checking Rust commands...");
 const libRsContent = readFileSync(libRsPath, "utf-8");
-const hasBridgePing = libRsContent.includes("tauri_bridge_ping");
-const hasNetworkPlan = libRsContent.includes("get_bridge_network_plan");
+const cmdRsPath = resolve(ROOT, "src-tauri/src/commands.rs");
+const cmdRsContent = existsSync(cmdRsPath) ? readFileSync(cmdRsPath, "utf-8") : "";
+const allRustContent = libRsContent + "\n" + cmdRsContent;
+const hasBridgePing = allRustContent.includes("tauri_bridge_ping");
+const hasNetworkPlan = allRustContent.includes("get_bridge_network_plan");
 
 if (hasBridgePing) {
   console.log("  PASS: tauri_bridge_ping command exists");

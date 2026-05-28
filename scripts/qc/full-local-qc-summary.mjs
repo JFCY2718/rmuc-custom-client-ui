@@ -79,6 +79,9 @@ if (existsSync(pkgPath)) {
   // v4.0 新增脚本
   check('script "qc:tauri-runtime" exists', !!pkg.scripts?.["qc:tauri-runtime"]);
   check('script "qc:desktop-rc-gate" exists', !!pkg.scripts?.["qc:desktop-rc-gate"]);
+
+  // v4.1 新增脚本
+  check('script "qc:tauri-actual-build" exists', !!pkg.scripts?.["qc:tauri-actual-build"]);
 } else {
   check("package.json exists", false);
 }

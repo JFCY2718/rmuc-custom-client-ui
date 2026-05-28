@@ -32,6 +32,7 @@
     "lab:preflight": "node scripts/lab/manual-lab-preflight.mjs",
     "qc:tauri-runtime": "node scripts/qc/tauri-runtime-validation-qc.mjs",
     "qc:desktop-rc-gate": "node scripts/qc/desktop-rc-gate-qc.mjs",
+    "qc:tauri-actual-build": "node scripts/qc/tauri-actual-build-qc.mjs",
     "tauri:dev": "tauri dev",
     "tauri:build": "tauri build"
   },

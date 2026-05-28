@@ -79,6 +79,10 @@ check("LAB_NETWORK_ROLLBACK_PLAN.md exists", existsSync(resolve(root, "docs/lab/
 console.log("\n[v4.0 Desktop RC Documents]");
 check("V4_0_TAURI_RUNTIME_DESKTOP_RC.md exists", existsSync(resolve(root, "docs/platform/V4_0_TAURI_RUNTIME_DESKTOP_RC.md")));
 
+// 7. v4.1 Tauri activation documents
+console.log("\n[v4.1 Tauri Activation Documents]");
+check("V4_1_TAURI_RUNTIME_ACTIVATION.md exists", existsSync(resolve(root, "docs/platform/V4_1_TAURI_RUNTIME_ACTIVATION.md")));
+
 // 总结
 console.log(`\n=== Results: ${passed} PASS, ${failed} FAIL ===`);
 

@@ -117,13 +117,24 @@ const libPath = resolve(root, "src-tauri/src/lib.rs");
 if (existsSync(libPath)) {
   const { readFileSync } = await import("node:fs");
   const libContent = readFileSync(libPath, "utf-8");
-  check("lib.rs has tauri::command annotations", libContent.includes("#[tauri::command]"));
   check("lib.rs has generate_handler!", libContent.includes("generate_handler!"));
   check("lib.rs has tauri::Builder", libContent.includes("tauri::Builder"));
   check("lib.rs no direct UdpSocket::bind", !libContent.includes("UdpSocket::bind"));
   check("lib.rs no direct TcpStream::connect", !libContent.includes("TcpStream::connect"));
 } else {
   check("lib.rs exists for static check", false);
+}
+
+// 5b. commands.rs 静态检查
+const cmdPath = resolve(root, "src-tauri/src/commands.rs");
+if (existsSync(cmdPath)) {
+  const { readFileSync } = await import("node:fs");
+  const cmdContent = readFileSync(cmdPath, "utf-8");
+  check("commands.rs has tauri::command annotations", cmdContent.includes("#[tauri::command]"));
+  check("commands.rs no direct UdpSocket::bind", !cmdContent.includes("UdpSocket::bind"));
+  check("commands.rs no direct TcpStream::connect", !cmdContent.includes("TcpStream::connect"));
+} else {
+  check("commands.rs exists for static check", false);
 }
 
 // 6. Cargo.toml 依赖检查
