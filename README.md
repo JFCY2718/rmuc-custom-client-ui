@@ -155,3 +155,15 @@ v2.1 建立了官方协议资料管理体系（审计工作表、资料清单、
 npm run protocol:check  # 检查官方 .proto 文件基线状态
 npm run protocol:assets # 检查官方协议资料完整性
 ```
+
+## v2.2 Communication Protocol Extraction
+
+v2.2 从 RoboMaster 2026 通信协议 V1.3.1 PDF 中抽取了自定义客户端协议信息：
+
+- 详见：[docs/protocol/V2_2_COMMUNICATION_PROTOCOL_EXTRACTION.md](docs/protocol/V2_2_COMMUNICATION_PROTOCOL_EXTRACTION.md)
+- 协议抽取文档：[docs/official/extracted/COMMUNICATION_PROTOCOL_V1_3_1_EXTRACT.md](docs/official/extracted/COMMUNICATION_PROTOCOL_V1_3_1_EXTRACT.md)
+- 确认了 18 个 ProtoBuf message 的存在
+- 抽取了 ID 编码规范、C# MQTT 示例、UDP HEVC 视频流协议
+- 更新了 Topic / Proto / Mapper 审计工作表
+
+**关键限制：** MQTT topic 字符串未明确、ProtoBuf 字段不完整、Mapper 未实现。Official 真实连接仍锁定。

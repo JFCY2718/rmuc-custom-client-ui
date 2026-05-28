@@ -1,6 +1,6 @@
 # 协议差距清单 (Protocol Gap Register)
 
-> 最后更新：v2.1.0
+> 最后更新：v2.2.0
 
 ## 项目协议实现度评估
 
@@ -117,6 +117,25 @@ v2.1 建立了官方协议资料管理体系：
 - `npm run protocol:assets` — 运行资料完整性检查
 
 **官方资料尚未获取**，所有工作表状态为 TODO。下一步需获取官方协议 PDF 和 .proto 文件。
+
+## v2.2 Communication Protocol Extraction 状态
+
+v2.2 从 RoboMaster 2026 通信协议 V1.3.1 PDF 中抽取了自定义客户端协议信息：
+
+- `docs/official/extracted/COMMUNICATION_PROTOCOL_V1_3_1_EXTRACT.md` — 协议抽取文档
+- `docs/protocol/V2_2_COMMUNICATION_PROTOCOL_EXTRACTION.md` — v2.2 版本说明
+- 确认了 18 个 ProtoBuf message 的存在（Section 2.2.1 至 2.2.18）
+- 抽取了 ID 编码规范、C# MQTT 示例、CRC 算法、UDP HEVC 视频流协议
+- 更新了 Topic / Proto / Mapper 审计工作表
+- 更新了 `officialProtocolStatus.ts`（新增 8 个消息，更新 notes）
+
+**关键限制：**
+- **MQTT Topic 字符串未明确** — PDF 未提供实际 topic 名称
+- **ProtoBuf 字段不完整** — 仅有文本描述，缺少完整 .proto 文件
+- **QoS/频率未明确** — PDF 未指定 MQTT QoS 级别和消息频率
+- **Mapper 未实现** — ProtoBuf message 到 GameState 的映射函数尚未实现
+
+**Official 真实连接仍锁定**，不能用于正式比赛。
 
 ## 下一阶段建议优先级
 

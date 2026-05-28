@@ -1,6 +1,6 @@
 # 官方资料清单 (Official Asset Inventory)
 
-> v2.1.0 建立 | 最后更新：v2.1.0
+> v2.1.0 建立 | 最后更新：v2.2.0
 
 ## 资料清单
 
@@ -8,7 +8,7 @@
 |---|---------|------|--------|----------|----------|------|
 | 1 | RoboMaster 2026 机甲大师超级对抗赛比赛规则手册 | V1.5.0 | TODO | TODO | NOT_OBTAINED | 比赛规则，非通信协议主文档 |
 | 2 | RoboMaster 2026 机甲大师高校系列赛机器人制作规范手册 | V1.4.1 | TODO | TODO | NOT_OBTAINED | 制作规范，非通信协议主文档 |
-| 3 | RoboMaster 2026 机甲大师高校系列赛通信协议 | V1.3.1 | TODO | TODO | NOT_OBTAINED | **主协议文档** — topic / ProtoBuf / 命令定义来源 |
+| 3 | RoboMaster 2026 机甲大师高校系列赛通信协议 | V1.3.1 | `docs/official/assets/pdfs/RM2026_Communication_Protocol_V1.3.1.pdf` | 2026-05-28 | PARTIALLY_CHECKED | **主协议文档** — v2.2 已用于自定义客户端协议抽取，包含 ProtoBuf message、自定义客户端通信示例、ID 编码、CRC 附录等内容 |
 | 4 | 官方 .proto 文件 | N/A | TODO | TODO | NOT_OBTAINED | ProtoBuf message 定义文件 |
 
 ## 核对状态说明
