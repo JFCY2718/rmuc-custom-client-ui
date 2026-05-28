@@ -56,6 +56,9 @@ npm run official:candidate-mapper
 npm run official:topic-evidence
 npm run official:unlock-criteria
 npm run official:topic-safety
+npm run release:artifact-inventory
+npm run release:locked-candidate
+npm run release:locked-summary
 npm run lab:env-check
 npm run lab:preflight
 npm run build
@@ -71,7 +74,7 @@ npm run build
 
 ## 当前最新版本
 
-v4.4.0 — Official Topic Evidence + Lab Unlock Criteria
+v4.5.0 — Locked Desktop Lab Candidate
 
 ## 交接文档
 

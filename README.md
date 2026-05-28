@@ -450,15 +450,28 @@ v4.4 建立了 topic 证据链管理和 READY_FOR_LAB_TEST 解锁条件代码化
 
 **⚠️ topic 仍未确认，canConnectOfficial 仍 false，不得用于比赛。OfficialLocked 继续锁定。**
 
+## v4.5 Locked Desktop Lab Candidate
+
+v4.5 将项目整理成锁定版桌面实验候选交付包：
+
+- LabCandidateStatus 状态模型：`src/state/release/labCandidateStatus.ts`
+- Release manifest：`docs/release/DESKTOP_LAB_CANDIDATE_MANIFEST.md`
+- Operator dry-run runbook：`docs/release/OPERATOR_DRY_RUN_RUNBOOK.md`
+- Rollback & recovery：`docs/release/LOCKED_CANDIDATE_ROLLBACK_AND_RECOVERY.md`
+- Verification scripts：`npm run release:artifact-inventory`, `npm run release:locked-candidate`, `npm run release:locked-summary`
+- 详细说明：[docs/release/V4_5_LOCKED_DESKTOP_LAB_CANDIDATE.md](docs/release/V4_5_LOCKED_DESKTOP_LAB_CANDIDATE.md)
+
+**⚠️ Locked Desktop Lab Candidate 不等于 READY_FOR_LAB_TEST，不得用于比赛。OfficialLocked 继续锁定。**
+
 ## Continuation / Handoff
 
 如需继续开发，请参考：[docs/HANDOFF_TO_NEXT_CC_SESSION.md](docs/HANDOFF_TO_NEXT_CC_SESSION.md)
 
-该文档已更新到 v4.4.0，包含：
-- 当前版本状态（v4.4.0 Official Topic Evidence + Lab Unlock Criteria）
-- 已完成里程碑摘要（v1.0.0 - v4.4.0）
+该文档已更新到 v4.5.0，包含：
+- 当前版本状态（v4.5.0 Locked Desktop Lab Candidate）
+- 已完成里程碑摘要（v1.0.0 - v4.5.0）
 - 绝对安全规则
 - 关键目录结构
-- 必跑验证命令（含 official:* 脚本）
+- 必跑验证命令（含 official:* 和 release:* 脚本）
 - 新会话启动指引
-- 下一步建议：v4.5.0 Topic Confirmation Patch 或 Integrated Desktop Lab Candidate QC
+- 下一步建议：v4.6.0 Topic Confirmation Patch 或 Integrated Manual Review / Demo Candidate

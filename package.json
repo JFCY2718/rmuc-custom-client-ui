@@ -42,6 +42,9 @@
     "official:topic-evidence": "node scripts/official/verify-topic-evidence-register.mjs",
     "official:unlock-criteria": "node scripts/official/verify-lab-unlock-criteria.mjs",
     "official:topic-safety": "node scripts/official/verify-topic-registry-safety.mjs",
+    "release:artifact-inventory": "node scripts/release/collect-release-artifact-inventory.mjs",
+    "release:locked-candidate": "node scripts/release/verify-locked-lab-candidate.mjs",
+    "release:locked-summary": "node scripts/release/locked-candidate-qc-summary.mjs",
     "tauri:dev": "tauri dev",
     "tauri:build": "tauri build"
   },

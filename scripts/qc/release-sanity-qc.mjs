@@ -36,6 +36,10 @@ check("PROTOCOL_GAP_REGISTER.md exists", existsSync(resolve(root, "docs/PROTOCOL
 check("OFFICIAL_ASSET_INVENTORY.md exists", existsSync(resolve(root, "docs/official/assets/OFFICIAL_ASSET_INVENTORY.md")));
 check("V3_6 doc exists", existsSync(resolve(root, "docs/platform/V3_6_DESKTOP_RUNTIME_GUARD_DIAGNOSTICS.md")));
 
+// v4.5 release docs
+check("DESKTOP_LAB_CANDIDATE_MANIFEST.md exists", existsSync(resolve(root, "docs/release/DESKTOP_LAB_CANDIDATE_MANIFEST.md")));
+check("V4_5_LOCKED_DESKTOP_LAB_CANDIDATE.md exists", existsSync(resolve(root, "docs/release/V4_5_LOCKED_DESKTOP_LAB_CANDIDATE.md")));
+
 // 2. README 包含比赛警告
 console.log("\n[Competition Warning]");
 const readmePath = resolve(root, "README.md");

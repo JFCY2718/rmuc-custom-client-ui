@@ -1,6 +1,6 @@
 # Release Sanity Check
 
-> 最后更新：v4.4.0
+> 最后更新：v4.5.0
 
 ## 每次 tag 前的检查顺序
 

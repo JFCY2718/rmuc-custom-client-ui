@@ -97,6 +97,11 @@ if (existsSync(pkgPath)) {
   check('script "official:topic-evidence" exists', !!pkg.scripts?.["official:topic-evidence"]);
   check('script "official:unlock-criteria" exists', !!pkg.scripts?.["official:unlock-criteria"]);
   check('script "official:topic-safety" exists', !!pkg.scripts?.["official:topic-safety"]);
+
+  // v4.5 新增脚本
+  check('script "release:artifact-inventory" exists', !!pkg.scripts?.["release:artifact-inventory"]);
+  check('script "release:locked-candidate" exists', !!pkg.scripts?.["release:locked-candidate"]);
+  check('script "release:locked-summary" exists', !!pkg.scripts?.["release:locked-summary"]);
 } else {
   check("package.json exists", false);
 }
@@ -106,6 +111,11 @@ console.log("\n[Critical Documents]");
 check("LAB_TEST_READINESS_CHECKLIST.md exists", existsSync(resolve(root, "docs/qc/LAB_TEST_READINESS_CHECKLIST.md")));
 check("DESKTOP_PACKAGING_QC.md exists", existsSync(resolve(root, "docs/qc/DESKTOP_PACKAGING_QC.md")));
 check("RELEASE_SANITY_CHECK.md exists", existsSync(resolve(root, "docs/qc/RELEASE_SANITY_CHECK.md")));
+
+// v4.5 release docs
+check("DESKTOP_LAB_CANDIDATE_MANIFEST.md exists", existsSync(resolve(root, "docs/release/DESKTOP_LAB_CANDIDATE_MANIFEST.md")));
+check("OPERATOR_DRY_RUN_RUNBOOK.md exists", existsSync(resolve(root, "docs/release/OPERATOR_DRY_RUN_RUNBOOK.md")));
+check("LOCKED_CANDIDATE_ROLLBACK_AND_RECOVERY.md exists", existsSync(resolve(root, "docs/release/LOCKED_CANDIDATE_ROLLBACK_AND_RECOVERY.md")));
 
 // v3.9 新增文档
 console.log("\n[v3.9 Lab Documents]");

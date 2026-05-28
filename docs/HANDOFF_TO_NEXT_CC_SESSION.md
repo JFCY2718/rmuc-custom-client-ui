@@ -1,24 +1,23 @@
 # RMUC Custom Client UI - Handoff to Next Claude Code Session
 
-> 最后更新：v4.4.0
+> 最后更新：v4.5.0
 
 ## Current Version
 
-* 当前最新 tag：v4.4.0
+* 当前最新 tag：v4.5.0
 * 当前分支：main
 * 远程：origin/main (https://github.com/JFCY2718/rmuc-custom-client-ui.git)
 * 工作区预期：clean
 
 ## Current Status Summary
 
-v4.4.0 已完成 Official Topic Evidence + Lab Unlock Criteria：
+v4.5.0 已完成 Locked Desktop Lab Candidate：
 
-* topic evidence register（37 条消息证据登记表）
-* READY_FOR_LAB_TEST 10 项解锁条件定义
-* getOfficialUnlockCriteriaReport() 函数
-* topicRegistry / ratePolicy 新增 evidenceStatus / evidenceSource 字段
-* 3 个新验证脚本（topic-evidence / unlock-criteria / topic-safety）
-* ConfigPanel 新增 Official Lab Unlock Criteria 摘要区域
+* LabCandidateStatus 状态模型
+* Desktop Lab Candidate Manifest
+* Operator Dry-Run Runbook
+* Locked Candidate Rollback & Recovery
+* 3 个 release 验证脚本
 * topic 仍 UNKNOWN / TODO_VERIFY（PDF 未提供 topic 字符串）
 * canConnectOfficial 仍 false
 * OfficialLocked 仍锁定
@@ -62,6 +61,7 @@ v4.4.0 已完成 Official Topic Evidence + Lab Unlock Criteria：
 | v4.2.0 | Official confirmation matrix + official-candidate schema |
 | v4.3.0 | Official-candidate codec + mapper candidate |
 | v4.4.0 | Official topic evidence + lab unlock criteria |
+| v4.5.0 | Locked desktop lab candidate release |
 
 ## Absolute Safety Rules
 
@@ -79,6 +79,19 @@ v4.4.0 已完成 Official Topic Evidence + Lab Unlock Criteria：
 * 不自动连接官方服务器
 * 不做真实 HEVC 解码
 * 所有真实网络只能 manual-only，并要求 `RMUC_ALLOW_LAB_NETWORK=I_UNDERSTAND_THIS_IS_LAB_ONLY`
+
+## Key v4.5 Files
+
+```
+src/state/release/labCandidateStatus.ts                            — LabCandidateStatus 状态模型
+docs/release/DESKTOP_LAB_CANDIDATE_MANIFEST.md                     — 候选包清单
+docs/release/OPERATOR_DRY_RUN_RUNBOOK.md                           — 操作员 dry-run 手册
+docs/release/LOCKED_CANDIDATE_ROLLBACK_AND_RECOVERY.md             — 回滚与恢复指南
+docs/release/V4_5_LOCKED_DESKTOP_LAB_CANDIDATE.md                  — v4.5 版本说明
+scripts/release/collect-release-artifact-inventory.mjs              — 构建产物清单
+scripts/release/verify-locked-lab-candidate.mjs                    — 候选包验证
+scripts/release/locked-candidate-qc-summary.mjs                    — QC 汇总
+```
 
 ## Key v4.4 Files
 
@@ -174,6 +187,11 @@ npm run official:topic-evidence
 npm run official:unlock-criteria
 npm run official:topic-safety
 
+# Release 层
+npm run release:artifact-inventory
+npm run release:locked-candidate
+npm run release:locked-summary
+
 # Platform 层
 npm run platform:tauri-check
 npm run platform:tauri-shell
@@ -201,12 +219,12 @@ npm run build
 
 ## Next Recommended Sprint
 
-建议下一版：**v4.5.0 Topic Confirmation Patch 或 Integrated Desktop Lab Candidate QC**
+建议下一版：**v4.6.0 Topic Confirmation Patch 或 Integrated Manual Review / Demo Candidate**
 
 目标：
 
-* 如果 topic 证据补齐：进入 Topic Confirmation Patch
-* 否则：先做 Integrated Desktop Lab Candidate QC
+* 如果官方 topic 证据补齐：做 Topic Confirmation Patch
+* 如果没有 topic 证据：做 Integrated Manual Review / Demo Candidate
 * readiness 仍 LOCKED（直到所有 topic + proto + mapper 都 CONFIRMED）
 
 ## New Session Boot Instructions
