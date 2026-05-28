@@ -1,30 +1,29 @@
 # RMUC Custom Client UI - Handoff to Next Claude Code Session
 
-> 最后更新：v3.9.0
+> 最后更新：v4.2.0
 
 ## Current Version
 
-* 当前最新 tag：v3.9.0
+* 当前最新 tag：v4.2.0
 * 当前分支：main
 * 远程：origin/main (https://github.com/JFCY2718/rmuc-custom-client-ui.git)
 * 工作区预期：clean
 
-## Project Goal
+## Current Status Summary
 
-构建 RMUC 自定义客户端 UI：
+v4.2.0 已完成 Official Protocol Confirmation + Official Candidate Schema：
 
-* Web UI / Mock 模式
-* DevOfficial 模式（JSON / Protobuf codec）
-* protobuf binary S->C / C->S fake 链路
-* OfficialLocked / OfficialReadiness / OfficialLabGate
-* Tauri 桌面壳（src-tauri/）
-* Rust 网络桥（dry-run + gated scaffold）
-* UDP 3334 / HEVC 图传规划
-* 诊断 / QC / 发布前检查
-* 手动实验室测试框架
-* **当前仍不能用于比赛**
+* 40 个消息确认矩阵（OFFICIAL_PROTOCOL_CONFIRMATION_MATRIX.md）
+* official-candidate proto schema（25 个消息）
+* official matrix / candidate proto / schema compare 验证脚本
+* officialReadiness 阻断原因细化（5 类）
+* officialProtocolStatus 扩展到 36 个消息
+* topic 仍 UNKNOWN / TODO_VERIFY（PDF 未提供 topic 字符串）
+* canConnectOfficial 仍 false
+* OfficialLocked 仍锁定
+* 不能用于比赛
 
-## Completed Milestones
+## Completed Major Milestones
 
 | 版本 | 摘要 |
 |------|------|
@@ -38,7 +37,6 @@
 | v1.7.0 | GameState 全局状态扩展 |
 | v1.8.0 | Dev Protocol Integration（FakeMqttClient） |
 | v2.0.0 | Minimal Client Runtime（Mock/DevOfficial/OfficialLocked） |
-| v2.0.1 | Runtime QA checklist |
 | v2.1.0 | Official Protocol Asset Grounding |
 | v2.2.0 | Communication Protocol V1.3.1 提取 |
 | v2.3.0 | 37 个 ProtoBuf message 字段审计 |
@@ -58,15 +56,19 @@
 | v3.7.0 | Packaging / lab readiness / diagnostics export |
 | v3.8.0 | Gated Rust networking scaffold（UDP bind / TCP connect） |
 | v3.9.0 | Manual lab harness + Tauri env fix guide |
+| v4.0.0 | Tauri runtime validation + Desktop RC Gate |
+| v4.1.0 | Tauri build passed（.deb / .rpm / .AppImage） |
+| v4.2.0 | Official confirmation matrix + official-candidate schema |
 
 ## Absolute Safety Rules
 
 新会话必须遵守：
 
 * 不修改 `src/protocol/topics.ts`，除非有官方来源
-* 不解锁 OfficialLocked
+* 不解锁 OfficialLocked（canConnectOfficial 必须为 false）
 * 不替换 PlaceholderProtoCodec 为正式实现
 * 不把 dev proto 当 official proto
+* 不把 official-candidate proto 当 official proto
 * 不把 UNKNOWN topic 当 official topic
 * 不默认打开 UDP/TCP socket
 * 不默认执行 `UdpSocket::bind`
@@ -75,23 +77,42 @@
 * 不做真实 HEVC 解码
 * 所有真实网络只能 manual-only，并要求 `RMUC_ALLOW_LAB_NETWORK=I_UNDERSTAND_THIS_IS_LAB_ONLY`
 
+## Key v4.2 Files
+
+```
+docs/official/confirmation/OFFICIAL_PROTOCOL_CONFIRMATION_MATRIX.md  — 40 个消息确认矩阵
+docs/official/confirmation/OFFICIAL_TOPIC_CONFIRMATION_NOTES.md      — topic 确认状态说明
+docs/official/confirmation/OFFICIAL_PROTO_CONFIRMATION_NOTES.md      — proto 确认状态说明
+src/protocol/protobuf/schema-draft/official-candidate/rmuc_official_candidate.proto — 25 个消息 official-candidate schema
+src/protocol/protobuf/schema-draft/official-candidate/README.md     — 目录说明
+src/protocol/official/officialProtocolStatus.ts                     — 36 个消息核对状态
+src/protocol/official/officialReadiness.ts                          — readiness 评估（5 类阻断原因）
+src/protocol/official/topicRegistry.ts                              — topic 注册表
+scripts/official/verify-official-confirmation-matrix.mjs            — 矩阵验证脚本
+scripts/official/verify-official-candidate-proto.mjs                — proto 验证脚本
+scripts/official/compare-dev-and-official-candidate-proto.mjs       — schema 比较脚本
+docs/protocol/V4_2_OFFICIAL_PROTOCOL_CONFIRMATION.md                — v4.2 版本说明
+```
+
 ## Key Directories
 
 ```
 src/protocol/                — 协议层（topics, protobuf, mqtt, commands）
 src/state/runtime/           — 运行时状态（officialLabGate, clientRuntime）
-src/state/video/             — 视频流状态（videoStreamState, useVideoStreamStore）
-src/state/diagnostics/       — 诊断状态（diagnosticsState, useDiagnosticsStore, export）
-src/platform/tauri/          — Tauri bridge（tauriBridgeClient, labNetworkTypes, video）
-src-tauri/                   — Rust 后端（lib.rs, network_guard, lab_env, udp/mqtt lab）
+src/state/video/             — 视频流状态
+src/state/diagnostics/       — 诊断状态
+src/platform/tauri/          — Tauri bridge
+src-tauri/                   — Rust 后端（lib.rs, commands.rs, network_guard, lab_env）
+src-tauri/src/commands.rs    — 17 个 dry-run Tauri commands
 scripts/protocol/            — 协议验证脚本
 scripts/platform/            — 平台验证脚本
-scripts/qc/                  — QC 脚本（desktop-runtime, tauri-env, network-gate, release-sanity）
-scripts/lab/                 — 手动实验室脚本（env-check, preflight）
+scripts/qc/                  — QC 脚本
+scripts/lab/                 — 手动实验室脚本
+scripts/official/            — 官方协议确认脚本
+docs/official/confirmation/  — 官方确认矩阵和说明
 docs/protocol/               — 协议文档
-docs/platform/               — 平台文档（Tauri, V3.x 版本说明）
-docs/qc/                     — QC 文档（readiness, packaging, release sanity）
-docs/lab/                    — 实验室文档（harness, log template, rollback）
+docs/platform/               — 平台文档
+docs/lab/                    — 实验室文档
 ```
 
 ## Required Verification Commands
@@ -109,6 +130,11 @@ npm run protocol:readiness
 npm run protocol:lab-gate
 npm run protocol:mqtt-eval
 
+# Official 层
+npm run official:matrix
+npm run official:candidate-proto
+npm run official:compare-schema
+
 # Platform 层
 npm run platform:tauri-check
 npm run platform:tauri-shell
@@ -122,6 +148,9 @@ npm run qc:tauri-install-hint
 npm run qc:release-sanity
 npm run qc:full-local
 npm run qc:network-gate
+npm run qc:tauri-runtime
+npm run qc:desktop-rc-gate
+npm run qc:tauri-actual-build
 
 # Lab 层
 npm run lab:env-check
@@ -133,35 +162,41 @@ npm run build
 
 ## Next Recommended Sprint
 
-建议下一版：**v4.0.0** 或按实际需要调整。
+建议下一版：**v4.3.0 Official Codec + Mapper Candidate Mega Sprint**
 
-可选方向：
-1. **如果 Tauri 环境就绪** — 手动运行 `tauri:dev` 验证桌面壳
-2. **如果官方 topic/proto 就绪** — 进入 official lab candidate
-3. **HEVC 解码方案评估** — FFmpeg / 硬件解码器集成
-4. **Rust gated socket 手动测试** — 在隔离实验室环境下验证 UDP bind / TCP connect
+目标：
+
+* 不解锁 Official
+* 不真实连接 MQTT
+* 不打开 UDP
+* 基于 official-candidate schema 建立 official-candidate codec
+* official-candidate mapper 与 dev mapper 分离
+* 增加 candidate codec / mapper QC
+* readiness 仍 LOCKED
 
 ## New Session Boot Instructions
 
-新会话开始时应该读取：
+新会话开始时只读取：
 
 1. `docs/HANDOFF_TO_NEXT_CC_SESSION.md`（本文件）
 2. `CLAUDE.md`
 3. `README.md`
 4. `package.json`
 5. `docs/PROTOCOL_GAP_REGISTER.md`
-6. `docs/platform/V3_8_GATED_RUST_NETWORKING.md`
-7. `docs/lab/MANUAL_LAB_NETWORK_TEST_HARNESS.md`
-8. `src-tauri/src/network_guard.rs`
-9. `src-tauri/src/lab_env.rs`
+6. `docs/protocol/V4_2_OFFICIAL_PROTOCOL_CONFIRMATION.md`
+7. `docs/official/confirmation/OFFICIAL_PROTOCOL_CONFIRMATION_MATRIX.md`
+8. `src/protocol/protobuf/schema-draft/official-candidate/rmuc_official_candidate.proto`
+9. `src/protocol/official/officialReadiness.ts`
 
 ## System Environment Notes
 
 当前系统（Ubuntu 22.04）：
 - Node.js v22.22.3 ✅
 - npm 10.9.8 ✅
-- Rust/Cargo ❌ 未安装
-- WebKitGTK ❌ 未安装
+- Rust 1.96.0 ✅（已安装，需 source $HOME/.cargo/env）
+- Cargo 1.96.0 ✅
+- webkit2gtk-4.1 2.50.4 ✅
+- javascriptcoregtk-4.1 2.50.4 ✅
+- tauri:build 已验证通过（.deb / .rpm / .AppImage）
 
-如需 Tauri 构建，参考：`docs/platform/TAURI_UBUNTU_22_04_SETUP.md`
-运行 `npm run qc:tauri-install-hint` 获取安装建议。
+QC 脚本中 Rust/Cargo 显示 WARNING 是因为 shell 环境未 source cargo env，实际已安装。

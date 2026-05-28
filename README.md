@@ -431,10 +431,11 @@ v4.2 把现有官方 PDF 抽取、ProtoBuf 字段审计升级成可追溯的 off
 
 如需继续开发，请参考：[docs/HANDOFF_TO_NEXT_CC_SESSION.md](docs/HANDOFF_TO_NEXT_CC_SESSION.md)
 
-该文档包含：
-- 当前版本状态
-- 已完成里程碑摘要
+该文档已更新到 v4.2.0，包含：
+- 当前版本状态（v4.2.0 Official Protocol Confirmation）
+- 已完成里程碑摘要（v1.0.0 - v4.2.0）
 - 绝对安全规则
 - 关键目录结构
-- 必跑验证命令
+- 必跑验证命令（含 official:* 脚本）
 - 新会话启动指引
+- 下一步建议：v4.3.0 Official Codec + Mapper Candidate

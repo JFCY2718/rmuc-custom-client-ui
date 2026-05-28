@@ -62,7 +62,7 @@ npm run build
 
 ## 当前最新版本
 
-v3.9.0 — Manual Lab Harness + Tauri Build Environment Fix
+v4.2.0 — Official Protocol Confirmation + Official Candidate Schema
 
 ## 交接文档
 
