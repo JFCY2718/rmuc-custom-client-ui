@@ -137,6 +137,28 @@ v2.2 从 RoboMaster 2026 通信协议 V1.3.1 PDF 中抽取了自定义客户端�
 
 **Official 真实连接仍锁定**，不能用于正式比赛。
 
+## v2.3 ProtoBuf Message Field Audit 状态
+
+v2.3 从 Communication Protocol V1.3.1 PDF Section 2.2 完整抽取了 37 个 ProtoBuf message 的字段定义：
+
+- `docs/official/extracted/PROTOBUF_MESSAGE_FIELDS_V1_3_1.md` — ProtoBuf 字段审计目录
+- `docs/V2_3_PROTOBUF_FIELD_AUDIT.md` — v2.3 版本说明
+- 确认了 37 个 ProtoBuf message 的完整字段定义（2.2.1 至 2.2.36，含嵌套消息）
+- 更新了 Topic / Proto / Mapper 审计工作表（章节编号修正，消息数量扩展）
+- 抽取了所有枚举值定义
+
+**关键发现：**
+- 消息数量从 18 个扩展到 37 个（新发现 19 个消息）
+- 所有消息的字段确认状态从 PARTIAL 更新为 FULL
+- PDF 提供了完整的 message 定义代码块（字段类型、编号、修饰符）
+
+**仍然缺失：**
+- 官方 .proto 文件（需用于生成 TypeScript 类型）
+- MQTT Topic 字符串（PDF 未明确提供）
+- QoS/频率信息
+
+**Official 真实连接仍锁定**，不能用于正式比赛。
+
 ## 下一阶段建议优先级
 
 | 优先级 | 任务 | 预计版本 |
