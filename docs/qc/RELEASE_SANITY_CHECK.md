@@ -63,6 +63,13 @@ npm run build
 - docs/platform/ 包含版本文档
 - docs/qc/ 包含 QC 文档
 
+## v3.8+ 网络门禁检查
+
+- `npm run qc:network-gate` 通过
+- gated socket code 默认不执行
+- lib.rs 不包含直接无条件 socket 调用
+- ConfigPanel 不包含真实连接按钮
+
 ## Git tag / push 检查
 
 ```bash

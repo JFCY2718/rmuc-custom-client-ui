@@ -760,6 +760,60 @@ export function ConfigPanel({ onEnterPreviewMode }: ConfigPanelProps) {
             >
               Query UDP Video Lab Plan
             </button>
+            <button
+              className="wide-action"
+              onClick={async () => {
+                const client = createTauriBridgeClient();
+                const env = await client.getLabEnvSummary();
+                setRuntimeDiagResult(
+                  `Lab Env Summary\n` +
+                  `Token present: ${env.env_token_present}\n` +
+                  `Token valid: ${env.env_token_valid}\n` +
+                  `Env key: ${env.env_key}\n` +
+                  `Checked at: ${env.checked_at}`
+                );
+              }}
+            >
+              Check Lab Env Token
+            </button>
+            <button
+              className="wide-action"
+              onClick={async () => {
+                const client = createTauriBridgeClient();
+                const result = await client.evaluateGatedUdpBindRequest("0.0.0.0", 3334);
+                setRuntimeDiagResult(
+                  `Evaluate UDP Bind Gate (dry-run only)\n` +
+                  `OK: ${result.ok}\n` +
+                  `Socket opened: ${result.socket_opened}\n` +
+                  `Host: ${result.host}\n` +
+                  `Port: ${result.port}\n` +
+                  `Reason: ${result.reason}\n` +
+                  `Blocking: ${result.blocking_reasons.join(", ")}\n` +
+                  `Warnings:\n${result.warnings.map(w => `  - ${w}`).join("\n")}`
+                );
+              }}
+            >
+              Evaluate UDP Bind Gate
+            </button>
+            <button
+              className="wide-action"
+              onClick={async () => {
+                const client = createTauriBridgeClient();
+                const result = await client.evaluateGatedMqttTcpConnectRequest("192.168.12.1", 3333);
+                setRuntimeDiagResult(
+                  `Evaluate MQTT TCP Connect Gate (dry-run only)\n` +
+                  `OK: ${result.ok}\n` +
+                  `TCP connected: ${result.tcp_connected}\n` +
+                  `Host: ${result.host}\n` +
+                  `Port: ${result.port}\n` +
+                  `Reason: ${result.reason}\n` +
+                  `Blocking: ${result.blocking_reasons.join(", ")}\n` +
+                  `Warnings:\n${result.warnings.map(w => `  - ${w}`).join("\n")}`
+                );
+              }}
+            >
+              Evaluate MQTT TCP Connect Gate
+            </button>
             {runtimeDiagResult && (
               <pre style={{ fontSize: "0.8em", background: "#f5f5f5", padding: "8px", marginTop: "8px", whiteSpace: "pre-wrap" }}>
                 {runtimeDiagResult}

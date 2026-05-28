@@ -9,6 +9,9 @@
 mod network_guard;
 mod udp_video_lab;
 mod mqtt_tcp_lab;
+mod lab_env;
+mod udp_socket_lab_impl;
+mod mqtt_tcp_lab_impl;
 
 use serde::Serialize;
 
@@ -304,6 +307,54 @@ pub fn get_network_lab_guard_status() -> network_guard::NetworkLabGuardState {
     network_guard::default_network_lab_guard()
 }
 
+/// 获取实验室环境摘要 - dry-run only
+#[tauri::command]
+pub fn get_lab_env_summary() -> lab_env::LabEnvSummary {
+    lab_env::get_lab_env_summary()
+}
+
+/// 评估 gated UDP bind 请求 - dry-run only
+///
+/// 默认传入 dry_run_only=true，UI 不提供真实 bind 按钮。
+#[tauri::command]
+pub fn evaluate_gated_udp_bind_request(
+    host: String,
+    port: u16,
+    dry_run_only: bool,
+    operator_note: String,
+) -> udp_socket_lab_impl::GatedUdpBindResult {
+    udp_socket_lab_impl::evaluate_gated_udp_bind_request(
+        udp_socket_lab_impl::GatedUdpBindRequest {
+            host,
+            port,
+            acknowledged_risk: false, // UI 不传 acknowledged_risk
+            dry_run_only,
+            operator_note,
+        },
+    )
+}
+
+/// 评估 gated MQTT TCP connect 请求 - dry-run only
+///
+/// 默认传入 dry_run_only=true，UI 不提供真实 connect 按钮。
+#[tauri::command]
+pub fn evaluate_gated_mqtt_tcp_connect_request(
+    host: String,
+    port: u16,
+    dry_run_only: bool,
+    operator_note: String,
+) -> mqtt_tcp_lab_impl::GatedTcpConnectResult {
+    mqtt_tcp_lab_impl::evaluate_gated_mqtt_tcp_connect_request(
+        mqtt_tcp_lab_impl::GatedTcpConnectRequest {
+            host,
+            port,
+            acknowledged_risk: false, // UI 不传 acknowledged_risk
+            dry_run_only,
+            operator_note,
+        },
+    )
+}
+
 /// 获取 UDP 视频实验室计划 - dry-run only
 #[tauri::command]
 pub fn get_udp_video_lab_plan() -> udp_video_lab::UdpVideoLabPlan {
@@ -353,7 +404,10 @@ pub fn run() {
             simulate_udp_video_status,
             simulate_udp_packet_stats,
             get_mqtt_tcp_lab_plan,
-            simulate_mqtt_tcp_status
+            simulate_mqtt_tcp_status,
+            get_lab_env_summary,
+            evaluate_gated_udp_bind_request,
+            evaluate_gated_mqtt_tcp_connect_request
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");

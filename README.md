@@ -170,6 +170,7 @@ npm run qc:desktop-runtime       # desktop runtime QC
 npm run qc:tauri-env             # tauri build environment QC
 npm run qc:release-sanity        # release sanity check
 npm run qc:full-local            # full local QC summary
+npm run qc:network-gate          # network gate safety QC
 npm run tauri:dev                # 启动 Tauri 开发模式
 npm run tauri:build              # 构建 Tauri 应用
 ```
@@ -358,3 +359,20 @@ v3.7 建立了 Tauri 打包环境检查、实验室测试前置清单、诊断�
 - 详细说明：[docs/platform/V3_7_PACKAGING_LAB_READINESS_DIAGNOSTICS.md](docs/platform/V3_7_PACKAGING_LAB_READINESS_DIAGNOSTICS.md)
 
 **⚠️ 当前仍不能用于比赛。所有网络操作 dry-run only。OfficialLocked 继续锁定。**
+
+## v3.8 Gated Rust Networking + Lab Safety Scan
+
+v3.8 开始建立真实 Rust socket 代码路径的"受控实验室骨架"，默认禁止所有真实网络操作：
+
+- NetworkLabGuard 增强：`src-tauri/src/network_guard.rs`（新增 LabNetworkUnlockRequest / LabNetworkDecision）
+- Lab env 检查：`src-tauri/src/lab_env.rs`（RMUC_ALLOW_LAB_NETWORK）
+- Gated UDP bind：`src-tauri/src/udp_socket_lab_impl.rs`（默认不执行）
+- Gated TCP connect：`src-tauri/src/mqtt_tcp_lab_impl.rs`（默认不执行）
+- Rust commands：`src-tauri/src/lib.rs`（新增 3 个 evaluation commands）
+- Lab network types：`src/platform/tauri/labNetworkTypes.ts`
+- Bridge client 增强：`src/platform/tauri/tauriBridgeClient.ts`
+- ConfigPanel 增强：新增 Lab env / gate evaluation 按钮
+- Network gate safety QC：`scripts/qc/network-gate-safety-qc.mjs`
+- 详细说明：[docs/platform/V3_8_GATED_RUST_NETWORKING.md](docs/platform/V3_8_GATED_RUST_NETWORKING.md)
+
+**⚠️ Gated socket code exists but is disabled by default。当前仍不能用于比赛。OfficialLocked 继续锁定。**

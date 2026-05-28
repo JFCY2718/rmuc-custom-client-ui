@@ -58,3 +58,69 @@ export type MqttTcpLabStatus = {
   planned_port: number;
   notes: string[];
 };
+
+/// 实验室环境摘要
+export type LabEnvSummary = {
+  env_token_present: boolean;
+  env_token_valid: boolean;
+  env_key: string;
+  checked_at: string;
+};
+
+/// 实验室网络解锁请求
+export type LabNetworkUnlockRequest = {
+  requested_operation: string;
+  acknowledged_risk: boolean;
+  dry_run_only: boolean;
+  operator_note: string;
+  env_allow_token_present: boolean;
+};
+
+/// 实验室网络解锁决策
+export type LabNetworkDecision = {
+  allowed: boolean;
+  operation: string;
+  reason: string;
+  blocking_reasons: string[];
+  warnings: string[];
+};
+
+/// Gated UDP bind 请求
+export type GatedUdpBindRequest = {
+  host: string;
+  port: number;
+  acknowledged_risk: boolean;
+  dry_run_only: boolean;
+  operator_note: string;
+};
+
+/// Gated UDP bind 结果
+export type GatedUdpBindResult = {
+  ok: boolean;
+  socket_opened: boolean;
+  host: string;
+  port: number;
+  reason: string;
+  blocking_reasons: string[];
+  warnings: string[];
+};
+
+/// Gated TCP connect 请求
+export type GatedTcpConnectRequest = {
+  host: string;
+  port: number;
+  acknowledged_risk: boolean;
+  dry_run_only: boolean;
+  operator_note: string;
+};
+
+/// Gated TCP connect 结果
+export type GatedTcpConnectResult = {
+  ok: boolean;
+  tcp_connected: boolean;
+  host: string;
+  port: number;
+  reason: string;
+  blocking_reasons: string[];
+  warnings: string[];
+};

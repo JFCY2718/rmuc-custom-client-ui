@@ -4,6 +4,9 @@
  * 提供 MQTT TCP 连接的 lab-disabled scaffold。
  * 不真实 TCP connect，不连接 MQTT broker。
  *
+ * 对于需要真实 TCP connect 的场景，参见 mqtt_tcp_lab_impl.rs，
+ * 其实现了 gated 的 connect 评估，默认不执行。
+ *
  * 严禁调用：
  *   std::net::TcpStream::connect
  *   任何真实 TCP 连接

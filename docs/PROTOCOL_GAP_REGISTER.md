@@ -508,6 +508,34 @@ v3.7 建立了 Tauri 打包环境检查、实验室测试前置清单、诊断�
 - OfficialLocked 继续锁定
 - 不连接真实官方服务器
 
+## v3.8 Gated Rust Networking + Lab Safety Scan 状态
+
+v3.8 开始建立真实 Rust socket 代码路径的"受控实验室骨架"：
+
+- `src-tauri/src/network_guard.rs` — 新增 LabNetworkUnlockRequest / LabNetworkDecision
+- `src-tauri/src/lab_env.rs` — RMUC_ALLOW_LAB_NETWORK 环境变量检查
+- `src-tauri/src/udp_socket_lab_impl.rs` — Gated UDP bind（默认不执行）
+- `src-tauri/src/mqtt_tcp_lab_impl.rs` — Gated TCP connect（默认不执行）
+- `src-tauri/src/lib.rs` — 新增 3 个 evaluation commands
+- `src/platform/tauri/labNetworkTypes.ts` — 新增 7 个 TS 类型
+- `src/platform/tauri/tauriBridgeClient.ts` — 新增 3 个方法
+- `src/components/ConfigPanel/ConfigPanel.tsx` — 新增 Lab env / gate evaluation 按钮
+- `scripts/qc/network-gate-safety-qc.mjs` — 网络门禁安全 QC
+- `npm run qc:network-gate` — 运行网络门禁安全 QC
+
+**当前状态：**
+- Gated socket code exists but is disabled by default
+- RMUC_ALLOW_LAB_NETWORK 默认未设置
+- 所有 evaluation 返回 blocked
+- UI 只调用 evaluation，不提供真实 bind/connect 按钮
+
+**关键限制：**
+- 真实 UDP socket 默认不打开
+- 真实 MQTT TCP 默认不连接
+- 真实 HEVC 解码未实现
+- OfficialLocked 继续锁定
+- 不连接真实官方服务器
+
 ## 下一阶段建议优先级
 
 | 优先级 | 任务 | 预计版本 |

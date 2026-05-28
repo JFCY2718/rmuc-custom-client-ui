@@ -60,6 +60,17 @@
 - 确认 canConnectOfficial = false
 - 确认 OfficialLabGate 默认未启用
 
+## v3.8 Gated Socket Code
+
+v3.8 新增了 gated 的 Rust socket 代码路径：
+
+- `src-tauri/src/udp_socket_lab_impl.rs` — Gated UDP bind（默认不执行）
+- `src-tauri/src/mqtt_tcp_lab_impl.rs` — Gated TCP connect（默认不执行）
+- `src-tauri/src/lab_env.rs` — RMUC_ALLOW_LAB_NETWORK 环境变量检查
+- `npm run qc:network-gate` — 网络门禁安全 QC
+
+**gated socket code exists but is disabled by default。**
+
 ## 明确禁止
 
 - **不得在 topic/proto/mapper 未确认时连接官方服务器**

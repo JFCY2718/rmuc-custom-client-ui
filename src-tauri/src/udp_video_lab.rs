@@ -4,6 +4,9 @@
  * 提供 UDP 3334 视频流的 lab-disabled scaffold。
  * 不打开真实 socket，不监听 UDP，不解码 HEVC。
  *
+ * 对于需要真实 UDP bind 的场景，参见 udp_socket_lab_impl.rs，
+ * 其实现了 gated 的 bind 评估，默认不执行。
+ *
  * 严禁调用：
  *   std::net::UdpSocket::bind
  *   recv_from

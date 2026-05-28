@@ -127,6 +127,7 @@ if (existsSync(libRsPath)) {
   check("lib.rs exists for safety check", false);
 }
 
+// mqtt_tcp_lab.rs 和 udp_video_lab.rs 仍不允许真实 socket 调用
 const mqttLabPath = resolve(root, "src-tauri/src/mqtt_tcp_lab.rs");
 if (existsSync(mqttLabPath)) {
   const mqttContent = readFileSync(mqttLabPath, "utf-8");
@@ -147,6 +148,18 @@ if (existsSync(udpLabPath)) {
   );
 } else {
   check("udp_video_lab.rs exists for safety check", false);
+}
+
+// v3.8: udp_socket_lab_impl.rs 和 mqtt_tcp_lab_impl.rs 是 gated 的，允许存在 socket 代码
+// 但 lib.rs 中不得直接调用
+console.log("\n[v3.8 Gated Scaffold Info]");
+const udpImplPath = resolve(root, "src-tauri/src/udp_socket_lab_impl.rs");
+if (existsSync(udpImplPath)) {
+  console.log("  INFO: udp_socket_lab_impl.rs exists (gated, allowed)");
+}
+const mqttImplPath = resolve(root, "src-tauri/src/mqtt_tcp_lab_impl.rs");
+if (existsSync(mqttImplPath)) {
+  console.log("  INFO: mqtt_tcp_lab_impl.rs exists (gated, allowed)");
 }
 
 // 总结

@@ -16,6 +16,9 @@ import type {
   UdpPacketStats,
   MqttTcpLabPlan,
   MqttTcpLabStatus,
+  LabEnvSummary,
+  GatedUdpBindResult,
+  GatedTcpConnectResult,
 } from "./labNetworkTypes";
 
 export interface TauriBridgeClient {
@@ -88,6 +91,21 @@ export interface TauriBridgeClient {
    * 模拟 MQTT TCP 状态。
    */
   simulateMqttTcpStatus(): Promise<MqttTcpLabStatus>;
+
+  /**
+   * 获取实验室环境摘要。
+   */
+  getLabEnvSummary(): Promise<LabEnvSummary>;
+
+  /**
+   * 评估 gated UDP bind 请求。
+   */
+  evaluateGatedUdpBindRequest(host: string, port: number): Promise<GatedUdpBindResult>;
+
+  /**
+   * 评估 gated MQTT TCP connect 请求。
+   */
+  evaluateGatedMqttTcpConnectRequest(host: string, port: number): Promise<GatedTcpConnectResult>;
 }
 
 /**
@@ -250,6 +268,39 @@ export class BrowserFallbackTauriBridgeClient implements TauriBridgeClient {
       planned_host: "192.168.12.1",
       planned_port: 3333,
       notes: ["浏览器模式，模拟状态"],
+    };
+  }
+
+  async getLabEnvSummary(): Promise<LabEnvSummary> {
+    return {
+      env_token_present: false,
+      env_token_valid: false,
+      env_key: "RMUC_ALLOW_LAB_NETWORK",
+      checked_at: "0",
+    };
+  }
+
+  async evaluateGatedUdpBindRequest(host: string, port: number): Promise<GatedUdpBindResult> {
+    return {
+      ok: false,
+      socket_opened: false,
+      host,
+      port,
+      reason: "浏览器模式，Tauri 未初始化",
+      blocking_reasons: ["Tauri API 不可用", "浏览器模式不支持 raw UDP"],
+      warnings: ["Lab-only gate, not competition unlock"],
+    };
+  }
+
+  async evaluateGatedMqttTcpConnectRequest(host: string, port: number): Promise<GatedTcpConnectResult> {
+    return {
+      ok: false,
+      tcp_connected: false,
+      host,
+      port,
+      reason: "浏览器模式，Tauri 未初始化",
+      blocking_reasons: ["Tauri API 不可用", "浏览器模式不支持 raw TCP"],
+      warnings: ["Lab-only gate, not competition unlock"],
     };
   }
 }
@@ -664,6 +715,103 @@ export class TauriApiBridgeClient implements TauriBridgeClient {
         planned_host: "192.168.12.1",
         planned_port: 3333,
         notes: ["模拟状态获取失败"],
+      };
+    }
+  }
+
+  async getLabEnvSummary(): Promise<LabEnvSummary> {
+    await this.init();
+
+    if (!this.invoke) {
+      return {
+        env_token_present: false,
+        env_token_valid: false,
+        env_key: "RMUC_ALLOW_LAB_NETWORK",
+        checked_at: "0",
+      };
+    }
+
+    try {
+      const result = await this.invoke("get_lab_env_summary");
+      return result as LabEnvSummary;
+    } catch {
+      return {
+        env_token_present: false,
+        env_token_valid: false,
+        env_key: "RMUC_ALLOW_LAB_NETWORK",
+        checked_at: "0",
+      };
+    }
+  }
+
+  async evaluateGatedUdpBindRequest(host: string, port: number): Promise<GatedUdpBindResult> {
+    await this.init();
+
+    if (!this.invoke) {
+      return {
+        ok: false,
+        socket_opened: false,
+        host,
+        port,
+        reason: "Tauri API 不可用",
+        blocking_reasons: ["Tauri API 不可用"],
+        warnings: ["Lab-only gate"],
+      };
+    }
+
+    try {
+      const result = await this.invoke("evaluate_gated_udp_bind_request", {
+        host,
+        port,
+        dryRunOnly: true, // UI 始终传 dryRunOnly=true
+        operatorNote: "UI evaluation, dry-run only",
+      });
+      return result as GatedUdpBindResult;
+    } catch {
+      return {
+        ok: false,
+        socket_opened: false,
+        host,
+        port,
+        reason: "评估失败",
+        blocking_reasons: ["Tauri invoke 失败"],
+        warnings: [],
+      };
+    }
+  }
+
+  async evaluateGatedMqttTcpConnectRequest(host: string, port: number): Promise<GatedTcpConnectResult> {
+    await this.init();
+
+    if (!this.invoke) {
+      return {
+        ok: false,
+        tcp_connected: false,
+        host,
+        port,
+        reason: "Tauri API 不可用",
+        blocking_reasons: ["Tauri API 不可用"],
+        warnings: ["Lab-only gate"],
+      };
+    }
+
+    try {
+      const result = await this.invoke("evaluate_gated_mqtt_tcp_connect_request", {
+        host,
+        port,
+        dryRunOnly: true, // UI 始终传 dryRunOnly=true
+        operatorNote: "UI evaluation, dry-run only",
+      });
+      return result as GatedTcpConnectResult;
+    } catch {
+      return {
+        ok: false,
+        tcp_connected: false,
+        host,
+        port,
+        reason: "评估失败",
+        blocking_reasons: ["Tauri invoke 失败"],
+        warnings: [],
       };
     }
   }
