@@ -333,6 +333,29 @@ v3.1 评估并建立了真实 MQTT client 的 lab-only 接入脚手架：
 - 不得默认启用真实 MQTT
 - 需要确认官方 broker 的 WebSocket 支持
 
+## v3.2 Tauri Bridge Feasibility 状态
+
+v3.2 验证并搭建了 Tauri/Rust bridge 的可行性脚手架：
+
+- `src/platform/tauri/tauriBridgeStatus.ts` — Tauri bridge 状态评估
+- `src/platform/tauri/tauriBridgeClient.ts` — Tauri bridge 客户端接口和浏览器 fallback
+- `scripts/protocol/verify-tauri-bridge-scaffold.mjs` — Tauri bridge scaffold 验证脚本
+- `src/components/ConfigPanel/ConfigPanel.tsx` — 添加 Tauri Bridge Feasibility 摘要
+- `docs/platform/V3_2_TAURI_BRIDGE_FEASIBILITY.md` — Tauri bridge 可行性文档
+- `npm run platform:tauri-check` — 运行 Tauri bridge scaffold 验证
+
+**当前状态：**
+- Tauri 未初始化 (NOT_INITIALIZED)
+- src-tauri/ 不存在
+- @tauri-apps/api 未安装
+- 浏览器模式不支持原生 TCP/UDP
+- 推荐使用 Tauri/Rust bridge 承载 raw TCP/UDP
+
+**关键限制：**
+- 真实 TCP/UDP 仍未实现
+- OfficialLocked 继续锁定
+- 不连接真实官方服务器
+
 ## 下一阶段建议优先级
 
 | 优先级 | 任务 | 预计版本 |

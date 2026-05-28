@@ -10,6 +10,7 @@ import {
   evaluateOfficialLabGate,
 } from "../../state/runtime/officialLabGate";
 import { getMqttClientEvaluation } from "../../protocol/mqtt/realMqttClientStatus";
+import { evaluateTauriBridgeStatus } from "../../platform/tauri/tauriBridgeStatus";
 import {
   isProfileBundleJson,
   parseUiConfigJson,
@@ -43,6 +44,7 @@ export function ConfigPanel({ onEnterPreviewMode }: ConfigPanelProps) {
   const labGateState = createDefaultOfficialLabGateState();
   const [labGateResult, setLabGateResult] = useState<string>("");
   const [mqttEvalResult, setMqttEvalResult] = useState<string>("");
+  const [tauriEvalResult, setTauriEvalResult] = useState<string>("");
 
   const runtime = useClientRuntimeStore((store) => store.runtime);
   const setMode = useClientRuntimeStore((store) => store.setMode);
@@ -285,6 +287,51 @@ export function ConfigPanel({ onEnterPreviewMode }: ConfigPanelProps) {
               {mqttEvalResult && (
                 <pre style={{ fontSize: "0.8em", background: "#f5f5f5", padding: "8px", marginTop: "8px", whiteSpace: "pre-wrap" }}>
                   {mqttEvalResult}
+                </pre>
+              )}
+            </div>
+          );
+        })()}
+      </section>
+
+      <section className="config-section">
+        <h2>Tauri Bridge Feasibility</h2>
+        <p style={{ fontSize: "0.8em", color: "#999", margin: "0 0 8px" }}>
+          ⚠️ Browser mode cannot assume raw TCP/UDP. Tauri bridge is planned for lab networking.
+        </p>
+        {(() => {
+          const tauriEval = evaluateTauriBridgeStatus();
+          return (
+            <div style={{ fontSize: "0.85em" }}>
+              <p><strong>Status:</strong> {tauriEval.status}</p>
+              <p><strong>Frontend invoke available:</strong> {tauriEval.frontendInvokeAvailable ? "是" : "否"}</p>
+              <p><strong>Rust backend available:</strong> {tauriEval.rustBackendAvailable ? "是" : "否"}</p>
+              <p><strong>Recommended next step:</strong> {tauriEval.recommendedNextStep}</p>
+              {tauriEval.notes.length > 0 && (
+                <ul style={{ margin: "4px 0", paddingLeft: "18px" }}>
+                  {tauriEval.notes.map((note, i) => (
+                    <li key={i}>{note}</li>
+                  ))}
+                </ul>
+              )}
+              <button
+                className="wide-action"
+                onClick={() => {
+                  const evalResult = evaluateTauriBridgeStatus();
+                  setTauriEvalResult(
+                    `Status: ${evalResult.status}\n` +
+                    `Frontend invoke: ${evalResult.frontendInvokeAvailable}\n` +
+                    `Rust backend: ${evalResult.rustBackendAvailable}\n` +
+                    `Recommended: ${evalResult.recommendedNextStep}\n` +
+                    `Notes:\n${evalResult.notes.map(n => `  - ${n}`).join("\n")}`
+                  );
+                }}
+              >
+                Run Tauri Bridge Evaluation
+              </button>
+              {tauriEvalResult && (
+                <pre style={{ fontSize: "0.8em", background: "#f5f5f5", padding: "8px", marginTop: "8px", whiteSpace: "pre-wrap" }}>
+                  {tauriEvalResult}
                 </pre>
               )}
             </div>

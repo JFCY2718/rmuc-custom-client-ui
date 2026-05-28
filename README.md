@@ -162,6 +162,7 @@ npm run protocol:dev-command     # dev command binary publish test
 npm run protocol:readiness       # official readiness verification
 npm run protocol:lab-gate        # official lab gate verification
 npm run protocol:mqtt-eval       # mqtt client evaluation verification
+npm run platform:tauri-check     # tauri bridge scaffold verification
 ```
 
 ## v2.2 Communication Protocol Extraction
@@ -265,3 +266,14 @@ v3.1 评估并建立了真实 MQTT client 的 lab-only 接入脚手架：
 - MQTT client 评估验证脚本：`scripts/protocol/verify-mqtt-client-evaluation.mjs`
 
 **⚠️ 当前 mqtt.js 未安装，浏览器不支持原生 TCP，需要 WebSocket。真实 MQTT client 尚未启用。不得用于比赛。** OfficialLocked 继续锁定。
+
+## v3.2 Tauri Bridge Feasibility
+
+v3.2 验证并搭建了 Tauri/Rust bridge 的可行性脚手架：
+
+- Tauri bridge 状态评估：`src/platform/tauri/tauriBridgeStatus.ts`
+- Tauri bridge 客户端接口：`src/platform/tauri/tauriBridgeClient.ts`
+- Tauri bridge scaffold 验证脚本：`scripts/protocol/verify-tauri-bridge-scaffold.mjs`
+- 详细说明：[docs/platform/V3_2_TAURI_BRIDGE_FEASIBILITY.md](docs/platform/V3_2_TAURI_BRIDGE_FEASIBILITY.md)
+
+**⚠️ 当前 Tauri 未初始化，浏览器模式不支持原生 TCP/UDP。真实 TCP/UDP 仍未实现。不得用于比赛。** OfficialLocked 继续锁定。
