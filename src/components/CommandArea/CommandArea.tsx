@@ -144,7 +144,7 @@ export function CommandArea() {
       updatedAt: Date.now(),
     };
 
-    const result = await dispatcher.dispatch(intent);
+    const result = await dispatcher.dispatch(intent, mode);
 
     if (result.ok) {
       updateCommandStatus(id, "success");

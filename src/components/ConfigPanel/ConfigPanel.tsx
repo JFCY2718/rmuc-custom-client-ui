@@ -4,6 +4,7 @@ import { layoutModeText, type LayoutMode } from "../../state/uiConfig";
 import { useClientRuntimeStore } from "../../state/runtime/useClientRuntimeStore";
 import { MODE_LABELS, MODE_DESCRIPTIONS, type ClientDataSourceMode } from "../../state/runtime/clientRuntime";
 import { useUiConfigStore } from "../../state/useUiConfigStore";
+import { evaluateOfficialReadiness } from "../../protocol/official/officialReadiness";
 import {
   isProfileBundleJson,
   parseUiConfigJson,
@@ -176,6 +177,28 @@ export function ConfigPanel({ onEnterPreviewMode }: ConfigPanelProps) {
             真实官方连接未启用：topic/proto/mapper 未确认
           </p>
         )}
+      </section>
+
+      <section className="config-section">
+        <h2>Official Readiness</h2>
+        {(() => {
+          const readiness = evaluateOfficialReadiness();
+          return (
+            <div style={{ fontSize: "0.85em" }}>
+              <p><strong>状态:</strong> {readiness.status}</p>
+              <p><strong>canConnectOfficial:</strong> {readiness.canConnectOfficial ? "是" : "否"}</p>
+              <p><strong>blockingReasons:</strong> {readiness.blockingReasons.length} 个</p>
+              {readiness.blockingReasons.length > 0 && (
+                <ul style={{ margin: "4px 0", paddingLeft: "18px" }}>
+                  {readiness.blockingReasons.slice(0, 3).map((r, i) => (
+                    <li key={i}>{r}</li>
+                  ))}
+                  {readiness.blockingReasons.length > 3 && <li>...</li>}
+                </ul>
+              )}
+            </div>
+          );
+        })()}
       </section>
 
       <section className="config-section">

@@ -102,3 +102,17 @@ v2.3.0 完成了字段审计，确认了 37 个 ProtoBuf message 的存在（2.2
 - DartSelectTargetStatusSync (2.2.32)
 - SentryCtrlResult (2.2.34)
 - AirSupportStatusSync (2.2.36)
+
+## v2.9.0 Topic Registry 状态
+
+v2.9 建立了 topic 注册表和 readiness 守卫层：
+
+- `src/protocol/official/topicRegistry.ts` — Topic 注册表
+- `src/protocol/official/officialReadiness.ts` — Readiness 评估器
+- `src/protocol/official/ratePolicy.ts` — 频率策略
+
+**当前状态：**
+- 所有 topic 的 topicStatus = TODO_VERIFY 或 UNVERIFIED
+- 所有 topic 的 allowedInOfficial = false
+- topic 未确认时不得 official connect
+- OfficialReadinessStatus = LOCKED

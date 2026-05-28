@@ -261,6 +261,30 @@ v2.8 将 C->S 指令链路从 CommandIntent 到 protobuf binary publish 跑通�
 - topic 为占位符，未经官方确认
 - OfficialLocked 继续锁定
 
+## v2.9 Official Topic / QoS / Rate Guard 状态
+
+v2.9 建立了官方 topic、QoS、频率、方向的守卫层：
+
+- `src/protocol/official/officialReadiness.ts` — Official 连接就绪状态评估器
+- `src/protocol/official/topicRegistry.ts` — Topic 注册表，标记 allowedInDev / allowedInOfficial
+- `src/protocol/official/ratePolicy.ts` — 命令频率策略（当前全部 TODO_VERIFY）
+- `src/protocol/commands/commandDispatcher.ts` — 增强，使用 ratePolicy + topicRegistry 守卫
+- `src/components/ConfigPanel/ConfigPanel.tsx` — 显示 Official Readiness 摘要
+- `scripts/protocol/verify-official-readiness.mjs` — Readiness 验证脚本
+- `npm run protocol:readiness` — 运行 Readiness 验证
+
+**当前状态：**
+- OfficialReadinessStatus = LOCKED
+- canConnectOfficial = false
+- 所有 topic 的 allowedInOfficial = false
+- 所有 ratePolicy 的 status = TODO_VERIFY
+- topic 未确认时不得 official connect
+
+**关键限制：**
+- 当前不连接真实 MQTT / 官方服务器
+- OfficialLocked 继续锁定
+- 不把占位 topic 当 official topic
+
 ## 下一阶段建议优先级
 
 | 优先级 | 任务 | 预计版本 |

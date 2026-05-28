@@ -159,6 +159,7 @@ npm run protocol:dev-proto   # dev proto encode/decode smoke test
 npm run protocol:dev-binary-flow # dev binary protocol integration test
 npm run protocol:dev-mapper      # dev mapper coverage test
 npm run protocol:dev-command     # dev command binary publish test
+npm run protocol:readiness       # official readiness verification
 ```
 
 ## v2.2 Communication Protocol Extraction
@@ -227,3 +228,15 @@ v2.8 将 C->S 指令链路从 CommandIntent 到 protobuf binary publish 跑通�
 - 详细说明：[docs/protocol/V2_8_COMMAND_BINARY_PUBLISH.md](docs/protocol/V2_8_COMMAND_BINARY_PUBLISH.md)
 
 **⚠️ 仍然不是官方协议，不得用于比赛。** OfficialLocked 继续锁定。ProjectileExchangeCommand_UNVERIFIED 已拦截。
+
+## v2.9 Official Topic / QoS / Rate Guard
+
+v2.9 建立了官方 topic、QoS、频率、方向的守卫层：
+
+- Official Readiness 评估器：`src/protocol/official/officialReadiness.ts`
+- Topic 注册表：`src/protocol/official/topicRegistry.ts`
+- 命令频率策略：`src/protocol/official/ratePolicy.ts`
+- Readiness 验证脚本：`scripts/protocol/verify-official-readiness.mjs`
+- 详细说明：[docs/protocol/V2_9_OFFICIAL_TOPIC_RATE_GUARD.md](docs/protocol/V2_9_OFFICIAL_TOPIC_RATE_GUARD.md)
+
+**⚠️ 当前 OfficialReadinessStatus = LOCKED，canConnectOfficial = false。所有 topic 未确认，不得 official connect。不得用于比赛。** OfficialLocked 继续锁定。

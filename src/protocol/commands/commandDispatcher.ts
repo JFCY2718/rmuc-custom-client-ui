@@ -8,6 +8,10 @@
  * v2.8 扩展：
  * - 支持 dev protobuf binary publish（通过 devCommandPayloadNormalizer）
  * - ProjectileExchangeCommand_UNVERIFIED 禁止 publish
+ *
+ * v2.9 扩展：
+ * - 使用 ratePolicy 获取默认间隔
+ * - 检查 topic allowedInOfficial
  */
 
 import type { CommandIntent } from "../../commands/commandIntent";
@@ -15,8 +19,8 @@ import { mapIntentToEnvelope } from "./commandMapping";
 import type { OfficialCommandEnvelope } from "./officialCommandTypes";
 import { devNormalizeCommandPayload } from "./devCommandPayloadNormalizer";
 import { RateLimiter } from "./rateLimiter";
-
-const DEFAULT_RATE_LIMIT_MS = 300;
+import { getRateLimitForCommand } from "../official/ratePolicy";
+import { getTopicByName } from "../official/topicRegistry";
 
 export type DispatchResult = {
   ok: boolean;
@@ -42,7 +46,10 @@ export class CommandDispatcher {
     this.encode = params?.encode;
   }
 
-  async dispatch(intent: CommandIntent): Promise<DispatchResult> {
+  async dispatch(
+    intent: CommandIntent,
+    mode: "mock" | "dev_official" | "official_locked" = "mock"
+  ): Promise<DispatchResult> {
     const mapping = mapIntentToEnvelope(intent);
     if (!mapping.ok) {
       return { ok: false, reason: mapping.reason };
@@ -55,12 +62,24 @@ export class CommandDispatcher {
       return { ok: false, reason: "ProjectileExchangeCommand_UNVERIFIED 未核对，禁止 publish" };
     }
 
-    // 同一 type 频率限制
-    if (!this.limiter.canSend(envelope.type, DEFAULT_RATE_LIMIT_MS)) {
+    // official_locked 模式下不得发送
+    if (mode === "official_locked") {
+      return { ok: false, reason: "official_locked 模式下不得发送命令" };
+    }
+
+    // 使用 ratePolicy 获取频率限制
+    const rateLimitMs = getRateLimitForCommand(envelope.type);
+    if (!this.limiter.canSend(envelope.type, rateLimitMs)) {
       return { ok: false, reason: `命令 ${envelope.type} 频率限制，请稍后再试` };
     }
 
     this.limiter.markSent(envelope.type);
+
+    // 检查 topic 是否允许 official (dev_official 模式下跳过此检查)
+    const topicItem = getTopicByName(envelope.type);
+    if (topicItem && !topicItem.allowedInOfficial && mode !== "dev_official") {
+      return { ok: false, reason: `命令 ${envelope.type} 的 topic 未确认，不允许 official publish` };
+    }
 
     // 如果注入了 publish/encode，尝试发送
     if (this.publish && this.encode) {
