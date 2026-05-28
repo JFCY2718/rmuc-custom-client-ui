@@ -17,7 +17,13 @@ export type ProtoMessageName =
   | "DartCommand"
   | "SentryCtrlCommand"
   | "AirSupportCommand"
-  | "ProjectileExchangeCommand_UNVERIFIED";
+  | "ProjectileExchangeCommand_UNVERIFIED"
+  | "RobotStaticStatus"
+  | "RobotModuleStatus"
+  | "RobotInjuryStat"
+  | "RobotRespawnStatus"
+  | "GlobalLogisticsStatus"
+  | "GlobalSpecialMechanism";
 
 export interface ProtoCodec {
   encode(messageName: ProtoMessageName, value: unknown): Uint8Array;

@@ -129,3 +129,76 @@ message SentryCtrlCommand {
 message AirSupportCommand {
   uint32 command_id = 1; // 指令类型（0=取消，1=免费呼叫，2=花费金币呼叫）
 }
+
+// --- v2.7 新增：扩展 dev-only 消息覆盖 ---
+
+// 2.2.10 RobotStaticStatus - 机器人固定属性和配置
+message RobotStaticStatus {
+  uint32 connection_state = 1;          // 连接状态（0=未连接，1=已连接）
+  uint32 field_state = 2;               // 上场状态（0=已上场，1=未上场）
+  uint32 alive_state = 3;               // 存活状态（0=未知，1=存活，2=战亡）
+  uint32 robot_id = 4;                  // 机器人编号
+  uint32 robot_type = 5;                // 机器人类型
+  uint32 performance_system_shooter = 6; // 性能体系-发射机构（1-4 枚举）
+  uint32 performance_system_chassis = 7; // 性能体系-底盘（1-4 枚举）
+  uint32 level = 8;                     // 当前等级
+  uint32 max_health = 9;                // 最大血量
+  uint32 max_heat = 10;                 // 最大热量
+  float heat_cooldown_rate = 11;        // 热量冷却速率（每秒）
+  uint32 max_power = 12;                // 最大功率
+  uint32 max_buffer_energy = 13;        // 最大缓冲能量
+  uint32 max_chassis_energy = 14;       // 最大底盘能量
+}
+
+// 2.2.12 RobotModuleStatus - 机器人各模块运行状态
+message RobotModuleStatus {
+  uint32 power_manager = 1;            // 电源管理模块状态
+  uint32 rfid = 2;                     // RFID 模块状态
+  uint32 light_strip = 3;              // 灯条模块状态
+  uint32 small_shooter = 4;            // 17mm 发射机构状态
+  uint32 big_shooter = 5;              // 42mm 发射机构状态
+  uint32 uwb = 6;                      // 定位模块(UWB)状态
+  uint32 armor = 7;                    // 装甲模块状态
+  uint32 video_transmission = 8;       // 图传模块状态
+  uint32 capacitor = 9;                // 电容模块状态
+  uint32 main_controller = 10;         // 主控状态
+  uint32 laser_detection_module = 11;  // 激光检测模块状态
+}
+
+// 2.2.8 RobotInjuryStat - 机器人一次存活期间累计受伤统计
+message RobotInjuryStat {
+  uint32 total_damage = 1;             // 该次存活累计受伤总计
+  uint32 collision_damage = 2;         // 撞击伤害
+  uint32 small_projectile_damage = 3;  // 17mm 弹丸伤害
+  uint32 large_projectile_damage = 4;  // 42mm 弹丸伤害
+  uint32 dart_splash_damage = 5;       // 飞镖溅射伤害
+  uint32 module_offline_damage = 6;    // 模块离线扣血
+  uint32 offline_damage = 7;           // 异常离线扣血
+  uint32 penalty_damage = 8;           // 判罚扣血
+  uint32 server_kill_damage = 9;       // 服务器强制使其战亡扣血
+  uint32 killer_id = 10;               // 击杀者 ID（未检测到为 0）
+}
+
+// 2.2.9 RobotRespawnStatus - 机器人复活状态同步
+message RobotRespawnStatus {
+  bool is_pending_respawn = 1;          // 是否处于待复活状态
+  uint32 total_respawn_progress = 2;    // 复活所需总读条
+  uint32 current_respawn_progress = 3;  // 当前复活读条进度
+  bool can_free_respawn = 4;            // 是否可以免费复活
+  uint32 gold_cost_for_respawn = 5;     // 花费金币复活所需金币数
+  bool can_pay_for_respawn = 6;         // 是否允许花费金币复活
+}
+
+// 2.2.5 GlobalLogisticsStatus - 全局后勤信息
+message GlobalLogisticsStatus {
+  uint32 remaining_economy = 1;         // 己方当前经济
+  uint64 total_economy_obtained = 2;    // 己方累计总经济
+  uint32 tech_level = 3;                // 己方科技等级
+  uint32 encryption_level = 4;          // 己方加密等级
+}
+
+// 2.2.6 GlobalSpecialMechanism - 全局特殊机制
+message GlobalSpecialMechanism {
+  repeated uint32 mechanism_id = 1;     // 正在生效的机制 ID 列表
+  repeated int32 mechanism_time_sec = 2; // 对应的时间参数（秒）
+}

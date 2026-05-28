@@ -1,6 +1,6 @@
 # Mapper 映射审计工作表 (Mapper Audit Worksheet)
 
-> v2.1.0 建立 | 最后更新：v2.3.0
+> v2.1.0 建立 | 最后更新：v2.7.0
 
 ## 使用说明
 
@@ -12,30 +12,30 @@
 
 | # | 消息名称 | GameState 目标路径 | 映射函数 | 来源文档 | 来源章节 | 状态 |
 |---|---------|-------------------|---------|----------|----------|------|
-| 1 | GameStatus | match.* | applyGameStatus | Communication Protocol V1.3.1 | 2.2.3 | NOT_IMPLEMENTED |
-| 2 | GlobalUnitStatus | global.* | applyGlobalUnitStatus | Communication Protocol V1.3.1 | 2.2.4 | NOT_IMPLEMENTED |
-| 3 | GlobalLogisticsStatus | global.logistics.* | applyGlobalLogisticsStatus | Communication Protocol V1.3.1 | 2.2.5 | NOT_IMPLEMENTED |
-| 4 | GlobalSpecialMechanism | global.mechanisms.* | applyGlobalSpecialMechanism | Communication Protocol V1.3.1 | 2.2.6 | NOT_IMPLEMENTED |
-| 5 | Event | events[] | applyEvent | Communication Protocol V1.3.1 | 2.2.7 | NOT_IMPLEMENTED |
-| 6 | RobotInjuryStat | robots[id].injuryStat.* | applyRobotInjuryStat | Communication Protocol V1.3.1 | 2.2.8 | NOT_IMPLEMENTED |
-| 7 | RobotRespawnStatus | robots[id].respawn.* | applyRobotRespawnStatus | Communication Protocol V1.3.1 | 2.2.9 | NOT_IMPLEMENTED |
-| 8 | RobotStaticStatus | robots[id].static.* | applyRobotStaticStatus | Communication Protocol V1.3.1 | 2.2.10 | NOT_IMPLEMENTED |
-| 9 | RobotDynamicStatus | robots[id].* | applyRobotDynamicStatus | Communication Protocol V1.3.1 | 2.2.11 | NOT_IMPLEMENTED |
-| 10 | RobotModuleStatus | robots[id].modules.* | applyRobotModuleStatus | Communication Protocol V1.3.1 | 2.2.12 | NOT_IMPLEMENTED |
-| 11 | RobotPosition | robots[id].position.* | applyRobotPosition | Communication Protocol V1.3.1 | 2.2.13 | NOT_IMPLEMENTED |
-| 12 | Buff | robots[id].buffs[] | applyBuff | Communication Protocol V1.3.1 | 2.2.14 | NOT_IMPLEMENTED |
-| 13 | PenaltyInfo | events[] (as penalty event) | applyPenaltyInfo | Communication Protocol V1.3.1 | 2.2.15 | NOT_IMPLEMENTED |
-| 14 | RobotPathPlanInfo | (待定) | applyRobotPathPlanInfo | Communication Protocol V1.3.1 | 2.2.16 | NOT_IMPLEMENTED |
-| 15 | MapClickInfo | interaction.mapClick.* (TODO) | applyMapClickInfo | Communication Protocol V1.3.1 | 2.2.17 | NOT_IMPLEMENTED |
-| 16 | RadarInfoToClient | radar.* | applyRadarInfoToClient | Communication Protocol V1.3.1 | 2.2.19 | NOT_IMPLEMENTED |
-| 17 | TechCoreMotionStateSync | (待定) | applyTechCoreMotionStateSync | Communication Protocol V1.3.1 | 2.2.22 | NOT_IMPLEMENTED |
-| 18 | RobotPerformanceSelectionSync | robots[id].performance.* | applyRobotPerformanceSelectionSync | Communication Protocol V1.3.1 | 2.2.24 | NOT_IMPLEMENTED |
-| 19 | DeployModeStatusSync | (待定) | applyDeployModeStatusSync | Communication Protocol V1.3.1 | 2.2.27 | NOT_IMPLEMENTED |
-| 20 | RuneStatusSync | (待定) | applyRuneStatusSync | Communication Protocol V1.3.1 | 2.2.29 | NOT_IMPLEMENTED |
-| 21 | SentryStatusSync | (待定) | applySentryStatusSync | Communication Protocol V1.3.1 | 2.2.30 | NOT_IMPLEMENTED |
-| 22 | DartSelectTargetStatusSync | (待定) | applyDartSelectTargetStatusSync | Communication Protocol V1.3.1 | 2.2.32 | NOT_IMPLEMENTED |
-| 23 | SentryCtrlResult | (待定) | applySentryCtrlResult | Communication Protocol V1.3.1 | 2.2.34 | NOT_IMPLEMENTED |
-| 24 | AirSupportStatusSync | (待定) | applyAirSupportStatusSync | Communication Protocol V1.3.1 | 2.2.36 | NOT_IMPLEMENTED |
+| 1 | GameStatus | match.* | applyGameStatus | Communication Protocol V1.3.1 | 2.2.3 | DEV_MAPPED |
+| 2 | GlobalUnitStatus | global.* | applyGlobalUnitStatus | Communication Protocol V1.3.1 | 2.2.4 | DEV_MAPPED |
+| 3 | GlobalLogisticsStatus | global.economy | applyGlobalLogisticsStatus | Communication Protocol V1.3.1 | 2.2.5 | DEV_MAPPED |
+| 4 | GlobalSpecialMechanism | events[] | appendEvent | Communication Protocol V1.3.1 | 2.2.6 | DEV_MAPPED |
+| 5 | Event | events[] | appendEvent | Communication Protocol V1.3.1 | 2.2.7 | DEV_MAPPED |
+| 6 | RobotInjuryStat | events[] | appendEvent | Communication Protocol V1.3.1 | 2.2.8 | DEV_MAPPED |
+| 7 | RobotRespawnStatus | events[] | appendEvent | Communication Protocol V1.3.1 | 2.2.9 | DEV_MAPPED |
+| 8 | RobotStaticStatus | robots[id].* (partial) | applyRobotStaticStatus | Communication Protocol V1.3.1 | 2.2.10 | DEV_MAPPED |
+| 9 | RobotDynamicStatus | robots[id].* | applyRobotDynamicStatus | Communication Protocol V1.3.1 | 2.2.11 | DEV_MAPPED |
+| 10 | RobotModuleStatus | events[] | appendEvent | Communication Protocol V1.3.1 | 2.2.12 | DEV_MAPPED |
+| 11 | RobotPosition | robots[id].position.* | applyRobotPosition | Communication Protocol V1.3.1 | 2.2.13 | DEV_MAPPED |
+| 12 | Buff | robots[id].buffs[] | applyBuff | Communication Protocol V1.3.1 | 2.2.14 | TODO_MAP |
+| 13 | PenaltyInfo | events[] | appendEvent | Communication Protocol V1.3.1 | 2.2.15 | DEV_MAPPED |
+| 14 | RobotPathPlanInfo | (待定) | applyRobotPathPlanInfo | Communication Protocol V1.3.1 | 2.2.16 | TODO_MAP |
+| 15 | MapClickInfo | events[] | appendEvent | Communication Protocol V1.3.1 | 2.2.17 | DEV_MAPPED |
+| 16 | RadarInfoToClient | radar.* | applyRadarInfoToClient | Communication Protocol V1.3.1 | 2.2.19 | TODO_MAP |
+| 17 | TechCoreMotionStateSync | (待定) | applyTechCoreMotionStateSync | Communication Protocol V1.3.1 | 2.2.22 | TODO_MAP |
+| 18 | RobotPerformanceSelectionSync | robots[id].performance.* | applyRobotPerformanceSelectionSync | Communication Protocol V1.3.1 | 2.2.24 | TODO_MAP |
+| 19 | DeployModeStatusSync | (待定) | applyDeployModeStatusSync | Communication Protocol V1.3.1 | 2.2.27 | TODO_MAP |
+| 20 | RuneStatusSync | (待定) | applyRuneStatusSync | Communication Protocol V1.3.1 | 2.2.29 | TODO_MAP |
+| 21 | SentryStatusSync | (待定) | applySentryStatusSync | Communication Protocol V1.3.1 | 2.2.30 | TODO_MAP |
+| 22 | DartSelectTargetStatusSync | (待定) | applyDartSelectTargetStatusSync | Communication Protocol V1.3.1 | 2.2.32 | TODO_MAP |
+| 23 | SentryCtrlResult | (待定) | applySentryCtrlResult | Communication Protocol V1.3.1 | 2.2.34 | TODO_MAP |
+| 24 | AirSupportStatusSync | (待定) | applyAirSupportStatusSync | Communication Protocol V1.3.1 | 2.2.36 | TODO_MAP |
 
 ### Client -> Server 消息（需要构造命令）
 
@@ -57,6 +57,8 @@
 ## 状态说明
 
 - **NOT_IMPLEMENTED** — 映射函数未实现
+- **DEV_MAPPED** — dev-only 映射已实现（基于 PDF 字段审计推导，非官方确认）
+- **TODO_MAP** — 已知需要映射，但尚未实现
 - **IMPLEMENTED** — 映射函数已实现但未测试
 - **TESTED** — 映射函数已实现并通过单元测试
 - **VERIFIED** — 映射函数已在真实官方数据上验证
@@ -102,3 +104,33 @@ v2.3.0 完成了字段审计，确认了 37 个 ProtoBuf message 的完整字段
 3. 完善 `src/protocol/official/officialMessageMapper.ts` 中映射函数
 4. 补充单元测试覆盖映射逻辑
 5. 使用真实官方数据验证映射正确性
+
+## v2.7 Dev Mapper Coverage 状态
+
+v2.7 扩展了 dev-only mapper 覆盖，支持 13 个消息映射：
+
+- `src/protocol/official/devNormalizedMessages.ts` — dev-only normalized 类型定义
+- `src/protocol/official/devMessageNormalizer.ts` — protobuf decode -> normalized 转换
+- `src/protocol/official/officialMessageMapper.ts` — 重构，支持 13 个消息
+- `scripts/protocol/verify-dev-mapper-coverage.mjs` — 覆盖率测试
+- `npm run protocol:dev-mapper` — 运行覆盖率测试
+
+**已实现 dev-only 映射（13 个）：**
+- GameStatus → match.*（直接映射）
+- GlobalUnitStatus → global.*（直接映射）
+- GlobalLogisticsStatus → global.economy（直接映射）
+- RobotDynamicStatus → robots[id].*（直接映射）
+- RobotPosition → robots[id].position.*（直接映射）
+- RobotStaticStatus → robots[id].maxHp/heatLimit/level/alive（部分映射）
+- Event → events[]（事件追加）
+- PenaltyInfo → events[]（事件追加）
+- MapClickInfo → events[]（事件追加）
+- RobotModuleStatus → events[]（事件追加）
+- RobotInjuryStat → events[]（事件追加）
+- RobotRespawnStatus → events[]（事件追加）
+- GlobalSpecialMechanism → events[]（事件追加）
+
+**关键限制：**
+- 所有映射均为 dev-only，不代表官方字段映射
+- mapperStatus 仍为 NOT_IMPLEMENTED
+- 部分消息只能进 events，GameState 结构不支持细粒度字段

@@ -24,6 +24,12 @@ const MESSAGE_MAP: Record<string, string> = {
   DartCommand: "rmuc.dev.DartCommand",
   SentryCtrlCommand: "rmuc.dev.SentryCtrlCommand",
   AirSupportCommand: "rmuc.dev.AirSupportCommand",
+  RobotStaticStatus: "rmuc.dev.RobotStaticStatus",
+  RobotModuleStatus: "rmuc.dev.RobotModuleStatus",
+  RobotInjuryStat: "rmuc.dev.RobotInjuryStat",
+  RobotRespawnStatus: "rmuc.dev.RobotRespawnStatus",
+  GlobalLogisticsStatus: "rmuc.dev.GlobalLogisticsStatus",
+  GlobalSpecialMechanism: "rmuc.dev.GlobalSpecialMechanism",
 };
 
 export class ProtobufJsDevCodec implements ProtoCodec {

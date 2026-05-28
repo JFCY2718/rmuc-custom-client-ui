@@ -210,6 +210,31 @@ v2.6 将 dev protobuf codec 接入 DevOfficial 本地调试链路：
 - OfficialLocked 继续锁定
 - 真实 ProtoCodec 仍未实现
 
+## v2.7 Dev Mapper Coverage 状态
+
+v2.7 扩展了 officialMessageMapper 的 dev-only 字段覆盖：
+
+- `src/protocol/official/devNormalizedMessages.ts` — dev-only normalized 类型定义
+- `src/protocol/official/devMessageNormalizer.ts` — protobuf decode -> normalized 转换
+- `src/protocol/official/officialMessageMapper.ts` — 重构，支持 13 个消息
+- `scripts/protocol/verify-dev-mapper-coverage.mjs` — 覆盖率测试
+- `npm run protocol:dev-mapper` — 运行覆盖率测试
+- `docs/protocol/V2_7_DEV_MAPPER_COVERAGE.md` — v2.7 版本说明
+
+**已实现 dev-only 映射（13 个）：**
+- GameStatus → match.*
+- GlobalUnitStatus → global.*
+- GlobalLogisticsStatus → global.economy
+- RobotDynamicStatus → robots[id].*
+- RobotPosition → robots[id].position.*
+- RobotStaticStatus → robots[id].maxHp/heatLimit/level/alive（部分）
+- Event / PenaltyInfo / MapClickInfo / RobotModuleStatus / RobotInjuryStat / RobotRespawnStatus / GlobalSpecialMechanism → events[]
+
+**关键限制：**
+- 所有映射均为 dev-only，不代表官方字段映射
+- mapperStatus 仍为 NOT_IMPLEMENTED
+- OfficialLocked 继续锁定
+
 ## 下一阶段建议优先级
 
 | 优先级 | 任务 | 预计版本 |

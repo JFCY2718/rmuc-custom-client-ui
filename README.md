@@ -157,6 +157,7 @@ npm run protocol:assets      # 检查官方协议资料完整性
 npm run protocol:field-audit # 检查 ProtoBuf 字段审计一致性
 npm run protocol:dev-proto   # dev proto encode/decode smoke test
 npm run protocol:dev-binary-flow # dev binary protocol integration test
+npm run protocol:dev-mapper      # dev mapper coverage test
 ```
 
 ## v2.2 Communication Protocol Extraction
@@ -203,3 +204,14 @@ v2.6 将 dev protobuf codec 接入 DevOfficial 本地调试链路，支持 JSON/
 - 详细说明：[docs/protocol/V2_6_DEV_BINARY_PROTOCOL_INTEGRATION.md](docs/protocol/V2_6_DEV_BINARY_PROTOCOL_INTEGRATION.md)
 
 **⚠️ 仍然不是官方 codec，不得用于比赛。** OfficialLocked 继续锁定。
+
+## v2.7 Dev Mapper Coverage
+
+v2.7 扩展了 officialMessageMapper 的 dev-only 字段覆盖，支持 13 个消息映射：
+
+- dev normalizer：`src/protocol/official/devMessageNormalizer.ts`
+- mapper 重构：`src/protocol/official/officialMessageMapper.ts`
+- 覆盖率测试：`scripts/protocol/verify-dev-mapper-coverage.mjs`
+- 详细说明：[docs/protocol/V2_7_DEV_MAPPER_COVERAGE.md](docs/protocol/V2_7_DEV_MAPPER_COVERAGE.md)
+
+**⚠️ 所有映射均为 dev-only，不代表官方字段映射。不得用于比赛。** OfficialLocked 继续锁定。
