@@ -96,3 +96,31 @@ npm run qc:tauri-install-hint
 3. 运行 `npm run qc:tauri-env` 验证
 4. 运行 `npm run build` 确认前端 build 正常
 5. 运行 `npm run tauri:dev` 尝试 Tauri 开发模式
+
+## v4.0 Desktop RC Gate QC
+
+```bash
+# Tauri 运行时验证
+npm run qc:tauri-runtime
+
+# Desktop RC Gate 检查
+npm run qc:desktop-rc-gate
+```
+
+### qc:tauri-runtime 检查项
+
+- src-tauri/ 基础文件
+- Rust/Cargo 可用性（缺失只 WARNING）
+- WebKitGTK/JavaScriptCoreGTK 可用性（缺失只 WARNING）
+- lib.rs 静态安全检查
+- Cargo.toml 依赖检查
+- tauri.conf.json 配置检查
+
+### qc:desktop-rc-gate 检查项
+
+- OfficialReadiness 仍 LOCKED
+- OfficialLabGate 默认 disabled / dryRunOnly
+- README 比赛警告
+- 关键文档存在性
+- 关键组件存在性
+- ConfigPanel 无真实连接按钮

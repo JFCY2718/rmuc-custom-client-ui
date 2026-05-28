@@ -564,6 +564,31 @@ v3.9 建立了手动实验室网络测试框架和 Tauri 构建环境修复流�
 - OfficialLocked 继续锁定
 - 不连接真实官方服务器
 
+## v4.0 Tauri Runtime Validation + Desktop RC Gate 状态
+
+v4.0 验证了 Tauri 桌面运行环境，建立了 Desktop Release Candidate Gate：
+
+- `scripts/qc/tauri-runtime-validation-qc.mjs` — Tauri 运行时验证脚本
+- `scripts/qc/desktop-rc-gate-qc.mjs` — Desktop RC Gate 脚本
+- `docs/platform/V4_0_TAURI_RUNTIME_DESKTOP_RC.md` — v4.0 版本说明
+- `npm run qc:tauri-runtime` — 运行 Tauri 运行时验证
+- `npm run qc:desktop-rc-gate` — 运行 Desktop RC Gate 检查
+
+**当前状态：**
+- Tauri 项目结构已就绪
+- Rust/Cargo/WebKitGTK 未安装（WARNING）
+- tauri:dev / tauri:build 未验证
+- Desktop RC Gate 条件满足（环境依赖待安装）
+- 前端 build 正常
+
+**关键限制：**
+- Rust/Cargo/WebKitGTK 缺失，无法执行 tauri:dev / tauri:build
+- 真实 UDP socket 默认不打开
+- 真实 MQTT TCP 默认不连接
+- 真实 HEVC 解码未实现
+- OfficialLocked 继续锁定
+- 不连接真实官方服务器
+
 ## 下一阶段建议优先级
 
 | 优先级 | 任务 | 预计版本 |

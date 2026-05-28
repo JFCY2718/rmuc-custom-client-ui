@@ -77,6 +77,13 @@ npm run build
 - `npm run qc:tauri-install-hint` 可用
 - 手动网络测试不得纳入自动 release sanity
 
+## v4.0+ Desktop RC Gate 检查
+
+- `npm run qc:tauri-runtime` 通过（WARNING 允许）
+- `npm run qc:desktop-rc-gate` 通过
+- Tauri runtime validation 文档存在
+- Desktop RC Gate 条件满足
+
 ## Git tag / push 检查
 
 ```bash

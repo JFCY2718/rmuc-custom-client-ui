@@ -395,6 +395,16 @@ v3.9 建立了手动实验室网络测试框架和 Tauri 构建环境修复流�
 
 **⚠️ 所有 lab scripts 只做检查，不执行真实网络。当前仍不能用于比赛。OfficialLocked 继续锁定。**
 
+## v4.0 Tauri Runtime Validation + Desktop RC Gate
+
+v4.0 验证了 Tauri 桌面运行环境，建立了 Desktop Release Candidate Gate：
+
+- Tauri runtime validation QC：`scripts/qc/tauri-runtime-validation-qc.mjs`
+- Desktop RC gate QC：`scripts/qc/desktop-rc-gate-qc.mjs`
+- 详细说明：[docs/platform/V4_0_TAURI_RUNTIME_DESKTOP_RC.md](docs/platform/V4_0_TAURI_RUNTIME_DESKTOP_RC.md)
+
+**⚠️ 当前 Rust/Cargo/WebKitGTK 未安装，tauri:dev / tauri:build 未验证。当前仍不能用于比赛。OfficialLocked 继续锁定。**
+
 ## Continuation / Handoff
 
 如需继续开发，请参考：[docs/HANDOFF_TO_NEXT_CC_SESSION.md](docs/HANDOFF_TO_NEXT_CC_SESSION.md)

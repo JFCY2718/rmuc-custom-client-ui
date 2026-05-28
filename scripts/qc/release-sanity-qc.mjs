@@ -75,6 +75,10 @@ console.log("\n[Manual Lab Documents]");
 check("MANUAL_LAB_NETWORK_TEST_HARNESS.md exists", existsSync(resolve(root, "docs/lab/MANUAL_LAB_NETWORK_TEST_HARNESS.md")));
 check("LAB_NETWORK_ROLLBACK_PLAN.md exists", existsSync(resolve(root, "docs/lab/LAB_NETWORK_ROLLBACK_PLAN.md")));
 
+// 6. v4.0 Desktop RC documents
+console.log("\n[v4.0 Desktop RC Documents]");
+check("V4_0_TAURI_RUNTIME_DESKTOP_RC.md exists", existsSync(resolve(root, "docs/platform/V4_0_TAURI_RUNTIME_DESKTOP_RC.md")));
+
 // 总结
 console.log(`\n=== Results: ${passed} PASS, ${failed} FAIL ===`);
 

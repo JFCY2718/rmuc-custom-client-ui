@@ -75,6 +75,10 @@ if (existsSync(pkgPath)) {
   check('script "lab:env-check" exists', !!pkg.scripts?.["lab:env-check"]);
   check('script "lab:preflight" exists', !!pkg.scripts?.["lab:preflight"]);
   check('script "qc:tauri-install-hint" exists', !!pkg.scripts?.["qc:tauri-install-hint"]);
+
+  // v4.0 新增脚本
+  check('script "qc:tauri-runtime" exists', !!pkg.scripts?.["qc:tauri-runtime"]);
+  check('script "qc:desktop-rc-gate" exists', !!pkg.scripts?.["qc:desktop-rc-gate"]);
 } else {
   check("package.json exists", false);
 }

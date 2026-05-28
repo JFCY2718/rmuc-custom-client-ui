@@ -30,6 +30,8 @@
     "qc:tauri-install-hint": "node scripts/qc/tauri-env-install-hint.mjs",
     "lab:env-check": "node scripts/lab/manual-lab-env-check.mjs",
     "lab:preflight": "node scripts/lab/manual-lab-preflight.mjs",
+    "qc:tauri-runtime": "node scripts/qc/tauri-runtime-validation-qc.mjs",
+    "qc:desktop-rc-gate": "node scripts/qc/desktop-rc-gate-qc.mjs",
     "tauri:dev": "tauri dev",
     "tauri:build": "tauri build"
   },
