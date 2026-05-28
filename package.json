@@ -22,6 +22,7 @@
     "platform:tauri-shell": "node scripts/platform/verify-tauri-minimal-shell.mjs",
     "platform:tauri-network": "node scripts/platform/verify-tauri-network-bridge.mjs",
     "platform:video-scaffold": "node scripts/platform/verify-video-stream-scaffold.mjs",
+    "qc:desktop-runtime": "node scripts/qc/desktop-runtime-qc.mjs",
     "tauri:dev": "tauri dev",
     "tauri:build": "tauri build"
   },

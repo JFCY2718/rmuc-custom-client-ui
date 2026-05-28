@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import { ProtocolDebugPanel } from "../ProtocolDebugPanel/ProtocolDebugPanel";
 import { VideoStreamPanel } from "../VideoStreamPanel/VideoStreamPanel";
+import { DiagnosticsPanel } from "../DiagnosticsPanel/DiagnosticsPanel";
 import { layoutModeText, type LayoutMode } from "../../state/uiConfig";
 import { useClientRuntimeStore } from "../../state/runtime/useClientRuntimeStore";
 import { MODE_LABELS, MODE_DESCRIPTIONS, type ClientDataSourceMode } from "../../state/runtime/clientRuntime";
@@ -47,6 +48,7 @@ export function ConfigPanel({ onEnterPreviewMode }: ConfigPanelProps) {
   const [labGateResult, setLabGateResult] = useState<string>("");
   const [mqttEvalResult, setMqttEvalResult] = useState<string>("");
   const [tauriEvalResult, setTauriEvalResult] = useState<string>("");
+  const [runtimeDiagResult, setRuntimeDiagResult] = useState<string>("");
 
   const runtime = useClientRuntimeStore((store) => store.runtime);
   const setMode = useClientRuntimeStore((store) => store.setMode);
@@ -687,6 +689,91 @@ export function ConfigPanel({ onEnterPreviewMode }: ConfigPanelProps) {
             Video Stream Panel（Dry Run）
           </summary>
           <VideoStreamPanel />
+        </details>
+      </section>
+
+      <section className="config-section">
+        <details>
+          <summary style={{ cursor: "pointer", fontWeight: "bold" }}>
+            Desktop Runtime Diagnostics
+          </summary>
+          <p style={{ fontSize: "0.8em", color: "#999", margin: "0 0 8px" }}>
+            ⚠️ All network operations are lab-disabled / dry-run.
+          </p>
+          <div style={{ fontSize: "0.85em" }}>
+            <p><strong>Rust/Cargo:</strong> {typeof window !== "undefined" && "__TAURI_INTERNALS__" in window ? "Tauri environment detected" : "Browser mode (Rust not available in browser)"}</p>
+            <button
+              className="wide-action"
+              onClick={async () => {
+                const client = createTauriBridgeClient();
+                const guard = await client.getNetworkLabGuardStatus();
+                setRuntimeDiagResult(
+                  `Network Lab Guard Status\n` +
+                  `Enabled: ${guard.enabled}\n` +
+                  `Dry-run only: ${guard.dry_run_only}\n` +
+                  `Allow UDP bind: ${guard.allow_udp_bind}\n` +
+                  `Allow MQTT TCP: ${guard.allow_mqtt_tcp_connect}\n` +
+                  `Allow HEVC decode: ${guard.allow_hevc_decode}\n` +
+                  `Reason: ${guard.reason}`
+                );
+              }}
+            >
+              Check Network Lab Guard
+            </button>
+            <button
+              className="wide-action"
+              onClick={async () => {
+                const client = createTauriBridgeClient();
+                const plan = await client.getMqttTcpLabPlan();
+                setRuntimeDiagResult(
+                  `MQTT TCP Lab Plan\n` +
+                  `OK: ${plan.ok}\n` +
+                  `Dry-run: ${plan.dry_run_only}\n` +
+                  `TCP connected: ${plan.tcp_connected}\n` +
+                  `Connect allowed: ${plan.connect_allowed}\n` +
+                  `Host: ${plan.planned_host}\n` +
+                  `Port: ${plan.planned_port}\n` +
+                  `Blocking: ${plan.blocking_reasons.join(", ")}\n` +
+                  `Notes:\n${plan.notes.map(n => `  - ${n}`).join("\n")}`
+                );
+              }}
+            >
+              Query MQTT TCP Lab Plan
+            </button>
+            <button
+              className="wide-action"
+              onClick={async () => {
+                const client = createTauriBridgeClient();
+                const plan = await client.getUdpVideoLabPlan();
+                setRuntimeDiagResult(
+                  `UDP Video Lab Plan\n` +
+                  `OK: ${plan.ok}\n` +
+                  `Dry-run: ${plan.dry_run_only}\n` +
+                  `Socket opened: ${plan.socket_opened}\n` +
+                  `Bind allowed: ${plan.bind_allowed}\n` +
+                  `Planned port: ${plan.planned_port}\n` +
+                  `Blocking: ${plan.blocking_reasons.join(", ")}\n` +
+                  `Notes:\n${plan.notes.map(n => `  - ${n}`).join("\n")}`
+                );
+              }}
+            >
+              Query UDP Video Lab Plan
+            </button>
+            {runtimeDiagResult && (
+              <pre style={{ fontSize: "0.8em", background: "#f5f5f5", padding: "8px", marginTop: "8px", whiteSpace: "pre-wrap" }}>
+                {runtimeDiagResult}
+              </pre>
+            )}
+          </div>
+        </details>
+      </section>
+
+      <section className="config-section">
+        <details>
+          <summary style={{ cursor: "pointer", fontWeight: "bold" }}>
+            Diagnostics Panel
+          </summary>
+          <DiagnosticsPanel />
         </details>
       </section>
     </aside>

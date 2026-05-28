@@ -166,6 +166,7 @@ npm run platform:tauri-check     # tauri bridge scaffold verification
 npm run platform:tauri-shell     # tauri minimal shell verification
 npm run platform:tauri-network   # tauri network bridge verification
 npm run platform:video-scaffold  # video stream scaffold verification
+npm run qc:desktop-runtime       # desktop runtime QC
 npm run tauri:dev                # 启动 Tauri 开发模式
 npm run tauri:build              # 构建 Tauri 应用
 ```
@@ -320,3 +321,21 @@ v3.5 建立了 UDP 3334 / HEVC 图传链路的前端数据模型、状态管理�
 - 详细说明：[docs/platform/V3_5_VIDEO_STREAM_STATE_PLACEHOLDER.md](docs/platform/V3_5_VIDEO_STREAM_STATE_PLACEHOLDER.md)
 
 **⚠️ 当前 UDP socket 未打开，HEVC 解码未实现，capability check 只是 hint。不得用于比赛。** OfficialLocked 继续锁定。
+
+## v3.6 Desktop Runtime Guard + Diagnostics
+
+v3.6 建立了桌面运行时安全门禁、Rust UDP/MQTT lab-disabled scaffold、日志与诊断基础：
+
+- NetworkLabGuard：`src-tauri/src/network_guard.rs`
+- UDP video lab scaffold：`src-tauri/src/udp_video_lab.rs`
+- MQTT TCP lab scaffold：`src-tauri/src/mqtt_tcp_lab.rs`
+- Rust commands：`src-tauri/src/lib.rs`（新增 6 个 commands）
+- Lab network types：`src/platform/tauri/labNetworkTypes.ts`
+- Bridge client 增强：`src/platform/tauri/tauriBridgeClient.ts`
+- Diagnostics state：`src/state/diagnostics/diagnosticsState.ts`
+- Diagnostics store：`src/state/diagnostics/useDiagnosticsStore.ts`
+- Diagnostics panel：`src/components/DiagnosticsPanel/DiagnosticsPanel.tsx`
+- QC 脚本：`scripts/qc/desktop-runtime-qc.mjs`
+- 详细说明：[docs/platform/V3_6_DESKTOP_RUNTIME_GUARD_DIAGNOSTICS.md](docs/platform/V3_6_DESKTOP_RUNTIME_GUARD_DIAGNOSTICS.md)
+
+**⚠️ 当前所有网络操作 lab-disabled，UDP/MQTT socket 未打开，HEVC 解码未实现。不得用于比赛。** OfficialLocked 继续锁定。

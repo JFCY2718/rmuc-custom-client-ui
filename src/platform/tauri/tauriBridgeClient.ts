@@ -10,6 +10,13 @@
  */
 
 import type { NetworkBridgeStatus, NetworkBridgePlan } from "./networkBridgeTypes";
+import type {
+  NetworkLabGuardState,
+  UdpVideoLabPlan,
+  UdpPacketStats,
+  MqttTcpLabPlan,
+  MqttTcpLabStatus,
+} from "./labNetworkTypes";
 
 export interface TauriBridgeClient {
   /**
@@ -51,6 +58,36 @@ export interface TauriBridgeClient {
    * 桥接事件计划。
    */
   dryRunBridgeEventPlan(): Promise<NetworkBridgePlan>;
+
+  /**
+   * 获取网络实验室门禁状态。
+   */
+  getNetworkLabGuardStatus(): Promise<NetworkLabGuardState>;
+
+  /**
+   * 获取 UDP 视频实验室计划。
+   */
+  getUdpVideoLabPlan(): Promise<UdpVideoLabPlan>;
+
+  /**
+   * 模拟 UDP 视频状态。
+   */
+  simulateUdpVideoStatus(): Promise<{ socket_opened: boolean; dry_run_only: boolean; notes: string[] }>;
+
+  /**
+   * 模拟 UDP 数据包统计。
+   */
+  simulateUdpPacketStats(): Promise<UdpPacketStats>;
+
+  /**
+   * 获取 MQTT TCP 实验室计划。
+   */
+  getMqttTcpLabPlan(): Promise<MqttTcpLabPlan>;
+
+  /**
+   * 模拟 MQTT TCP 状态。
+   */
+  simulateMqttTcpStatus(): Promise<MqttTcpLabStatus>;
 }
 
 /**
@@ -146,6 +183,73 @@ export class BrowserFallbackTauriBridgeClient implements TauriBridgeClient {
       planned_port: 0,
       blocking_reasons: ["Tauri event channel 未实现"],
       notes: ["规划用于视频帧/状态事件传输"],
+    };
+  }
+
+  async getNetworkLabGuardStatus(): Promise<NetworkLabGuardState> {
+    return {
+      enabled: false,
+      dry_run_only: true,
+      allow_udp_bind: false,
+      allow_mqtt_tcp_connect: false,
+      allow_hevc_decode: false,
+      reason: "浏览器模式，Tauri 未初始化",
+    };
+  }
+
+  async getUdpVideoLabPlan(): Promise<UdpVideoLabPlan> {
+    return {
+      ok: true,
+      dry_run_only: true,
+      socket_opened: false,
+      bind_allowed: false,
+      receive_allowed: false,
+      planned_port: 3334,
+      blocking_reasons: ["Tauri 未初始化，浏览器模式不支持 raw UDP"],
+      notes: ["浏览器模式不支持 raw UDP，需要 Tauri/Rust bridge"],
+    };
+  }
+
+  async simulateUdpVideoStatus() {
+    return {
+      socket_opened: false,
+      dry_run_only: true,
+      notes: ["浏览器模式，模拟状态"],
+    };
+  }
+
+  async simulateUdpPacketStats(): Promise<UdpPacketStats> {
+    return {
+      dry_run: true,
+      packets_received: 0,
+      bytes_received: 0,
+      packets_dropped: 0,
+      avg_packet_size: 0,
+      notes: ["浏览器模式，模拟统计，无真实数据"],
+    };
+  }
+
+  async getMqttTcpLabPlan(): Promise<MqttTcpLabPlan> {
+    return {
+      ok: true,
+      dry_run_only: true,
+      tcp_connected: false,
+      connect_allowed: false,
+      planned_host: "192.168.12.1",
+      planned_port: 3333,
+      blocking_reasons: ["Tauri 未初始化，浏览器模式不支持 raw TCP"],
+      notes: ["浏览器模式不支持 raw TCP，需要 Tauri/Rust bridge"],
+    };
+  }
+
+  async simulateMqttTcpStatus(): Promise<MqttTcpLabStatus> {
+    return {
+      tcp_connected: false,
+      connect_allowed: false,
+      dry_run_only: true,
+      planned_host: "192.168.12.1",
+      planned_port: 3333,
+      notes: ["浏览器模式，模拟状态"],
     };
   }
 }
@@ -384,6 +488,182 @@ export class TauriApiBridgeClient implements TauriBridgeClient {
         planned_port: 0,
         blocking_reasons: [`获取计划失败: ${err}`],
         notes: [],
+      };
+    }
+  }
+
+  async getNetworkLabGuardStatus(): Promise<NetworkLabGuardState> {
+    await this.init();
+
+    if (!this.invoke) {
+      return {
+        enabled: false,
+        dry_run_only: true,
+        allow_udp_bind: false,
+        allow_mqtt_tcp_connect: false,
+        allow_hevc_decode: false,
+        reason: "Tauri API 不可用",
+      };
+    }
+
+    try {
+      const result = await this.invoke("get_network_lab_guard_status");
+      return result as NetworkLabGuardState;
+    } catch {
+      return {
+        enabled: false,
+        dry_run_only: true,
+        allow_udp_bind: false,
+        allow_mqtt_tcp_connect: false,
+        allow_hevc_decode: false,
+        reason: "获取门禁状态失败",
+      };
+    }
+  }
+
+  async getUdpVideoLabPlan(): Promise<UdpVideoLabPlan> {
+    await this.init();
+
+    if (!this.invoke) {
+      return {
+        ok: true,
+        dry_run_only: true,
+        socket_opened: false,
+        bind_allowed: false,
+        receive_allowed: false,
+        planned_port: 3334,
+        blocking_reasons: ["Tauri API 不可用"],
+        notes: ["浏览器模式不支持 raw UDP"],
+      };
+    }
+
+    try {
+      const result = await this.invoke("get_udp_video_lab_plan");
+      return result as UdpVideoLabPlan;
+    } catch {
+      return {
+        ok: false,
+        dry_run_only: true,
+        socket_opened: false,
+        bind_allowed: false,
+        receive_allowed: false,
+        planned_port: 3334,
+        blocking_reasons: ["获取 UDP 计划失败"],
+        notes: [],
+      };
+    }
+  }
+
+  async simulateUdpVideoStatus() {
+    await this.init();
+
+    if (!this.invoke) {
+      return {
+        socket_opened: false,
+        dry_run_only: true,
+        notes: ["Tauri API 不可用，浏览器模式"],
+      };
+    }
+
+    try {
+      const result = await this.invoke("simulate_udp_video_status");
+      return result as { socket_opened: boolean; dry_run_only: boolean; notes: string[] };
+    } catch {
+      return {
+        socket_opened: false,
+        dry_run_only: true,
+        notes: ["模拟状态获取失败"],
+      };
+    }
+  }
+
+  async simulateUdpPacketStats(): Promise<UdpPacketStats> {
+    await this.init();
+
+    if (!this.invoke) {
+      return {
+        dry_run: true,
+        packets_received: 0,
+        bytes_received: 0,
+        packets_dropped: 0,
+        avg_packet_size: 0,
+        notes: ["Tauri API 不可用，浏览器模式"],
+      };
+    }
+
+    try {
+      const result = await this.invoke("simulate_udp_packet_stats");
+      return result as UdpPacketStats;
+    } catch {
+      return {
+        dry_run: true,
+        packets_received: 0,
+        bytes_received: 0,
+        packets_dropped: 0,
+        avg_packet_size: 0,
+        notes: ["模拟统计获取失败"],
+      };
+    }
+  }
+
+  async getMqttTcpLabPlan(): Promise<MqttTcpLabPlan> {
+    await this.init();
+
+    if (!this.invoke) {
+      return {
+        ok: true,
+        dry_run_only: true,
+        tcp_connected: false,
+        connect_allowed: false,
+        planned_host: "192.168.12.1",
+        planned_port: 3333,
+        blocking_reasons: ["Tauri API 不可用"],
+        notes: ["浏览器模式不支持 raw TCP"],
+      };
+    }
+
+    try {
+      const result = await this.invoke("get_mqtt_tcp_lab_plan");
+      return result as MqttTcpLabPlan;
+    } catch {
+      return {
+        ok: false,
+        dry_run_only: true,
+        tcp_connected: false,
+        connect_allowed: false,
+        planned_host: "192.168.12.1",
+        planned_port: 3333,
+        blocking_reasons: ["获取 MQTT 计划失败"],
+        notes: [],
+      };
+    }
+  }
+
+  async simulateMqttTcpStatus(): Promise<MqttTcpLabStatus> {
+    await this.init();
+
+    if (!this.invoke) {
+      return {
+        tcp_connected: false,
+        connect_allowed: false,
+        dry_run_only: true,
+        planned_host: "192.168.12.1",
+        planned_port: 3333,
+        notes: ["Tauri API 不可用，浏览器模式"],
+      };
+    }
+
+    try {
+      const result = await this.invoke("simulate_mqtt_tcp_status");
+      return result as MqttTcpLabStatus;
+    } catch {
+      return {
+        tcp_connected: false,
+        connect_allowed: false,
+        dry_run_only: true,
+        planned_host: "192.168.12.1",
+        planned_port: 3333,
+        notes: ["模拟状态获取失败"],
       };
     }
   }

@@ -447,6 +447,36 @@ v3.5 建立了 UDP 3334 / HEVC 图传链路的前端数据模型、状态管理�
 - OfficialLocked 继续锁定
 - 不连接真实官方服务器
 
+## v3.6 Desktop Runtime Guard + Diagnostics 状态
+
+v3.6 建立了桌面运行时安全门禁、Rust UDP/MQTT lab-disabled scaffold、日志与诊断基础：
+
+- `src-tauri/src/network_guard.rs` — NetworkLabGuardState，默认全部禁用
+- `src-tauri/src/udp_video_lab.rs` — UDP 3334 lab scaffold
+- `src-tauri/src/mqtt_tcp_lab.rs` — MQTT TCP lab scaffold
+- `src-tauri/src/lib.rs` — 新增 6 个 Tauri commands
+- `src/platform/tauri/labNetworkTypes.ts` — TS 类型定义
+- `src/platform/tauri/tauriBridgeClient.ts` — 新增 6 个方法
+- `src/state/diagnostics/diagnosticsState.ts` — 诊断事件类型
+- `src/state/diagnostics/useDiagnosticsStore.ts` — Zustand 状态管理
+- `src/components/DiagnosticsPanel/DiagnosticsPanel.tsx` — 诊断面板 UI
+- `scripts/qc/desktop-runtime-qc.mjs` — 桌面运行时 QC 脚本
+- `npm run qc:desktop-runtime` — 运行 QC
+
+**当前状态：**
+- NetworkLabGuard 默认 enabled=false, dry_run_only=true
+- UDP socket_opened=false, bind_allowed=false
+- MQTT TCP tcp_connected=false, connect_allowed=false
+- DiagnosticsPanel 已集成到 ConfigPanel
+- 所有网络操作 lab-disabled
+
+**关键限制：**
+- 真实 UDP socket 未打开
+- 真实 MQTT TCP 未连接
+- 真实 HEVC 解码未实现
+- OfficialLocked 继续锁定
+- 不连接真实官方服务器
+
 ## 下一阶段建议优先级
 
 | 优先级 | 任务 | 预计版本 |

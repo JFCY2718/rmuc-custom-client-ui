@@ -6,6 +6,10 @@
  * 所有 command 不得触网，不得 bind/listen/connect socket。
  */
 
+mod network_guard;
+mod udp_video_lab;
+mod mqtt_tcp_lab;
+
 use serde::Serialize;
 
 /// Bridge ping 响应
@@ -294,6 +298,42 @@ pub fn dry_run_video_event_payload() -> VideoEventPayloadResponse {
     }
 }
 
+/// 获取网络实验室门禁状态 - dry-run only
+#[tauri::command]
+pub fn get_network_lab_guard_status() -> network_guard::NetworkLabGuardState {
+    network_guard::default_network_lab_guard()
+}
+
+/// 获取 UDP 视频实验室计划 - dry-run only
+#[tauri::command]
+pub fn get_udp_video_lab_plan() -> udp_video_lab::UdpVideoLabPlan {
+    udp_video_lab::get_udp_video_lab_plan()
+}
+
+/// 模拟 UDP 视频状态 - dry-run only
+#[tauri::command]
+pub fn simulate_udp_video_status() -> udp_video_lab::UdpVideoLabStatus {
+    udp_video_lab::simulate_udp_video_status()
+}
+
+/// 模拟 UDP 数据包统计 - dry-run only
+#[tauri::command]
+pub fn simulate_udp_packet_stats() -> udp_video_lab::UdpPacketStats {
+    udp_video_lab::simulate_udp_packet_stats()
+}
+
+/// 获取 MQTT TCP 实验室计划 - dry-run only
+#[tauri::command]
+pub fn get_mqtt_tcp_lab_plan() -> mqtt_tcp_lab::MqttTcpLabPlan {
+    mqtt_tcp_lab::get_mqtt_tcp_lab_plan()
+}
+
+/// 模拟 MQTT TCP 状态 - dry-run only
+#[tauri::command]
+pub fn simulate_mqtt_tcp_status() -> mqtt_tcp_lab::MqttTcpLabStatus {
+    mqtt_tcp_lab::simulate_mqtt_tcp_status()
+}
+
 /// Tauri 入口
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
@@ -307,7 +347,13 @@ pub fn run() {
             dry_run_udp_video_plan,
             dry_run_hevc_decode_plan,
             dry_run_bridge_event_plan,
-            dry_run_video_event_payload
+            dry_run_video_event_payload,
+            get_network_lab_guard_status,
+            get_udp_video_lab_plan,
+            simulate_udp_video_status,
+            simulate_udp_packet_stats,
+            get_mqtt_tcp_lab_plan,
+            simulate_mqtt_tcp_status
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");

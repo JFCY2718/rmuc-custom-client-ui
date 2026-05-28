@@ -19,6 +19,7 @@ export function VideoStreamPanel() {
   const resetVideoStream = useVideoStreamStore((s) => s.resetVideoStream);
 
   const [capabilityResult, setCapabilityResult] = useState<string>("");
+  const [labPlanResult, setLabPlanResult] = useState<string>("");
 
   const handleApplyDryRunPlan = async () => {
     try {
@@ -97,6 +98,50 @@ export function VideoStreamPanel() {
   const handleReset = () => {
     resetVideoStream();
     setCapabilityResult("");
+    setLabPlanResult("");
+  };
+
+  const handleQueryUdpLabPlan = async () => {
+    try {
+      const client = createTauriBridgeClient();
+      const result = await client.getUdpVideoLabPlan();
+      setLabPlanResult(
+        `UDP Video Lab Plan\n` +
+        `OK: ${result.ok}\n` +
+        `Dry-run: ${result.dry_run_only}\n` +
+        `Socket opened: ${result.socket_opened}\n` +
+        `Bind allowed: ${result.bind_allowed}\n` +
+        `Planned port: ${result.planned_port}\n` +
+        `Blocking: ${result.blocking_reasons.join(", ")}\n` +
+        `Notes:\n${result.notes.map(n => `  - ${n}`).join("\n")}`
+      );
+    } catch {
+      setLabPlanResult("Failed to query UDP lab plan");
+    }
+  };
+
+  const handleSimulatePacketStats = async () => {
+    try {
+      const client = createTauriBridgeClient();
+      const result = await client.simulateUdpPacketStats();
+      // 更新 dry-run frameCount / notes
+      recordDryRunFrameEvent({
+        frameNumber: video.frameCount + 1,
+        timestamp: Date.now(),
+        sizeBytes: 0,
+      });
+      setLabPlanResult(
+        `UDP Packet Stats (Simulated)\n` +
+        `Dry-run: ${result.dry_run}\n` +
+        `Packets received: ${result.packets_received}\n` +
+        `Bytes received: ${result.bytes_received}\n` +
+        `Packets dropped: ${result.packets_dropped}\n` +
+        `Avg packet size: ${result.avg_packet_size}\n` +
+        `Notes:\n${result.notes.map(n => `  - ${n}`).join("\n")}`
+      );
+    } catch {
+      setLabPlanResult("Failed to simulate packet stats");
+    }
   };
 
   return (
@@ -161,6 +206,12 @@ export function VideoStreamPanel() {
         <button className="wide-action" onClick={handleSimulateFrameEvent}>
           Simulate Dry-run Frame Event
         </button>
+        <button className="wide-action" onClick={handleQueryUdpLabPlan}>
+          Query UDP Lab Plan
+        </button>
+        <button className="wide-action" onClick={handleSimulatePacketStats}>
+          Simulate UDP Packet Stats
+        </button>
         <button className="wide-action danger" onClick={handleReset}>
           Reset Video State
         </button>
@@ -169,6 +220,12 @@ export function VideoStreamPanel() {
       {capabilityResult && (
         <pre style={{ fontSize: "0.8em", background: "#f5f5f5", padding: "8px", marginTop: "8px", whiteSpace: "pre-wrap" }}>
           {capabilityResult}
+        </pre>
+      )}
+
+      {labPlanResult && (
+        <pre style={{ fontSize: "0.8em", background: "#f5f5f5", padding: "8px", marginTop: "8px", whiteSpace: "pre-wrap" }}>
+          {labPlanResult}
         </pre>
       )}
     </div>
