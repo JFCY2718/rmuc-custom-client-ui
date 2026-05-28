@@ -16,7 +16,8 @@
     "protocol:dev-mapper": "node scripts/protocol/verify-dev-mapper-coverage.mjs",
     "protocol:dev-command": "node scripts/protocol/verify-dev-command-binary-publish.mjs",
     "protocol:readiness": "node scripts/protocol/verify-official-readiness.mjs",
-    "protocol:lab-gate": "node scripts/protocol/verify-official-lab-gate.mjs"
+    "protocol:lab-gate": "node scripts/protocol/verify-official-lab-gate.mjs",
+    "protocol:mqtt-eval": "node scripts/protocol/verify-mqtt-client-evaluation.mjs"
   },
   "dependencies": {
     "protobufjs": "^8.4.2",

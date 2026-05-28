@@ -9,6 +9,7 @@ import {
   createDefaultOfficialLabGateState,
   evaluateOfficialLabGate,
 } from "../../state/runtime/officialLabGate";
+import { getMqttClientEvaluation } from "../../protocol/mqtt/realMqttClientStatus";
 import {
   isProfileBundleJson,
   parseUiConfigJson,
@@ -41,6 +42,7 @@ export function ConfigPanel({ onEnterPreviewMode }: ConfigPanelProps) {
   const [profileName, setProfileName] = useState("指挥默认方案");
   const labGateState = createDefaultOfficialLabGateState();
   const [labGateResult, setLabGateResult] = useState<string>("");
+  const [mqttEvalResult, setMqttEvalResult] = useState<string>("");
 
   const runtime = useClientRuntimeStore((store) => store.runtime);
   const setMode = useClientRuntimeStore((store) => store.setMode);
@@ -241,6 +243,48 @@ export function ConfigPanel({ onEnterPreviewMode }: ConfigPanelProps) {
               {labGateResult && (
                 <pre style={{ fontSize: "0.8em", background: "#f5f5f5", padding: "8px", marginTop: "8px", whiteSpace: "pre-wrap" }}>
                   {labGateResult}
+                </pre>
+              )}
+            </div>
+          );
+        })()}
+      </section>
+
+      <section className="config-section">
+        <h2>MQTT Client Evaluation</h2>
+        <p style={{ fontSize: "0.8em", color: "#999", margin: "0 0 8px" }}>
+          ⚠️ MQTT client is lab-disabled. No network connection will be made.
+        </p>
+        {(() => {
+          const mqttEval = getMqttClientEvaluation();
+          return (
+            <div style={{ fontSize: "0.85em" }}>
+              <p><strong>Library:</strong> {mqttEval.libraryName}</p>
+              <p><strong>Installed:</strong> {mqttEval.installed ? "是" : "否"}</p>
+              <p><strong>Browser raw TCP:</strong> {mqttEval.rawTcpSupportedInBrowser ? "支持" : "不支持"}</p>
+              <p><strong>WebSocket required:</strong> {mqttEval.websocketRequiredInBrowser ? "是" : "否"}</p>
+              <p><strong>Recommended transport:</strong> {mqttEval.recommendedTransport}</p>
+              <p><strong>Status:</strong> {mqttEval.status}</p>
+              <button
+                className="wide-action"
+                onClick={() => {
+                  const evalResult = getMqttClientEvaluation();
+                  setMqttEvalResult(
+                    `Library: ${evalResult.libraryName}\n` +
+                    `Installed: ${evalResult.installed}\n` +
+                    `Browser raw TCP: ${evalResult.rawTcpSupportedInBrowser}\n` +
+                    `WebSocket required: ${evalResult.websocketRequiredInBrowser}\n` +
+                    `Recommended: ${evalResult.recommendedTransport}\n` +
+                    `Status: ${evalResult.status}\n` +
+                    `Notes: ${evalResult.notes}`
+                  );
+                }}
+              >
+                Run MQTT Client Evaluation
+              </button>
+              {mqttEvalResult && (
+                <pre style={{ fontSize: "0.8em", background: "#f5f5f5", padding: "8px", marginTop: "8px", whiteSpace: "pre-wrap" }}>
+                  {mqttEvalResult}
                 </pre>
               )}
             </div>

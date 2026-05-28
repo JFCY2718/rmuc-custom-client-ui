@@ -307,6 +307,32 @@ v3.0 建立了 Official Adapter 的实验室接入门禁结构：
 - OfficialLocked 继续锁定
 - 不得默认启用真实 MQTT
 
+## v3.1 MQTT Client Evaluation 状态
+
+v3.1 评估并建立了真实 MQTT client 的 lab-only 接入脚手架：
+
+- `docs/protocol/V3_1_MQTT_CLIENT_EVALUATION.md` — MQTT.js 依赖评估文档
+- `src/protocol/mqtt/realMqttClientStatus.ts` — 真实 MQTT client 状态评估
+- `src/protocol/mqtt/mqttJsClientAdapter.ts` — lab-disabled MQTT.js adapter
+- `src/adapters/official/createOfficialAdapterFactory.ts` — 新增 mqttjs-lab-disabled 模式
+- `src/components/ConfigPanel/ConfigPanel.tsx` — 显示 MQTT client evaluation 摘要
+- `scripts/protocol/verify-mqtt-client-evaluation.mjs` — MQTT client 评估验证脚本
+- `npm run protocol:mqtt-eval` — 运行 MQTT client 评估验证
+
+**当前状态：**
+- mqtt.js 未安装
+- 浏览器不支持原生 TCP (rawTcpSupportedInBrowser=false)
+- 浏览器需要 WebSocket (websocketRequiredInBrowser=true)
+- 推荐 transport: tauri-bridge
+- MqttJsClientAdapter 默认 disabled
+- 不连接真实官方服务器
+
+**关键限制：**
+- 真实 MQTT client 尚未实现
+- OfficialLocked 继续锁定
+- 不得默认启用真实 MQTT
+- 需要确认官方 broker 的 WebSocket 支持
+
 ## 下一阶段建议优先级
 
 | 优先级 | 任务 | 预计版本 |
