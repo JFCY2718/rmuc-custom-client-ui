@@ -176,6 +176,22 @@ v2.4 建立了 ProtoBuf 工具链策略决策、schema 草案目录和字段审�
 
 **真实 ProtoCodec 仍未实现**，OfficialLocked 继续锁定。
 
+## v2.5 Dev Proto Candidate + Local Verification 状态
+
+v2.5 基于字段审计结果创建了 dev-only proto candidate，并使用 protobufjs 做本地 encode/decode 验证：
+
+- `src/protocol/protobuf/schema-draft/dev/rmuc_dev_candidate.proto` — dev-only proto candidate（12 个消息）
+- `src/protocol/protobuf/dev/protobufJsDevCodec.ts` — dev codec，使用 protobufjs runtime load
+- `scripts/protocol/verify-dev-proto-codec.mjs` — smoke test 脚本
+- `npm run protocol:dev-proto` — 运行 smoke test
+- `docs/protocol/V2_5_DEV_PROTO_CODEC.md` — v2.5 版本说明
+
+**关键限制：**
+- dev proto 不是官方 .proto，不得用于比赛
+- ProtobufJsDevCodec 不替换 PlaceholderProtoCodec
+- OfficialLocked 继续锁定
+- 真实 ProtoCodec 仍未实现
+
 ## 下一阶段建议优先级
 
 | 优先级 | 任务 | 预计版本 |

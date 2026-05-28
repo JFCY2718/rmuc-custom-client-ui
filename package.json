@@ -10,9 +10,11 @@
     "preview": "vite preview",
     "protocol:check": "node scripts/verify-proto-baseline.mjs",
     "protocol:assets": "node scripts/protocol/verify-official-assets.mjs",
-    "protocol:field-audit": "node scripts/protocol/verify-protobuf-field-audit.mjs"
+    "protocol:field-audit": "node scripts/protocol/verify-protobuf-field-audit.mjs",
+    "protocol:dev-proto": "node scripts/protocol/verify-dev-proto-codec.mjs"
   },
   "dependencies": {
+    "protobufjs": "^8.4.2",
     "react": "^19.2.6",
     "react-dom": "^19.2.6",
     "zustand": "^5.0.13"

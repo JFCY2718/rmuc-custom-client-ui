@@ -1,0 +1,131 @@
+// This is a dev-only proto candidate derived from PDF field audit.
+// It is NOT an official RoboMaster proto file.
+// Do NOT use for competition or official server connection.
+//
+// Source: docs/official/extracted/PROTOBUF_MESSAGE_FIELDS_V1_3_1.md
+// Generated: v2.5.0
+//
+// Field tag numbers are DEV-ONLY sequential tags (1, 2, 3, ...).
+// They do NOT necessarily match official field numbers.
+// Official field numbers must be confirmed from the official .proto file.
+
+syntax = "proto3";
+
+package rmuc.dev;
+
+// 2.2.3 GameStatus - 比赛全局状态
+message GameStatus {
+  uint32 current_round = 1;       // 当前局号（从 1 开始）
+  uint32 total_rounds = 2;        // 总局数
+  uint32 red_score = 3;           // 红方得分
+  uint32 blue_score = 4;          // 蓝方得分
+  uint32 current_stage = 5;       // 当前阶段（0-5 枚举）
+  int32 stage_countdown_sec = 6;  // 当前阶段剩余时间（秒）
+  int32 stage_elapsed_sec = 7;    // 当前阶段已过时间（秒）
+  bool is_paused = 8;             // 是否暂停
+}
+
+// 2.2.4 GlobalUnitStatus - 基地/前哨站/机器人状态
+message GlobalUnitStatus {
+  uint32 base_health = 1;            // 己方基地当前血量
+  uint32 base_status = 2;            // 己方基地状态（0=无敌，1=解除无敌护甲未展开，2=解除无敌护甲展开）
+  uint32 base_shield = 3;            // 己方基地当前护盾值
+  uint32 outpost_health = 4;         // 己方前哨站当前血量
+  uint32 outpost_status = 5;         // 己方前哨站状态（0-5 枚举）
+  uint32 enemy_base_health = 6;      // 对方基地当前血量
+  uint32 enemy_base_status = 7;      // 对方基地状态
+  uint32 enemy_base_shield = 8;      // 对方基地当前护盾值
+  uint32 enemy_outpost_health = 9;   // 对方前哨站当前血量
+  uint32 enemy_outpost_status = 10;  // 对方前哨站状态
+  repeated uint32 robot_health = 11; // 所有机器人血量（己方1,2,3,4,7 + 对方1,2,3,4,7）
+  repeated int32 robot_bullets = 12; // 己方机器人剩余累计发弹量
+  uint32 total_damage_ally = 13;     // 己方累计总伤害
+  uint32 total_damage_enemy = 14;    // 对方累计总伤害
+}
+
+// 2.2.11 RobotDynamicStatus - 机器人实时数据
+message RobotDynamicStatus {
+  uint32 current_health = 1;           // 当前血量
+  float current_heat = 2;              // 当前热量
+  float last_projectile_fire_rate = 3; // 上一次弹丸射速
+  uint32 current_chassis_energy = 4;   // 当前剩余底盘能量
+  uint32 current_buffer_energy = 5;    // 当前缓冲能量
+  uint32 current_experience = 6;       // 当前经验值
+  uint32 experience_for_upgrade = 7;   // 距离下一次升级仍需获得的经验
+  uint32 total_projectiles_fired = 8;  // 累计已发弹量
+  uint32 remaining_ammo = 9;           // 剩余允许发弹量
+  bool is_out_of_combat = 10;          // 是否处于脱战状态
+  uint32 out_of_combat_countdown = 11; // 脱战状态倒计时
+  bool can_remote_heal = 12;           // 是否可以远程补血
+  bool can_remote_ammo = 13;           // 是否可以远程补弹
+}
+
+// 2.2.13 RobotPosition - 机器人空间坐标和朝向
+message RobotPosition {
+  float x = 1;         // 世界坐标 X 轴
+  float y = 2;         // 世界坐标 Y 轴
+  float z = 3;         // 世界坐标 Z 轴
+  float yaw = 4;       // 测速模块朝向（度，正北为0）
+  uint32 robot_id = 5; // 机器人ID
+}
+
+// 2.2.7 Event - 全局事件通知
+message Event {
+  int32 event_id = 1;  // 事件编号（1-15 枚举）
+  string param = 2;    // 事件参数（含义随 event_id 变化）
+}
+
+// 2.2.15 PenaltyInfo - 判罚信息同步
+message PenaltyInfo {
+  uint32 penalty_type = 1;     // 当前受罚类型（1-6 枚举）
+  uint32 penalty_effect_sec = 2; // 当前受罚效果时长（秒）
+  uint32 total_penalty_num = 3;  // 当前判罚数量
+}
+
+// 2.2.17 MapClickInfo - 地图点击标记信息同步
+message MapClickInfo {
+  uint32 is_send_all = 1; // 发送范围（0=指定客户端，1=除哨兵，2=包含哨兵）
+  bytes robot_id = 2;     // 目标机器人 ID 列表（固定7字节）
+  uint32 mode = 3;        // 标记模式（1=地图，2=对方机器人）
+  uint32 enemy_id = 4;    // 标定的对方 ID
+  uint32 ascii = 5;       // 自定义图标 ASCII 码
+  uint32 type = 6;        // 标记类型（1=攻击，2=防御，3=警戒，4=自定义）
+  float map_x = 7;        // 地图坐标 X
+  float map_y = 8;        // 地图坐标 Y
+}
+
+// 2.2.18 MapClickCmd - 地图点击标记指令（字段与 MapClickInfo 相同）
+message MapClickCmd {
+  uint32 is_send_all = 1;
+  bytes robot_id = 2;
+  uint32 mode = 3;
+  uint32 enemy_id = 4;
+  uint32 ascii = 5;
+  uint32 type = 6;
+  float map_x = 7;
+  float map_y = 8;
+}
+
+// 2.2.23 RobotPerformanceSelectionCommand - 性能体系选择
+message RobotPerformanceSelectionCommand {
+  uint32 shooter = 1;       // 发射机构性能体系（1-4 枚举）
+  uint32 chassis = 2;       // 底盘性能体系（1-4 枚举）
+  uint32 sentry_control = 3; // 哨兵控制方式（0=自动，1=半自动）
+}
+
+// 2.2.31 DartCommand - 飞镖控制指令
+message DartCommand {
+  uint32 target_id = 1;     // 目标 ID（1-5 枚举）
+  bool open = 2;            // 闸门开关
+  bool launch_confirm = 3;  // 是否确认发射
+}
+
+// 2.2.33 SentryCtrlCommand - 哨兵控制指令请求
+message SentryCtrlCommand {
+  uint32 command_id = 1; // 指令编号（0-9 枚举）
+}
+
+// 2.2.35 AirSupportCommand - 空中支援指令
+message AirSupportCommand {
+  uint32 command_id = 1; // 指令类型（0=取消，1=免费呼叫，2=花费金币呼叫）
+}

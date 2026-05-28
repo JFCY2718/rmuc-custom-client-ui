@@ -155,6 +155,7 @@ v2.1 建立了官方协议资料管理体系（审计工作表、资料清单、
 npm run protocol:check       # 检查官方 .proto 文件基线状态
 npm run protocol:assets      # 检查官方协议资料完整性
 npm run protocol:field-audit # 检查 ProtoBuf 字段审计一致性
+npm run protocol:dev-proto   # dev proto encode/decode smoke test
 ```
 
 ## v2.2 Communication Protocol Extraction
@@ -180,3 +181,13 @@ v2.4 建立了 ProtoBuf 工具链策略决策、schema 草案目录和字段审�
 **策略决策：** 先使用 protobuf.js 作为验证工具链候选；dev schema 只用于本地验证；official schema 必须等官方 .proto 或严格人工复核后再进入正式 codec。
 
 **⚠️ 当前不能用于比赛。** OfficialLocked 继续锁定，真实 ProtoCodec 仍未实现。
+
+## v2.5 Dev Proto Candidate + Local Verification
+
+v2.5 基于字段审计结果创建了 dev-only proto candidate，并使用 protobufjs 做本地 encode/decode 验证：
+
+- dev proto：`src/protocol/protobuf/schema-draft/dev/rmuc_dev_candidate.proto`
+- dev codec：`src/protocol/protobuf/dev/protobufJsDevCodec.ts`
+- 详细说明：[docs/protocol/V2_5_DEV_PROTO_CODEC.md](docs/protocol/V2_5_DEV_PROTO_CODEC.md)
+
+**⚠️ dev proto 不是官方 .proto，不得用于比赛。** OfficialLocked 继续锁定。
