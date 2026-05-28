@@ -47,6 +47,12 @@ npm run qc:tauri-install-hint
 npm run qc:release-sanity
 npm run qc:full-local
 npm run qc:network-gate
+npm run official:matrix
+npm run official:candidate-proto
+npm run official:compare-schema
+npm run official:candidate-codec
+npm run official:candidate-binary-flow
+npm run official:candidate-mapper
 npm run lab:env-check
 npm run lab:preflight
 npm run build
@@ -62,7 +68,7 @@ npm run build
 
 ## 当前最新版本
 
-v4.2.0 — Official Protocol Confirmation + Official Candidate Schema
+v4.3.0 — Official-Candidate Codec + Mapper
 
 ## 交接文档
 

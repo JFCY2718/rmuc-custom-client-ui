@@ -36,6 +36,9 @@
     "official:matrix": "node scripts/official/verify-official-confirmation-matrix.mjs",
     "official:candidate-proto": "node scripts/official/verify-official-candidate-proto.mjs",
     "official:compare-schema": "node scripts/official/compare-dev-and-official-candidate-proto.mjs",
+    "official:candidate-codec": "node scripts/official/verify-official-candidate-codec.mjs",
+    "official:candidate-binary-flow": "node scripts/official/verify-official-candidate-binary-flow.mjs",
+    "official:candidate-mapper": "node scripts/official/verify-official-candidate-mapper.mjs",
     "tauri:dev": "tauri dev",
     "tauri:build": "tauri build"
   },

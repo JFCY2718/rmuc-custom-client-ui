@@ -1,23 +1,24 @@
 # RMUC Custom Client UI - Handoff to Next Claude Code Session
 
-> 最后更新：v4.2.0
+> 最后更新：v4.3.0
 
 ## Current Version
 
-* 当前最新 tag：v4.2.0
+* 当前最新 tag：v4.3.0
 * 当前分支：main
 * 远程：origin/main (https://github.com/JFCY2718/rmuc-custom-client-ui.git)
 * 工作区预期：clean
 
 ## Current Status Summary
 
-v4.2.0 已完成 Official Protocol Confirmation + Official Candidate Schema：
+v4.3.0 已完成 Official-Candidate Codec + Mapper：
 
-* 40 个消息确认矩阵（OFFICIAL_PROTOCOL_CONFIRMATION_MATRIX.md）
-* official-candidate proto schema（25 个消息）
-* official matrix / candidate proto / schema compare 验证脚本
-* officialReadiness 阻断原因细化（5 类）
-* officialProtocolStatus 扩展到 36 个消息
+* official-candidate codec（22 个消息 encode/decode）
+* official-candidate normalizer（22 个消息 snake_case → normalized）
+* official-candidate mapper 覆盖率 100%（19 个消息）
+* ProtoMessageName 扩展到 25 个（+6 新消息）
+* DevCodecMode 新增 protobuf-official-candidate 模式
+* officialProtocolStatus 22 个消息升级为 OFFICIAL_CANDIDATE
 * topic 仍 UNKNOWN / TODO_VERIFY（PDF 未提供 topic 字符串）
 * canConnectOfficial 仍 false
 * OfficialLocked 仍锁定
@@ -59,6 +60,7 @@ v4.2.0 已完成 Official Protocol Confirmation + Official Candidate Schema：
 | v4.0.0 | Tauri runtime validation + Desktop RC Gate |
 | v4.1.0 | Tauri build passed（.deb / .rpm / .AppImage） |
 | v4.2.0 | Official confirmation matrix + official-candidate schema |
+| v4.3.0 | Official-candidate codec + mapper candidate |
 
 ## Absolute Safety Rules
 
@@ -76,6 +78,21 @@ v4.2.0 已完成 Official Protocol Confirmation + Official Candidate Schema：
 * 不自动连接官方服务器
 * 不做真实 HEVC 解码
 * 所有真实网络只能 manual-only，并要求 `RMUC_ALLOW_LAB_NETWORK=I_UNDERSTAND_THIS_IS_LAB_ONLY`
+
+## Key v4.3 Files
+
+```
+src/protocol/protobuf/official-candidate/protobufJsOfficialCandidateCodec.ts    — official-candidate codec
+src/protocol/protobuf/official-candidate/createProtobufJsOfficialCandidateCodec.ts — codec 工厂
+src/protocol/official/officialCandidateMessageNormalizer.ts                     — official-candidate normalizer
+src/protocol/protobuf/protoCodec.ts                                             — ProtoMessageName（25 个）
+src/adapters/official/dev/createDevOfficialAdapter.ts                           — 3 种 codec 模式
+src/components/ProtocolDebugPanel/ProtocolDebugPanel.tsx                        — 3 种 codec 切换 UI
+scripts/official/verify-official-candidate-codec.mjs                            — codec smoke test
+scripts/official/verify-official-candidate-binary-flow.mjs                      — binary flow 测试
+scripts/official/verify-official-candidate-mapper.mjs                           — mapper 覆盖率测试
+docs/protocol/V4_3_OFFICIAL_CANDIDATE_CODEC_MAPPER.md                          — v4.3 版本说明
+```
 
 ## Key v4.2 Files
 
@@ -134,6 +151,9 @@ npm run protocol:mqtt-eval
 npm run official:matrix
 npm run official:candidate-proto
 npm run official:compare-schema
+npm run official:candidate-codec
+npm run official:candidate-binary-flow
+npm run official:candidate-mapper
 
 # Platform 层
 npm run platform:tauri-check
@@ -162,17 +182,14 @@ npm run build
 
 ## Next Recommended Sprint
 
-建议下一版：**v4.3.0 Official Codec + Mapper Candidate Mega Sprint**
+建议下一版：**v4.4.0 Official Source Acquisition**
 
 目标：
 
-* 不解锁 Official
-* 不真实连接 MQTT
-* 不打开 UDP
-* 基于 official-candidate schema 建立 official-candidate codec
-* official-candidate mapper 与 dev mapper 分离
-* 增加 candidate codec / mapper QC
-* readiness 仍 LOCKED
+* 人工补充官方 .proto 文件（如有）
+* 确认 MQTT topic 字符串
+* 交叉验证后标记为 CONFIRMED
+* readiness 仍 LOCKED（直到所有 topic + proto + mapper 都 CONFIRMED）
 
 ## New Session Boot Instructions
 

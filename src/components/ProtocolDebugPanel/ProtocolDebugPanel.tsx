@@ -36,8 +36,35 @@ const JSON_PAYLOADS: Record<string, Record<string, unknown>> = {
   Event: { level: "warning", text: `[Dev] 调试事件 ${new Date().toLocaleTimeString()}` },
 };
 
-// Protobuf codec 使用的 proto field name payload（keepCase: true）
+// Protobuf dev codec 使用的 proto field name payload（keepCase: true）
 const PROTO_PAYLOADS: Record<string, Record<string, unknown>> = {
+  GameStatus: {
+    current_round: 1, total_rounds: 3, red_score: 100, blue_score: 50,
+    current_stage: 4, stage_countdown_sec: 300, stage_elapsed_sec: 60, is_paused: false,
+  },
+  GlobalUnitStatus: {
+    base_health: 1200, base_status: 2, base_shield: 100,
+    outpost_health: 600, outpost_status: 1,
+    enemy_base_health: 1500, enemy_base_status: 1, enemy_base_shield: 200,
+    enemy_outpost_health: 700, enemy_outpost_status: 2,
+    robot_health: [550, 400, 450, 380, 500, 300, 600],
+    robot_bullets: [200, 150, 180, 160, 190, 100, 0],
+    total_damage_ally: 5000, total_damage_enemy: 4000,
+  },
+  RobotPosition: { x: 50, y: 50, z: 0, yaw: 90, robot_id: 1 },
+  RobotDynamicStatus: {
+    current_health: 550, current_heat: 30, last_projectile_fire_rate: 10,
+    current_chassis_energy: 250, current_buffer_energy: 50,
+    current_experience: 1000, experience_for_upgrade: 2000,
+    total_projectiles_fired: 100, remaining_ammo: 50,
+    is_out_of_combat: false, out_of_combat_countdown: 0,
+    can_remote_heal: true, can_remote_ammo: false,
+  },
+  Event: { event_id: 1, param: "1,101" },
+};
+
+// Official-candidate codec 使用的 payload（field name 与 dev 相同，类型差异由 normalizer 处理）
+const OFFICIAL_CANDIDATE_PAYLOADS: Record<string, Record<string, unknown>> = {
   GameStatus: {
     current_round: 1, total_rounds: 3, red_score: 100, blue_score: 50,
     current_stage: 4, stage_countdown_sec: 300, stage_elapsed_sec: 60, is_paused: false,
@@ -121,7 +148,9 @@ export function ProtocolDebugPanel() {
     const topic = topicMap[messageName];
     if (!topic) return;
 
-    const payloads = codecMode === "protobuf-dev" ? PROTO_PAYLOADS : JSON_PAYLOADS;
+    const payloads = codecMode === "protobuf-dev" ? PROTO_PAYLOADS
+      : codecMode === "protobuf-official-candidate" ? OFFICIAL_CANDIDATE_PAYLOADS
+      : JSON_PAYLOADS;
     const payload = payloads[messageName];
     if (!payload) return;
 
@@ -218,6 +247,17 @@ export function ProtocolDebugPanel() {
             style={{ marginRight: "4px" }}
           />
           Protobuf Dev Codec
+        </label>
+        <label style={{ cursor: "pointer", color: codecMode === "protobuf-official-candidate" ? "#e67e22" : "#999" }}>
+          <input
+            type="radio"
+            name="codecMode"
+            value="protobuf-official-candidate"
+            checked={codecMode === "protobuf-official-candidate"}
+            onChange={() => handleCodecModeChange("protobuf-official-candidate")}
+            style={{ marginRight: "4px" }}
+          />
+          Official-Candidate Codec
         </label>
       </div>
 

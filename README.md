@@ -427,15 +427,26 @@ v4.2 把现有官方 PDF 抽取、ProtoBuf 字段审计升级成可追溯的 off
 
 **⚠️ official-candidate proto 不是官方 .proto 文件，不得用于比赛。当前仍不能用于比赛。OfficialLocked 继续锁定。**
 
+## v4.3 Official-Candidate Codec + Mapper
+
+v4.3 基于 official-candidate proto schema 构建了完整的 encode/decode/normalize/mapper 验证链路：
+
+- Official-candidate codec：`src/protocol/protobuf/official-candidate/`
+- Official-candidate normalizer：`src/protocol/official/officialCandidateMessageNormalizer.ts`
+- Verification scripts：`npm run official:candidate-codec`, `npm run official:candidate-binary-flow`, `npm run official:candidate-mapper`
+- 详细说明：[docs/protocol/V4_3_OFFICIAL_CANDIDATE_CODEC_MAPPER.md](docs/protocol/V4_3_OFFICIAL_CANDIDATE_CODEC_MAPPER.md)
+
+**⚠️ official-candidate codec 不是官方 codec，不得用于比赛。当前仍不能用于比赛。OfficialLocked 继续锁定。**
+
 ## Continuation / Handoff
 
 如需继续开发，请参考：[docs/HANDOFF_TO_NEXT_CC_SESSION.md](docs/HANDOFF_TO_NEXT_CC_SESSION.md)
 
-该文档已更新到 v4.2.0，包含：
-- 当前版本状态（v4.2.0 Official Protocol Confirmation）
-- 已完成里程碑摘要（v1.0.0 - v4.2.0）
+该文档已更新到 v4.3.0，包含：
+- 当前版本状态（v4.3.0 Official-Candidate Codec + Mapper）
+- 已完成里程碑摘要（v1.0.0 - v4.3.0）
 - 绝对安全规则
 - 关键目录结构
 - 必跑验证命令（含 official:* 脚本）
 - 新会话启动指引
-- 下一步建议：v4.3.0 Official Codec + Mapper Candidate
+- 下一步建议：v4.4.0 Official Source Acquisition

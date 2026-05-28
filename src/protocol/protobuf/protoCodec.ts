@@ -23,7 +23,13 @@ export type ProtoMessageName =
   | "RobotInjuryStat"
   | "RobotRespawnStatus"
   | "GlobalLogisticsStatus"
-  | "GlobalSpecialMechanism";
+  | "GlobalSpecialMechanism"
+  | "Buff"
+  | "RadarInfoToClient"
+  | "SentryStatusSync"
+  | "DartSelectTargetStatusSync"
+  | "SentryCtrlResult"
+  | "AirSupportStatusSync";
 
 export interface ProtoCodec {
   encode(messageName: ProtoMessageName, value: unknown): Uint8Array;

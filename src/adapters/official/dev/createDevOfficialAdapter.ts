@@ -7,16 +7,19 @@
  * 支持 codecMode：
  * - "json"（默认）：使用 DevJsonProtoCodec，payload 为 JSON 格式
  * - "protobuf-dev"：使用 ProtobufJsDevCodec，payload 为 protobuf 二进制
+ * - "protobuf-official-candidate"：使用 ProtobufJsOfficialCandidateCodec，payload 为 official-candidate protobuf 二进制
  */
 
 import { FakeMqttClient } from "../../../protocol/mqtt/dev/fakeMqttClient";
 import { DevJsonProtoCodec } from "../../../protocol/protobuf/dev/devJsonProtoCodec";
 import { createProtobufJsDevCodec } from "../../../protocol/protobuf/dev/createProtobufJsDevCodec";
+import { createProtobufJsOfficialCandidateCodec } from "../../../protocol/protobuf/official-candidate/createProtobufJsOfficialCandidateCodec";
 import { OfficialMqttProtoAdapter } from "../officialMqttProtoAdapter";
 import type { ProtoCodec, ProtoMessageName } from "../../../protocol/protobuf/protoCodec";
 import { devNormalizeMessage } from "../../../protocol/official/devMessageNormalizer";
+import { officialCandidateNormalizeMessage } from "../../../protocol/official/officialCandidateMessageNormalizer";
 
-export type DevCodecMode = "json" | "protobuf-dev";
+export type DevCodecMode = "json" | "protobuf-dev" | "protobuf-official-candidate";
 
 export function createDevOfficialAdapter(codecMode: DevCodecMode = "json") {
   const fakeMqttClient = new FakeMqttClient();
@@ -24,11 +27,12 @@ export function createDevOfficialAdapter(codecMode: DevCodecMode = "json") {
   let codec: ProtoCodec;
   if (codecMode === "protobuf-dev") {
     codec = createProtobufJsDevCodec();
+  } else if (codecMode === "protobuf-official-candidate") {
+    codec = createProtobufJsOfficialCandidateCodec();
   } else {
     codec = new DevJsonProtoCodec();
   }
 
-  // 包装 codec：在 protobuf-dev 模式下自动 normalize 解码输出
   const wrappedCodec: ProtoCodec = {
     encode(messageName: ProtoMessageName, value: unknown): Uint8Array {
       return codec.encode(messageName, value);
@@ -37,6 +41,9 @@ export function createDevOfficialAdapter(codecMode: DevCodecMode = "json") {
       const decoded = codec.decode(messageName, payload);
       if (codecMode === "protobuf-dev") {
         return devNormalizeMessage(messageName, decoded) ?? decoded;
+      }
+      if (codecMode === "protobuf-official-candidate") {
+        return officialCandidateNormalizeMessage(messageName, decoded) ?? decoded;
       }
       return decoded;
     },
