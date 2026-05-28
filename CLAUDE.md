@@ -1,0 +1,81 @@
+# RMUC Custom Client UI
+
+RoboMaster 自定义客户端 UI — 当前仍不能用于比赛。
+
+## 项目目标
+
+构建 RMUC 自定义客户端 UI，支持 Mock / DevOfficial / OfficialLocked 三模式运行，
+包含 Tauri 桌面壳、Rust 网络桥、UDP 3334 / HEVC 图传规划、诊断与 QC 体系。
+
+## 绝对安全规则
+
+以下规则不可违反：
+
+- 不修改 `src/protocol/topics.ts`，除非有官方来源
+- 不解锁 OfficialLocked（canConnectOfficial 必须为 false）
+- 不替换 PlaceholderProtoCodec 为正式实现
+- 不把 dev proto 当 official proto
+- 不把 UNKNOWN topic 当 official topic
+- 不默认打开 UDP/TCP socket
+- 不默认执行 `UdpSocket::bind` 或 `TcpStream::connect`
+- 不自动连接官方服务器
+- 不做真实 HEVC 解码
+- 所有真实网络只能 manual-only，要求 `RMUC_ALLOW_LAB_NETWORK=I_UNDERSTAND_THIS_IS_LAB_ONLY`
+
+## 必跑验证命令
+
+每次版本发布前必须全部通过：
+
+```bash
+npm run protocol:check
+npm run protocol:assets
+npm run protocol:field-audit
+npm run protocol:dev-proto
+npm run protocol:dev-binary-flow
+npm run protocol:dev-mapper
+npm run protocol:dev-command
+npm run protocol:readiness
+npm run protocol:lab-gate
+npm run protocol:mqtt-eval
+npm run platform:tauri-check
+npm run platform:tauri-shell
+npm run platform:tauri-network
+npm run platform:video-scaffold
+npm run qc:desktop-runtime
+npm run qc:tauri-env
+npm run qc:tauri-install-hint
+npm run qc:release-sanity
+npm run qc:full-local
+npm run qc:network-gate
+npm run lab:env-check
+npm run lab:preflight
+npm run build
+```
+
+## Git / Tag 工作流
+
+- 分支：main，与 origin/main 同步
+- 工作区必须干净才能 commit
+- Tag 格式：`vX.Y.Z`（annotated）
+- Commit 前必须通过所有验证命令
+- 不修改已发布的 tag
+
+## 当前最新版本
+
+v3.9.0 — Manual Lab Harness + Tauri Build Environment Fix
+
+## 交接文档
+
+完整交接文档：`docs/HANDOFF_TO_NEXT_CC_SESSION.md`
+
+## 关键路径
+
+- 协议层：`src/protocol/`
+- 运行时状态：`src/state/runtime/`
+- 视频状态：`src/state/video/`
+- 诊断状态：`src/state/diagnostics/`
+- Tauri bridge：`src/platform/tauri/`
+- Rust 后端：`src-tauri/src/`
+- QC 脚本：`scripts/qc/`
+- Lab 脚本：`scripts/lab/`
+- 文档：`docs/`

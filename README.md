@@ -394,3 +394,15 @@ v3.9 建立了手动实验室网络测试框架和 Tauri 构建环境修复流�
 - 详细说明：[docs/platform/V3_9_MANUAL_LAB_HARNESS_TAURI_ENV.md](docs/platform/V3_9_MANUAL_LAB_HARNESS_TAURI_ENV.md)
 
 **⚠️ 所有 lab scripts 只做检查，不执行真实网络。当前仍不能用于比赛。OfficialLocked 继续锁定。**
+
+## Continuation / Handoff
+
+如需继续开发，请参考：[docs/HANDOFF_TO_NEXT_CC_SESSION.md](docs/HANDOFF_TO_NEXT_CC_SESSION.md)
+
+该文档包含：
+- 当前版本状态
+- 已完成里程碑摘要
+- 绝对安全规则
+- 关键目录结构
+- 必跑验证命令
+- 新会话启动指引
