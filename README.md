@@ -156,6 +156,7 @@ npm run protocol:check       # 检查官方 .proto 文件基线状态
 npm run protocol:assets      # 检查官方协议资料完整性
 npm run protocol:field-audit # 检查 ProtoBuf 字段审计一致性
 npm run protocol:dev-proto   # dev proto encode/decode smoke test
+npm run protocol:dev-binary-flow # dev binary protocol integration test
 ```
 
 ## v2.2 Communication Protocol Extraction
@@ -191,3 +192,14 @@ v2.5 基于字段审计结果创建了 dev-only proto candidate，并使用 prot
 - 详细说明：[docs/protocol/V2_5_DEV_PROTO_CODEC.md](docs/protocol/V2_5_DEV_PROTO_CODEC.md)
 
 **⚠️ dev proto 不是官方 .proto，不得用于比赛。** OfficialLocked 继续锁定。
+
+## v2.6 Dev Binary Protocol Integration
+
+v2.6 将 dev protobuf codec 接入 DevOfficial 本地调试链路，支持 JSON/Protobuf codec 切换：
+
+- codec 工厂：`src/protocol/protobuf/dev/createProtobufJsDevCodec.ts`
+- ProtocolDebugPanel 支持 codec mode 切换
+- 端到端集成测试：`scripts/protocol/verify-dev-official-binary-flow.mjs`
+- 详细说明：[docs/protocol/V2_6_DEV_BINARY_PROTOCOL_INTEGRATION.md](docs/protocol/V2_6_DEV_BINARY_PROTOCOL_INTEGRATION.md)
+
+**⚠️ 仍然不是官方 codec，不得用于比赛。** OfficialLocked 继续锁定。

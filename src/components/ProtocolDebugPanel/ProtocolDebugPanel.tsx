@@ -3,14 +3,64 @@
  *
  * ⚠️ DEV ONLY：仅用于本地开发调试，不可用于比赛。
  * 使用 devOfficialRuntime 共享实例，避免孤立的 adapter。
+ *
+ * 支持 JSON Dev Codec / Protobuf Dev Codec 切换。
  */
 
 import { useEffect, useState } from "react";
-import { getDevOfficialRuntime } from "../../state/runtime/devOfficialRuntime";
+import {
+  getDevOfficialRuntime,
+  getDevOfficialCodecMode,
+  setDevOfficialCodecMode,
+} from "../../state/runtime/devOfficialRuntime";
 import { useClientRuntimeStore } from "../../state/runtime/useClientRuntimeStore";
 import type { GameState } from "../../state/game/gameState";
 import { TOPICS } from "../../protocol/topics";
 import { MODE_LABELS } from "../../state/runtime/clientRuntime";
+import type { DevCodecMode } from "../../adapters/official/dev/createDevOfficialAdapter";
+
+// JSON codec 使用的 normalized payload
+const JSON_PAYLOADS: Record<string, Record<string, unknown>> = {
+  GameStatus: { phase: "running", remainingSeconds: 300, economy: 200 },
+  GlobalUnitStatus: {
+    teamSide: "red", economy: 250, baseHp: 1200, baseMaxHp: 1500,
+    outpostHp: 600, outpostMaxHp: 750, aerialStatus: "flying",
+    remainingFlightSeconds: 8, supportCount: 2, maxSupportCount: 3,
+  },
+  RobotPosition: { robotId: "hero", x: 50, y: 50, yaw: 90 },
+  RobotDynamicStatus: {
+    robotId: "hero", hp: 550, maxHp: 600, heat: 30,
+    heatLimit: 120, energy: 250, ammo: 50, online: true,
+  },
+  Event: { level: "warning", text: `[Dev] 调试事件 ${new Date().toLocaleTimeString()}` },
+};
+
+// Protobuf codec 使用的 proto field name payload（keepCase: true）
+const PROTO_PAYLOADS: Record<string, Record<string, unknown>> = {
+  GameStatus: {
+    current_round: 1, total_rounds: 3, red_score: 100, blue_score: 50,
+    current_stage: 4, stage_countdown_sec: 300, stage_elapsed_sec: 60, is_paused: false,
+  },
+  GlobalUnitStatus: {
+    base_health: 1200, base_status: 2, base_shield: 100,
+    outpost_health: 600, outpost_status: 1,
+    enemy_base_health: 1500, enemy_base_status: 1, enemy_base_shield: 200,
+    enemy_outpost_health: 700, enemy_outpost_status: 2,
+    robot_health: [550, 400, 450, 380, 500, 300, 600],
+    robot_bullets: [200, 150, 180, 160, 190, 100, 0],
+    total_damage_ally: 5000, total_damage_enemy: 4000,
+  },
+  RobotPosition: { x: 50, y: 50, z: 0, yaw: 90, robot_id: 1 },
+  RobotDynamicStatus: {
+    current_health: 550, current_heat: 30, last_projectile_fire_rate: 10,
+    current_chassis_energy: 250, current_buffer_energy: 50,
+    current_experience: 1000, experience_for_upgrade: 2000,
+    total_projectiles_fired: 100, remaining_ammo: 50,
+    is_out_of_combat: false, out_of_combat_countdown: 0,
+    can_remote_heal: true, can_remote_ammo: false,
+  },
+  Event: { event_id: 1, param: "1,101" },
+};
 
 export function ProtocolDebugPanel() {
   const runtime = useClientRuntimeStore((store) => store.runtime);
@@ -19,6 +69,7 @@ export function ProtocolDebugPanel() {
   const [snapshot, setSnapshot] = useState<GameState | null>(null);
   const [connected, setConnected] = useState(false);
   const [publishedCount, setPublishedCount] = useState(0);
+  const [codecMode, setCodecModeState] = useState<DevCodecMode>(getDevOfficialCodecMode());
 
   // 只在 dev_official 模式下连接共享 runtime
   useEffect(() => {
@@ -28,14 +79,13 @@ export function ProtocolDebugPanel() {
       return;
     }
 
-    const { adapter, fakeMqttClient } = getDevOfficialRuntime();
+    const { adapter, fakeMqttClient } = getDevOfficialRuntime({ codecMode });
 
     const unsub = adapter.subscribe((state) => {
       setSnapshot(state);
       setPublishedCount(fakeMqttClient.getPublishedMessages().length);
     });
 
-    // 尝试连接
     adapter.connect().then(() => {
       setConnected(true);
       setSnapshot(adapter.getSnapshot());
@@ -44,66 +94,42 @@ export function ProtocolDebugPanel() {
     return () => {
       unsub();
     };
-  }, [isDevOfficial]);
+  }, [isDevOfficial, codecMode]);
 
-  const inject = (topic: string, data: Record<string, unknown>) => {
+  const handleCodecModeChange = (mode: DevCodecMode) => {
+    setCodecModeState(mode);
+    setDevOfficialCodecMode(mode);
+    setConnected(false);
+    setSnapshot(null);
+  };
+
+  const inject = (messageName: string) => {
     if (!isDevOfficial) return;
-    const { fakeMqttClient, codec } = getDevOfficialRuntime();
-    const payload = codec.encode("GameStatus" as never, data);
-    fakeMqttClient.injectMessage(topic, payload);
+    const { fakeMqttClient, codec } = getDevOfficialRuntime({ codecMode });
+
+    const topicMap: Record<string, string> = {
+      GameStatus: TOPICS.GameStatus,
+      GlobalUnitStatus: TOPICS.GlobalUnitStatus,
+      RobotPosition: TOPICS.RobotPosition,
+      RobotDynamicStatus: TOPICS.RobotDynamicStatus,
+      Event: TOPICS.Event,
+    };
+
+    const topic = topicMap[messageName];
+    if (!topic) return;
+
+    const payloads = codecMode === "protobuf-dev" ? PROTO_PAYLOADS : JSON_PAYLOADS;
+    const payload = payloads[messageName];
+    if (!payload) return;
+
+    const encoded = codec.encode(messageName as never, payload);
+    fakeMqttClient.injectMessage(topic, encoded);
     setPublishedCount(fakeMqttClient.getPublishedMessages().length);
   };
 
-  const injectGameStatus = () =>
-    inject(TOPICS.GameStatus, {
-      phase: "running",
-      remainingSeconds: 300,
-      economy: 200,
-    });
-
-  const injectGlobalUnitStatus = () =>
-    inject(TOPICS.GlobalUnitStatus, {
-      teamSide: "red",
-      economy: 250,
-      baseHp: 1200,
-      baseMaxHp: 1500,
-      outpostHp: 600,
-      outpostMaxHp: 750,
-      aerialStatus: "flying",
-      remainingFlightSeconds: 8,
-      supportCount: 2,
-      maxSupportCount: 3,
-    });
-
-  const injectRobotPosition = () =>
-    inject(TOPICS.RobotPosition, {
-      robotId: "hero",
-      x: 50,
-      y: 50,
-      yaw: 90,
-    });
-
-  const injectRobotDynamicStatus = () =>
-    inject(TOPICS.RobotDynamicStatus, {
-      robotId: "hero",
-      hp: 550,
-      maxHp: 600,
-      heat: 30,
-      heatLimit: 120,
-      energy: 250,
-      ammo: 50,
-      online: true,
-    });
-
-  const injectEvent = () =>
-    inject(TOPICS.Event, {
-      level: "warning",
-      text: `[Dev] 调试事件 ${new Date().toLocaleTimeString()}`,
-    });
-
   const handleClearPublished = () => {
     if (!isDevOfficial) return;
-    const { fakeMqttClient } = getDevOfficialRuntime();
+    const { fakeMqttClient } = getDevOfficialRuntime({ codecMode });
     fakeMqttClient.clearPublishedMessages();
     setPublishedCount(0);
   };
@@ -131,17 +157,44 @@ export function ProtocolDebugPanel() {
         Dev Only，不可用于比赛
       </p>
 
+      {/* Codec Mode 切换 */}
+      <div style={{ display: "flex", gap: "8px", alignItems: "center", marginBottom: "8px" }}>
+        <span style={{ color: "#aaa" }}>Codec:</span>
+        <label style={{ cursor: "pointer", color: codecMode === "json" ? "#2ecc71" : "#999" }}>
+          <input
+            type="radio"
+            name="codecMode"
+            value="json"
+            checked={codecMode === "json"}
+            onChange={() => handleCodecModeChange("json")}
+            style={{ marginRight: "4px" }}
+          />
+          JSON Dev Codec
+        </label>
+        <label style={{ cursor: "pointer", color: codecMode === "protobuf-dev" ? "#3498db" : "#999" }}>
+          <input
+            type="radio"
+            name="codecMode"
+            value="protobuf-dev"
+            checked={codecMode === "protobuf-dev"}
+            onChange={() => handleCodecModeChange("protobuf-dev")}
+            style={{ marginRight: "4px" }}
+          />
+          Protobuf Dev Codec
+        </label>
+      </div>
+
       <div style={{ display: "flex", gap: "4px", flexWrap: "wrap", marginBottom: "8px" }}>
-        <button onClick={injectGameStatus} disabled={!connected}>注入 GameStatus</button>
-        <button onClick={injectGlobalUnitStatus} disabled={!connected}>注入 GlobalUnitStatus</button>
-        <button onClick={injectRobotPosition} disabled={!connected}>注入 RobotPosition</button>
-        <button onClick={injectRobotDynamicStatus} disabled={!connected}>注入 RobotDynamicStatus</button>
-        <button onClick={injectEvent} disabled={!connected}>注入 Event</button>
+        <button onClick={() => inject("GameStatus")} disabled={!connected}>注入 GameStatus</button>
+        <button onClick={() => inject("GlobalUnitStatus")} disabled={!connected}>注入 GlobalUnitStatus</button>
+        <button onClick={() => inject("RobotPosition")} disabled={!connected}>注入 RobotPosition</button>
+        <button onClick={() => inject("RobotDynamicStatus")} disabled={!connected}>注入 RobotDynamicStatus</button>
+        <button onClick={() => inject("Event")} disabled={!connected}>注入 Event</button>
         <button onClick={handleClearPublished}>清空已发布</button>
       </div>
 
       <div style={{ background: "rgba(0,0,0,0.2)", padding: "6px 8px", borderRadius: "4px", lineHeight: 1.6 }}>
-        <div>状态: {connected ? "已连接" : "未连接"}</div>
+        <div>状态: {connected ? "已连接" : "未连接"} · Codec: {codecMode}</div>
         {snapshot && baseStatus && outpostStatus && aerialStatus && (
           <>
             <div>阶段: {snapshot.match.phase} · 剩余 {snapshot.match.remainingSeconds}s</div>

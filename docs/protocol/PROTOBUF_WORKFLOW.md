@@ -1,6 +1,6 @@
 # ProtoBuf 工作流 (ProtoBuf Workflow)
 
-> 最后更新：v2.5.0
+> 最后更新：v2.6.0
 
 ## 当前状态
 
@@ -9,6 +9,8 @@
 - **dev proto candidate 已创建** — `schema-draft/dev/rmuc_dev_candidate.proto`
 - **dev codec 已实现** — `src/protocol/protobuf/dev/protobufJsDevCodec.ts`（使用 protobufjs runtime load）
 - **encode/decode smoke test 通过** — `npm run protocol:dev-proto`
+- **dev binary flow 集成测试通过** — `npm run protocol:dev-binary-flow`
+- **ProtocolDebugPanel 支持 JSON/Protobuf codec 切换**
 
 ## 文件位置
 
@@ -22,6 +24,8 @@
 | 字段审计校验脚本 | `scripts/protocol/verify-protobuf-field-audit.mjs` |
 | dev proto smoke test | `scripts/protocol/verify-dev-proto-codec.mjs` |
 | dev codec（protobufjs） | `src/protocol/protobuf/dev/protobufJsDevCodec.ts` |
+| dev codec 工厂 | `src/protocol/protobuf/dev/createProtobufJsDevCodec.ts` |
+| dev binary flow 测试 | `scripts/protocol/verify-dev-official-binary-flow.mjs` |
 | ProtoBuf 编解码接口 | `src/protocol/protobuf/protoCodec.ts` |
 
 ## 候选实现路线
@@ -88,10 +92,28 @@ v2.5.0 安装了 protobufjs，创建了 dev-only proto candidate 并通过 encod
 - ProtobufJsDevCodec 不替换 PlaceholderProtoCodec
 - OfficialLocked 继续锁定
 
-## 下一步（v2.6）
+## v2.6 dev binary integration 结果
 
-1. 使用 dev codec 接入 DevOfficialAdapter 进行本地二进制消息验证
-2. 或等待官方 .proto 后实现正式 ProtoCodec
+v2.6.0 将 dev protobuf codec 接入 DevOfficial 本地调试链路（详见 [V2_6_DEV_BINARY_PROTOCOL_INTEGRATION.md](V2_6_DEV_BINARY_PROTOCOL_INTEGRATION.md)）。
+
+**交付：**
+
+- `createProtobufJsDevCodec` — 工厂函数，Vite raw import 加载 dev proto
+- `createDevOfficialAdapter` — 支持 `codecMode: "json" | "protobuf-dev"`
+- `devOfficialRuntime` — 支持 codecMode 切换
+- `ProtocolDebugPanel` — 增加 JSON/Protobuf codec 切换 UI
+- `npm run protocol:dev-binary-flow` — 端到端集成测试
+
+**关键限制：**
+
+- dev proto 不是官方 .proto，不得用于比赛
+- normalize 逻辑是 dev-only 推导，不代表官方字段映射
+- OfficialLocked 继续锁定
+
+## 下一步（v2.7）
+
+1. 开始 officialMessageMapper 字段映射第一版
+2. 或等待官方 .proto 后切换正式 codec
 3. 扩展 dev proto 覆盖更多消息类型
 4. 评估 protobufjs runtime load 路线的性能和可行性
 5. 获取官方 `.proto` 文件后，放入 `src/protocol/protobuf/official/`
@@ -104,3 +126,4 @@ v2.5.0 安装了 protobufjs，创建了 dev-only proto candidate 并通过 encod
 - **schema-draft/dev/ 中的文件不得用于比赛或解锁 Official 模式**
 - **schema-draft/official-candidate/ 中的文件不得自动视为官方来源**
 - **ProtobufJsDevCodec 是 dev-only，不得替换 PlaceholderProtoCodec**
+- **dev binary flow 中的 normalize 逻辑是 dev-only 推导，不代表官方字段映射**

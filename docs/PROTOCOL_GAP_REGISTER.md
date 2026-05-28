@@ -192,6 +192,24 @@ v2.5 基于字段审计结果创建了 dev-only proto candidate，并使用 prot
 - OfficialLocked 继续锁定
 - 真实 ProtoCodec 仍未实现
 
+## v2.6 Dev Binary Protocol Integration 状态
+
+v2.6 将 dev protobuf codec 接入 DevOfficial 本地调试链路：
+
+- `src/protocol/protobuf/dev/createProtobufJsDevCodec.ts` — codec 工厂（Vite raw import）
+- `src/adapters/official/dev/createDevOfficialAdapter.ts` — 支持 codecMode 切换
+- `src/state/runtime/devOfficialRuntime.ts` — 支持 codecMode 管理
+- `src/components/ProtocolDebugPanel/ProtocolDebugPanel.tsx` — 增加 codec 切换 UI
+- `scripts/protocol/verify-dev-official-binary-flow.mjs` — 端到端集成测试
+- `npm run protocol:dev-binary-flow` — 运行集成测试
+- `docs/protocol/V2_6_DEV_BINARY_PROTOCOL_INTEGRATION.md` — v2.6 版本说明
+
+**关键限制：**
+- dev proto 不是官方 .proto，不得用于比赛
+- normalize 逻辑是 dev-only 推导，不代表官方字段映射
+- OfficialLocked 继续锁定
+- 真实 ProtoCodec 仍未实现
+
 ## 下一阶段建议优先级
 
 | 优先级 | 任务 | 预计版本 |
