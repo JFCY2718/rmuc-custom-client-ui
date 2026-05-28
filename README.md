@@ -152,8 +152,9 @@ v2.1 建立了官方协议资料管理体系（审计工作表、资料清单、
 ### 可用脚本
 
 ```bash
-npm run protocol:check  # 检查官方 .proto 文件基线状态
-npm run protocol:assets # 检查官方协议资料完整性
+npm run protocol:check       # 检查官方 .proto 文件基线状态
+npm run protocol:assets      # 检查官方协议资料完整性
+npm run protocol:field-audit # 检查 ProtoBuf 字段审计一致性
 ```
 
 ## v2.2 Communication Protocol Extraction
@@ -167,3 +168,15 @@ v2.2 从 RoboMaster 2026 通信协议 V1.3.1 PDF 中抽取了自定义客户端�
 - 更新了 Topic / Proto / Mapper 审计工作表
 
 **关键限制：** MQTT topic 字符串未明确、ProtoBuf 字段不完整、Mapper 未实现。Official 真实连接仍锁定。
+
+## v2.4 ProtoBuf Toolchain Strategy
+
+v2.4 建立了 ProtoBuf 工具链策略决策、schema 草案目录和字段审计校验脚本：
+
+- 工具链策略文档：[docs/protocol/V2_4_PROTOBUF_TOOLCHAIN_STRATEGY.md](docs/protocol/V2_4_PROTOBUF_TOOLCHAIN_STRATEGY.md)
+- schema 草案目录：`src/protocol/protobuf/schema-draft/`（dev + official-candidate）
+- 字段审计校验脚本：`scripts/protocol/verify-protobuf-field-audit.mjs`
+
+**策略决策：** 先使用 protobuf.js 作为验证工具链候选；dev schema 只用于本地验证；official schema 必须等官方 .proto 或严格人工复核后再进入正式 codec。
+
+**⚠️ 当前不能用于比赛。** OfficialLocked 继续锁定，真实 ProtoCodec 仍未实现。

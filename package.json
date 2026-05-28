@@ -9,7 +9,8 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "protocol:check": "node scripts/verify-proto-baseline.mjs",
-    "protocol:assets": "node scripts/protocol/verify-official-assets.mjs"
+    "protocol:assets": "node scripts/protocol/verify-official-assets.mjs",
+    "protocol:field-audit": "node scripts/protocol/verify-protobuf-field-audit.mjs"
   },
   "dependencies": {
     "react": "^19.2.6",

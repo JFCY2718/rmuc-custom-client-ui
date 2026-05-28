@@ -159,6 +159,23 @@ v2.3 从 Communication Protocol V1.3.1 PDF Section 2.2 完整抽取了 37 个 Pr
 
 **Official 真实连接仍锁定**，不能用于正式比赛。
 
+## v2.4 ProtoBuf Toolchain Strategy 状态
+
+v2.4 建立了 ProtoBuf 工具链策略决策、schema 草案目录和字段审计校验脚本：
+
+- `docs/protocol/V2_4_PROTOBUF_TOOLCHAIN_STRATEGY.md` — 工具链策略文档
+- `src/protocol/protobuf/schema-draft/` — schema 草案目录（dev + official-candidate）
+- `scripts/protocol/verify-protobuf-field-audit.mjs` — 字段审计校验脚本
+- `npm run protocol:field-audit` — 运行字段审计校验
+
+**策略决策：**
+1. 先使用 protobuf.js 作为验证工具链候选
+2. dev schema 只用于本地验证，不得用于比赛
+3. official schema 必须等官方 .proto 或严格人工复核后再进入正式 codec
+4. v2.4.0 不引入新依赖，只做策略和验证框架
+
+**真实 ProtoCodec 仍未实现**，OfficialLocked 继续锁定。
+
 ## 下一阶段建议优先级
 
 | 优先级 | 任务 | 预计版本 |
