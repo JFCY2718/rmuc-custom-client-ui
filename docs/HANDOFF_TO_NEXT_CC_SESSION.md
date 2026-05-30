@@ -1,24 +1,25 @@
 # RMUC Custom Client UI - Handoff to Next Claude Code Session
 
-> 最后更新：v4.6.0
+> 最后更新：v4.7.0
 
 ## Current Version
 
-* 当前最新 tag：v4.6.0
+* 当前最新 tag：v4.7.0
 * 当前分支：main
 * 远程：origin/main (https://github.com/JFCY2718/rmuc-custom-client-ui.git)
 * 工作区预期：clean
 
 ## Current Status Summary
 
-v4.6.0 已完成 Demo / Review Candidate Polish：
+v4.7.0 已完成 UI/UX Freeze + Team Handoff Candidate：
 
-* ReviewCandidateStatus 状态模型
-* Artifact integrity report（sha256）
-* Demo / Review Script（10 步演示流程）
-* Reviewer Checklist（7 类审查）
-* Known Limitations and Blockers
-* 2 个 review 验证脚本
+* Team Handoff Guide（团队交接指南）
+* Local Setup for Teammates（本地环境配置）
+* Demo Flow for Review（演示流程指南）
+* Known Limitations（已知限制）
+* What Not to Change（禁止修改清单）
+* UI/UX Freeze Notes（UI/UX 冻结说明）
+* 1 个 team 验证脚本
 * topic 仍 UNKNOWN / TODO_VERIFY（PDF 未提供 topic 字符串）
 * canConnectOfficial 仍 false
 * OfficialLocked 仍锁定
@@ -64,6 +65,7 @@ v4.6.0 已完成 Demo / Review Candidate Polish：
 | v4.4.0 | Official topic evidence + lab unlock criteria |
 | v4.5.0 | Locked desktop lab candidate release |
 | v4.6.0 | Demo / review candidate polish |
+| v4.7.0 | UI/UX freeze + team handoff candidate |
 
 ## Absolute Safety Rules
 
@@ -81,6 +83,18 @@ v4.6.0 已完成 Demo / Review Candidate Polish：
 * 不自动连接官方服务器
 * 不做真实 HEVC 解码
 * 所有真实网络只能 manual-only，并要求 `RMUC_ALLOW_LAB_NETWORK=I_UNDERSTAND_THIS_IS_LAB_ONLY`
+
+## Key v4.7 Files
+
+```
+docs/team/TEAM_HANDOFF_GUIDE.md                                    — 团队交接指南
+docs/team/LOCAL_SETUP_FOR_TEAMMATES.md                             — 本地环境配置
+docs/team/DEMO_FLOW_FOR_REVIEW.md                                  — 演示流程指南
+docs/team/KNOWN_LIMITATIONS.md                                     — 已知限制
+docs/team/WHAT_NOT_TO_CHANGE.md                                    — 禁止修改清单
+docs/team/UI_UX_FREEZE_NOTES.md                                    — UI/UX 冻结说明
+scripts/team/verify-team-handoff.mjs                               — 团队交接验证脚本
+```
 
 ## Key v4.6 Files
 
@@ -213,6 +227,9 @@ npm run release:verify-artifact-integrity
 npm run review:demo-candidate
 npm run review:summary
 
+# Team 层
+npm run team:handoff
+
 # Platform 层
 npm run platform:tauri-check
 npm run platform:tauri-shell
@@ -240,12 +257,12 @@ npm run build
 
 ## Next Recommended Sprint
 
-建议下一版：**v4.7.0 Topic Confirmation Patch 或 UI/UX Polish / Reviewer Feedback Iteration**
+建议下一版：**v4.8.0 Offline Demo Release 或 v5.0.0 Official Topic / Proto Evidence Patch**
 
 目标：
 
-* 如果官方 topic 证据补齐：做 Topic Confirmation Patch
-* 如果没有 topic 证据：做 UI/UX polish 或 reviewer feedback iteration
+* 如果官方 topic 证据补齐：做 v5.0.0 Official Topic / Proto Evidence Patch
+* 如果没有 topic 证据：做 v4.8.0 Offline Demo Release
 * readiness 仍 LOCKED（直到所有 topic + proto + mapper 都 CONFIRMED）
 
 ## New Session Boot Instructions

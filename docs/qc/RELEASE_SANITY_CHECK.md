@@ -1,6 +1,6 @@
 # Release Sanity Check
 
-> 最后更新：v4.5.0
+> 最后更新：v4.7.0
 
 ## 每次 tag 前的检查顺序
 
@@ -37,6 +37,9 @@ npm run qc:desktop-runtime
 npm run qc:tauri-env
 npm run qc:release-sanity
 npm run qc:full-local
+
+# Team 层
+npm run team:handoff
 
 # 构建
 npm run build

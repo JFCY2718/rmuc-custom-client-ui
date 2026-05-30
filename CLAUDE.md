@@ -63,6 +63,7 @@ npm run release:artifact-integrity
 npm run release:verify-artifact-integrity
 npm run review:demo-candidate
 npm run review:summary
+npm run team:handoff
 npm run lab:env-check
 npm run lab:preflight
 npm run build
@@ -78,7 +79,7 @@ npm run build
 
 ## 当前最新版本
 
-v4.6.0 — Demo / Review Candidate Polish
+v4.7.0 — UI/UX Freeze + Team Handoff Candidate
 
 ## 交接文档
 

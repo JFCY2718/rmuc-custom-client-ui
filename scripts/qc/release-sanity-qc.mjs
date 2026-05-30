@@ -94,6 +94,13 @@ console.log("\n[v4.2 Official Protocol Confirmation Documents]");
 check("OFFICIAL_PROTOCOL_CONFIRMATION_MATRIX.md exists", existsSync(resolve(root, "docs/official/confirmation/OFFICIAL_PROTOCOL_CONFIRMATION_MATRIX.md")));
 check("rmuc_official_candidate.proto exists", existsSync(resolve(root, "src/protocol/protobuf/schema-draft/official-candidate/rmuc_official_candidate.proto")));
 
+// 9. v4.7 Team handoff documents
+console.log("\n[v4.7 Team Handoff Documents]");
+check("TEAM_HANDOFF_GUIDE.md exists", existsSync(resolve(root, "docs/team/TEAM_HANDOFF_GUIDE.md")));
+check("LOCAL_SETUP_FOR_TEAMMATES.md exists", existsSync(resolve(root, "docs/team/LOCAL_SETUP_FOR_TEAMMATES.md")));
+check("DEMO_FLOW_FOR_REVIEW.md exists", existsSync(resolve(root, "docs/team/DEMO_FLOW_FOR_REVIEW.md")));
+check("WHAT_NOT_TO_CHANGE.md exists", existsSync(resolve(root, "docs/team/WHAT_NOT_TO_CHANGE.md")));
+
 // 总结
 console.log(`\n=== Results: ${passed} PASS, ${failed} FAIL ===`);
 

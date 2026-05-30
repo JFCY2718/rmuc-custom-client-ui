@@ -477,15 +477,29 @@ v4.6 将项目整理成更适合演示、审查、交接的候选版本：
 
 **⚠️ Demo / Review Candidate 不等于 READY_FOR_LAB_TEST，不得用于比赛。OfficialLocked 继续锁定。**
 
+## v4.7 Team Handoff Candidate
+
+v4.7 将项目整理成团队交接候选版本：
+
+- 团队交接指南：[docs/team/TEAM_HANDOFF_GUIDE.md](docs/team/TEAM_HANDOFF_GUIDE.md)
+- 本地环境配置：[docs/team/LOCAL_SETUP_FOR_TEAMMATES.md](docs/team/LOCAL_SETUP_FOR_TEAMMATES.md)
+- 演示流程指南：[docs/team/DEMO_FLOW_FOR_REVIEW.md](docs/team/DEMO_FLOW_FOR_REVIEW.md)
+- 已知限制：[docs/team/KNOWN_LIMITATIONS.md](docs/team/KNOWN_LIMITATIONS.md)
+- 禁止修改清单：[docs/team/WHAT_NOT_TO_CHANGE.md](docs/team/WHAT_NOT_TO_CHANGE.md)
+- UI/UX 冻结说明：[docs/team/UI_UX_FREEZE_NOTES.md](docs/team/UI_UX_FREEZE_NOTES.md)
+- 验证脚本：`npm run team:handoff`
+
+**⚠️ 团队交接候选不等于 READY_FOR_LAB_TEST，不得用于比赛。OfficialLocked 继续锁定。**
+
 ## Continuation / Handoff
 
 如需继续开发，请参考：[docs/HANDOFF_TO_NEXT_CC_SESSION.md](docs/HANDOFF_TO_NEXT_CC_SESSION.md)
 
-该文档已更新到 v4.6.0，包含：
-- 当前版本状态（v4.6.0 Demo / Review Candidate Polish）
-- 已完成里程碑摘要（v1.0.0 - v4.6.0）
+该文档已更新到 v4.7.0，包含：
+- 当前版本状态（v4.7.0 UI/UX Freeze + Team Handoff Candidate）
+- 已完成里程碑摘要（v1.0.0 - v4.7.0）
 - 绝对安全规则
 - 关键目录结构
-- 必跑验证命令（含 official:* / release:* / review:* 脚本）
+- 必跑验证命令（含 official:* / release:* / review:* / team:* 脚本）
 - 新会话启动指引
-- 下一步建议：v4.7.0 Topic Confirmation Patch 或 UI/UX Polish / Reviewer Feedback Iteration
+- 下一步建议：v4.8.0 Offline Demo Release 或 v5.0.0 Official Topic / Proto Evidence Patch

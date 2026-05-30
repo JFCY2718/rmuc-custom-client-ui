@@ -108,6 +108,9 @@ if (existsSync(pkgPath)) {
   check('script "release:verify-artifact-integrity" exists', !!pkg.scripts?.["release:verify-artifact-integrity"]);
   check('script "review:demo-candidate" exists', !!pkg.scripts?.["review:demo-candidate"]);
   check('script "review:summary" exists', !!pkg.scripts?.["review:summary"]);
+
+  // v4.7 新增脚本
+  check('script "team:handoff" exists', !!pkg.scripts?.["team:handoff"]);
 } else {
   check("package.json exists", false);
 }
@@ -127,6 +130,15 @@ check("LOCKED_CANDIDATE_ROLLBACK_AND_RECOVERY.md exists", existsSync(resolve(roo
 check("DEMO_REVIEW_SCRIPT.md exists", existsSync(resolve(root, "docs/review/DEMO_REVIEW_SCRIPT.md")));
 check("REVIEWER_CHECKLIST.md exists", existsSync(resolve(root, "docs/review/REVIEWER_CHECKLIST.md")));
 check("KNOWN_LIMITATIONS_AND_BLOCKERS.md exists", existsSync(resolve(root, "docs/review/KNOWN_LIMITATIONS_AND_BLOCKERS.md")));
+
+// v4.7 team docs
+console.log("\n[v4.7 Team Documents]");
+check("TEAM_HANDOFF_GUIDE.md exists", existsSync(resolve(root, "docs/team/TEAM_HANDOFF_GUIDE.md")));
+check("LOCAL_SETUP_FOR_TEAMMATES.md exists", existsSync(resolve(root, "docs/team/LOCAL_SETUP_FOR_TEAMMATES.md")));
+check("DEMO_FLOW_FOR_REVIEW.md exists", existsSync(resolve(root, "docs/team/DEMO_FLOW_FOR_REVIEW.md")));
+check("KNOWN_LIMITATIONS.md exists", existsSync(resolve(root, "docs/team/KNOWN_LIMITATIONS.md")));
+check("WHAT_NOT_TO_CHANGE.md exists", existsSync(resolve(root, "docs/team/WHAT_NOT_TO_CHANGE.md")));
+check("UI_UX_FREEZE_NOTES.md exists", existsSync(resolve(root, "docs/team/UI_UX_FREEZE_NOTES.md")));
 
 // v3.9 新增文档
 console.log("\n[v3.9 Lab Documents]");
