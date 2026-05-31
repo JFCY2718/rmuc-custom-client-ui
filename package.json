@@ -62,6 +62,8 @@
     "review:v5-3-1-ui-freeze-acceptance": "node scripts/review/verify-v5-3-1-ui-freeze-acceptance.mjs",
     "review:v5-3-1-operator-handoff": "node scripts/review/verify-v5-3-1-operator-handoff.mjs",
     "review:v5-3-1-no-real-network-ui": "node scripts/review/verify-v5-3-1-no-real-network-ui.mjs",
+    "lab:v5-4-controlled-real": "node scripts/lab/verify-v5-4-controlled-real.mjs",
+    "lab:v5-4-authorization": "node scripts/lab/verify-v5-4-authorization.mjs",
     "release:artifact-inventory": "node scripts/release/collect-release-artifact-inventory.mjs",
     "release:locked-candidate": "node scripts/release/verify-locked-lab-candidate.mjs",
     "release:locked-summary": "node scripts/release/locked-candidate-qc-summary.mjs",

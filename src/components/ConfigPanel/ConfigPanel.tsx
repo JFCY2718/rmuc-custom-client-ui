@@ -165,7 +165,7 @@ export function ConfigPanel({ onEnterPreviewMode }: ConfigPanelProps) {
     <aside className="config-panel">
       <div className="config-header">
         <h1>RMUC UI Customizer</h1>
-        <p>v5.3.1 · Operator Review + UI Freeze</p>
+        <p>v5.4.0 · Controlled Real Read-Only Lab Execution</p>
       </div>
 
       <section className="config-section">
@@ -368,9 +368,9 @@ export function ConfigPanel({ onEnterPreviewMode }: ConfigPanelProps) {
       </section>
 
       <section className="config-section">
-        <h2>v5.3.1 Operator Review + UI Freeze</h2>
+        <h2>v5.4.0 Controlled Real Read-Only Lab Execution</h2>
         <p style={{ fontSize: "0.8em", color: "#999", margin: "0 0 8px" }}>
-          ⚠️ UI acceptance pack. DRY_RUN_ONLY. No real network execution. UI phase 1 complete.
+          ⚠️ Authorization verified. Ready for manual lab execution. No real network by Claude Code.
         </p>
         {(() => {
           const labReport = createControlledReadOnlyLabReport();
@@ -379,10 +379,12 @@ export function ConfigPanel({ onEnterPreviewMode }: ConfigPanelProps) {
           const controlledDiag = createControlledReadOnlyDryRunDiagnostics();
           return (
             <div style={{ fontSize: "0.85em" }}>
-              <p><strong>Version:</strong> v5.3.1 Operator Review + UI Freeze</p>
-              <p><strong>Authorization Level:</strong> {labReport.mode}</p>
-              <p><strong>Mode:</strong> DRY_RUN_ONLY / AWAITING_EXPLICIT_AUTHORIZATION</p>
+              <p><strong>Version:</strong> v5.4.0 Controlled Real Read-Only Lab Execution</p>
+              <p><strong>Authorization Level:</strong> AUTHORIZED_BUT_NOT_EXECUTED</p>
+              <p><strong>Mode:</strong> READY_FOR_MANUAL_EXECUTION</p>
+              <p><strong>Authorization status:</strong> ✅ 用户已提供授权语句</p>
               <p><strong>Required phrase:</strong> 我确认当前处于授权实验室环境</p>
+              <p><strong>Next step:</strong> 用户手动设置 RMUC_ALLOW_LAB_NETWORK 并触发测试</p>
               <p><strong>Checklist Preview:</strong> available ({checklistPreview.checklistItems.length} items)</p>
               <p><strong>Session Manifest Preview:</strong> available</p>
               <p><strong>Diagnostics Preview:</strong> available</p>

@@ -488,6 +488,21 @@ v5.0.1 是补丁版本，用来收敛 v5.0.0 后暴露的证据缺口、修正�
 
 **⚠️ 证据缺口补丁不等于 READY_FOR_LAB_TEST，不得用于比赛。OfficialLocked 继续锁定。canConnectOfficial=false。**
 
+## v5.4.0 Controlled Real Read-Only Lab Execution
+
+v5.4.0 是受控真实只读实验室执行版本（用户已授权）：
+
+- Controlled Real Execution Guide：[docs/lab/v5.4/CONTROLLED_REAL_EXECUTION_GUIDE.md](docs/lab/v5.4/CONTROLLED_REAL_EXECUTION_GUIDE.md)
+- Lab Token Setup Guide：[docs/lab/v5.4/LAB_TOKEN_SETUP_GUIDE.md](docs/lab/v5.4/LAB_TOKEN_SETUP_GUIDE.md)
+- Manual Execution Checklist：[docs/lab/v5.4/MANUAL_EXECUTION_CHECKLIST.md](docs/lab/v5.4/MANUAL_EXECUTION_CHECKLIST.md)
+- Safety Rules：[docs/lab/v5.4/CONTROLLED_REAL_SAFETY_RULES.md](docs/lab/v5.4/CONTROLLED_REAL_SAFETY_RULES.md)
+- Authorization Verifier：`src/protocol/official/labAuthorizationVerifier.ts`
+- Controlled Real Execution：`src/protocol/official/controlledRealExecution.ts`
+- Controlled Real Diagnostics：`src/protocol/official/controlledRealDiagnostics.ts`
+- 验证脚本：`npm run lab:v5-4-controlled-real`, `npm run lab:v5-4-authorization`
+
+**⚠️ 用户已授权。Claude Code 不执行真实网络。真实网络必须由用户手动触发。仍不能比赛。OfficialLocked 继续锁定。canConnectOfficial=false。**
+
 ## v5.3.1 Operator Review + UI Freeze Acceptance Pack
 
 v5.3.1 是 UI 验收与操作手交接冻结版本：

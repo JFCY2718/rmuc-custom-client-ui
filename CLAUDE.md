@@ -79,7 +79,7 @@ npm run build
 
 ## 当前最新版本
 
-v5.3.1 — Operator Review + UI Freeze Acceptance Pack
+v5.4.0 — Controlled Real Read-Only Lab Execution（用户已授权）
 
 ## 交接文档
 
