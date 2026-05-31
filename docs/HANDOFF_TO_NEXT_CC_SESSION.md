@@ -1,10 +1,10 @@
 # RMUC Custom Client UI - Handoff to Next Claude Code Session
 
-> 最后更新：v5.4.2
+> 最后更新：v5.4.3
 
 ## Current Version
 
-* 当前最新 tag：v5.4.2
+* 当前最新 tag：v5.4.3
 * 当前分支：main
 * 远程：origin/main (https://github.com/JFCY2718/rmuc-custom-client-ui.git)
 * 工作区预期：clean
@@ -116,6 +116,7 @@ v5.3.0 已完成 Combined Manual Lab Dry-Run + Controlled Read-Only Candidate：
 | v5.4.0 | Controlled real read-only lab execution（用户已授权） |
 | v5.4.1 | Handoff / no-real-network wording fix |
 | v5.4.2 | Operator HUD layout preview |
+| v5.4.3 | Operator HUD data binding + mock match state |
 
 ## Absolute Safety Rules
 
@@ -133,6 +134,23 @@ v5.3.0 已完成 Combined Manual Lab Dry-Run + Controlled Read-Only Candidate：
 * 不自动连接官方服务器
 * 不做真实 HEVC 解码
 * 所有真实网络只能 manual-only，并要求 `RMUC_ALLOW_LAB_NETWORK=I_UNDERSTAND_THIS_IS_LAB_ONLY`
+
+## Key v5.4.3 Files
+
+```
+src/ui/operatorHud/operatorHudMockState.ts                           — Mock Match State 模型
+src/ui/operatorHud/operatorHudDataBinding.ts                         — HUD Data Binding 模型
+src/ui/operatorHud/operatorHudAlerts.ts                              — Alert 模型
+src/ui/operatorHud/operatorHudMockScenarios.ts                       — Mock Scenarios 模型
+docs/ui/OPERATOR_HUD_DATA_BINDING_PLAN.md                           — Data Binding Plan
+docs/ui/OPERATOR_HUD_MOCK_MATCH_STATE.md                            — Mock Match State 文档
+docs/ui/OPERATOR_HUD_ALERT_MODEL.md                                 — Alert Model 文档
+docs/release/V5_4_3_OPERATOR_HUD_DATA_BINDING_MOCK_STATE.md         — Release 文档
+docs/official/v5/V5_4_3_OPERATOR_HUD_DATA_BINDING_MOCK_STATE.md     — Official v5 文档
+scripts/review/verify-v5-4-3-hud-mock-state.mjs                     — HUD Mock State QC
+scripts/review/verify-v5-4-3-hud-data-binding.mjs                   — HUD Data Binding QC
+scripts/review/verify-v5-4-3-no-real-network.mjs                    — No Real Network QC
+```
 
 ## Key v5.4.2 Files
 

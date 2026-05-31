@@ -488,6 +488,19 @@ v5.0.1 是补丁版本，用来收敛 v5.0.0 后暴露的证据缺口、修正�
 
 **⚠️ 证据缺口补丁不等于 READY_FOR_LAB_TEST，不得用于比赛。OfficialLocked 继续锁定。canConnectOfficial=false。**
 
+## v5.4.3 Operator HUD Data Binding + Mock Match State
+
+v5.4.3 把 v5.4.2 的静态 Operator HUD Layout Preview 升级为"可演示的动态 HUD 预览"：
+
+- Mock Match State 数据模型：`src/ui/operatorHud/operatorHudMockState.ts`
+- HUD Data Binding：`src/ui/operatorHud/operatorHudDataBinding.ts`
+- Alert Model：`src/ui/operatorHud/operatorHudAlerts.ts`
+- Mock Scenarios：`src/ui/operatorHud/operatorHudMockScenarios.ts`
+- OperatorHudPreview 动态预览：`src/components/OperatorHudPreview/OperatorHudPreview.tsx`
+- 验证脚本：`npm run review:v5-4-3-hud-mock-state`, `npm run review:v5-4-3-hud-data-binding`, `npm run review:v5-4-3-no-real-network`
+
+**⚠️ 只使用 mock / dry-run 数据。不接真实 MQTT/UDP。不比赛可用。OfficialLocked 继续锁定。canConnectOfficial=false。**
+
 ## v5.4.2 Operator HUD Layout Preview
 
 v5.4.2 把当前 UI 从"安全/诊断面板"升级为"操作手 HUD 预览界面"：
