@@ -165,7 +165,7 @@ export function ConfigPanel({ onEnterPreviewMode }: ConfigPanelProps) {
     <aside className="config-panel">
       <div className="config-header">
         <h1>RMUC UI Customizer</h1>
-        <p>v5.3.0 · Combined Manual Lab Read-Only Candidate</p>
+        <p>v5.3.1 · Operator Review + UI Freeze</p>
       </div>
 
       <section className="config-section">
@@ -368,9 +368,9 @@ export function ConfigPanel({ onEnterPreviewMode }: ConfigPanelProps) {
       </section>
 
       <section className="config-section">
-        <h2>v5.3.0 Combined Manual Lab Read-Only Candidate</h2>
+        <h2>v5.3.1 Operator Review + UI Freeze</h2>
         <p style={{ fontSize: "0.8em", color: "#999", margin: "0 0 8px" }}>
-          ⚠️ Controlled read-only candidate. DRY_RUN_ONLY. No real network execution.
+          ⚠️ UI acceptance pack. DRY_RUN_ONLY. No real network execution. UI phase 1 complete.
         </p>
         {(() => {
           const labReport = createControlledReadOnlyLabReport();
@@ -379,7 +379,7 @@ export function ConfigPanel({ onEnterPreviewMode }: ConfigPanelProps) {
           const controlledDiag = createControlledReadOnlyDryRunDiagnostics();
           return (
             <div style={{ fontSize: "0.85em" }}>
-              <p><strong>Version:</strong> v5.3.0 Combined Manual Lab Dry-Run + Controlled Read-Only Candidate</p>
+              <p><strong>Version:</strong> v5.3.1 Operator Review + UI Freeze</p>
               <p><strong>Authorization Level:</strong> {labReport.mode}</p>
               <p><strong>Mode:</strong> DRY_RUN_ONLY / AWAITING_EXPLICIT_AUTHORIZATION</p>
               <p><strong>Required phrase:</strong> 我确认当前处于授权实验室环境</p>

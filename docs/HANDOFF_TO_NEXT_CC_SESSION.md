@@ -1,15 +1,29 @@
 # RMUC Custom Client UI - Handoff to Next Claude Code Session
 
-> 最后更新：v5.3.0
+> 最后更新：v5.3.1
 
 ## Current Version
 
-* 当前最新 tag：v5.3.0
+* 当前最新 tag：v5.3.1
 * 当前分支：main
 * 远程：origin/main (https://github.com/JFCY2718/rmuc-custom-client-ui.git)
 * 工作区预期：clean
 
 ## Current Status Summary
+
+v5.3.1 已完成 Operator Review + UI Freeze Acceptance Pack：
+
+* UI Freeze Acceptance Pack
+* Operator Review Guide
+* Demo Walkthrough（5 分钟演示流程）
+* Screenshot Checklist
+* No-Real-Network UI Safety Checklist
+* Teammate Handoff Checklist
+* UI 第一阶段完成
+* UI 已冻结
+* 仍不能比赛
+* 仍不真实联网
+* v5.4 需要用户明确授权实验室环境
 
 v5.3.0 已完成 Combined Manual Lab Dry-Run + Controlled Read-Only Candidate：
 
@@ -83,6 +97,7 @@ v5.3.0 已完成 Combined Manual Lab Dry-Run + Controlled Read-Only Candidate：
 | v5.2.0 | Manual MQTT + UDP video lab candidate planning |
 | v5.2.1 | Manual lab authorization gate |
 | v5.3.0 | Combined manual lab dry-run + controlled read-only candidate |
+| v5.3.1 | Operator review + UI freeze acceptance pack |
 
 ## Absolute Safety Rules
 
@@ -100,6 +115,21 @@ v5.3.0 已完成 Combined Manual Lab Dry-Run + Controlled Read-Only Candidate：
 * 不自动连接官方服务器
 * 不做真实 HEVC 解码
 * 所有真实网络只能 manual-only，并要求 `RMUC_ALLOW_LAB_NETWORK=I_UNDERSTAND_THIS_IS_LAB_ONLY`
+
+## Key v5.3.1 Files
+
+```
+docs/lab/v5.3.1/UI_FREEZE_ACCEPTANCE_PACK.md                        — UI Freeze Acceptance Pack
+docs/operator/OPERATOR_REVIEW_GUIDE_V5_3_1.md                       — Operator Review Guide
+docs/review/UI_SCREENSHOT_CHECKLIST_V5_3_1.md                       — Screenshot Checklist
+docs/review/NO_REAL_NETWORK_UI_SAFETY_CHECKLIST_V5_3_1.md           — No-Real-Network UI Safety Checklist
+docs/team/V5_3_1_TEAMMATE_HANDOFF_CHECKLIST.md                      — Teammate Handoff Checklist
+docs/release/V5_3_1_OPERATOR_REVIEW_UI_FREEZE.md                    — Release 文档
+docs/official/v5/V5_3_1_OPERATOR_REVIEW_UI_FREEZE.md                — Official v5 文档
+scripts/review/verify-v5-3-1-ui-freeze-acceptance.mjs                — UI Freeze Acceptance QC
+scripts/review/verify-v5-3-1-operator-handoff.mjs                    — Operator Handoff QC
+scripts/review/verify-v5-3-1-no-real-network-ui.mjs                  — No Real Network UI QC
+```
 
 ## Key v5.3 Files
 
@@ -372,13 +402,13 @@ npm run build
 
 ## Next Recommended Sprint
 
-建议下一步：**v5.3.1 Documentation Freeze / Operator Review 或 v5.4.0 Controlled Real Read-Only Lab Execution**
+**v5.3.1 UI 第一阶段完成。**
 
-目标：
+建议下一步：
 
-* A. 继续保守：进入 v5.3.1 Documentation Freeze / Operator Review，不接触真实网络
-* B. 授权实验室：用户明确说出授权语句后，进入 v5.4.0 Controlled Real Read-Only Lab Execution
-* C. 如果已经完成真实 MQTT/UDP 只读测试并有 diagnostics，再进入 v5.5.0 HEVC Packet / Decode Preparation
+* **如果没有授权：** 继续停留在 UI Freeze / Operator Review 状态
+* **如果用户明确授权实验室环境：** 进入 v5.4.0 Controlled Real Read-Only Lab Execution
+* **如果已经完成真实 MQTT/UDP 只读测试并有 diagnostics：** 再进入 v5.5.0 HEVC Packet / Decode Preparation
 * 没有用户明确授权语句，不得执行真实网络
 * 任何真实网络测试必须由用户人工确认
 * 不能由 Claude Code 默认执行

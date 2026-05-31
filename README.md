@@ -488,6 +488,19 @@ v5.0.1 是补丁版本，用来收敛 v5.0.0 后暴露的证据缺口、修正�
 
 **⚠️ 证据缺口补丁不等于 READY_FOR_LAB_TEST，不得用于比赛。OfficialLocked 继续锁定。canConnectOfficial=false。**
 
+## v5.3.1 Operator Review + UI Freeze Acceptance Pack
+
+v5.3.1 是 UI 验收与操作手交接冻结版本：
+
+- UI Freeze Acceptance Pack：[docs/lab/v5.3.1/UI_FREEZE_ACCEPTANCE_PACK.md](docs/lab/v5.3.1/UI_FREEZE_ACCEPTANCE_PACK.md)
+- Operator Review Guide：[docs/operator/OPERATOR_REVIEW_GUIDE_V5_3_1.md](docs/operator/OPERATOR_REVIEW_GUIDE_V5_3_1.md)
+- Screenshot Checklist：[docs/review/UI_SCREENSHOT_CHECKLIST_V5_3_1.md](docs/review/UI_SCREENSHOT_CHECKLIST_V5_3_1.md)
+- No-Real-Network UI Safety Checklist：[docs/review/NO_REAL_NETWORK_UI_SAFETY_CHECKLIST_V5_3_1.md](docs/review/NO_REAL_NETWORK_UI_SAFETY_CHECKLIST_V5_3_1.md)
+- Teammate Handoff Checklist：[docs/team/V5_3_1_TEAMMATE_HANDOFF_CHECKLIST.md](docs/team/V5_3_1_TEAMMATE_HANDOFF_CHECKLIST.md)
+- 验证脚本：`npm run review:v5-3-1-ui-freeze-acceptance`, `npm run review:v5-3-1-operator-handoff`, `npm run review:v5-3-1-no-real-network-ui`
+
+**⚠️ UI 第一阶段完成。仍不能比赛。仍不真实联网。v5.4 需要用户明确授权实验室环境。OfficialLocked 继续锁定。canConnectOfficial=false。**
+
 ## v5.3.0 Combined Manual Lab Dry-Run + Controlled Read-Only Candidate
 
 v5.3.0 合并 dry-run UX polish、controlled read-only candidate、safety guard hardening：

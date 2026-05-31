@@ -1,8 +1,8 @@
 # Compressed Version Roadmap
 
-> v5.3.0 — 压缩后推荐路线
+> v5.3.1 — 压缩后推荐路线
 >
-> **⚠️ 本路线基于 v5.3.0 Combined Manual Lab Dry-Run + Controlled Read-Only Candidate 完成后进行调整。**
+> **⚠️ 本路线基于 v5.3.1 Operator Review + UI Freeze Acceptance Pack 完成后进行调整。**
 
 ## 背景
 
@@ -28,6 +28,7 @@ v5.0.2 证据纠偏后，以下证据状态已明确：
 | v5.2.0 | 原 v5.2 + v5.3 | Manual MQTT lab candidate + UDP video lab candidate | 仅 manual lab-only |
 | v5.2.1 | 授权门禁 | Manual lab authorization gate | 否 |
 | v5.3.0 | 原 v5.2.2 + v5.3 + v5.3.1 | Combined manual lab dry-run + controlled read-only candidate | 否（仅 dry-run） |
+| v5.3.1 | Operator review | UI freeze acceptance pack + operator review | 否（UI 冻结） |
 | v5.4.0 | 原 v5.4 | Controlled real read-only lab execution | 仅 manual lab-only |
 | v6.0.0 | 原 v6.0 + v6.1 | Competition readiness gate + field hardening | 人工确认后 |
 | v6.1.0 | 原 v6.2 + v6.3 | Fault recovery/logging + operator training | 人工确认后 |
@@ -35,9 +36,9 @@ v5.0.2 证据纠偏后，以下证据状态已明确：
 
 ## 当前状态
 
-**v5.3.0 已完成：** Combined Manual Lab Dry-Run + Controlled Read-Only Candidate
+**v5.3.1 已完成：** Operator Review + UI Freeze Acceptance Pack（UI 第一阶段完成）
 
-**下一步：** v5.3.1 Documentation Freeze / Operator Review 或 v5.4.0 Controlled Real Read-Only Lab Execution（需用户明确授权）
+**下一步：** 如果没有授权，继续停留在 UI Freeze / Operator Review 状态。如果用户明确授权实验室环境，进入 v5.4.0 Controlled Real Read-Only Lab Execution。
 
 ## 重点说明
 

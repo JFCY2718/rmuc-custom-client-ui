@@ -79,7 +79,7 @@ npm run build
 
 ## 当前最新版本
 
-v5.3.0 — Combined Manual Lab Dry-Run + Controlled Read-Only Candidate
+v5.3.1 — Operator Review + UI Freeze Acceptance Pack
 
 ## 交接文档
 
