@@ -20,7 +20,7 @@ export type ManualLabAuthorizationLevel =
   | "COMPETITION_AUTHORIZED";
 
 export interface ManualLabAuthorizationReport {
-  version: "v5.2.1";
+  version: "v5.3.0";
   authorizationLevel: ManualLabAuthorizationLevel;
   canUseInCompetition: false;
   canConnectOfficial: false;
@@ -34,6 +34,10 @@ export interface ManualLabAuthorizationReport {
   requiredUserAuthorizationText: string;
   allowedFutureActions: string[];
   forbiddenActions: string[];
+  // v5.3.0 新增
+  combinedReadOnlyCandidatePrepared: boolean;
+  dryRunPreviewAvailable: boolean;
+  controlledReadOnlyMode: string;
   blockers: string[];
   warnings: string[];
 }
@@ -66,7 +70,7 @@ export function createManualLabAuthorizationReport(): ManualLabAuthorizationRepo
   warnings.push("HEVC decode not allowed in v5.2.1");
 
   return {
-    version: "v5.2.1",
+    version: "v5.3.0",
     authorizationLevel: "NO_AUTHORIZATION",
     canUseInCompetition: false,
     canConnectOfficial: false,
@@ -91,6 +95,10 @@ export function createManualLabAuthorizationReport(): ManualLabAuthorizationRepo
       "HEVC decode",
       "competition use",
     ],
+    // v5.3.0 新增
+    combinedReadOnlyCandidatePrepared: true,
+    dryRunPreviewAvailable: true,
+    controlledReadOnlyMode: "AWAITING_EXPLICIT_AUTHORIZATION",
     blockers,
     warnings,
   };

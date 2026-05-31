@@ -79,7 +79,7 @@ npm run build
 
 ## 当前最新版本
 
-v5.2.1 — Manual Lab Authorization Gate
+v5.3.0 — Combined Manual Lab Dry-Run + Controlled Read-Only Candidate
 
 ## 交接文档
 

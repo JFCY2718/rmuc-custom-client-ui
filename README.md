@@ -488,6 +488,19 @@ v5.0.1 是补丁版本，用来收敛 v5.0.0 后暴露的证据缺口、修正�
 
 **⚠️ 证据缺口补丁不等于 READY_FOR_LAB_TEST，不得用于比赛。OfficialLocked 继续锁定。canConnectOfficial=false。**
 
+## v5.3.0 Combined Manual Lab Dry-Run + Controlled Read-Only Candidate
+
+v5.3.0 合并 dry-run UX polish、controlled read-only candidate、safety guard hardening：
+
+- Combined Manual Lab Read-Only Candidate：[docs/lab/v5.3/COMBINED_MANUAL_LAB_READONLY_CANDIDATE.md](docs/lab/v5.3/COMBINED_MANUAL_LAB_READONLY_CANDIDATE.md)
+- Dry-Run Preview：`src/protocol/official/labDryRunPreview.ts`
+- Controlled Read-Only Lab：`src/protocol/official/controlledReadOnlyLab.ts`
+- Controlled Read-Only Diagnostics：`src/protocol/official/controlledReadOnlyDiagnostics.ts`
+- Controlled Read-Only Candidate：`src/protocol/official/controlledReadOnlyCandidate.ts`
+- 验证脚本：`npm run lab:v5-3-combined-candidate`, `npm run lab:v5-3-dry-run-preview`, `npm run lab:v5-3-controlled-readonly`, `npm run lab:v5-3-no-real-network`
+
+**⚠️ Controlled Read-Only Candidate 不等于真实联网，不得用于比赛。OfficialLocked 继续锁定。canConnectOfficial=false。No real network execution during development.**
+
 ## v5.2.1 Manual Lab Authorization Gate
 
 v5.2.1 建立进入真实 manual lab 前必须满足的人工授权门禁、风险确认、回滚确认、会话记录和导出模板：

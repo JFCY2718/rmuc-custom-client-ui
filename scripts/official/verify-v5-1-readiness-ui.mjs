@@ -45,7 +45,7 @@ if (existsSync(readmePath)) {
 
 if (existsSync(claudePath)) {
   const claude = readFileSync(claudePath, 'utf-8');
-  check(claude.includes('v5.1') || claude.includes('v5.2'), 'CLAUDE.md 包含 v5.1 或 v5.2');
+  check(claude.includes('v5.1') || claude.includes('v5.2') || claude.includes('v5.3'), 'CLAUDE.md 包含 v5.1+');
 } else {
   check(false, 'CLAUDE.md 存在');
 }

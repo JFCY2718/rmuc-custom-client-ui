@@ -14,7 +14,7 @@
 
 export interface ManualLabDiagnosticsExport {
   sessionId: string;
-  version: "v5.2.1";
+  version: "v5.3.0";
   mode: "dry-run" | "manual-lab";
   timestamp: number;
   operatorAcknowledgement: boolean;
@@ -70,7 +70,7 @@ export interface ManualLabDiagnosticsExport {
 export function createDryRunLabDiagnosticsExport(): ManualLabDiagnosticsExport {
   return {
     sessionId: `dry-run-${Date.now()}`,
-    version: "v5.2.1",
+    version: "v5.3.0",
     mode: "dry-run",
     timestamp: Date.now(),
     operatorAcknowledgement: false,

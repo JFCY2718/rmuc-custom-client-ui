@@ -1,34 +1,39 @@
 # RMUC Custom Client UI - Handoff to Next Claude Code Session
 
-> 最后更新：v5.2.1
+> 最后更新：v5.3.0
 
 ## Current Version
 
-* 当前最新 tag：v5.2.1
+* 当前最新 tag：v5.3.0
 * 当前分支：main
 * 远程：origin/main (https://github.com/JFCY2718/rmuc-custom-client-ui.git)
 * 工作区预期：clean
 
 ## Current Status Summary
 
-v5.2.1 已完成 Manual Lab Authorization Gate：
+v5.3.0 已完成 Combined Manual Lab Dry-Run + Controlled Read-Only Candidate：
 
-* Manual Lab Authorization Gate 文档
-* Manual Lab Authorization Checklist
-* Lab Session Manifest Template
-* Manual Lab Authorization 状态模型
-* Readiness UI 更新（ConfigPanel 新增 v5.2.1 Manual Lab Authorization Gate 展示）
-* Authorization Level = NO_AUTHORIZATION
-* Requires explicit user authorization = true
-* MQTT read-only lab = prepared but disabled
-* UDP 3334 receive-only lab = prepared but disabled
+* Combined Manual Lab Read-Only Candidate 文档
+* Dry-Run Preview 模型
+* Controlled Read-Only Lab 模型
+* Controlled Read-Only Diagnostics 模型
+* Controlled Read-Only Candidate dry-run plan
+* Authorization checklist preview
+* Session manifest preview
+* Diagnostics preview
+* MQTT GameStatus read-only candidate prepared but disabled
+* UDP 3334 receive-only candidate prepared but disabled
+* 6001 SOURCE_UNKNOWN
 * MQTT publish = forbidden
 * HEVC decode = forbidden
 * Competition use = forbidden
 * canConnectOfficial 仍 false
+* canOpenNetworkSockets 仍 false
+* canUseInCompetition 仍 false
 * OfficialLocked 仍锁定
 * 不能用于比赛
-* 可进入 v5.2.2 Lab Dry-Run UX Polish 或 v5.3.0 Controlled Manual MQTT/UDP Receive Test Candidate（需用户明确授权）
+* No real network execution during development
+* 真实测试需要用户明确授权后由人工触发
 
 ## Completed Major Milestones
 
@@ -77,6 +82,7 @@ v5.2.1 已完成 Manual Lab Authorization Gate：
 | v5.1.0 | Official schema alignment + readiness UI candidate |
 | v5.2.0 | Manual MQTT + UDP video lab candidate planning |
 | v5.2.1 | Manual lab authorization gate |
+| v5.3.0 | Combined manual lab dry-run + controlled read-only candidate |
 
 ## Absolute Safety Rules
 
@@ -94,6 +100,30 @@ v5.2.1 已完成 Manual Lab Authorization Gate：
 * 不自动连接官方服务器
 * 不做真实 HEVC 解码
 * 所有真实网络只能 manual-only，并要求 `RMUC_ALLOW_LAB_NETWORK=I_UNDERSTAND_THIS_IS_LAB_ONLY`
+
+## Key v5.3 Files
+
+```
+docs/lab/v5.3/COMBINED_MANUAL_LAB_READONLY_CANDIDATE.md             — Combined Manual Lab Read-Only Candidate 文档
+docs/release/V5_3_COMBINED_MANUAL_LAB_READONLY_CANDIDATE.md         — Release 文档
+docs/official/v5/V5_3_COMBINED_MANUAL_LAB_READONLY_CANDIDATE.md     — Official v5 文档
+docs/lab/dry-run/DRY_RUN_UX_POLISH_V5_3.md                         — Dry-Run UX Polish 文档
+docs/lab/dry-run/DRY_RUN_SESSION_PREVIEW_GUIDE.md                   — Session Preview Guide
+docs/lab/dry-run/DRY_RUN_CHECKLIST_PREVIEW_GUIDE.md                 — Checklist Preview Guide
+docs/lab/dry-run/DRY_RUN_DIAGNOSTICS_PREVIEW_GUIDE.md               — Diagnostics Preview Guide
+docs/lab/controlled-readonly/MQTT_READONLY_CONTROLLED_TEST_RUNBOOK.md — MQTT Read-Only Runbook
+docs/lab/controlled-readonly/UDP_3334_RECEIVE_ONLY_CONTROLLED_TEST_RUNBOOK.md — UDP 3334 Runbook
+docs/lab/controlled-readonly/CONTROLLED_READONLY_ROLLBACK_PLAN.md    — Rollback Plan
+docs/lab/controlled-readonly/CONTROLLED_READONLY_FAILURE_MODES.md    — Failure Modes
+src/protocol/official/labDryRunPreview.ts                            — Dry-Run Preview 模型
+src/protocol/official/controlledReadOnlyLab.ts                       — Controlled Read-Only Lab 模型
+src/protocol/official/controlledReadOnlyDiagnostics.ts               — Controlled Read-Only Diagnostics 模型
+src/protocol/official/controlledReadOnlyCandidate.ts                 — Controlled Read-Only Candidate dry-run plan
+scripts/lab/verify-v5-3-combined-candidate.mjs                       — Combined Candidate 检查脚本
+scripts/lab/verify-v5-3-dry-run-preview.mjs                          — Dry-Run Preview 检查脚本
+scripts/lab/verify-v5-3-controlled-readonly.mjs                      — Controlled Read-Only 检查脚本
+scripts/lab/verify-v5-3-no-real-network.mjs                          — No Real Network 检查脚本
+```
 
 ## Key v5.2.1 Files
 
@@ -330,19 +360,26 @@ npm run qc:tauri-actual-build
 npm run lab:env-check
 npm run lab:preflight
 
+# v5.3 Lab 层
+npm run lab:v5-3-combined-candidate
+npm run lab:v5-3-dry-run-preview
+npm run lab:v5-3-controlled-readonly
+npm run lab:v5-3-no-real-network
+
 # 构建
 npm run build
 ```
 
 ## Next Recommended Sprint
 
-建议下一步：**v5.2.2 Lab Dry-Run UX Polish 或 v5.3.0 Controlled Manual MQTT/UDP Receive Test Candidate**
+建议下一步：**v5.3.1 Documentation Freeze / Operator Review 或 v5.4.0 Controlled Real Read-Only Lab Execution**
 
 目标：
 
-* 进入 v5.2.2 Lab Dry-Run UX Polish（如果继续保守，不接触真实网络）
-* 或进入 v5.3.0 Controlled Manual MQTT/UDP Receive Test Candidate（如果用户明确说出授权语句）
-* 没有用户明确授权语句，不得进入 v5.3.0
+* A. 继续保守：进入 v5.3.1 Documentation Freeze / Operator Review，不接触真实网络
+* B. 授权实验室：用户明确说出授权语句后，进入 v5.4.0 Controlled Real Read-Only Lab Execution
+* C. 如果已经完成真实 MQTT/UDP 只读测试并有 diagnostics，再进入 v5.5.0 HEVC Packet / Decode Preparation
+* 没有用户明确授权语句，不得执行真实网络
 * 任何真实网络测试必须由用户人工确认
 * 不能由 Claude Code 默认执行
 

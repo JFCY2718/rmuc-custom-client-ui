@@ -38,7 +38,7 @@ export interface OfficialEvidenceItem {
 }
 
 export interface OfficialEvidenceReport {
-  version: "v5.2.0";
+  version: "v5.3.0";
   canUseInCompetition: false;
   canConnectOfficial: false;
   canOpenNetworkSockets: false;
@@ -191,7 +191,7 @@ export function createOfficialEvidenceReport(): OfficialEvidenceReport {
   const manualLabPlanningCompleted = true;
 
   return {
-    version: "v5.2.0",
+    version: "v5.3.0",
     canUseInCompetition: false,
     canConnectOfficial: false,
     canOpenNetworkSockets: false,

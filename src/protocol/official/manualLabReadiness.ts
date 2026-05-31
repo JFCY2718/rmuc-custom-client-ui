@@ -20,7 +20,7 @@ export type ManualLabMode =
   | "MANUAL_LAB_BLOCKED";
 
 export interface ManualLabReadinessReport {
-  version: "v5.2.1";
+  version: "v5.3.0";
   mode: ManualLabMode;
   canUseInCompetition: false;
   canConnectOfficial: false;
@@ -78,7 +78,7 @@ export function createManualLabReadinessReport(): ManualLabReadinessReport {
   warnings.push("6001 source unknown");
 
   return {
-    version: "v5.2.1",
+    version: "v5.3.0",
     mode: "DRY_RUN_ONLY",
     canUseInCompetition: false,
     canConnectOfficial: false,

@@ -15,6 +15,10 @@ import {
 import { getMqttClientEvaluation } from "../../protocol/mqtt/realMqttClientStatus";
 import { evaluateTauriBridgeStatus } from "../../platform/tauri/tauriBridgeStatus";
 import { createTauriBridgeClient } from "../../platform/tauri/tauriBridgeClient";
+import { createControlledReadOnlyLabReport } from "../../protocol/official/controlledReadOnlyLab";
+import { createLabDryRunChecklistPreview } from "../../protocol/official/labDryRunPreview";
+import { createControlledReadOnlyDryRunDiagnostics } from "../../protocol/official/controlledReadOnlyDiagnostics";
+import { createControlledReadOnlyExecutionPlan } from "../../protocol/official/controlledReadOnlyCandidate";
 import {
   isProfileBundleJson,
   parseUiConfigJson,
@@ -161,7 +165,7 @@ export function ConfigPanel({ onEnterPreviewMode }: ConfigPanelProps) {
     <aside className="config-panel">
       <div className="config-header">
         <h1>RMUC UI Customizer</h1>
-        <p>v1.0 · UI 客户端壳基线版</p>
+        <p>v5.3.0 · Combined Manual Lab Read-Only Candidate</p>
       </div>
 
       <section className="config-section">
@@ -358,6 +362,64 @@ export function ConfigPanel({ onEnterPreviewMode }: ConfigPanelProps) {
               <p><strong>canUseInCompetition:</strong> false</p>
               <p><strong>OfficialLocked:</strong> true</p>
               <p style={{ color: "#e74c3c", fontWeight: "bold" }}>No real network execution in v5.2.1</p>
+            </div>
+          );
+        })()}
+      </section>
+
+      <section className="config-section">
+        <h2>v5.3.0 Combined Manual Lab Read-Only Candidate</h2>
+        <p style={{ fontSize: "0.8em", color: "#999", margin: "0 0 8px" }}>
+          ⚠️ Controlled read-only candidate. DRY_RUN_ONLY. No real network execution.
+        </p>
+        {(() => {
+          const labReport = createControlledReadOnlyLabReport();
+          const checklistPreview = createLabDryRunChecklistPreview();
+          const executionPlan = createControlledReadOnlyExecutionPlan();
+          const controlledDiag = createControlledReadOnlyDryRunDiagnostics();
+          return (
+            <div style={{ fontSize: "0.85em" }}>
+              <p><strong>Version:</strong> v5.3.0 Combined Manual Lab Dry-Run + Controlled Read-Only Candidate</p>
+              <p><strong>Authorization Level:</strong> {labReport.mode}</p>
+              <p><strong>Mode:</strong> DRY_RUN_ONLY / AWAITING_EXPLICIT_AUTHORIZATION</p>
+              <p><strong>Required phrase:</strong> 我确认当前处于授权实验室环境</p>
+              <p><strong>Checklist Preview:</strong> available ({checklistPreview.checklistItems.length} items)</p>
+              <p><strong>Session Manifest Preview:</strong> available</p>
+              <p><strong>Diagnostics Preview:</strong> available</p>
+              <p><strong>MQTT read-only candidate:</strong> prepared, disabled by default</p>
+              <p><strong>First MQTT topic:</strong> {labReport.mqttReadOnly.firstTopic}</p>
+              <p><strong>MQTT publish:</strong> forbidden</p>
+              <p><strong>UDP 3334 receive-only candidate:</strong> prepared, disabled by default</p>
+              <p><strong>UDP 6001:</strong> SOURCE_UNKNOWN</p>
+              <p><strong>HEVC decode:</strong> forbidden</p>
+              <p><strong>Competition use:</strong> forbidden</p>
+              <p><strong>canConnectOfficial:</strong> false</p>
+              <p><strong>canOpenNetworkSockets:</strong> false</p>
+              <p><strong>canUseInCompetition:</strong> false</p>
+              <p><strong>OfficialLocked:</strong> true</p>
+              <p><strong>Execution plan executable:</strong> {executionPlan.executable ? "是" : "否"}</p>
+              <p><strong>Future manual execution required:</strong> 是</p>
+              <p><strong>Blockers:</strong> {labReport.blockers.length} 个</p>
+              <p><strong>Warnings:</strong> {labReport.warnings.length} 个</p>
+              <p style={{ color: "#e74c3c", fontWeight: "bold" }}>No real network execution during development</p>
+              <details style={{ marginTop: "8px" }}>
+                <summary style={{ cursor: "pointer", color: "#3498db" }}>Preview: Controlled Read-Only Lab Report</summary>
+                <pre style={{ fontSize: "0.75em", background: "#f5f5f5", padding: "8px", marginTop: "4px", whiteSpace: "pre-wrap", maxHeight: "200px", overflowY: "auto" }}>
+                  {JSON.stringify(labReport, null, 2)}
+                </pre>
+              </details>
+              <details style={{ marginTop: "4px" }}>
+                <summary style={{ cursor: "pointer", color: "#3498db" }}>Preview: Execution Plan</summary>
+                <pre style={{ fontSize: "0.75em", background: "#f5f5f5", padding: "8px", marginTop: "4px", whiteSpace: "pre-wrap", maxHeight: "200px", overflowY: "auto" }}>
+                  {JSON.stringify(executionPlan, null, 2)}
+                </pre>
+              </details>
+              <details style={{ marginTop: "4px" }}>
+                <summary style={{ cursor: "pointer", color: "#3498db" }}>Preview: Dry-Run Diagnostics</summary>
+                <pre style={{ fontSize: "0.75em", background: "#f5f5f5", padding: "8px", marginTop: "4px", whiteSpace: "pre-wrap", maxHeight: "200px", overflowY: "auto" }}>
+                  {JSON.stringify(controlledDiag, null, 2)}
+                </pre>
+              </details>
             </div>
           );
         })()}
