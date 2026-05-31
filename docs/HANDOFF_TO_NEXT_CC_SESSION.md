@@ -1,26 +1,26 @@
 # RMUC Custom Client UI - Handoff to Next Claude Code Session
 
-> 最后更新：v5.0.0
+> 最后更新：v5.0.1
 
 ## Current Version
 
-* 当前最新 tag：v5.0.0
+* 当前最新 tag：v5.0.1
 * 当前分支：main
 * 远程：origin/main (https://github.com/JFCY2718/rmuc-custom-client-ui.git)
 * 工作区预期：clean
 
 ## Current Status Summary
 
-v5.0.0 已完成 Official Topic / Proto Evidence Patch：
+v5.0.1 已完成 Evidence Gap Closure + v5.1 Entry Gate：
 
-* Official Asset Inventory 更新
-* Topic Confirmation Patch（topic 证据补丁）
-* Proto Source Report（proto 来源报告）
-* Official Evidence Status 状态模型
-* 3 个 v5.0 QC 脚本
-* 3 个 review 脚本兼容别名
+* Evidence Gap Closure 文档（证据缺口收敛）
+* v5.1 Entry Gate 检查脚本
+* Compressed Version Roadmap（压缩路线文档）
+* UDP 端口统一说明（6001 官方 vs 3334 旧规划）
 * topic 仍 DOC_CONFIRMED_BUT_NOT_LAB_VERIFIED（PDF 确认消息存在，但 topic 字符串未知）
 * proto 仍 DERIVED_FROM_OFFICIAL_DOC（从 PDF 派生，不是官方 .proto）
+* QoS / frequency 仍 TODO_VERIFY
+* UDP / HEVC 仍 LAB_UNVERIFIED
 * canConnectOfficial 仍 false
 * OfficialLocked 仍锁定
 * 不能用于比赛
@@ -67,6 +67,7 @@ v5.0.0 已完成 Official Topic / Proto Evidence Patch：
 | v4.6.0 | Demo / review candidate polish |
 | v4.7.0 | UI/UX freeze + team handoff candidate |
 | v5.0.0 | Official topic / proto evidence patch |
+| v5.0.1 | Evidence gap closure + v5.1 entry gate |
 
 ## Absolute Safety Rules
 
@@ -84,6 +85,14 @@ v5.0.0 已完成 Official Topic / Proto Evidence Patch：
 * 不自动连接官方服务器
 * 不做真实 HEVC 解码
 * 所有真实网络只能 manual-only，并要求 `RMUC_ALLOW_LAB_NETWORK=I_UNDERSTAND_THIS_IS_LAB_ONLY`
+
+## Key v5.0.1 Files
+
+```
+docs/official/v5/V5_0_1_EVIDENCE_GAP_CLOSURE.md                   — 证据缺口收敛文档
+docs/planning/COMPRESSED_VERSION_ROADMAP.md                        — 压缩路线文档
+scripts/official/verify-v5-1-entry-gate.mjs                        — v5.1 入口检查脚本
+```
 
 ## Key v5.0 Files
 
@@ -234,6 +243,7 @@ npm run official:topic-safety
 npm run official:topic-patch
 npm run official:proto-source
 npm run official:evidence-patch
+npm run official:v5-1-entry-gate
 
 # Release 层
 npm run release:artifact-inventory
@@ -274,14 +284,17 @@ npm run build
 
 ## Next Recommended Sprint
 
-建议下一版：**v5.1.0 Official Schema Import + Readiness Candidate**
+建议下一版：**v5.1.0 Official Schema Alignment + Readiness Candidate**
 
 目标：
 
-* 如果官方 topic 字符串确认：做 v5.1.0 Official Schema Import + Readiness Candidate
-* 如果官方 .proto 文件获取：做 v5.1.0 Official Schema Import + Readiness Candidate
-* 如果官方证据仍不足：等待官方资料，不进入 v5.1
+* 如果官方 topic 字符串确认：做 v5.1.0 Official Schema Alignment + Readiness Candidate
+* 如果官方 .proto 文件获取：做 v5.1.0 Official Schema Alignment + Readiness Candidate
+* 如果用户人工确认：即使 topic/QoS/frequency 未补齐，也只做 schema alignment / readiness UI
+* 如果官方证据仍不足且无人工确认：进入 v5.0.2 Official Evidence Supplement
 * readiness 仍 LOCKED（直到所有 topic + proto + mapper 都 CONFIRMED）
+
+压缩路线详见：[docs/planning/COMPRESSED_VERSION_ROADMAP.md](docs/planning/COMPRESSED_VERSION_ROADMAP.md)
 
 ## New Session Boot Instructions
 

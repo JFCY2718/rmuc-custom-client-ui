@@ -1,5 +1,5 @@
 /**
- * Official Evidence Status — v5.0.0
+ * Official Evidence Status — v5.0.1
  *
  * 评估官方协议证据的当前状态。
  * 这是证据追踪，不是比赛认证，不是联网许可。
@@ -38,7 +38,7 @@ export interface OfficialEvidenceItem {
 }
 
 export interface OfficialEvidenceReport {
-  version: "v5.0.0";
+  version: "v5.0.1";
   canUseInCompetition: false;
   canConnectOfficial: false;
   canOpenNetworkSockets: false;
@@ -49,6 +49,16 @@ export interface OfficialEvidenceReport {
   items: OfficialEvidenceItem[];
   blockers: string[];
   warnings: string[];
+  // v5.0.1 新增
+  evidenceGapStatus: string;
+  v5_1EntryRecommended: boolean;
+  v5_1EntryBlockers: string[];
+  udpPortEvidenceItems: Array<{
+    port: number;
+    source: string;
+    confidence: string;
+    status: string;
+  }>;
 }
 
 /**
@@ -157,8 +167,35 @@ export function createOfficialEvidenceReport(): OfficialEvidenceReport {
   warnings.push("UDP port in project (3334) may be incorrect (PDF says 6001)");
   warnings.push("All topic evidence is NONE or TODO_VERIFY");
 
+  // v5.0.1 新增：证据缺口状态
+  const evidenceGapStatus = "TOPIC_QOS_FREQUENCY_PROTO_UDP_UNVERIFIED";
+  const v5_1EntryRecommended = false; // 需要人工确认
+  const v5_1EntryBlockers = [
+    "MQTT topic strings not confirmed",
+    "QoS / frequency not confirmed",
+    "Official .proto file not obtained",
+    "UDP / HEVC not lab verified",
+    "broker transport not confirmed",
+  ];
+
+  // v5.0.1 新增：UDP 端口证据
+  const udpPortEvidenceItems = [
+    {
+      port: 6001,
+      source: "PDF V1.3.1 Section 2.3",
+      confidence: "HIGH",
+      status: "OFFICIAL_EVIDENCE",
+    },
+    {
+      port: 3334,
+      source: "Early project planning",
+      confidence: "LOW",
+      status: "DEPRECATED_NO_OFFICIAL_EVIDENCE",
+    },
+  ];
+
   return {
-    version: "v5.0.0",
+    version: "v5.0.1",
     canUseInCompetition: false,
     canConnectOfficial: false,
     canOpenNetworkSockets: false,
@@ -169,5 +206,9 @@ export function createOfficialEvidenceReport(): OfficialEvidenceReport {
     items,
     blockers,
     warnings,
+    evidenceGapStatus,
+    v5_1EntryRecommended,
+    v5_1EntryBlockers,
+    udpPortEvidenceItems,
   };
 }

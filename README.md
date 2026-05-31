@@ -477,6 +477,17 @@ v4.6 将项目整理成更适合演示、审查、交接的候选版本：
 
 **⚠️ Demo / Review Candidate 不等于 READY_FOR_LAB_TEST，不得用于比赛。OfficialLocked 继续锁定。**
 
+## v5.0.1 Evidence Gap Closure + v5.1 Entry Gate
+
+v5.0.1 是补丁版本，用来收敛 v5.0.0 后暴露的证据缺口、修正后续压缩路线、建立 v5.1 入口条件检查：
+
+- 证据缺口文档：[docs/official/v5/V5_0_1_EVIDENCE_GAP_CLOSURE.md](docs/official/v5/V5_0_1_EVIDENCE_GAP_CLOSURE.md)
+- v5.1 入口检查脚本：`npm run official:v5-1-entry-gate`
+- 压缩路线文档：[docs/planning/COMPRESSED_VERSION_ROADMAP.md](docs/planning/COMPRESSED_VERSION_ROADMAP.md)
+- UDP 端口统一说明（6001 官方 vs 3334 旧规划）
+
+**⚠️ 证据缺口补丁不等于 READY_FOR_LAB_TEST，不得用于比赛。OfficialLocked 继续锁定。canConnectOfficial=false。**
+
 ## v5.0 Official Topic / Proto Evidence Patch
 
 v5.0 将官方文档中的协议证据正式纳入项目证据体系：
@@ -507,11 +518,12 @@ v4.7 将项目整理成团队交接候选版本：
 
 如需继续开发，请参考：[docs/HANDOFF_TO_NEXT_CC_SESSION.md](docs/HANDOFF_TO_NEXT_CC_SESSION.md)
 
-该文档已更新到 v5.0.0，包含：
-- 当前版本状态（v5.0.0 Official Topic / Proto Evidence Patch）
-- 已完成里程碑摘要（v1.0.0 - v5.0.0）
+该文档已更新到 v5.0.1，包含：
+- 当前版本状态（v5.0.1 Evidence Gap Closure + v5.1 Entry Gate）
+- 已完成里程碑摘要（v1.0.0 - v5.0.1）
 - 绝对安全规则
 - 关键目录结构
 - 必跑验证命令（含 official:* / release:* / review:* / team:* 脚本）
 - 新会话启动指引
-- 下一步建议：v5.1.0 Official Schema Import + Readiness Candidate（需官方 topic/proto 确认）
+- 下一步建议：v5.1.0 Official Schema Alignment + Readiness Candidate（需官方 topic/proto 确认或人工确认）
+- 压缩路线：[docs/planning/COMPRESSED_VERSION_ROADMAP.md](docs/planning/COMPRESSED_VERSION_ROADMAP.md)

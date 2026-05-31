@@ -1,6 +1,6 @@
 # Official Topic Evidence Register
 
-> v5.0.0 — 这不是比赛认证。本表登记每条 MQTT 消息的 topic 证据状态。
+> v5.0.1 — 这不是比赛认证。本表登记每条 MQTT 消息的 topic 证据状态。
 >
 > **当前 topic 仍未完全确认。** PDF V1.3.1 未提供实际 MQTT topic 字符串。
 > 不能把 message name 直接当 topic。不能把串口 0x 命令码当 topic。

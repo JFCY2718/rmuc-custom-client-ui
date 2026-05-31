@@ -1,6 +1,6 @@
 # READY_FOR_LAB_TEST Unlock Criteria
 
-> v5.0.0 — 本文件定义 READY_FOR_LAB_TEST 的解锁条件。
+> v5.0.1 — 本文件定义 READY_FOR_LAB_TEST 的解锁条件。
 >
 > **READY_FOR_LAB_TEST 不是比赛可用。** 它表示协议栈已准备好进行实验室测试，
 > 但仍需要手动开启、环境变量确认、rollback plan 准备。
