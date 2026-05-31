@@ -1,15 +1,15 @@
 /**
- * OperatorHudPreview — 操作手 HUD 预览组件（动态 Mock 数据版）
+ * OperatorHudPreview — 操作手 HUD 预览组件（场景播放 + 预设评审版）
  *
  * 展示未来比赛中操作手需要看的信息预览。
  * 只使用 mock / dry-run 数据，不接真实 MQTT/UDP。
  * 不真实联网。不比赛可用。
  *
  * 布局：
- * - 左侧：场景选择 + 组件库
+ * - 左侧：场景选择 + 组件库 + Playback Controls
  * - 中间：HUD 预览画布（动态 mock 数据）
- * - 右侧：属性 / 数据绑定 / 安全状态
- * - 底部：diagnostics replay preview
+ * - 右侧：属性 / Alert Priority / Preset Review / 安全状态
+ * - 底部：Timeline Preview + Diagnostics
  */
 
 import { useState, useMemo } from "react";
@@ -17,8 +17,12 @@ import { type OperatorHudComponentType } from "../../ui/operatorHud/operatorHudL
 import { getAllSceneConfigs, type OperatorHudScene } from "../../ui/operatorHud/operatorHudScenes";
 import { type OperatorHudMockMatchState } from "../../ui/operatorHud/operatorHudMockState";
 import { resolveHudComponentDisplayValue } from "../../ui/operatorHud/operatorHudDataBinding";
-import { createNoRealNetworkAlert, summarizeActiveAlerts, type OperatorHudAlert } from "../../ui/operatorHud/operatorHudAlerts";
+import { createNoRealNetworkAlert, type OperatorHudAlert } from "../../ui/operatorHud/operatorHudAlerts";
 import { createMockStateForScene } from "../../ui/operatorHud/operatorHudMockScenarios";
+import { createDefaultScenarioPlaybackState, playScenarioPlayback, pauseScenarioPlayback, resetScenarioPlayback, nextScenarioPlaybackScene, previousScenarioPlaybackScene, getCurrentPlaybackScene, type OperatorHudScenarioPlaybackState } from "../../ui/operatorHud/operatorHudScenarioPlayback";
+import { createMockMatchTimeline, getTimelineEventsForScene } from "../../ui/operatorHud/operatorHudTimeline";
+import { rankOperatorHudAlerts, getTopPriorityAlert, createAlertPriorityLegend } from "../../ui/operatorHud/operatorHudAlertPriority";
+import { createOperatorHudPresetReview } from "../../ui/operatorHud/operatorHudPresetReview";
 
 const COMPONENT_TYPE_LABELS: Record<OperatorHudComponentType, string> = {
   STATUS_CARD: "比赛状态卡",
@@ -49,12 +53,24 @@ const SCENE_ICONS: Record<OperatorHudScene, string> = {
   DIAGNOSTICS_REPLAY: "🔄",
 };
 
+const PLAYBACK_STATUS_LABELS: Record<string, string> = {
+  IDLE: "⏸ 空闲",
+  PLAYING: "▶ 播放中",
+  PAUSED: "⏸ 暂停",
+  ENDED: "⏹ 结束",
+};
+
 export function OperatorHudPreview() {
   const [selectedScene, setSelectedScene] = useState<OperatorHudScene>("LAB_DRY_RUN");
   const [selectedComponent, setSelectedComponent] = useState<string | null>(null);
   const [showReplay, setShowReplay] = useState(false);
+  const [showPresetReview, setShowPresetReview] = useState(false);
+  const [playbackState, setPlaybackState] = useState<OperatorHudScenarioPlaybackState>(createDefaultScenarioPlaybackState());
 
   const scenes = getAllSceneConfigs();
+  const timeline = useMemo(() => createMockMatchTimeline(), []);
+  const presetReview = useMemo(() => createOperatorHudPresetReview(), []);
+  const alertPriorityLegend = useMemo(() => createAlertPriorityLegend(), []);
 
   const mockState: OperatorHudMockMatchState = useMemo(
     () => createMockStateForScene(selectedScene),
@@ -77,8 +93,11 @@ export function OperatorHudPreview() {
     return result;
   }, [mockState]);
 
+  const rankedAlerts = useMemo(() => rankOperatorHudAlerts(alerts), [alerts]);
+  const topAlert = useMemo(() => getTopPriorityAlert(alerts), [alerts]);
+  const sceneTimelineEvents = useMemo(() => getTimelineEventsForScene(timeline, selectedScene), [timeline, selectedScene]);
+
   const statusBarBindings = resolveHudComponentDisplayValue("STATUS_CARD", mockState);
-  const robotBindings = resolveHudComponentDisplayValue("ROBOT_CARD", mockState);
   const labBindings = resolveHudComponentDisplayValue("LAB_SAFETY_BADGE", mockState);
 
   const getHpColor = (hp: number, maxHp: number) => {
@@ -88,10 +107,33 @@ export function OperatorHudPreview() {
     return "#e74c3c";
   };
 
+  const handlePlaybackAction = (action: "play" | "pause" | "reset" | "next" | "prev") => {
+    setPlaybackState((prev) => {
+      switch (action) {
+        case "play": return playScenarioPlayback(prev);
+        case "pause": return pauseScenarioPlayback(prev);
+        case "reset": return resetScenarioPlayback(prev);
+        case "next": {
+          const next = nextScenarioPlaybackScene(prev);
+          setSelectedScene(getCurrentPlaybackScene(next));
+          return next;
+        }
+        case "prev": {
+          const prev2 = previousScenarioPlaybackScene(prev);
+          setSelectedScene(getCurrentPlaybackScene(prev2));
+          return prev2;
+        }
+        default: return prev;
+      }
+    });
+  };
+
+  const currentPlaybackScene = getCurrentPlaybackScene(playbackState);
+
   return (
     <div style={{ fontSize: "0.85em", border: "2px solid #3498db", borderRadius: "8px", padding: "12px", marginTop: "12px" }}>
       <h3 style={{ margin: "0 0 8px", color: "#3498db" }}>
-        🎮 Operator HUD — Mock Match State Preview
+        🎮 Operator HUD — Scenario Playback + Preset Review
       </h3>
       <p style={{ fontSize: "0.8em", color: "#e74c3c", margin: "0 0 12px" }}>
         ⚠️ Mock data only. No real network. No competition use. canConnectOfficial=false.
@@ -99,24 +141,36 @@ export function OperatorHudPreview() {
 
       {/* 安全状态栏 */}
       <div style={{ display: "flex", gap: "8px", marginBottom: "12px", flexWrap: "wrap" }}>
-        <span style={{ background: "#2ecc71", color: "#fff", padding: "2px 8px", borderRadius: "4px", fontSize: "0.75em" }}>
-          Safety: PASS
-        </span>
-        <span style={{ background: "#95a5a6", color: "#fff", padding: "2px 8px", borderRadius: "4px", fontSize: "0.75em" }}>
-          canConnectOfficial=false
-        </span>
-        <span style={{ background: "#95a5a6", color: "#fff", padding: "2px 8px", borderRadius: "4px", fontSize: "0.75em" }}>
-          canOpenNetworkSockets=false
-        </span>
-        <span style={{ background: "#95a5a6", color: "#fff", padding: "2px 8px", borderRadius: "4px", fontSize: "0.75em" }}>
-          canUseInCompetition=false
-        </span>
-        <span style={{ background: "#e74c3c", color: "#fff", padding: "2px 8px", borderRadius: "4px", fontSize: "0.75em" }}>
-          OfficialLocked=true
-        </span>
-        <span style={{ background: "#e74c3c", color: "#fff", padding: "2px 8px", borderRadius: "4px", fontSize: "0.75em" }}>
-          no real network
-        </span>
+        <span style={{ background: "#2ecc71", color: "#fff", padding: "2px 8px", borderRadius: "4px", fontSize: "0.75em" }}>Safety: PASS</span>
+        <span style={{ background: "#95a5a6", color: "#fff", padding: "2px 8px", borderRadius: "4px", fontSize: "0.75em" }}>canConnectOfficial=false</span>
+        <span style={{ background: "#95a5a6", color: "#fff", padding: "2px 8px", borderRadius: "4px", fontSize: "0.75em" }}>canOpenNetworkSockets=false</span>
+        <span style={{ background: "#95a5a6", color: "#fff", padding: "2px 8px", borderRadius: "4px", fontSize: "0.75em" }}>canUseInCompetition=false</span>
+        <span style={{ background: "#e74c3c", color: "#fff", padding: "2px 8px", borderRadius: "4px", fontSize: "0.75em" }}>OfficialLocked=true</span>
+        <span style={{ background: "#e74c3c", color: "#fff", padding: "2px 8px", borderRadius: "4px", fontSize: "0.75em" }}>no real network</span>
+      </div>
+
+      {/* Scenario Playback Controls */}
+      <div style={{ background: "#2c3e50", borderRadius: "6px", padding: "8px 12px", marginBottom: "12px", display: "flex", alignItems: "center", gap: "8px", flexWrap: "wrap" }}>
+        <span style={{ color: "#ecf0f1", fontSize: "0.85em", fontWeight: "bold" }}>🎬 Scenario Playback:</span>
+        <span style={{ color: "#3498db", fontSize: "0.8em" }}>{PLAYBACK_STATUS_LABELS[playbackState.playback.status]}</span>
+        <span style={{ color: "#95a5a6", fontSize: "0.8em" }}>Scene {playbackState.playback.currentSceneIndex + 1}/{playbackState.playback.scenes.length}: {SCENE_ICONS[currentPlaybackScene]} {SCENE_LABELS[currentPlaybackScene]}</span>
+        <div style={{ display: "flex", gap: "4px", marginLeft: "auto" }}>
+          {[
+            { action: "prev" as const, label: "⏮ 上一个" },
+            { action: "play" as const, label: "▶ Play" },
+            { action: "pause" as const, label: "⏸ Pause" },
+            { action: "next" as const, label: "下一个 ⏭" },
+            { action: "reset" as const, label: "🔄 Reset" },
+          ].map(({ action, label }) => (
+            <button
+              key={action}
+              onClick={() => handlePlaybackAction(action)}
+              style={{ background: "#3498db", color: "#fff", border: "none", padding: "4px 10px", borderRadius: "4px", fontSize: "0.75em", cursor: "pointer" }}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
       </div>
 
       <div style={{ display: "grid", gridTemplateColumns: "200px 1fr 280px", gap: "12px" }}>
@@ -144,10 +198,7 @@ export function OperatorHudPreview() {
 
           <h4 style={{ margin: "12px 0 8px", fontSize: "0.9em" }}>📦 组件类型</h4>
           {(Object.entries(COMPONENT_TYPE_LABELS) as [OperatorHudComponentType, string][]).map(([type, label]) => (
-            <div
-              key={type}
-              style={{ padding: "4px 8px", marginBottom: "4px", background: "#fff", borderRadius: "4px", border: "1px solid #ddd", fontSize: "0.8em" }}
-            >
+            <div key={type} style={{ padding: "4px 8px", marginBottom: "4px", background: "#fff", borderRadius: "4px", border: "1px solid #ddd", fontSize: "0.8em" }}>
               {label}
             </div>
           ))}
@@ -195,15 +246,11 @@ export function OperatorHudPreview() {
                   opacity: robot.online ? 1 : 0.6,
                 }}
               >
-                <div style={{ color: "#fff", fontSize: "0.8em", fontWeight: "bold", marginBottom: "4px" }}>
-                  {robot.name} Lv.{robot.level}
-                </div>
+                <div style={{ color: "#fff", fontSize: "0.8em", fontWeight: "bold", marginBottom: "4px" }}>{robot.name} Lv.{robot.level}</div>
                 <div style={{ background: "#0f3460", borderRadius: "4px", height: "8px", overflow: "hidden", marginBottom: "4px" }}>
                   <div style={{ background: getHpColor(robot.hp, robot.maxHp), width: `${(robot.hp / robot.maxHp) * 100}%`, height: "100%", borderRadius: "4px" }} />
                 </div>
-                <div style={{ color: "#95a5a6", fontSize: "0.7em" }}>
-                  HP: {robot.hp}/{robot.maxHp} | Heat: {robot.heat}
-                </div>
+                <div style={{ color: "#95a5a6", fontSize: "0.7em" }}>HP: {robot.hp}/{robot.maxHp} | Heat: {robot.heat}</div>
                 <div style={{ fontSize: "0.65em", marginTop: "2px" }}>
                   {robot.online ? <span style={{ color: "#2ecc71" }}>● Online</span> : <span style={{ color: "#e74c3c" }}>● Offline</span>}
                   {robot.alive ? null : <span style={{ color: "#e74c3c", marginLeft: "8px" }}>💀</span>}
@@ -218,14 +265,7 @@ export function OperatorHudPreview() {
               <div style={{ color: "#e74c3c", fontSize: "0.8em", marginBottom: "4px" }}>🔴 敌方</div>
               <div style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
                 {mockState.enemyRobots.map((robot) => (
-                  <div key={robot.id} style={{
-                    background: "#16213e",
-                    border: `1px solid ${robot.alive ? "#e74c3c" : "#555"}`,
-                    borderRadius: "4px",
-                    padding: "6px 10px",
-                    fontSize: "0.75em",
-                    opacity: robot.alive ? 1 : 0.5,
-                  }}>
+                  <div key={robot.id} style={{ background: "#16213e", border: `1px solid ${robot.alive ? "#e74c3c" : "#555"}`, borderRadius: "4px", padding: "6px 10px", fontSize: "0.75em", opacity: robot.alive ? 1 : 0.5 }}>
                     <span style={{ color: "#fff" }}>{robot.name}</span>
                     <span style={{ color: "#95a5a6", marginLeft: "6px" }}>HP: {robot.hp}/{robot.maxHp}</span>
                     {!robot.alive && <span style={{ color: "#e74c3c", marginLeft: "4px" }}>💀</span>}
@@ -242,17 +282,13 @@ export function OperatorHudPreview() {
             </div>
           )}
 
-          {/* 活跃告警 */}
-          {alerts.length > 0 && (
+          {/* 活跃告警（按优先级排序） */}
+          {rankedAlerts.length > 0 && (
             <div style={{ marginBottom: "12px" }}>
-              {alerts.filter(a => a.active).map((alert) => (
+              {rankedAlerts.slice(0, 5).map((alert) => (
                 <div key={alert.id} style={{
                   background: alert.level === "critical" ? "#e74c3c" : alert.level === "error" ? "#c0392b" : alert.level === "warning" ? "#f39c12" : "#3498db",
-                  color: "#fff",
-                  padding: "4px 12px",
-                  borderRadius: "4px",
-                  marginBottom: "4px",
-                  fontSize: "0.8em",
+                  color: "#fff", padding: "4px 12px", borderRadius: "4px", marginBottom: "4px", fontSize: "0.8em",
                 }}>
                   [{alert.level.toUpperCase()}] {alert.message}
                 </div>
@@ -261,41 +297,28 @@ export function OperatorHudPreview() {
           )}
 
           {/* LabSafetyBadge 始终显示 */}
-          <div style={{
-            position: "absolute",
-            bottom: "8px",
-            left: "8px",
-            background: "#e74c3c",
-            color: "#fff",
-            padding: "4px 12px",
-            borderRadius: "4px",
-            fontSize: "0.75em",
-            fontWeight: "bold",
-          }}>
+          <div style={{ position: "absolute", bottom: "8px", left: "8px", background: "#e74c3c", color: "#fff", padding: "4px 12px", borderRadius: "4px", fontSize: "0.75em", fontWeight: "bold" }}>
             ⚠️ LAB DRY-RUN — No Real Network
           </div>
 
           {/* DiagnosticsReplay 按钮 */}
           <button
             onClick={() => setShowReplay(!showReplay)}
-            style={{
-              position: "absolute",
-              bottom: "8px",
-              right: "8px",
-              background: "#3498db",
-              color: "#fff",
-              border: "none",
-              padding: "4px 12px",
-              borderRadius: "4px",
-              fontSize: "0.75em",
-              cursor: "pointer",
-            }}
+            style={{ position: "absolute", bottom: "8px", right: "120px", background: "#3498db", color: "#fff", border: "none", padding: "4px 12px", borderRadius: "4px", fontSize: "0.75em", cursor: "pointer" }}
           >
-            {showReplay ? "Hide" : "Show"} Diagnostics
+            {showReplay ? "Hide" : "Show"} Timeline
+          </button>
+
+          {/* Preset Review 按钮 */}
+          <button
+            onClick={() => setShowPresetReview(!showPresetReview)}
+            style={{ position: "absolute", bottom: "8px", right: "8px", background: "#9b59b6", color: "#fff", border: "none", padding: "4px 12px", borderRadius: "4px", fontSize: "0.75em", cursor: "pointer" }}
+          >
+            {showPresetReview ? "Hide" : "Show"} Presets
           </button>
         </div>
 
-        {/* 右侧：属性 / 数据绑定 / 安全状态 */}
+        {/* 右侧：属性 / Alert Priority / Preset Review / 安全状态 */}
         <div style={{ background: "#f8f9fa", padding: "8px", borderRadius: "4px", fontSize: "0.85em" }}>
           <h4 style={{ margin: "0 0 8px", fontSize: "0.9em" }}>📊 Mock Match State</h4>
           <p style={{ margin: "0 0 4px" }}><strong>场景:</strong> {SCENE_LABELS[selectedScene]}</p>
@@ -304,20 +327,36 @@ export function OperatorHudPreview() {
           <p style={{ margin: "0 0 4px" }}><strong>比分:</strong> {mockState.blueTeam.score} vs {mockState.redTeam.score}</p>
           <p style={{ margin: "0 0 4px" }}><strong>己方:</strong> {mockState.ownRobots.filter(r => r.alive).length}/{mockState.ownRobots.length} 存活</p>
           <p style={{ margin: "0 0 4px" }}><strong>敌方:</strong> {mockState.enemyRobots.filter(r => r.alive).length}/{mockState.enemyRobots.length} 存活</p>
-          <p style={{ margin: "0 0 4px" }}><strong>告警:</strong> {alerts.filter(a => a.active).length} 个</p>
 
-          <h4 style={{ margin: "12px 0 8px", fontSize: "0.9em" }}>📋 数据绑定 (MOCK)</h4>
-          {statusBarBindings.map((b, i) => (
-            <p key={i} style={{ margin: "0 0 2px", fontSize: "0.8em" }}>
-              <strong>{b.field}:</strong> {b.value}{b.unit ? ` ${b.unit}` : ""}
-            </p>
-          ))}
+          {/* Alert Priority Preview */}
+          <h4 style={{ margin: "12px 0 8px", fontSize: "0.9em" }}>🔔 Alert Priority</h4>
+          {topAlert && (
+            <div style={{ background: topAlert.level === "critical" ? "#e74c3c" : topAlert.level === "error" ? "#c0392b" : topAlert.level === "warning" ? "#f39c12" : "#3498db", color: "#fff", padding: "4px 8px", borderRadius: "4px", marginBottom: "4px", fontSize: "0.8em", fontWeight: "bold" }}>
+              最高: [{topAlert.level.toUpperCase()}] {topAlert.message}
+            </div>
+          )}
+          <div style={{ fontSize: "0.75em" }}>
+            {alertPriorityLegend.map((item) => (
+              <div key={item.priority} style={{ display: "flex", alignItems: "center", gap: "4px", marginBottom: "2px" }}>
+                <span style={{ background: item.color, width: "8px", height: "8px", borderRadius: "50%", display: "inline-block" }} />
+                <span style={{ fontWeight: "bold" }}>{item.label}:</span>
+                <span style={{ color: "#666" }}>{item.description}</span>
+              </div>
+            ))}
+          </div>
 
-          <h4 style={{ margin: "12px 0 8px", fontSize: "0.9em" }}>🤖 机器人绑定</h4>
-          {robotBindings.slice(0, 3).map((b, i) => (
-            <p key={i} style={{ margin: "0 0 2px", fontSize: "0.75em" }}>{b.value}</p>
-          ))}
+          {/* Preset Review Preview */}
+          <h4 style={{ margin: "12px 0 8px", fontSize: "0.9em" }}>📐 Preset Review</h4>
+          <div style={{ fontSize: "0.75em", maxHeight: "120px", overflowY: "auto" }}>
+            {presetReview.slice(0, 3).map((item) => (
+              <div key={item.presetId} style={{ marginBottom: "4px", padding: "4px 6px", background: "#fff", borderRadius: "4px", border: "1px solid #eee" }}>
+                <strong>{item.presetName}</strong> — {item.recommendedScene}
+                <div style={{ color: "#666", fontSize: "0.85em" }}>适用: {item.bestFor.join(", ")}</div>
+              </div>
+            ))}
+          </div>
 
+          {/* 安全状态 */}
           <h4 style={{ margin: "12px 0 8px", fontSize: "0.9em" }}>🔒 安全状态</h4>
           <div>
             <p style={{ margin: "0 0 2px", color: "#e74c3c" }}>canConnectOfficial: false</p>
@@ -327,34 +366,62 @@ export function OperatorHudPreview() {
             <p style={{ margin: "0 0 2px", color: "#e74c3c" }}>noRealNetwork: true</p>
           </div>
 
-          <h4 style={{ margin: "12px 0 8px", fontSize: "0.9em" }}>🔔 告警摘要</h4>
-          <pre style={{ fontSize: "0.7em", background: "#eee", padding: "6px", borderRadius: "4px", whiteSpace: "pre-wrap", maxHeight: "100px", overflowY: "auto" }}>
-            {summarizeActiveAlerts(alerts)}
-          </pre>
+          {/* 数据绑定 */}
+          <h4 style={{ margin: "12px 0 8px", fontSize: "0.9em" }}>📋 数据绑定 (MOCK)</h4>
+          {statusBarBindings.map((b, i) => (
+            <p key={i} style={{ margin: "0 0 2px", fontSize: "0.8em" }}>
+              <strong>{b.field}:</strong> {b.value}{b.unit ? ` ${b.unit}` : ""}
+            </p>
+          ))}
         </div>
       </div>
 
-      {/* 底部：diagnostics replay preview */}
+      {/* 底部：Timeline Preview + Diagnostics */}
       {showReplay && (
         <div style={{ marginTop: "12px", background: "#f8f9fa", padding: "8px", borderRadius: "4px" }}>
-          <h4 style={{ margin: "0 0 8px", fontSize: "0.9em" }}>🔄 Diagnostics Preview</h4>
+          <h4 style={{ margin: "0 0 8px", fontSize: "0.9em" }}>🔄 Timeline Preview — {SCENE_LABELS[selectedScene]}</h4>
           <p style={{ fontSize: "0.8em", color: "#999", margin: "0 0 8px" }}>
-            Source: MOCK | Events: {mockState.diagnostics.eventCount} | noRealNetwork: true
+            Source: MOCK | Events: {sceneTimelineEvents.length} | noRealNetwork: true
           </p>
-          <div style={{
-            padding: "6px 12px",
-            marginBottom: "8px",
-            borderLeft: `3px solid ${mockState.diagnostics.lastEventLevel === "error" ? "#e74c3c" : mockState.diagnostics.lastEventLevel === "warning" ? "#f39c12" : "#3498db"}`,
-            background: "#fff",
-            fontSize: "0.85em",
-          }}>
-            {mockState.diagnostics.lastEventMessage}
+          <div style={{ maxHeight: "150px", overflowY: "auto" }}>
+            {sceneTimelineEvents.length === 0 ? (
+              <p style={{ color: "#999", fontSize: "0.8em" }}>当前场景无时间线事件</p>
+            ) : (
+              sceneTimelineEvents.map((evt) => (
+                <div key={evt.id} style={{
+                  padding: "4px 8px", marginBottom: "4px",
+                  borderLeft: `3px solid ${evt.priority === "CRITICAL" ? "#e74c3c" : evt.priority === "HIGH" ? "#e67e22" : evt.priority === "MEDIUM" ? "#f39c12" : "#3498db"}`,
+                  background: "#fff", fontSize: "0.8em",
+                }}>
+                  <span style={{ color: "#999", marginRight: "8px" }}>[{evt.priority}]</span>
+                  {evt.message}
+                </div>
+              ))
+            )}
           </div>
           {labBindings.map((b, i) => (
-            <p key={i} style={{ margin: "0 0 2px", fontSize: "0.8em" }}>
+            <p key={i} style={{ margin: "4px 0 2px", fontSize: "0.8em" }}>
               <strong>{b.field}:</strong> {b.value}
             </p>
           ))}
+        </div>
+      )}
+
+      {/* 底部：Preset Review */}
+      {showPresetReview && (
+        <div style={{ marginTop: "12px", background: "#f8f9fa", padding: "8px", borderRadius: "4px" }}>
+          <h4 style={{ margin: "0 0 8px", fontSize: "0.9em" }}>📐 Preset Review — 6 种布局预设</h4>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "8px" }}>
+            {presetReview.map((item) => (
+              <div key={item.presetId} style={{ background: "#fff", padding: "8px", borderRadius: "4px", border: "1px solid #ddd", fontSize: "0.8em" }}>
+                <div style={{ fontWeight: "bold", marginBottom: "4px" }}>{item.presetName}</div>
+                <div style={{ color: "#3498db", fontSize: "0.85em", marginBottom: "4px" }}>推荐: {item.recommendedScene}</div>
+                <div style={{ fontSize: "0.8em" }}><strong>适用:</strong> {item.bestFor.join(", ")}</div>
+                <div style={{ fontSize: "0.8em" }}><strong>优势:</strong> {item.strengths.join(", ")}</div>
+                <div style={{ fontSize: "0.8em", color: "#e74c3c" }}><strong>风险:</strong> {item.risks.join(", ")}</div>
+              </div>
+            ))}
+          </div>
         </div>
       )}
     </div>

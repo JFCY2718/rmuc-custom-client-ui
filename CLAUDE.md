@@ -79,15 +79,16 @@ npm run build
 
 ## 当前最新版本
 
-v5.4.3 — Operator HUD Data Binding + Mock Match State
+v5.4.4 — Operator HUD Scenario Playback + Preset Polish
 
-## 版本历史（近五版）
+## 版本历史（近六版）
 
 * v5.3.1 — Operator Review + UI Freeze Acceptance Pack。UI 第一阶段完成。No real network execution。
 * v5.4.0 — Controlled Real Read-Only Lab Execution（用户已授权）。仍不得默认真实联网。canConnectOfficial=false。
 * v5.4.1 — 文档同步补丁，修复 handoff / no-real-network 表述。
 * v5.4.2 — Operator HUD Layout Preview。操作手 HUD 预览界面。南航项目只做交互参考，不复制源码。不真实联网。不比赛可用。
 * v5.4.3 — Operator HUD Data Binding + Mock Match State。动态 HUD 预览，mock 数据绑定。不接真实 MQTT/UDP。不比赛可用。
+* v5.4.4 — Operator HUD Scenario Playback + Preset Polish。场景播放控制、时间线、告警优先级、预设评审。不接真实 MQTT/UDP。不比赛可用。
 
 ## 安全边界
 

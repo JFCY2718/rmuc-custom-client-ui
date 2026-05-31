@@ -488,6 +488,19 @@ v5.0.1 是补丁版本，用来收敛 v5.0.0 后暴露的证据缺口、修正�
 
 **⚠️ 证据缺口补丁不等于 READY_FOR_LAB_TEST，不得用于比赛。OfficialLocked 继续锁定。canConnectOfficial=false。**
 
+## v5.4.4 Operator HUD Scenario Playback + Preset Polish
+
+v5.4.4 把 v5.4.3 的动态 HUD 预览升级成"操作手可评审的场景播放与布局预设打磨版本"：
+
+- Scenario Playback 控制模型：`src/ui/operatorHud/operatorHudScenarioPlayback.ts`
+- Mock Timeline：`src/ui/operatorHud/operatorHudTimeline.ts`
+- Alert Priority：`src/ui/operatorHud/operatorHudAlertPriority.ts`
+- Preset Review：`src/ui/operatorHud/operatorHudPresetReview.ts`
+- OperatorHudPreview 场景播放 + 预设评审
+- 验证脚本：`npm run review:v5-4-4-scenario-playback`, `npm run review:v5-4-4-alert-priority-preset-review`, `npm run review:v5-4-4-no-real-network`
+
+**⚠️ 只使用 mock / dry-run 数据。不接真实 MQTT/UDP。不比赛可用。OfficialLocked 继续锁定。canConnectOfficial=false。**
+
 ## v5.4.3 Operator HUD Data Binding + Mock Match State
 
 v5.4.3 把 v5.4.2 的静态 Operator HUD Layout Preview 升级为"可演示的动态 HUD 预览"：

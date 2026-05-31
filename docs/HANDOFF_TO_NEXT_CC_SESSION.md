@@ -1,10 +1,10 @@
 # RMUC Custom Client UI - Handoff to Next Claude Code Session
 
-> 最后更新：v5.4.3
+> 最后更新：v5.4.4
 
 ## Current Version
 
-* 当前最新 tag：v5.4.3
+* 当前最新 tag：v5.4.4
 * 当前分支：main
 * 远程：origin/main (https://github.com/JFCY2718/rmuc-custom-client-ui.git)
 * 工作区预期：clean
@@ -117,6 +117,7 @@ v5.3.0 已完成 Combined Manual Lab Dry-Run + Controlled Read-Only Candidate：
 | v5.4.1 | Handoff / no-real-network wording fix |
 | v5.4.2 | Operator HUD layout preview |
 | v5.4.3 | Operator HUD data binding + mock match state |
+| v5.4.4 | Operator HUD scenario playback + preset polish |
 
 ## Absolute Safety Rules
 
@@ -134,6 +135,24 @@ v5.3.0 已完成 Combined Manual Lab Dry-Run + Controlled Read-Only Candidate：
 * 不自动连接官方服务器
 * 不做真实 HEVC 解码
 * 所有真实网络只能 manual-only，并要求 `RMUC_ALLOW_LAB_NETWORK=I_UNDERSTAND_THIS_IS_LAB_ONLY`
+
+## Key v5.4.4 Files
+
+```
+src/ui/operatorHud/operatorHudScenarioPlayback.ts                    — Scenario Playback 控制模型
+src/ui/operatorHud/operatorHudTimeline.ts                            — Mock Timeline 模型
+src/ui/operatorHud/operatorHudAlertPriority.ts                       — Alert Priority 模型
+src/ui/operatorHud/operatorHudPresetReview.ts                        — Preset Review 模型
+docs/ui/OPERATOR_HUD_SCENARIO_PLAYBACK_PLAN.md                      — Scenario Playback Plan
+docs/ui/OPERATOR_HUD_TIMELINE_MODEL.md                              — Timeline Model 文档
+docs/ui/OPERATOR_HUD_ALERT_PRIORITY_RULES.md                        — Alert Priority Rules 文档
+docs/ui/OPERATOR_HUD_PRESET_REVIEW_GUIDE.md                         — Preset Review Guide 文档
+docs/release/V5_4_4_OPERATOR_HUD_SCENARIO_PLAYBACK_PRESET_POLISH.md  — Release 文档
+docs/official/v5/V5_4_4_OPERATOR_HUD_SCENARIO_PLAYBACK_PRESET_POLISH.md — Official v5 文档
+scripts/review/verify-v5-4-4-scenario-playback.mjs                   — Scenario Playback QC
+scripts/review/verify-v5-4-4-alert-priority-preset-review.mjs        — Alert Priority + Preset Review QC
+scripts/review/verify-v5-4-4-no-real-network.mjs                     — No Real Network QC
+```
 
 ## Key v5.4.3 Files
 
