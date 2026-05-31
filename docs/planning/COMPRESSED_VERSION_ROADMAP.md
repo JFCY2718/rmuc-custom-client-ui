@@ -1,10 +1,10 @@
 # Compressed Version Roadmap
 
-> v5.4.5 — 压缩后推荐路线
+> v5.4.6 — 压缩后推荐路线
 >
-> **⚠️ 本路线基于 v5.4.5 Operator Review / HUD Usability Acceptance 完成后进行调整。**
+> **⚠️ 本路线基于 v5.4.6 Operator Feedback Triage + HUD Usability Fix Plan 完成后进行调整。**
 >
-> **⚠️ v5.3.1 UI Freeze 已完成。v5.4.5 操作手可用性验收已建立。不接真实 MQTT/UDP。不比赛可用。**
+> **⚠️ v5.3.1 UI Freeze 已完成。v5.4.6 反馈整理与修复计划已建立。不接真实 MQTT/UDP。不比赛可用。不伪造反馈。**
 
 ## 背景
 
@@ -38,6 +38,8 @@ v5.0.2 证据纠偏后，以下证据状态已明确：
 
 ## 当前状态
 
+**v5.4.6 已完成：** Operator Feedback Triage + HUD Usability Fix Plan（反馈整理与修复计划）
+
 **v5.4.5 已完成：** Operator Review / HUD Usability Acceptance（操作手可用性验收）
 
 **v5.4.4 已完成：** Operator HUD Scenario Playback + Preset Polish（场景播放 + 预设评审）
@@ -52,7 +54,7 @@ v5.0.2 证据纠偏后，以下证据状态已明确：
 
 **v5.3.1 已完成：** Operator Review + UI Freeze Acceptance Pack（UI 第一阶段完成）
 
-**下一步：** 无实验室环境：根据 operator feedback 做 v5.4.6 HUD Usability Fixes。有授权实验室 diagnostics：进入 v5.5 Diagnostics Replay Hardening / HEVC Packet Preparation。Claude Code 不执行真实网络。
+**下一步：** 收集真实 operator feedback 后，进入 v5.4.7 HUD Usability Fixes。如果有授权实验室 diagnostics，进入 v5.5 Diagnostics Replay Hardening / HEVC Packet Preparation。Claude Code 不执行真实网络。
 
 ## 重点说明
 

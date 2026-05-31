@@ -26,6 +26,9 @@ import { createOperatorHudPresetReview } from "../../ui/operatorHud/operatorHudP
 import { createOperatorHudUsabilityReview, summarizeUsabilityReview } from "../../ui/operatorHud/operatorHudUsabilityReview";
 import { createOperatorHudAcceptanceCriteria, evaluateMockHudAcceptance } from "../../ui/operatorHud/operatorHudAcceptanceCriteria";
 import { createOperatorHudFeedbackForm, summarizeOperatorFeedback } from "../../ui/operatorHud/operatorHudFeedbackForm";
+import { createDefaultOperatorFeedbackTriageReport, summarizeOperatorFeedbackTriage } from "../../ui/operatorHud/operatorHudFeedbackTriage";
+import { createEmptyOperatorHudIssueRegister, summarizeOperatorHudIssueRegister } from "../../ui/operatorHud/operatorHudIssueRegister";
+import { createEmptyOperatorHudFixPlan, summarizeOperatorHudFixPlan } from "../../ui/operatorHud/operatorHudFixPlan";
 
 const COMPONENT_TYPE_LABELS: Record<OperatorHudComponentType, string> = {
   STATUS_CARD: "比赛状态卡",
@@ -69,6 +72,7 @@ export function OperatorHudPreview() {
   const [showReplay, setShowReplay] = useState(false);
   const [showPresetReview, setShowPresetReview] = useState(false);
   const [showUsabilityReview, setShowUsabilityReview] = useState(false);
+  const [showFeedbackTriage, setShowFeedbackTriage] = useState(false);
   const [playbackState, setPlaybackState] = useState<OperatorHudScenarioPlaybackState>(createDefaultScenarioPlaybackState());
 
   const scenes = getAllSceneConfigs();
@@ -79,6 +83,9 @@ export function OperatorHudPreview() {
   const acceptanceCriteria = useMemo(() => createOperatorHudAcceptanceCriteria(), []);
   const acceptanceResult = useMemo(() => evaluateMockHudAcceptance(), []);
   const feedbackForm = useMemo(() => createOperatorHudFeedbackForm(), []);
+  const feedbackTriageReport = useMemo(() => createDefaultOperatorFeedbackTriageReport(), []);
+  const issueRegister = useMemo(() => createEmptyOperatorHudIssueRegister(), []);
+  const fixPlan = useMemo(() => createEmptyOperatorHudFixPlan(), []);
 
   const mockState: OperatorHudMockMatchState = useMemo(
     () => createMockStateForScene(selectedScene),
@@ -328,9 +335,17 @@ export function OperatorHudPreview() {
           {/* Usability Review 按钮 */}
           <button
             onClick={() => setShowUsabilityReview(!showUsabilityReview)}
-            style={{ position: "absolute", bottom: "8px", right: "8px", background: "#1abc9c", color: "#fff", border: "none", padding: "4px 12px", borderRadius: "4px", fontSize: "0.75em", cursor: "pointer" }}
+            style={{ position: "absolute", bottom: "8px", right: "120px", background: "#1abc9c", color: "#fff", border: "none", padding: "4px 12px", borderRadius: "4px", fontSize: "0.75em", cursor: "pointer" }}
           >
             {showUsabilityReview ? "Hide" : "Show"} Review
+          </button>
+
+          {/* Feedback Triage 按钮 */}
+          <button
+            onClick={() => setShowFeedbackTriage(!showFeedbackTriage)}
+            style={{ position: "absolute", bottom: "8px", right: "8px", background: "#e67e22", color: "#fff", border: "none", padding: "4px 12px", borderRadius: "4px", fontSize: "0.75em", cursor: "pointer" }}
+          >
+            {showFeedbackTriage ? "Hide" : "Show"} Triage
           </button>
         </div>
 
@@ -488,6 +503,48 @@ export function OperatorHudPreview() {
                 <div key={item} style={{ padding: "2px 0" }}>☐ {item}</div>
               ))}
             </div>
+          </div>
+        </div>
+      )}
+
+      {/* 底部：Operator Feedback Triage */}
+      {showFeedbackTriage && (
+        <div style={{ marginTop: "12px", background: "#f8f9fa", padding: "8px", borderRadius: "4px" }}>
+          <h4 style={{ margin: "0 0 8px", fontSize: "0.9em" }}>📋 Operator Feedback Triage</h4>
+          <p style={{ fontSize: "0.8em", color: "#e74c3c", margin: "0 0 8px" }}>
+            ⚠️ No UI fixes will be applied until operator feedback is collected. No fake feedback. No real network.
+          </p>
+
+          {/* Feedback Triage Report */}
+          <div style={{ marginBottom: "12px" }}>
+            <h5 style={{ margin: "0 0 4px", fontSize: "0.85em" }}>📊 Feedback Triage Report</h5>
+            <pre style={{ fontSize: "0.7em", background: "#eee", padding: "6px", borderRadius: "4px", whiteSpace: "pre-wrap" }}>
+              {summarizeOperatorFeedbackTriage(feedbackTriageReport)}
+            </pre>
+          </div>
+
+          {/* Issue Register Preview */}
+          <div style={{ marginBottom: "12px" }}>
+            <h5 style={{ margin: "0 0 4px", fontSize: "0.85em" }}>📝 Issue Register Preview</h5>
+            <pre style={{ fontSize: "0.7em", background: "#eee", padding: "6px", borderRadius: "4px", whiteSpace: "pre-wrap" }}>
+              {summarizeOperatorHudIssueRegister(issueRegister)}
+            </pre>
+          </div>
+
+          {/* Fix Plan Preview */}
+          <div style={{ marginBottom: "12px" }}>
+            <h5 style={{ margin: "0 0 4px", fontSize: "0.85em" }}>🔧 Fix Plan Preview</h5>
+            <pre style={{ fontSize: "0.7em", background: "#eee", padding: "6px", borderRadius: "4px", whiteSpace: "pre-wrap" }}>
+              {summarizeOperatorHudFixPlan(fixPlan)}
+            </pre>
+          </div>
+
+          {/* Status */}
+          <div style={{ fontSize: "0.75em", color: "#666" }}>
+            <p>status: {feedbackTriageReport.status}</p>
+            <p>feedbackCount: {feedbackTriageReport.feedbackCount}</p>
+            <p>issueCount: {feedbackTriageReport.issueCount}</p>
+            <p>安全: canConnectOfficial={feedbackTriageReport.safety.canConnectOfficial ? "true" : "false"}, noRealNetwork={feedbackTriageReport.safety.noRealNetwork ? "true" : "false"}</p>
           </div>
         </div>
       )}

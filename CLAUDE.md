@@ -79,9 +79,9 @@ npm run build
 
 ## 当前最新版本
 
-v5.4.5 — Operator Review / HUD Usability Acceptance
+v5.4.6 — Operator Feedback Triage + HUD Usability Fix Plan
 
-## 版本历史（近七版）
+## 版本历史（近八版）
 
 * v5.3.1 — Operator Review + UI Freeze Acceptance Pack。UI 第一阶段完成。No real network execution。
 * v5.4.0 — Controlled Real Read-Only Lab Execution（用户已授权）。仍不得默认真实联网。canConnectOfficial=false。
@@ -90,6 +90,7 @@ v5.4.5 — Operator Review / HUD Usability Acceptance
 * v5.4.3 — Operator HUD Data Binding + Mock Match State。动态 HUD 预览，mock 数据绑定。不接真实 MQTT/UDP。不比赛可用。
 * v5.4.4 — Operator HUD Scenario Playback + Preset Polish。场景播放控制、时间线、告警优先级、预设评审。不接真实 MQTT/UDP。不比赛可用。
 * v5.4.5 — Operator Review / HUD Usability Acceptance。操作手可用性验收、演示脚本、反馈表单。不接真实 MQTT/UDP。不比赛可用。
+* v5.4.6 — Operator Feedback Triage + HUD Usability Fix Plan。反馈整理、问题登记、修复计划。不接真实 MQTT/UDP。不比赛可用。不伪造反馈。
 
 ## 安全边界
 

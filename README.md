@@ -488,6 +488,22 @@ v5.0.1 是补丁版本，用来收敛 v5.0.0 后暴露的证据缺口、修正�
 
 **⚠️ 证据缺口补丁不等于 READY_FOR_LAB_TEST，不得用于比赛。OfficialLocked 继续锁定。canConnectOfficial=false。**
 
+## v5.4.6 Operator Feedback Triage + HUD Usability Fix Plan
+
+v5.4.6 是操作手反馈整理与 UI 修改计划版本：
+
+- Operator Feedback Result 模板：`docs/operator/OPERATOR_FEEDBACK_RESULT_V5_4_6.md`
+- HUD Usability Issue Register：`docs/operator/HUD_USABILITY_ISSUE_REGISTER_V5_4_6.md`
+- HUD Usability Fix Plan：`docs/operator/HUD_USABILITY_FIX_PLAN_V5_4_6.md`
+- Preset Feedback Summary：`docs/operator/PRESET_FEEDBACK_SUMMARY_V5_4_6.md`
+- Alert Priority Feedback Summary：`docs/operator/ALERT_PRIORITY_FEEDBACK_SUMMARY_V5_4_6.md`
+- Feedback Triage 模型：`src/ui/operatorHud/operatorHudFeedbackTriage.ts`
+- Issue Register 模型：`src/ui/operatorHud/operatorHudIssueRegister.ts`
+- Fix Plan 模型：`src/ui/operatorHud/operatorHudFixPlan.ts`
+- 验证脚本：`npm run review:v5-4-6-feedback-triage-docs`, `npm run review:v5-4-6-feedback-triage-models`, `npm run review:v5-4-6-no-real-network-no-fake-feedback`
+
+**⚠️ 不伪造 operator feedback。没有人工反馈时不做 UI 修复。不接真实 MQTT/UDP。不比赛可用。OfficialLocked 继续锁定。canConnectOfficial=false。**
+
 ## v5.4.5 Operator Review / HUD Usability Acceptance
 
 v5.4.5 是操作手 UI 可用性验收版本：

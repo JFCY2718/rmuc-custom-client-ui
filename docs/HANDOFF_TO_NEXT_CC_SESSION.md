@@ -1,10 +1,10 @@
 # RMUC Custom Client UI - Handoff to Next Claude Code Session
 
-> 最后更新：v5.4.5
+> 最后更新：v5.4.6
 
 ## Current Version
 
-* 当前最新 tag：v5.4.5
+* 当前最新 tag：v5.4.6
 * 当前分支：main
 * 远程：origin/main (https://github.com/JFCY2718/rmuc-custom-client-ui.git)
 * 工作区预期：clean
@@ -119,6 +119,7 @@ v5.3.0 已完成 Combined Manual Lab Dry-Run + Controlled Read-Only Candidate：
 | v5.4.3 | Operator HUD data binding + mock match state |
 | v5.4.4 | Operator HUD scenario playback + preset polish |
 | v5.4.5 | Operator review / HUD usability acceptance |
+| v5.4.6 | Operator feedback triage + HUD usability fix plan |
 
 ## Absolute Safety Rules
 
@@ -136,6 +137,24 @@ v5.3.0 已完成 Combined Manual Lab Dry-Run + Controlled Read-Only Candidate：
 * 不自动连接官方服务器
 * 不做真实 HEVC 解码
 * 所有真实网络只能 manual-only，并要求 `RMUC_ALLOW_LAB_NETWORK=I_UNDERSTAND_THIS_IS_LAB_ONLY`
+
+## Key v5.4.6 Files
+
+```
+docs/operator/OPERATOR_FEEDBACK_RESULT_V5_4_6.md                     — Operator Feedback Result 模板
+docs/operator/HUD_USABILITY_ISSUE_REGISTER_V5_4_6.md                 — HUD Usability Issue Register
+docs/operator/HUD_USABILITY_FIX_PLAN_V5_4_6.md                       — HUD Usability Fix Plan
+docs/operator/PRESET_FEEDBACK_SUMMARY_V5_4_6.md                      — Preset Feedback Summary
+docs/operator/ALERT_PRIORITY_FEEDBACK_SUMMARY_V5_4_6.md              — Alert Priority Feedback Summary
+docs/release/V5_4_6_OPERATOR_FEEDBACK_TRIAGE_HUD_FIX_PLAN.md         — Release 文档
+docs/official/v5/V5_4_6_OPERATOR_FEEDBACK_TRIAGE_HUD_FIX_PLAN.md     — Official v5 文档
+src/ui/operatorHud/operatorHudFeedbackTriage.ts                      — Feedback Triage 模型
+src/ui/operatorHud/operatorHudIssueRegister.ts                       — Issue Register 模型
+src/ui/operatorHud/operatorHudFixPlan.ts                             — Fix Plan 模型
+scripts/review/verify-v5-4-6-feedback-triage-docs.mjs                — Feedback Triage Docs QC
+scripts/review/verify-v5-4-6-feedback-triage-models.mjs              — Feedback Triage Models QC
+scripts/review/verify-v5-4-6-no-real-network-no-fake-feedback.mjs    — No Real Network + No Fake Feedback QC
+```
 
 ## Key v5.4.5 Files
 
