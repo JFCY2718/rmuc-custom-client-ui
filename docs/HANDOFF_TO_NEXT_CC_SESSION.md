@@ -1,10 +1,10 @@
 # RMUC Custom Client UI - Handoff to Next Claude Code Session
 
-> 最后更新：v5.4.1
+> 最后更新：v5.4.2
 
 ## Current Version
 
-* 当前最新 tag：v5.4.1
+* 当前最新 tag：v5.4.2
 * 当前分支：main
 * 远程：origin/main (https://github.com/JFCY2718/rmuc-custom-client-ui.git)
 * 工作区预期：clean
@@ -115,6 +115,7 @@ v5.3.0 已完成 Combined Manual Lab Dry-Run + Controlled Read-Only Candidate：
 | v5.3.1 | Operator review + UI freeze acceptance pack |
 | v5.4.0 | Controlled real read-only lab execution（用户已授权） |
 | v5.4.1 | Handoff / no-real-network wording fix |
+| v5.4.2 | Operator HUD layout preview |
 
 ## Absolute Safety Rules
 
@@ -132,6 +133,25 @@ v5.3.0 已完成 Combined Manual Lab Dry-Run + Controlled Read-Only Candidate：
 * 不自动连接官方服务器
 * 不做真实 HEVC 解码
 * 所有真实网络只能 manual-only，并要求 `RMUC_ALLOW_LAB_NETWORK=I_UNDERSTAND_THIS_IS_LAB_ONLY`
+
+## Key v5.4.2 Files
+
+```
+docs/ui/OPERATOR_HUD_LAYOUT_PREVIEW_PLAN.md                         — Operator HUD Layout Preview Plan
+docs/ui/OPERATOR_HUD_LAYOUT_PRESET_SCHEMA.md                        — Layout Preset Schema
+docs/ui/OPERATOR_HUD_FRAME_SCENE_MODEL.md                           — Frame / Scene Model
+docs/ui/DIAGNOSTICS_REPLAY_PREVIEW_PLAN.md                          — Diagnostics Replay Preview Plan
+docs/research/NUAA_RM_UI_DESIGNER_REFERENCE_STUDY.md                — 南航参考研究
+docs/release/V5_4_2_OPERATOR_HUD_LAYOUT_PREVIEW.md                  — Release 文档
+docs/official/v5/V5_4_2_OPERATOR_HUD_LAYOUT_PREVIEW.md              — Official v5 文档
+src/ui/operatorHud/operatorHudLayout.ts                              — HUD Layout 模型
+src/ui/operatorHud/operatorHudPresets.ts                             — HUD Presets 模型
+src/ui/operatorHud/operatorHudScenes.ts                             — HUD Scenes 模型
+src/ui/operatorHud/operatorHudDiagnosticsReplay.ts                   — Diagnostics Replay 模型
+src/components/OperatorHudPreview/OperatorHudPreview.tsx              — Operator HUD Preview 组件
+scripts/review/verify-v5-4-2-operator-hud-preview.mjs                — Operator HUD Preview QC
+scripts/review/verify-v5-4-2-no-gpl-copy-no-real-network.mjs        — No GPL Copy + No Real Network QC
+```
 
 ## Key v5.4 Files
 

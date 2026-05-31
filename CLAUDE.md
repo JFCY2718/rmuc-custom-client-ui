@@ -79,13 +79,14 @@ npm run build
 
 ## 当前最新版本
 
-v5.4.1 — Handoff / No-Real-Network Wording Fix
+v5.4.2 — Operator HUD Layout Preview
 
-## 版本历史（近三版）
+## 版本历史（近四版）
 
 * v5.3.1 — Operator Review + UI Freeze Acceptance Pack。UI 第一阶段完成。No real network execution。
 * v5.4.0 — Controlled Real Read-Only Lab Execution（用户已授权）。仍不得默认真实联网。canConnectOfficial=false。
 * v5.4.1 — 文档同步补丁，修复 handoff / no-real-network 表述。
+* v5.4.2 — Operator HUD Layout Preview。操作手 HUD 预览界面。南航项目只做交互参考，不复制源码。不真实联网。不比赛可用。
 
 ## 安全边界
 

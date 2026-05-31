@@ -64,6 +64,8 @@
     "review:v5-3-1-no-real-network-ui": "node scripts/review/verify-v5-3-1-no-real-network-ui.mjs",
     "lab:v5-4-controlled-real": "node scripts/lab/verify-v5-4-controlled-real.mjs",
     "lab:v5-4-authorization": "node scripts/lab/verify-v5-4-authorization.mjs",
+    "review:v5-4-2-operator-hud-preview": "node scripts/review/verify-v5-4-2-operator-hud-preview.mjs",
+    "review:v5-4-2-no-gpl-copy-no-real-network": "node scripts/review/verify-v5-4-2-no-gpl-copy-no-real-network.mjs",
     "release:artifact-inventory": "node scripts/release/collect-release-artifact-inventory.mjs",
     "release:locked-candidate": "node scripts/release/verify-locked-lab-candidate.mjs",
     "release:locked-summary": "node scripts/release/locked-candidate-qc-summary.mjs",

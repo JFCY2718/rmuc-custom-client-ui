@@ -488,6 +488,21 @@ v5.0.1 是补丁版本，用来收敛 v5.0.0 后暴露的证据缺口、修正�
 
 **⚠️ 证据缺口补丁不等于 READY_FOR_LAB_TEST，不得用于比赛。OfficialLocked 继续锁定。canConnectOfficial=false。**
 
+## v5.4.2 Operator HUD Layout Preview
+
+v5.4.2 把当前 UI 从"安全/诊断面板"升级为"操作手 HUD 预览界面"：
+
+- Operator HUD Layout Preview：[docs/ui/OPERATOR_HUD_LAYOUT_PREVIEW_PLAN.md](docs/ui/OPERATOR_HUD_LAYOUT_PREVIEW_PLAN.md)
+- Layout Preset Schema：[docs/ui/OPERATOR_HUD_LAYOUT_PRESET_SCHEMA.md](docs/ui/OPERATOR_HUD_LAYOUT_PRESET_SCHEMA.md)
+- Frame / Scene Model：[docs/ui/OPERATOR_HUD_FRAME_SCENE_MODEL.md](docs/ui/OPERATOR_HUD_FRAME_SCENE_MODEL.md)
+- Diagnostics Replay Preview：[docs/ui/DIAGNOSTICS_REPLAY_PREVIEW_PLAN.md](docs/ui/DIAGNOSTICS_REPLAY_PREVIEW_PLAN.md)
+- 南航参考研究：[docs/research/NUAA_RM_UI_DESIGNER_REFERENCE_STUDY.md](docs/research/NUAA_RM_UI_DESIGNER_REFERENCE_STUDY.md)
+- Operator HUD 数据模型：`src/ui/operatorHud/`
+- OperatorHudPreview 组件：`src/components/OperatorHudPreview/OperatorHudPreview.tsx`
+- 验证脚本：`npm run review:v5-4-2-operator-hud-preview`, `npm run review:v5-4-2-no-gpl-copy-no-real-network`
+
+**⚠️ 只借鉴南航交互设计思想，不复制源码。不真实联网。不比赛可用。OfficialLocked 继续锁定。canConnectOfficial=false。**
+
 ## v5.4.1 Handoff / No-Real-Network Wording Fix
 
 v5.4.1 是文档同步补丁，修复 handoff / no-real-network 表述：

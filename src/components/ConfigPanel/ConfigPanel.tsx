@@ -2,6 +2,7 @@ import { useRef, useState } from "react";
 import { ProtocolDebugPanel } from "../ProtocolDebugPanel/ProtocolDebugPanel";
 import { VideoStreamPanel } from "../VideoStreamPanel/VideoStreamPanel";
 import { DiagnosticsPanel } from "../DiagnosticsPanel/DiagnosticsPanel";
+import { OperatorHudPreview } from "../OperatorHudPreview/OperatorHudPreview";
 import { useDiagnosticsStore } from "../../state/diagnostics/useDiagnosticsStore";
 import { layoutModeText, type LayoutMode } from "../../state/uiConfig";
 import { useClientRuntimeStore } from "../../state/runtime/useClientRuntimeStore";
@@ -1089,6 +1090,18 @@ export function ConfigPanel({ onEnterPreviewMode }: ConfigPanelProps) {
               </div>
             );
           })()}
+        </details>
+      </section>
+
+      <section className="config-section">
+        <details>
+          <summary style={{ cursor: "pointer", fontWeight: "bold" }}>
+            🎮 Operator HUD Layout Preview (v5.4.2)
+          </summary>
+          <p style={{ fontSize: "0.8em", color: "#999", margin: "0 0 8px" }}>
+            ⚠️ Preview only. No real network. No competition use.
+          </p>
+          <OperatorHudPreview />
         </details>
       </section>
     </aside>
