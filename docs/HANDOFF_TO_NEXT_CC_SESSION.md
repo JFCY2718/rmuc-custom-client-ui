@@ -1,10 +1,10 @@
 # RMUC Custom Client UI - Handoff to Next Claude Code Session
 
-> 最后更新：v5.4.4
+> 最后更新：v5.4.5
 
 ## Current Version
 
-* 当前最新 tag：v5.4.4
+* 当前最新 tag：v5.4.5
 * 当前分支：main
 * 远程：origin/main (https://github.com/JFCY2718/rmuc-custom-client-ui.git)
 * 工作区预期：clean
@@ -118,6 +118,7 @@ v5.3.0 已完成 Combined Manual Lab Dry-Run + Controlled Read-Only Candidate：
 | v5.4.2 | Operator HUD layout preview |
 | v5.4.3 | Operator HUD data binding + mock match state |
 | v5.4.4 | Operator HUD scenario playback + preset polish |
+| v5.4.5 | Operator review / HUD usability acceptance |
 
 ## Absolute Safety Rules
 
@@ -135,6 +136,26 @@ v5.3.0 已完成 Combined Manual Lab Dry-Run + Controlled Read-Only Candidate：
 * 不自动连接官方服务器
 * 不做真实 HEVC 解码
 * 所有真实网络只能 manual-only，并要求 `RMUC_ALLOW_LAB_NETWORK=I_UNDERSTAND_THIS_IS_LAB_ONLY`
+
+## Key v5.4.5 Files
+
+```
+docs/operator/HUD_USABILITY_ACCEPTANCE_PACK_V5_4_5.md                 — HUD Usability Acceptance Pack
+docs/operator/OPERATOR_5_MINUTE_DEMO_SCRIPT_V5_4_5.md                 — 5-Minute Demo Script
+docs/operator/SCENARIO_PLAYBACK_ACCEPTANCE_CHECKLIST_V5_4_5.md        — Scenario Playback Acceptance Checklist
+docs/operator/PRESET_SELECTION_GUIDE_V5_4_5.md                        — Preset Selection Guide
+docs/operator/ALERT_PRIORITY_REVIEW_CHECKLIST_V5_4_5.md               — Alert Priority Review Checklist
+docs/operator/HUD_SCREENSHOT_CHECKLIST_V5_4_5.md                      — HUD Screenshot Checklist
+docs/operator/OPERATOR_FEEDBACK_FORM_V5_4_5.md                        — Operator Feedback Form
+docs/release/V5_4_5_OPERATOR_REVIEW_HUD_USABILITY_ACCEPTANCE.md       — Release 文档
+docs/official/v5/V5_4_5_OPERATOR_REVIEW_HUD_USABILITY_ACCEPTANCE.md   — Official v5 文档
+src/ui/operatorHud/operatorHudUsabilityReview.ts                      — Usability Review 模型
+src/ui/operatorHud/operatorHudAcceptanceCriteria.ts                    — Acceptance Criteria 模型
+src/ui/operatorHud/operatorHudFeedbackForm.ts                          — Feedback Form 模型
+scripts/review/verify-v5-4-5-operator-usability-docs.mjs               — Operator Usability Docs QC
+scripts/review/verify-v5-4-5-usability-review-models.mjs               — Usability Review Models QC
+scripts/review/verify-v5-4-5-no-real-network.mjs                      — No Real Network QC
+```
 
 ## Key v5.4.4 Files
 

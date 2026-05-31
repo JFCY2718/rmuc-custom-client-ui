@@ -23,6 +23,9 @@ import { createDefaultScenarioPlaybackState, playScenarioPlayback, pauseScenario
 import { createMockMatchTimeline, getTimelineEventsForScene } from "../../ui/operatorHud/operatorHudTimeline";
 import { rankOperatorHudAlerts, getTopPriorityAlert, createAlertPriorityLegend } from "../../ui/operatorHud/operatorHudAlertPriority";
 import { createOperatorHudPresetReview } from "../../ui/operatorHud/operatorHudPresetReview";
+import { createOperatorHudUsabilityReview, summarizeUsabilityReview } from "../../ui/operatorHud/operatorHudUsabilityReview";
+import { createOperatorHudAcceptanceCriteria, evaluateMockHudAcceptance } from "../../ui/operatorHud/operatorHudAcceptanceCriteria";
+import { createOperatorHudFeedbackForm, summarizeOperatorFeedback } from "../../ui/operatorHud/operatorHudFeedbackForm";
 
 const COMPONENT_TYPE_LABELS: Record<OperatorHudComponentType, string> = {
   STATUS_CARD: "比赛状态卡",
@@ -65,12 +68,17 @@ export function OperatorHudPreview() {
   const [selectedComponent, setSelectedComponent] = useState<string | null>(null);
   const [showReplay, setShowReplay] = useState(false);
   const [showPresetReview, setShowPresetReview] = useState(false);
+  const [showUsabilityReview, setShowUsabilityReview] = useState(false);
   const [playbackState, setPlaybackState] = useState<OperatorHudScenarioPlaybackState>(createDefaultScenarioPlaybackState());
 
   const scenes = getAllSceneConfigs();
   const timeline = useMemo(() => createMockMatchTimeline(), []);
   const presetReview = useMemo(() => createOperatorHudPresetReview(), []);
   const alertPriorityLegend = useMemo(() => createAlertPriorityLegend(), []);
+  const usabilityReview = useMemo(() => createOperatorHudUsabilityReview(), []);
+  const acceptanceCriteria = useMemo(() => createOperatorHudAcceptanceCriteria(), []);
+  const acceptanceResult = useMemo(() => evaluateMockHudAcceptance(), []);
+  const feedbackForm = useMemo(() => createOperatorHudFeedbackForm(), []);
 
   const mockState: OperatorHudMockMatchState = useMemo(
     () => createMockStateForScene(selectedScene),
@@ -312,9 +320,17 @@ export function OperatorHudPreview() {
           {/* Preset Review 按钮 */}
           <button
             onClick={() => setShowPresetReview(!showPresetReview)}
-            style={{ position: "absolute", bottom: "8px", right: "8px", background: "#9b59b6", color: "#fff", border: "none", padding: "4px 12px", borderRadius: "4px", fontSize: "0.75em", cursor: "pointer" }}
+            style={{ position: "absolute", bottom: "8px", right: "120px", background: "#9b59b6", color: "#fff", border: "none", padding: "4px 12px", borderRadius: "4px", fontSize: "0.75em", cursor: "pointer" }}
           >
             {showPresetReview ? "Hide" : "Show"} Presets
+          </button>
+
+          {/* Usability Review 按钮 */}
+          <button
+            onClick={() => setShowUsabilityReview(!showUsabilityReview)}
+            style={{ position: "absolute", bottom: "8px", right: "8px", background: "#1abc9c", color: "#fff", border: "none", padding: "4px 12px", borderRadius: "4px", fontSize: "0.75em", cursor: "pointer" }}
+          >
+            {showUsabilityReview ? "Hide" : "Show"} Review
           </button>
         </div>
 
@@ -421,6 +437,57 @@ export function OperatorHudPreview() {
                 <div style={{ fontSize: "0.8em", color: "#e74c3c" }}><strong>风险:</strong> {item.risks.join(", ")}</div>
               </div>
             ))}
+          </div>
+        </div>
+      )}
+
+      {/* 底部：Operator Review / Usability Acceptance */}
+      {showUsabilityReview && (
+        <div style={{ marginTop: "12px", background: "#f8f9fa", padding: "8px", borderRadius: "4px" }}>
+          <h4 style={{ margin: "0 0 8px", fontSize: "0.9em" }}>📝 Operator Review / Usability Acceptance</h4>
+          <p style={{ fontSize: "0.8em", color: "#999", margin: "0 0 8px" }}>
+            mock / dry-run only | no real network | not competition usable
+          </p>
+
+          {/* Acceptance Criteria */}
+          <div style={{ marginBottom: "12px" }}>
+            <h5 style={{ margin: "0 0 4px", fontSize: "0.85em" }}>✅ Acceptance Criteria ({acceptanceResult.passedCount}/{acceptanceResult.total} passed)</h5>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(2, 1fr)", gap: "4px" }}>
+              {acceptanceCriteria.map((c) => (
+                <div key={c.id} style={{ padding: "4px 8px", background: c.passed ? "#e8f5e9" : "#ffebee", borderRadius: "4px", fontSize: "0.75em" }}>
+                  {c.passed ? "✅" : "❌"} {c.name}
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Usability Review Summary */}
+          <div style={{ marginBottom: "12px" }}>
+            <h5 style={{ margin: "0 0 4px", fontSize: "0.85em" }}>📊 Usability Review Summary</h5>
+            <pre style={{ fontSize: "0.7em", background: "#eee", padding: "6px", borderRadius: "4px", whiteSpace: "pre-wrap" }}>
+              {summarizeUsabilityReview(usabilityReview)}
+            </pre>
+          </div>
+
+          {/* Feedback Form Preview */}
+          <div style={{ marginBottom: "12px" }}>
+            <h5 style={{ margin: "0 0 4px", fontSize: "0.85em" }}>📋 Feedback Form Preview</h5>
+            <pre style={{ fontSize: "0.7em", background: "#eee", padding: "6px", borderRadius: "4px", whiteSpace: "pre-wrap" }}>
+              {summarizeOperatorFeedback(feedbackForm)}
+            </pre>
+            <div style={{ fontSize: "0.75em", color: "#666", marginTop: "4px" }}>
+              问题数: {feedbackForm.questions.length} | 安全: canConnectOfficial={feedbackForm.safety.canConnectOfficial ? "true" : "false"}, noRealNetwork={feedbackForm.safety.noRealNetwork ? "true" : "false"}
+            </div>
+          </div>
+
+          {/* Screenshot Checklist Preview */}
+          <div>
+            <h5 style={{ margin: "0 0 4px", fontSize: "0.85em" }}>📸 Screenshot Checklist Preview</h5>
+            <div style={{ fontSize: "0.75em" }}>
+              {["主 HUD 画布", "preset selector", "scene selector", "playback controls", "timeline preview", "alert priority panel", "preset review panel", "safety badge", "diagnostics preview"].map((item) => (
+                <div key={item} style={{ padding: "2px 0" }}>☐ {item}</div>
+              ))}
+            </div>
           </div>
         </div>
       )}

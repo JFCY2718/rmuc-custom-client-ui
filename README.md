@@ -488,6 +488,24 @@ v5.0.1 是补丁版本，用来收敛 v5.0.0 后暴露的证据缺口、修正�
 
 **⚠️ 证据缺口补丁不等于 READY_FOR_LAB_TEST，不得用于比赛。OfficialLocked 继续锁定。canConnectOfficial=false。**
 
+## v5.4.5 Operator Review / HUD Usability Acceptance
+
+v5.4.5 是操作手 UI 可用性验收版本：
+
+- HUD Usability Acceptance Pack：`docs/operator/HUD_USABILITY_ACCEPTANCE_PACK_V5_4_5.md`
+- 5-Minute Demo Script：`docs/operator/OPERATOR_5_MINUTE_DEMO_SCRIPT_V5_4_5.md`
+- Scenario Playback Acceptance Checklist：`docs/operator/SCENARIO_PLAYBACK_ACCEPTANCE_CHECKLIST_V5_4_5.md`
+- Preset Selection Guide：`docs/operator/PRESET_SELECTION_GUIDE_V5_4_5.md`
+- Alert Priority Review Checklist：`docs/operator/ALERT_PRIORITY_REVIEW_CHECKLIST_V5_4_5.md`
+- HUD Screenshot Checklist：`docs/operator/HUD_SCREENSHOT_CHECKLIST_V5_4_5.md`
+- Operator Feedback Form：`docs/operator/OPERATOR_FEEDBACK_FORM_V5_4_5.md`
+- Usability Review 模型：`src/ui/operatorHud/operatorHudUsabilityReview.ts`
+- Acceptance Criteria 模型：`src/ui/operatorHud/operatorHudAcceptanceCriteria.ts`
+- Feedback Form 模型：`src/ui/operatorHud/operatorHudFeedbackForm.ts`
+- 验证脚本：`npm run review:v5-4-5-operator-usability-docs`, `npm run review:v5-4-5-usability-review-models`, `npm run review:v5-4-5-no-real-network`
+
+**⚠️ 所有验收只基于 mock / dry-run 数据。不接真实 MQTT/UDP。不比赛可用。OfficialLocked 继续锁定。canConnectOfficial=false。**
+
 ## v5.4.4 Operator HUD Scenario Playback + Preset Polish
 
 v5.4.4 把 v5.4.3 的动态 HUD 预览升级成"操作手可评审的场景播放与布局预设打磨版本"：
