@@ -312,6 +312,31 @@ export function ConfigPanel({ onEnterPreviewMode }: ConfigPanelProps) {
       </section>
 
       <section className="config-section">
+        <h2>v5.2 Manual Lab Planning</h2>
+        <p style={{ fontSize: "0.8em", color: "#999", margin: "0 0 8px" }}>
+          ⚠️ Manual lab planning only. No real network execution. DRY_RUN_ONLY.
+        </p>
+        {(() => {
+          return (
+            <div style={{ fontSize: "0.85em" }}>
+              <p><strong>Version:</strong> v5.2.0 Manual MQTT + UDP Video Lab Candidate Planning</p>
+              <p><strong>Mode:</strong> DRY_RUN_ONLY</p>
+              <p><strong>MQTT server:</strong> 192.168.12.1:3333 (doc-confirmed, disabled, lab-unverified)</p>
+              <p><strong>Topic rule:</strong> INSTRUCTION_NAME (doc-confirmed)</p>
+              <p><strong>UDP video:</strong> 3334 (doc-confirmed, bind disabled, lab-unverified)</p>
+              <p><strong>6001:</strong> SOURCE_UNKNOWN (not official)</p>
+              <p><strong>HEVC:</strong> doc-confirmed, decode disabled</p>
+              <p><strong>canConnectOfficial:</strong> false</p>
+              <p><strong>canOpenNetworkSockets:</strong> false</p>
+              <p><strong>canUseInCompetition:</strong> false</p>
+              <p><strong>OfficialLocked:</strong> true</p>
+              <p style={{ color: "#e74c3c", fontWeight: "bold" }}>No real network execution in v5.2</p>
+            </div>
+          );
+        })()}
+      </section>
+
+      <section className="config-section">
         <h2>MQTT Client Evaluation</h2>
         <p style={{ fontSize: "0.8em", color: "#999", margin: "0 0 8px" }}>
           ⚠️ MQTT client is lab-disabled. No network connection will be made.

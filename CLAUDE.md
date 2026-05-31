@@ -79,7 +79,7 @@ npm run build
 
 ## 当前最新版本
 
-v5.1.0 — Official Schema Alignment + Readiness UI Candidate
+v5.2.0 — Manual MQTT + UDP Video Lab Candidate Planning
 
 ## 交接文档
 

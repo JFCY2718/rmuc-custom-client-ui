@@ -1,8 +1,8 @@
 # Compressed Version Roadmap
 
-> v5.1.0 — 压缩后推荐路线
+> v5.2.0 — 压缩后推荐路线
 >
-> **⚠️ 本路线基于 v5.1.0 Schema Alignment 完成后进行调整。**
+> **⚠️ 本路线基于 v5.2.0 Manual Lab Planning 完成后进行调整。**
 
 ## 背景
 
@@ -33,9 +33,9 @@ v5.0.2 证据纠偏后，以下证据状态已明确：
 
 ## 当前状态
 
-**v5.1.0 已完成：** Official Schema Alignment + Readiness UI Candidate
+**v5.2.0 已完成：** Manual MQTT + UDP Video Lab Candidate Planning
 
-**下一步：** v5.2.0 Manual MQTT + UDP Video Lab Candidate Planning（需人工确认）
+**下一步：** v5.2.1 Manual Lab Authorization Gate 或 v5.3.0 Controlled Manual MQTT/UDP Receive Test Candidate（需人工确认）
 
 ## 重点说明
 

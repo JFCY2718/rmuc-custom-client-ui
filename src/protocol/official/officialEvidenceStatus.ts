@@ -1,5 +1,5 @@
 /**
- * Official Evidence Status — v5.1.0
+ * Official Evidence Status — v5.2.0
  *
  * 评估官方协议证据的当前状态。
  * 这是证据追踪，不是比赛认证，不是联网许可。
@@ -38,7 +38,7 @@ export interface OfficialEvidenceItem {
 }
 
 export interface OfficialEvidenceReport {
-  version: "v5.1.0";
+  version: "v5.2.0";
   canUseInCompetition: false;
   canConnectOfficial: false;
   canOpenNetworkSockets: false;
@@ -49,7 +49,7 @@ export interface OfficialEvidenceReport {
   items: OfficialEvidenceItem[];
   blockers: string[];
   warnings: string[];
-  // v5.1.0 新增
+  // v5.2.0 新增
   topicRuleStatus: string;
   topicValueSource: string;
   qosFrequencyStatus: string;
@@ -62,6 +62,7 @@ export interface OfficialEvidenceReport {
   canEnterV5_1SchemaAlignmentOnly: boolean;
   canEnterManualNetworkLab: boolean;
   schemaAlignmentCompleted: boolean;
+  manualLabPlanningCompleted: boolean;
 }
 
 /**
@@ -186,8 +187,11 @@ export function createOfficialEvidenceReport(): OfficialEvidenceReport {
   // v5.1.0 新增：schema alignment 状态
   const schemaAlignmentCompleted = true;
 
+  // v5.2.0 新增：manual lab planning 状态
+  const manualLabPlanningCompleted = true;
+
   return {
-    version: "v5.1.0",
+    version: "v5.2.0",
     canUseInCompetition: false,
     canConnectOfficial: false,
     canOpenNetworkSockets: false,
@@ -210,5 +214,6 @@ export function createOfficialEvidenceReport(): OfficialEvidenceReport {
     canEnterV5_1SchemaAlignmentOnly,
     canEnterManualNetworkLab,
     schemaAlignmentCompleted,
+    manualLabPlanningCompleted,
   };
 }

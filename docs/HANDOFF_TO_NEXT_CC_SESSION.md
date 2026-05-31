@@ -1,23 +1,26 @@
 # RMUC Custom Client UI - Handoff to Next Claude Code Session
 
-> 最后更新：v5.1.0
+> 最后更新：v5.2.0
 
 ## Current Version
 
-* 当前最新 tag：v5.1.0
+* 当前最新 tag：v5.2.0
 * 当前分支：main
 * 远程：origin/main (https://github.com/JFCY2718/rmuc-custom-client-ui.git)
 * 工作区预期：clean
 
 ## Current Status Summary
 
-v5.1.0 已完成 Official Schema Alignment + Readiness UI Candidate：
+v5.2.0 已完成 Manual MQTT + UDP Video Lab Candidate Planning：
 
-* Schema Alignment Report（官方文档派生 schema 对齐）
-* Official Schema Alignment Status 状态模型
-* Readiness UI 更新（ConfigPanel 新增 v5.1 Schema Alignment 展示）
-* candidate proto 新增 10 个消息（KeyboardMouseControl、CustomControl 等）
-* normalizer 新增 10 个消息处理
+* Manual Lab Planning 文档
+* MQTT Manual Lab Runbook
+* UDP 3334 Manual Lab Runbook
+* No Real Network Safety Rules
+* Lab Diagnostics Export Schema
+* Manual Lab Readiness 状态模型
+* Manual Lab Diagnostics 导出模型
+* Readiness UI 更新（ConfigPanel 新增 v5.2 Manual Lab Planning 展示）
 * topic rule = CONFIRMED_BY_OFFICIAL_DOC（topic 为对应指令名）
 * QoS / frequency = CONFIRMED_BY_OFFICIAL_DOC（指令概览表给出）
 * UDP 3334 = CONFIRMED_BY_OFFICIAL_DOC
@@ -28,7 +31,7 @@ v5.1.0 已完成 Official Schema Alignment + Readiness UI Candidate：
 * canConnectOfficial 仍 false
 * OfficialLocked 仍锁定
 * 不能用于比赛
-* 可进入 v5.2 Manual MQTT + UDP Lab Candidate Planning（需人工确认）
+* 可进入 v5.2.1 Manual Lab Authorization Gate 或 v5.3.0 Controlled Manual MQTT/UDP Receive Test Candidate（需人工确认）
 
 ## Completed Major Milestones
 
@@ -75,6 +78,7 @@ v5.1.0 已完成 Official Schema Alignment + Readiness UI Candidate：
 | v5.0.1 | Evidence gap closure + v5.1 entry gate |
 | v5.0.2 | Evidence correction patch |
 | v5.1.0 | Official schema alignment + readiness UI candidate |
+| v5.2.0 | Manual MQTT + UDP video lab candidate planning |
 
 ## Absolute Safety Rules
 
@@ -92,6 +96,21 @@ v5.1.0 已完成 Official Schema Alignment + Readiness UI Candidate：
 * 不自动连接官方服务器
 * 不做真实 HEVC 解码
 * 所有真实网络只能 manual-only，并要求 `RMUC_ALLOW_LAB_NETWORK=I_UNDERSTAND_THIS_IS_LAB_ONLY`
+
+## Key v5.2 Files
+
+```
+docs/official/v5/V5_2_MANUAL_MQTT_UDP_LAB_CANDIDATE_PLANNING.md     — Manual Lab Planning 文档
+docs/lab/v5.2/MQTT_MANUAL_LAB_RUNBOOK.md                            — MQTT Manual Lab Runbook
+docs/lab/v5.2/UDP_3334_MANUAL_LAB_RUNBOOK.md                        — UDP 3334 Manual Lab Runbook
+docs/lab/v5.2/NO_REAL_NETWORK_SAFETY_RULES.md                       — No Real Network Safety Rules
+docs/lab/diagnostics/LAB_DIAGNOSTICS_EXPORT_SCHEMA_V5_2.md          — Lab Diagnostics Export Schema
+src/protocol/official/manualLabReadiness.ts                         — Manual Lab Readiness 状态模型
+src/protocol/official/manualLabDiagnostics.ts                       — Manual Lab Diagnostics 导出模型
+scripts/official/verify-v5-2-manual-lab-planning.mjs                — Manual Lab Planning 检查脚本
+scripts/lab/verify-v5-2-no-real-network.mjs                         — No Real Network 检查脚本
+scripts/lab/verify-v5-2-diagnostics-schema.mjs                      — Diagnostics Schema 检查脚本
+```
 
 ## Key v5.1 Files
 
@@ -307,15 +326,14 @@ npm run build
 
 ## Next Recommended Sprint
 
-建议下一版：**v5.2.0 Manual MQTT + UDP Video Lab Candidate Planning**
+建议下一版：**v5.2.1 Manual Lab Authorization Gate 或 v5.3.0 Controlled Manual MQTT/UDP Receive Test Candidate**
 
 目标：
 
-* 进入 v5.2.0 Manual MQTT + UDP Video Lab Candidate Planning
-* 只做规划，不做真实联网
-* 真实联网需要人工确认
-* manual lab-only
-* 不在比赛现场默认启用
+* 进入 v5.2.1 Manual Lab Authorization Gate（如果需要更严格的授权机制）
+* 或进入 v5.3.0 Controlled Manual MQTT/UDP Receive Test Candidate（如果用户确认有授权实验室环境）
+* 任何真实网络测试必须由用户人工确认
+* 不能由 Claude Code 默认执行
 
 压缩路线详见：[docs/planning/COMPRESSED_VERSION_ROADMAP.md](docs/planning/COMPRESSED_VERSION_ROADMAP.md)
 
