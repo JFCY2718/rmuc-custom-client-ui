@@ -79,7 +79,7 @@ npm run build
 
 ## 当前最新版本
 
-v5.0.2 — Evidence Correction Patch
+v5.1.0 — Official Schema Alignment + Readiness UI Candidate
 
 ## 交接文档
 

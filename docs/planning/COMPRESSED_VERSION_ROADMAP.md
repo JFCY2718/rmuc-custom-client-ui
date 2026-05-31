@@ -1,8 +1,8 @@
 # Compressed Version Roadmap
 
-> v5.0.2 — 压缩后推荐路线
+> v5.1.0 — 压缩后推荐路线
 >
-> **⚠️ 本路线基于 v5.0.2 证据纠偏后进行调整。**
+> **⚠️ 本路线基于 v5.1.0 Schema Alignment 完成后进行调整。**
 
 ## 背景
 
@@ -30,6 +30,12 @@ v5.0.2 证据纠偏后，以下证据状态已明确：
 | v6.0.0 | 原 v6.0 + v6.1 | Competition readiness gate + field hardening | 人工确认后 |
 | v6.1.0 | 原 v6.2 + v6.3 | Fault recovery/logging + operator training | 人工确认后 |
 | v7.0.0 | 原 v6.4 + v7.0 | Pre-competition freeze + competition candidate | 最终人工确认 |
+
+## 当前状态
+
+**v5.1.0 已完成：** Official Schema Alignment + Readiness UI Candidate
+
+**下一步：** v5.2.0 Manual MQTT + UDP Video Lab Candidate Planning（需人工确认）
 
 ## 重点说明
 

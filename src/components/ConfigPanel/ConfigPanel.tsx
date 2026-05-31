@@ -286,6 +286,32 @@ export function ConfigPanel({ onEnterPreviewMode }: ConfigPanelProps) {
       </section>
 
       <section className="config-section">
+        <h2>v5.1 Schema Alignment</h2>
+        <p style={{ fontSize: "0.8em", color: "#999", margin: "0 0 8px" }}>
+          ⚠️ Schema alignment only. No real network. No competition use.
+        </p>
+        {(() => {
+          return (
+            <div style={{ fontSize: "0.85em" }}>
+              <p><strong>Version:</strong> v5.1.0 Schema Alignment + Readiness UI Candidate</p>
+              <p><strong>Topic rule:</strong> CONFIRMED_BY_OFFICIAL_DOC (topic = instruction name)</p>
+              <p><strong>QoS / frequency:</strong> CONFIRMED_BY_OFFICIAL_DOC</p>
+              <p><strong>MQTT server:</strong> 192.168.12.1:3333 (disabled / lab-unverified)</p>
+              <p><strong>UDP video:</strong> 3334 (doc-confirmed, receive/decode lab-unverified)</p>
+              <p><strong>6001:</strong> SOURCE_UNKNOWN (not official)</p>
+              <p><strong>Official standalone .proto:</strong> NOT_FOUND</p>
+              <p><strong>PDF message definitions:</strong> CONFIRMED_BY_OFFICIAL_DOC</p>
+              <p><strong>canConnectOfficial:</strong> false</p>
+              <p><strong>canUseInCompetition:</strong> false</p>
+              <p><strong>canOpenNetworkSockets:</strong> false</p>
+              <p><strong>Official:</strong> remains locked</p>
+              <p style={{ color: "#e74c3c", fontWeight: "bold" }}>No real network in v5.1</p>
+            </div>
+          );
+        })()}
+      </section>
+
+      <section className="config-section">
         <h2>MQTT Client Evaluation</h2>
         <p style={{ fontSize: "0.8em", color: "#999", margin: "0 0 8px" }}>
           ⚠️ MQTT client is lab-disabled. No network connection will be made.

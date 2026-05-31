@@ -1,19 +1,23 @@
 # RMUC Custom Client UI - Handoff to Next Claude Code Session
 
-> 最后更新：v5.0.2
+> 最后更新：v5.1.0
 
 ## Current Version
 
-* 当前最新 tag：v5.0.2
+* 当前最新 tag：v5.1.0
 * 当前分支：main
 * 远程：origin/main (https://github.com/JFCY2718/rmuc-custom-client-ui.git)
 * 工作区预期：clean
 
 ## Current Status Summary
 
-v5.0.2 已完成 Evidence Correction Patch：
+v5.1.0 已完成 Official Schema Alignment + Readiness UI Candidate：
 
-* 证据状态纠偏（topic/QoS/frequency/UDP port）
+* Schema Alignment Report（官方文档派生 schema 对齐）
+* Official Schema Alignment Status 状态模型
+* Readiness UI 更新（ConfigPanel 新增 v5.1 Schema Alignment 展示）
+* candidate proto 新增 10 个消息（KeyboardMouseControl、CustomControl 等）
+* normalizer 新增 10 个消息处理
 * topic rule = CONFIRMED_BY_OFFICIAL_DOC（topic 为对应指令名）
 * QoS / frequency = CONFIRMED_BY_OFFICIAL_DOC（指令概览表给出）
 * UDP 3334 = CONFIRMED_BY_OFFICIAL_DOC
@@ -24,7 +28,7 @@ v5.0.2 已完成 Evidence Correction Patch：
 * canConnectOfficial 仍 false
 * OfficialLocked 仍锁定
 * 不能用于比赛
-* 可进入 v5.1 schema alignment / readiness UI only
+* 可进入 v5.2 Manual MQTT + UDP Lab Candidate Planning（需人工确认）
 
 ## Completed Major Milestones
 
@@ -70,6 +74,7 @@ v5.0.2 已完成 Evidence Correction Patch：
 | v5.0.0 | Official topic / proto evidence patch |
 | v5.0.1 | Evidence gap closure + v5.1 entry gate |
 | v5.0.2 | Evidence correction patch |
+| v5.1.0 | Official schema alignment + readiness UI candidate |
 
 ## Absolute Safety Rules
 
@@ -87,6 +92,15 @@ v5.0.2 已完成 Evidence Correction Patch：
 * 不自动连接官方服务器
 * 不做真实 HEVC 解码
 * 所有真实网络只能 manual-only，并要求 `RMUC_ALLOW_LAB_NETWORK=I_UNDERSTAND_THIS_IS_LAB_ONLY`
+
+## Key v5.1 Files
+
+```
+docs/official/schema-alignment/OFFICIAL_SCHEMA_ALIGNMENT_REPORT_V5_1.md — Schema 对齐报告
+src/protocol/official/officialSchemaAlignment.ts                        — Schema 对齐状态模型
+scripts/official/verify-v5-1-schema-alignment.mjs                       — Schema 对齐检查脚本
+scripts/official/verify-v5-1-readiness-ui.mjs                           — Readiness UI 检查脚本
+```
 
 ## Key v5.0.2 Files
 
@@ -293,14 +307,15 @@ npm run build
 
 ## Next Recommended Sprint
 
-建议下一版：**v5.1.0 Official Schema Alignment + Readiness UI Candidate**
+建议下一版：**v5.2.0 Manual MQTT + UDP Video Lab Candidate Planning**
 
 目标：
 
-* 进入 v5.1.0 Official Schema Alignment + Readiness UI Candidate
-* 只做 schema alignment / readiness UI，不做真实联网
-* readiness 仍 LOCKED（直到真实 MQTT / UDP / HEVC 验证通过）
-* 真实联网留到 v5.2+，且必须人工确认
+* 进入 v5.2.0 Manual MQTT + UDP Video Lab Candidate Planning
+* 只做规划，不做真实联网
+* 真实联网需要人工确认
+* manual lab-only
+* 不在比赛现场默认启用
 
 压缩路线详见：[docs/planning/COMPRESSED_VERSION_ROADMAP.md](docs/planning/COMPRESSED_VERSION_ROADMAP.md)
 

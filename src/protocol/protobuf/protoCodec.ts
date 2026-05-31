@@ -29,7 +29,17 @@ export type ProtoMessageName =
   | "SentryStatusSync"
   | "DartSelectTargetStatusSync"
   | "SentryCtrlResult"
-  | "AirSupportStatusSync";
+  | "AirSupportStatusSync"
+  | "KeyboardMouseControl"
+  | "CustomControl"
+  | "CustomByteBlock"
+  | "AssemblyCommand"
+  | "TechCoreMotionStateSync"
+  | "CommonCommand"
+  | "HeroDeployModeEventCommand"
+  | "DeployModeStatusSync"
+  | "RuneActivateCommand"
+  | "RuneStatusSync";
 
 export interface ProtoCodec {
   encode(messageName: ProtoMessageName, value: unknown): Uint8Array;

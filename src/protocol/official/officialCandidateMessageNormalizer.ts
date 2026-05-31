@@ -257,6 +257,68 @@ export function officialCandidateNormalizeMessage(
         text: `[空中支援] 状态${safeNumber(d.airsupport_status)} 剩余${safeNumber(d.left_time)}s 费用${safeNumber(d.cost_coins)} 被瞄准${safeBool(d.is_being_targeted) ? "是" : "否"}`,
       };
 
+    // --- v5.1.0 新增 Client-to-Server messages ---
+
+    case "KeyboardMouseControl":
+      return {
+        level: "info",
+        text: `[键鼠输入] 鼠标(${safeNumber(d.mouse_x)},${safeNumber(d.mouse_y)}) 键盘${safeNumber(d.keyboard_value)}`,
+      };
+
+    case "CustomControl":
+      return {
+        level: "info",
+        text: `[自定义控制] ${Array.isArray(d.data) ? d.data.length : 0} bytes`,
+      };
+
+    case "CustomByteBlock":
+      return {
+        level: "info",
+        text: `[自定义数据块] ${Array.isArray(d.data) ? d.data.length : 0} bytes`,
+      };
+
+    case "AssemblyCommand":
+      return {
+        level: "info",
+        text: `[合成命令] 操作${safeNumber(d.operation)}`,
+      };
+
+    case "TechCoreMotionStateSync":
+      return {
+        level: "info",
+        text: `[技能核心] ID#${safeNumber(d.tech_core_id)} 状态${safeNumber(d.motion_state)}`,
+      };
+
+    case "CommonCommand":
+      return {
+        level: "info",
+        text: `[通用命令] 类型${safeNumber(d.cmd_type)}`,
+      };
+
+    case "HeroDeployModeEventCommand":
+      return {
+        level: "info",
+        text: `[英雄部署] 模式${safeNumber(d.mode)}`,
+      };
+
+    case "DeployModeStatusSync":
+      return {
+        level: "info",
+        text: `[部署模式] ${safeNumber(d.deploy_mode)}`,
+      };
+
+    case "RuneActivateCommand":
+      return {
+        level: "info",
+        text: `[符文激活] ${safeNumber(d.activate)}`,
+      };
+
+    case "RuneStatusSync":
+      return {
+        level: "info",
+        text: `[符文状态] ${safeNumber(d.rune_status)}`,
+      };
+
     default:
       return null;
   }
