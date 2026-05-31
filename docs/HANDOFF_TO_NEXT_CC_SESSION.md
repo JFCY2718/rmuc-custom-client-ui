@@ -1,26 +1,26 @@
 # RMUC Custom Client UI - Handoff to Next Claude Code Session
 
-> 最后更新：v4.7.0
+> 最后更新：v5.0.0
 
 ## Current Version
 
-* 当前最新 tag：v4.7.0
+* 当前最新 tag：v5.0.0
 * 当前分支：main
 * 远程：origin/main (https://github.com/JFCY2718/rmuc-custom-client-ui.git)
 * 工作区预期：clean
 
 ## Current Status Summary
 
-v4.7.0 已完成 UI/UX Freeze + Team Handoff Candidate：
+v5.0.0 已完成 Official Topic / Proto Evidence Patch：
 
-* Team Handoff Guide（团队交接指南）
-* Local Setup for Teammates（本地环境配置）
-* Demo Flow for Review（演示流程指南）
-* Known Limitations（已知限制）
-* What Not to Change（禁止修改清单）
-* UI/UX Freeze Notes（UI/UX 冻结说明）
-* 1 个 team 验证脚本
-* topic 仍 UNKNOWN / TODO_VERIFY（PDF 未提供 topic 字符串）
+* Official Asset Inventory 更新
+* Topic Confirmation Patch（topic 证据补丁）
+* Proto Source Report（proto 来源报告）
+* Official Evidence Status 状态模型
+* 3 个 v5.0 QC 脚本
+* 3 个 review 脚本兼容别名
+* topic 仍 DOC_CONFIRMED_BUT_NOT_LAB_VERIFIED（PDF 确认消息存在，但 topic 字符串未知）
+* proto 仍 DERIVED_FROM_OFFICIAL_DOC（从 PDF 派生，不是官方 .proto）
 * canConnectOfficial 仍 false
 * OfficialLocked 仍锁定
 * 不能用于比赛
@@ -66,6 +66,7 @@ v4.7.0 已完成 UI/UX Freeze + Team Handoff Candidate：
 | v4.5.0 | Locked desktop lab candidate release |
 | v4.6.0 | Demo / review candidate polish |
 | v4.7.0 | UI/UX freeze + team handoff candidate |
+| v5.0.0 | Official topic / proto evidence patch |
 
 ## Absolute Safety Rules
 
@@ -83,6 +84,19 @@ v4.7.0 已完成 UI/UX Freeze + Team Handoff Candidate：
 * 不自动连接官方服务器
 * 不做真实 HEVC 解码
 * 所有真实网络只能 manual-only，并要求 `RMUC_ALLOW_LAB_NETWORK=I_UNDERSTAND_THIS_IS_LAB_ONLY`
+
+## Key v5.0 Files
+
+```
+docs/official/assets/OFFICIAL_ASSET_INVENTORY.md                   — 官方资产清单（更新）
+docs/official/topic-evidence/TOPIC_CONFIRMATION_PATCH_V5_0.md      — Topic 证据补丁
+docs/official/proto-source/OFFICIAL_PROTO_SOURCE_REPORT_V5_0.md    — Proto 来源报告
+src/protocol/official/officialEvidenceStatus.ts                    — Official Evidence Status 状态模型
+scripts/official/verify-official-topic-patch.mjs                   — Topic patch 验证脚本
+scripts/official/verify-official-proto-source.mjs                  — Proto source 验证脚本
+scripts/official/verify-v5-evidence-patch.mjs                      — Evidence patch 验证脚本
+docs/release/V5_0_OFFICIAL_TOPIC_PROTO_EVIDENCE_PATCH.md           — v5.0 版本说明
+```
 
 ## Key v4.7 Files
 
@@ -217,6 +231,9 @@ npm run official:candidate-mapper
 npm run official:topic-evidence
 npm run official:unlock-criteria
 npm run official:topic-safety
+npm run official:topic-patch
+npm run official:proto-source
+npm run official:evidence-patch
 
 # Release 层
 npm run release:artifact-inventory
@@ -257,12 +274,13 @@ npm run build
 
 ## Next Recommended Sprint
 
-建议下一版：**v4.8.0 Offline Demo Release 或 v5.0.0 Official Topic / Proto Evidence Patch**
+建议下一版：**v5.1.0 Official Schema Import + Readiness Candidate**
 
 目标：
 
-* 如果官方 topic 证据补齐：做 v5.0.0 Official Topic / Proto Evidence Patch
-* 如果没有 topic 证据：做 v4.8.0 Offline Demo Release
+* 如果官方 topic 字符串确认：做 v5.1.0 Official Schema Import + Readiness Candidate
+* 如果官方 .proto 文件获取：做 v5.1.0 Official Schema Import + Readiness Candidate
+* 如果官方证据仍不足：等待官方资料，不进入 v5.1
 * readiness 仍 LOCKED（直到所有 topic + proto + mapper 都 CONFIRMED）
 
 ## New Session Boot Instructions

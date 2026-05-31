@@ -79,7 +79,7 @@ npm run build
 
 ## 当前最新版本
 
-v4.7.0 — UI/UX Freeze + Team Handoff Candidate
+v5.0.0 — Official Topic / Proto Evidence Patch
 
 ## 交接文档
 

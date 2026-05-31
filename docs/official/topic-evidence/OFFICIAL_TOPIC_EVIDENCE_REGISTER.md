@@ -1,9 +1,11 @@
 # Official Topic Evidence Register
 
-> v4.4 — 这不是比赛认证。本表登记每条 MQTT 消息的 topic 证据状态。
+> v5.0.0 — 这不是比赛认证。本表登记每条 MQTT 消息的 topic 证据状态。
 >
 > **当前 topic 仍未完全确认。** PDF V1.3.1 未提供实际 MQTT topic 字符串。
 > 不能把 message name 直接当 topic。不能把串口 0x 命令码当 topic。
+>
+> **⚠️ 本版本不允许真实联网。不允许比赛使用。canConnectOfficial=false。**
 
 ## Evidence Type 说明
 
@@ -95,6 +97,13 @@
 | NO | 37 |
 | YES | 0 |
 
+## v5.0.0 证据补丁状态
+
+v5.0.0 建立了 Topic Confirmation Patch，将 topic 状态从纯 UNKNOWN 升级为更细粒度：
+
+- **DOC_CONFIRMED_BUT_NOT_LAB_VERIFIED** — PDF 确认消息存在，但 topic 字符串未知（35 个）
+- **TODO_VERIFY** — 无官方来源（1 个：ProjectileExchangeCommand_UNVERIFIED）
+
 ## 关键发现
 
 1. **PDF 未提供任何 MQTT topic 字符串** — 所有 topic 证据为 NONE
@@ -102,3 +111,10 @@
 3. **dev placeholder topics 是推测** — `rmuc/game/status` 等是开发用占位符
 4. **C# MQTT 示例未暴露 topic** — PDF Section 3 的示例代码使用变量名，未给出实际 topic
 5. **UDP_HEVC_VIDEO_STREAM 不是 MQTT** — 不能写 MQTT topic
+
+## v5.0.0 安全声明
+
+- ❌ 不允许真实联网
+- ❌ 不允许比赛使用
+- ❌ 不改变 canConnectOfficial=false
+- ❌ 不解锁 OfficialLocked

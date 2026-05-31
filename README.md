@@ -477,6 +477,18 @@ v4.6 将项目整理成更适合演示、审查、交接的候选版本：
 
 **⚠️ Demo / Review Candidate 不等于 READY_FOR_LAB_TEST，不得用于比赛。OfficialLocked 继续锁定。**
 
+## v5.0 Official Topic / Proto Evidence Patch
+
+v5.0 将官方文档中的协议证据正式纳入项目证据体系：
+
+- 官方资产清单更新：[docs/official/assets/OFFICIAL_ASSET_INVENTORY.md](docs/official/assets/OFFICIAL_ASSET_INVENTORY.md)
+- Topic Confirmation Patch：[docs/official/topic-evidence/TOPIC_CONFIRMATION_PATCH_V5_0.md](docs/official/topic-evidence/TOPIC_CONFIRMATION_PATCH_V5_0.md)
+- Proto Source Report：[docs/official/proto-source/OFFICIAL_PROTO_SOURCE_REPORT_V5_0.md](docs/official/proto-source/OFFICIAL_PROTO_SOURCE_REPORT_V5_0.md)
+- Official Evidence Status：`src/protocol/official/officialEvidenceStatus.ts`
+- 验证脚本：`npm run official:topic-patch`, `npm run official:proto-source`, `npm run official:evidence-patch`
+
+**⚠️ 证据补丁不等于 READY_FOR_LAB_TEST，不得用于比赛。OfficialLocked 继续锁定。canConnectOfficial=false。**
+
 ## v4.7 Team Handoff Candidate
 
 v4.7 将项目整理成团队交接候选版本：
@@ -495,11 +507,11 @@ v4.7 将项目整理成团队交接候选版本：
 
 如需继续开发，请参考：[docs/HANDOFF_TO_NEXT_CC_SESSION.md](docs/HANDOFF_TO_NEXT_CC_SESSION.md)
 
-该文档已更新到 v4.7.0，包含：
-- 当前版本状态（v4.7.0 UI/UX Freeze + Team Handoff Candidate）
-- 已完成里程碑摘要（v1.0.0 - v4.7.0）
+该文档已更新到 v5.0.0，包含：
+- 当前版本状态（v5.0.0 Official Topic / Proto Evidence Patch）
+- 已完成里程碑摘要（v1.0.0 - v5.0.0）
 - 绝对安全规则
 - 关键目录结构
 - 必跑验证命令（含 official:* / release:* / review:* / team:* 脚本）
 - 新会话启动指引
-- 下一步建议：v4.8.0 Offline Demo Release 或 v5.0.0 Official Topic / Proto Evidence Patch
+- 下一步建议：v5.1.0 Official Schema Import + Readiness Candidate（需官方 topic/proto 确认）

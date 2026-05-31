@@ -232,3 +232,18 @@ export function getOfficialUnlockCriteriaReport(
     warnings: [],
   };
 }
+
+// --- v5.0: Evidence Status Reference ---
+//
+// v5.0.0 建立了 officialEvidenceStatus.ts，用于追踪官方协议证据状态。
+// 由于 TypeScript 循环依赖风险，不在这里直接 import。
+// 证据状态详见：docs/official/topic-evidence/TOPIC_CONFIRMATION_PATCH_V5_0.md
+// 证据报告详见：docs/official/proto-source/OFFICIAL_PROTO_SOURCE_REPORT_V5_0.md
+//
+// v5.0.0 安全声明：
+// - canConnectOfficial 仍为 false
+// - canUseInCompetition 仍为 false
+// - canOpenNetworkSockets 仍为 false
+// - OfficialLocked 仍锁定
+// - 不允许真实联网
+// - 不允许比赛使用

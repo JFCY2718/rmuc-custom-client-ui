@@ -1,9 +1,11 @@
 # READY_FOR_LAB_TEST Unlock Criteria
 
-> v4.4 — 本文件定义 READY_FOR_LAB_TEST 的解锁条件。
+> v5.0.0 — 本文件定义 READY_FOR_LAB_TEST 的解锁条件。
 >
 > **READY_FOR_LAB_TEST 不是比赛可用。** 它表示协议栈已准备好进行实验室测试，
 > 但仍需要手动开启、环境变量确认、rollback plan 准备。
+>
+> **⚠️ 本版本不允许真实联网。不允许比赛使用。canConnectOfficial=false。**
 
 ## 解锁条件
 
@@ -22,9 +24,9 @@
 | 9 | rollback plan 已准备 | ✅ 已准备 | docs/lab/LAB_NETWORK_ROLLBACK_PLAN.md |
 | 10 | diagnostics export 可用 | ✅ 可用 | DiagnosticsPanel export 功能 |
 
-## 当前 v4.4 仍不满足
+## 当前 v5.0.0 仍不满足
 
-- 条件 1 ❌：所有 topic 为 UNKNOWN，无法确认
+- 条件 1 ❌：所有 topic 为 DOC_CONFIRMED_BUT_NOT_LAB_VERIFIED，无法确认
 - 条件 2 ❌：QoS 和频率未确认
 - 条件 7 ❌：Lab Gate 默认未开启
 

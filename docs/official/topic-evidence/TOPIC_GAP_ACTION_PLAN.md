@@ -1,6 +1,8 @@
 # Topic Gap Action Plan
 
-> v4.4 — 当前 topic 缺口分析与行动计划
+> v5.0.0 — 当前 topic 缺口分析与行动计划
+>
+> **⚠️ 本版本不允许真实联网。不允许比赛使用。canConnectOfficial=false。**
 
 ## 当前缺口
 

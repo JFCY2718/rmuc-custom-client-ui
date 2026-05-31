@@ -1,6 +1,8 @@
 # Official ProtoBuf Confirmation Notes
 
-> v4.2 — 当前 ProtoBuf 确认状态说明
+> v5.0.0 — 当前 ProtoBuf 确认状态说明
+>
+> **⚠️ 本版本不允许真实联网。不允许比赛使用。canConnectOfficial=false。**
 
 ## 当前没有官方 .proto 文件
 
@@ -57,4 +59,23 @@
 | 官方 codec | ❌ 未实现 |
 | 官方 mapper | ❌ 未实现 |
 
+## v5.0.0 Proto Source Report
+
+v5.0.0 建立了 Proto Source Report，明确区分三种 schema 类型：
+
+| 类型 | 说明 | 仓库中是否存在 |
+|------|------|----------------|
+| **official original proto** | 官方原始 .proto 文件 | ❌ 不存在 |
+| **derived-from-official-doc schema** | 从通信协议文档手工派生 | ✅ 存在（PDF 派生） |
+| **official-candidate schema** | 项目内部候选实现 | ✅ 存在 |
+
 **结论：当前不能放入 official/。** 所有 proto 保持 schema-draft/ 状态。
+
+## v5.0.0 安全声明
+
+- ❌ 不允许把 official-candidate 目录移动到 official/
+- ❌ 不允许删除 schema-draft/official-candidate/
+- ❌ 不允许把 PlaceholderProtoCodec 替换成正式官方实现
+- ❌ 不允许把 PDF 派生 schema 伪装成官方原始 .proto
+- ❌ 不允许真实联网
+- ❌ 不允许比赛使用

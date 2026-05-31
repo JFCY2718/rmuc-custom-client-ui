@@ -1,10 +1,13 @@
 # Official Topic Confirmation Notes
 
-> v4.4 — 当前 topic 确认状态说明
+> v5.0.0 — 当前 topic 确认状态说明
+>
+> **⚠️ 本版本不允许真实联网。不允许比赛使用。canConnectOfficial=false。**
 >
 > 相关文档：
 > - [Topic Evidence Register](../topic-evidence/OFFICIAL_TOPIC_EVIDENCE_REGISTER.md)
 > - [Topic Gap Action Plan](../topic-evidence/TOPIC_GAP_ACTION_PLAN.md)
+> - [Topic Confirmation Patch v5.0](../topic-evidence/TOPIC_CONFIRMATION_PATCH_V5_0.md)
 > - [READY_FOR_LAB_TEST Criteria](READY_FOR_LAB_TEST_CRITERIA.md)
 
 ## 当前 topic 未完全确认
@@ -56,4 +59,25 @@ PDF V1.3.1 提供了：
 | 交叉验证 | ❌ 未完成 |
 | 人工审核 | ❌ 未完成 |
 
-**结论：当前不能解锁 Official。** 所有 topic 保持 TODO_VERIFY / UNKNOWN。
+## v5.0.0 证据补丁状态
+
+v5.0.0 建立了 Topic Confirmation Patch，将 topic 状态从纯 UNKNOWN 升级为更细粒度：
+
+- **DOC_CONFIRMED_BUT_NOT_LAB_VERIFIED** — PDF 确认消息存在，但 topic 字符串未知（35 个）
+- **TODO_VERIFY** — 无官方来源（1 个：ProjectileExchangeCommand_UNVERIFIED）
+
+**结论：当前不能解锁 Official。** 所有 topic 保持 DOC_CONFIRMED_BUT_NOT_LAB_VERIFIED 或 TODO_VERIFY。
+
+## 仍阻塞的内容
+
+1. **MQTT Topic 字符串** — PDF 未提供
+2. **QoS 级别** — PDF 未提供
+3. **消息频率** — PDF 未提供
+4. **broker transport** — TCP / WebSocket 未确认
+
+## v5.0.0 安全声明
+
+- ❌ 不允许真实联网
+- ❌ 不允许比赛使用
+- ❌ 不改变 canConnectOfficial=false
+- ❌ 不解锁 OfficialLocked
