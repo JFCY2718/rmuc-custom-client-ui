@@ -337,6 +337,33 @@ export function ConfigPanel({ onEnterPreviewMode }: ConfigPanelProps) {
       </section>
 
       <section className="config-section">
+        <h2>v5.2.1 Manual Lab Authorization Gate</h2>
+        <p style={{ fontSize: "0.8em", color: "#999", margin: "0 0 8px" }}>
+          ⚠️ Authorization gate only. No real network execution. NO_AUTHORIZATION.
+        </p>
+        {(() => {
+          return (
+            <div style={{ fontSize: "0.85em" }}>
+              <p><strong>Version:</strong> v5.2.1 Manual Lab Authorization Gate</p>
+              <p><strong>Authorization Level:</strong> NO_AUTHORIZATION</p>
+              <p><strong>Requires explicit user authorization:</strong> 是</p>
+              <p><strong>Required phrase:</strong> 我确认当前处于授权实验室环境</p>
+              <p><strong>MQTT read-only lab:</strong> prepared but disabled</p>
+              <p><strong>UDP 3334 receive-only lab:</strong> prepared but disabled</p>
+              <p><strong>MQTT publish:</strong> forbidden</p>
+              <p><strong>HEVC decode:</strong> forbidden</p>
+              <p><strong>Competition use:</strong> forbidden</p>
+              <p><strong>canConnectOfficial:</strong> false</p>
+              <p><strong>canOpenNetworkSockets:</strong> false</p>
+              <p><strong>canUseInCompetition:</strong> false</p>
+              <p><strong>OfficialLocked:</strong> true</p>
+              <p style={{ color: "#e74c3c", fontWeight: "bold" }}>No real network execution in v5.2.1</p>
+            </div>
+          );
+        })()}
+      </section>
+
+      <section className="config-section">
         <h2>MQTT Client Evaluation</h2>
         <p style={{ fontSize: "0.8em", color: "#999", margin: "0 0 8px" }}>
           ⚠️ MQTT client is lab-disabled. No network connection will be made.

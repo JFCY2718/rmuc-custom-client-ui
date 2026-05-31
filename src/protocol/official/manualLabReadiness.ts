@@ -1,5 +1,5 @@
 /**
- * Manual Lab Readiness — v5.2.0
+ * Manual Lab Readiness — v5.2.1
  *
  * 实验室手动联调候选规划状态。
  * 这是规划模型，不是比赛认证，不是联网许可。
@@ -20,7 +20,7 @@ export type ManualLabMode =
   | "MANUAL_LAB_BLOCKED";
 
 export interface ManualLabReadinessReport {
-  version: "v5.2.0";
+  version: "v5.2.1";
   mode: ManualLabMode;
   canUseInCompetition: false;
   canConnectOfficial: false;
@@ -78,7 +78,7 @@ export function createManualLabReadinessReport(): ManualLabReadinessReport {
   warnings.push("6001 source unknown");
 
   return {
-    version: "v5.2.0",
+    version: "v5.2.1",
     mode: "DRY_RUN_ONLY",
     canUseInCompetition: false,
     canConnectOfficial: false,

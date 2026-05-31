@@ -79,7 +79,7 @@ npm run build
 
 ## 当前最新版本
 
-v5.2.0 — Manual MQTT + UDP Video Lab Candidate Planning
+v5.2.1 — Manual Lab Authorization Gate
 
 ## 交接文档
 

@@ -1,37 +1,34 @@
 # RMUC Custom Client UI - Handoff to Next Claude Code Session
 
-> 最后更新：v5.2.0
+> 最后更新：v5.2.1
 
 ## Current Version
 
-* 当前最新 tag：v5.2.0
+* 当前最新 tag：v5.2.1
 * 当前分支：main
 * 远程：origin/main (https://github.com/JFCY2718/rmuc-custom-client-ui.git)
 * 工作区预期：clean
 
 ## Current Status Summary
 
-v5.2.0 已完成 Manual MQTT + UDP Video Lab Candidate Planning：
+v5.2.1 已完成 Manual Lab Authorization Gate：
 
-* Manual Lab Planning 文档
-* MQTT Manual Lab Runbook
-* UDP 3334 Manual Lab Runbook
-* No Real Network Safety Rules
-* Lab Diagnostics Export Schema
-* Manual Lab Readiness 状态模型
-* Manual Lab Diagnostics 导出模型
-* Readiness UI 更新（ConfigPanel 新增 v5.2 Manual Lab Planning 展示）
-* topic rule = CONFIRMED_BY_OFFICIAL_DOC（topic 为对应指令名）
-* QoS / frequency = CONFIRMED_BY_OFFICIAL_DOC（指令概览表给出）
-* UDP 3334 = CONFIRMED_BY_OFFICIAL_DOC
-* 6001 = SOURCE_UNKNOWN
-* proto 仍 DERIVED_FROM_OFFICIAL_DOC（从 PDF 派生，不是官方 .proto）
-* broker transport = DOC_EXAMPLE_CONFIRMED / LAB_UNVERIFIED
-* real MQTT / UDP / HEVC 仍 LAB_UNVERIFIED
+* Manual Lab Authorization Gate 文档
+* Manual Lab Authorization Checklist
+* Lab Session Manifest Template
+* Manual Lab Authorization 状态模型
+* Readiness UI 更新（ConfigPanel 新增 v5.2.1 Manual Lab Authorization Gate 展示）
+* Authorization Level = NO_AUTHORIZATION
+* Requires explicit user authorization = true
+* MQTT read-only lab = prepared but disabled
+* UDP 3334 receive-only lab = prepared but disabled
+* MQTT publish = forbidden
+* HEVC decode = forbidden
+* Competition use = forbidden
 * canConnectOfficial 仍 false
 * OfficialLocked 仍锁定
 * 不能用于比赛
-* 可进入 v5.2.1 Manual Lab Authorization Gate 或 v5.3.0 Controlled Manual MQTT/UDP Receive Test Candidate（需人工确认）
+* 可进入 v5.2.2 Lab Dry-Run UX Polish 或 v5.3.0 Controlled Manual MQTT/UDP Receive Test Candidate（需用户明确授权）
 
 ## Completed Major Milestones
 
@@ -79,6 +76,7 @@ v5.2.0 已完成 Manual MQTT + UDP Video Lab Candidate Planning：
 | v5.0.2 | Evidence correction patch |
 | v5.1.0 | Official schema alignment + readiness UI candidate |
 | v5.2.0 | Manual MQTT + UDP video lab candidate planning |
+| v5.2.1 | Manual lab authorization gate |
 
 ## Absolute Safety Rules
 
@@ -96,6 +94,18 @@ v5.2.0 已完成 Manual MQTT + UDP Video Lab Candidate Planning：
 * 不自动连接官方服务器
 * 不做真实 HEVC 解码
 * 所有真实网络只能 manual-only，并要求 `RMUC_ALLOW_LAB_NETWORK=I_UNDERSTAND_THIS_IS_LAB_ONLY`
+
+## Key v5.2.1 Files
+
+```
+docs/lab/v5.2.1/MANUAL_LAB_AUTHORIZATION_GATE.md                   — Manual Lab Authorization Gate 文档
+docs/lab/authorization/MANUAL_LAB_AUTHORIZATION_CHECKLIST.md        — Manual Lab Authorization Checklist
+docs/lab/session/LAB_SESSION_MANIFEST_TEMPLATE.md                   — Lab Session Manifest Template
+src/protocol/official/manualLabAuthorization.ts                     — Manual Lab Authorization 状态模型
+scripts/lab/verify-v5-2-1-authorization-gate.mjs                    — Authorization Gate 检查脚本
+scripts/lab/verify-v5-2-1-no-authorization-no-network.mjs           — No Authorization No Network 检查脚本
+scripts/lab/verify-v5-2-1-session-manifest.mjs                      — Session Manifest 检查脚本
+```
 
 ## Key v5.2 Files
 
@@ -326,12 +336,13 @@ npm run build
 
 ## Next Recommended Sprint
 
-建议下一版：**v5.2.1 Manual Lab Authorization Gate 或 v5.3.0 Controlled Manual MQTT/UDP Receive Test Candidate**
+建议下一步：**v5.2.2 Lab Dry-Run UX Polish 或 v5.3.0 Controlled Manual MQTT/UDP Receive Test Candidate**
 
 目标：
 
-* 进入 v5.2.1 Manual Lab Authorization Gate（如果需要更严格的授权机制）
-* 或进入 v5.3.0 Controlled Manual MQTT/UDP Receive Test Candidate（如果用户确认有授权实验室环境）
+* 进入 v5.2.2 Lab Dry-Run UX Polish（如果继续保守，不接触真实网络）
+* 或进入 v5.3.0 Controlled Manual MQTT/UDP Receive Test Candidate（如果用户明确说出授权语句）
+* 没有用户明确授权语句，不得进入 v5.3.0
 * 任何真实网络测试必须由用户人工确认
 * 不能由 Claude Code 默认执行
 

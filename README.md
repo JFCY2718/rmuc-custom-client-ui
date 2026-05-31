@@ -488,6 +488,18 @@ v5.0.1 是补丁版本，用来收敛 v5.0.0 后暴露的证据缺口、修正�
 
 **⚠️ 证据缺口补丁不等于 READY_FOR_LAB_TEST，不得用于比赛。OfficialLocked 继续锁定。canConnectOfficial=false。**
 
+## v5.2.1 Manual Lab Authorization Gate
+
+v5.2.1 建立进入真实 manual lab 前必须满足的人工授权门禁、风险确认、回滚确认、会话记录和导出模板：
+
+- Manual Lab Authorization Gate：[docs/lab/v5.2.1/MANUAL_LAB_AUTHORIZATION_GATE.md](docs/lab/v5.2.1/MANUAL_LAB_AUTHORIZATION_GATE.md)
+- Manual Lab Authorization Checklist：[docs/lab/authorization/MANUAL_LAB_AUTHORIZATION_CHECKLIST.md](docs/lab/authorization/MANUAL_LAB_AUTHORIZATION_CHECKLIST.md)
+- Lab Session Manifest Template：[docs/lab/session/LAB_SESSION_MANIFEST_TEMPLATE.md](docs/lab/session/LAB_SESSION_MANIFEST_TEMPLATE.md)
+- Manual Lab Authorization Status：`src/protocol/official/manualLabAuthorization.ts`
+- 验证脚本：`npm run lab:v5-2-1-authorization-gate`, `npm run lab:v5-2-1-no-authorization-no-network`, `npm run lab:v5-2-1-session-manifest`
+
+**⚠️ Authorization Gate 不等于真实联网，不得用于比赛。OfficialLocked 继续锁定。canConnectOfficial=false。**
+
 ## v5.2 Manual MQTT + UDP Video Lab Candidate Planning
 
 v5.2 建立 manual lab candidate 的完整计划、runbook、diagnostics schema：
@@ -543,12 +555,12 @@ v4.7 将项目整理成团队交接候选版本：
 
 如需继续开发，请参考：[docs/HANDOFF_TO_NEXT_CC_SESSION.md](docs/HANDOFF_TO_NEXT_CC_SESSION.md)
 
-该文档已更新到 v5.2.0，包含：
-- 当前版本状态（v5.2.0 Manual MQTT + UDP Video Lab Candidate Planning）
-- 已完成里程碑摘要（v1.0.0 - v5.2.0）
+该文档已更新到 v5.2.1，包含：
+- 当前版本状态（v5.2.1 Manual Lab Authorization Gate）
+- 已完成里程碑摘要（v1.0.0 - v5.2.1）
 - 绝对安全规则
 - 关键目录结构
 - 必跑验证命令（含 official:* / release:* / review:* / team:* / lab:* 脚本）
 - 新会话启动指引
-- 下一步建议：v5.2.1 Manual Lab Authorization Gate 或 v5.3.0 Controlled Manual MQTT/UDP Receive Test Candidate
+- 下一步建议：v5.2.2 Lab Dry-Run UX Polish 或 v5.3.0 Controlled Manual MQTT/UDP Receive Test Candidate（需用户明确授权）
 - 压缩路线：[docs/planning/COMPRESSED_VERSION_ROADMAP.md](docs/planning/COMPRESSED_VERSION_ROADMAP.md)

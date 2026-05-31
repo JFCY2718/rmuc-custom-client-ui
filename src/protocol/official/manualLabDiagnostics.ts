@@ -1,5 +1,5 @@
 /**
- * Manual Lab Diagnostics — v5.2.0
+ * Manual Lab Diagnostics — v5.2.1
  *
  * 实验室手动联调诊断导出模型。
  * 这是诊断记录，不是比赛认证，不是联网许可。
@@ -14,12 +14,15 @@
 
 export interface ManualLabDiagnosticsExport {
   sessionId: string;
-  version: "v5.2.0";
+  version: "v5.2.1";
   mode: "dry-run" | "manual-lab";
   timestamp: number;
   operatorAcknowledgement: boolean;
   networkActionRequested: boolean;
   networkActionExecuted: boolean;
+  authorizationLevel: string;
+  operatorAcknowledgementText: string;
+  authorizationTimestamp: number | null;
   mqtt: {
     server: string;
     port: number;
@@ -67,12 +70,15 @@ export interface ManualLabDiagnosticsExport {
 export function createDryRunLabDiagnosticsExport(): ManualLabDiagnosticsExport {
   return {
     sessionId: `dry-run-${Date.now()}`,
-    version: "v5.2.0",
+    version: "v5.2.1",
     mode: "dry-run",
     timestamp: Date.now(),
     operatorAcknowledgement: false,
     networkActionRequested: false,
     networkActionExecuted: false,
+    authorizationLevel: "NO_AUTHORIZATION",
+    operatorAcknowledgementText: "",
+    authorizationTimestamp: null,
     mqtt: {
       server: "192.168.12.1",
       port: 3333,
