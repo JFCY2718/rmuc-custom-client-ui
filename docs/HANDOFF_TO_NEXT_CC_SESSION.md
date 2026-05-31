@@ -1,10 +1,10 @@
 # RMUC Custom Client UI - Handoff to Next Claude Code Session
 
-> 最后更新：v5.4.0
+> 最后更新：v5.4.1
 
 ## Current Version
 
-* 当前最新 tag：v5.4.0
+* 当前最新 tag：v5.4.1
 * 当前分支：main
 * 远程：origin/main (https://github.com/JFCY2718/rmuc-custom-client-ui.git)
 * 工作区预期：clean
@@ -28,6 +28,17 @@ v5.4.0 已完成 Controlled Real Read-Only Lab Execution：
 * OfficialLocked 仍锁定
 
 v5.3.1 已完成 Operator Review + UI Freeze Acceptance Pack：
+
+* UI 第一阶段完成
+* UI Freeze Acceptance Pack 通过
+* No real network UI safety checklist 通过
+* no real network execution — 仍不得默认真实联网
+* v5.4 需要用户授权实验室环境
+* 没有授权不得真实 MQTT
+* 没有授权不得真实 UDP
+* 没有授权不得 HEVC decode
+* READY_FOR_LAB_TEST 仍不得通过
+* 6001 是 SOURCE_UNKNOWN，不是 official
 
 v5.3.0 已完成 Combined Manual Lab Dry-Run + Controlled Read-Only Candidate：
 
@@ -103,6 +114,7 @@ v5.3.0 已完成 Combined Manual Lab Dry-Run + Controlled Read-Only Candidate：
 | v5.3.0 | Combined manual lab dry-run + controlled read-only candidate |
 | v5.3.1 | Operator review + UI freeze acceptance pack |
 | v5.4.0 | Controlled real read-only lab execution（用户已授权） |
+| v5.4.1 | Handoff / no-real-network wording fix |
 
 ## Absolute Safety Rules
 

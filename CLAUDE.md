@@ -79,7 +79,24 @@ npm run build
 
 ## 当前最新版本
 
-v5.4.0 — Controlled Real Read-Only Lab Execution（用户已授权）
+v5.4.1 — Handoff / No-Real-Network Wording Fix
+
+## 版本历史（近三版）
+
+* v5.3.1 — Operator Review + UI Freeze Acceptance Pack。UI 第一阶段完成。No real network execution。
+* v5.4.0 — Controlled Real Read-Only Lab Execution（用户已授权）。仍不得默认真实联网。canConnectOfficial=false。
+* v5.4.1 — 文档同步补丁，修复 handoff / no-real-network 表述。
+
+## 安全边界
+
+* canConnectOfficial=false
+* canOpenNetworkSockets=false
+* canUseInCompetition=false
+* OfficialLocked=true
+* 不默认真实联网
+* 不默认执行 UdpSocket::bind 或 TcpStream::connect
+* 不做真实 HEVC 解码
+* READY_FOR_LAB_TEST 仍不得通过
 
 ## 交接文档
 

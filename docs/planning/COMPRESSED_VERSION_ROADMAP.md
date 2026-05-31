@@ -1,8 +1,10 @@
 # Compressed Version Roadmap
 
-> v5.4.0 — 压缩后推荐路线
+> v5.4.1 — 压缩后推荐路线
 >
-> **⚠️ 本路线基于 v5.4.0 Controlled Real Read-Only Lab Execution（用户已授权）完成后进行调整。**
+> **⚠️ 本路线基于 v5.4.1 Handoff / No-Real-Network Wording Fix 完成后进行调整。**
+>
+> **⚠️ v5.3.1 UI Freeze 已完成。v5.4.0 Controlled Real Read-Only Lab Execution 已存在，但不得默认真实联网。v5.4.1 只是 handoff wording fix。**
 
 ## 背景
 
@@ -36,9 +38,13 @@ v5.0.2 证据纠偏后，以下证据状态已明确：
 
 ## 当前状态
 
+**v5.4.1 已完成：** Handoff / No-Real-Network Wording Fix（文档同步补丁）
+
 **v5.4.0 已完成：** Controlled Real Read-Only Lab Execution（用户已授权）
 
-**下一步：** 用户需要手动设置 RMUC_ALLOW_LAB_NETWORK 并触发真实 MQTT/UDP 只读测试。Claude Code 不执行真实网络。如果测试成功，可以进入 v5.5.0 HEVC Packet / Decode Preparation。
+**v5.3.1 已完成：** Operator Review + UI Freeze Acceptance Pack（UI 第一阶段完成）
+
+**下一步：** 如果没有授权实验室环境，继续停留在 UI Freeze / Handoff 状态。如果用户明确授权实验室环境，再进入 v5.4 controlled read-only 实测复核或 v5.5 HEVC Packet / Decode Preparation。Claude Code 不执行真实网络。
 
 ## 重点说明
 

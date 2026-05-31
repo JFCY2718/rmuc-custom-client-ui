@@ -488,6 +488,17 @@ v5.0.1 是补丁版本，用来收敛 v5.0.0 后暴露的证据缺口、修正�
 
 **⚠️ 证据缺口补丁不等于 READY_FOR_LAB_TEST，不得用于比赛。OfficialLocked 继续锁定。canConnectOfficial=false。**
 
+## v5.4.1 Handoff / No-Real-Network Wording Fix
+
+v5.4.1 是文档同步补丁，修复 handoff / no-real-network 表述：
+
+- 修复 CLAUDE.md 包含 v5.3.1
+- 修复 HANDOFF 包含 no real network
+- UI 第一阶段完成（v5.3.1），仍不得默认真实联网
+- v5.4.0 Controlled Real Read-Only Lab Execution 已存在，但不得默认真实联网
+
+**⚠️ v5.4.1 只是文档修复，不新增功能。仍不能比赛。OfficialLocked 继续锁定。canConnectOfficial=false。**
+
 ## v5.4.0 Controlled Real Read-Only Lab Execution
 
 v5.4.0 是受控真实只读实验室执行版本（用户已授权）：
