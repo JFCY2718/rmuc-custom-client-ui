@@ -518,12 +518,12 @@ v4.7 将项目整理成团队交接候选版本：
 
 如需继续开发，请参考：[docs/HANDOFF_TO_NEXT_CC_SESSION.md](docs/HANDOFF_TO_NEXT_CC_SESSION.md)
 
-该文档已更新到 v5.0.1，包含：
-- 当前版本状态（v5.0.1 Evidence Gap Closure + v5.1 Entry Gate）
-- 已完成里程碑摘要（v1.0.0 - v5.0.1）
+该文档已更新到 v5.0.2，包含：
+- 当前版本状态（v5.0.2 Evidence Correction Patch）
+- 已完成里程碑摘要（v1.0.0 - v5.0.2）
 - 绝对安全规则
 - 关键目录结构
 - 必跑验证命令（含 official:* / release:* / review:* / team:* 脚本）
 - 新会话启动指引
-- 下一步建议：v5.1.0 Official Schema Alignment + Readiness Candidate（需官方 topic/proto 确认或人工确认）
+- 下一步建议：v5.1.0 Official Schema Alignment + Readiness UI Candidate
 - 压缩路线：[docs/planning/COMPRESSED_VERSION_ROADMAP.md](docs/planning/COMPRESSED_VERSION_ROADMAP.md)

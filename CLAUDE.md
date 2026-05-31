@@ -79,7 +79,7 @@ npm run build
 
 ## 当前最新版本
 
-v5.0.1 — Evidence Gap Closure + v5.1 Entry Gate
+v5.0.2 — Evidence Correction Patch
 
 ## 交接文档
 

@@ -1,5 +1,5 @@
 /**
- * Official Evidence Status — v5.0.1
+ * Official Evidence Status — v5.0.2
  *
  * 评估官方协议证据的当前状态。
  * 这是证据追踪，不是比赛认证，不是联网许可。
@@ -38,7 +38,7 @@ export interface OfficialEvidenceItem {
 }
 
 export interface OfficialEvidenceReport {
-  version: "v5.0.1";
+  version: "v5.0.2";
   canUseInCompetition: false;
   canConnectOfficial: false;
   canOpenNetworkSockets: false;
@@ -49,16 +49,18 @@ export interface OfficialEvidenceReport {
   items: OfficialEvidenceItem[];
   blockers: string[];
   warnings: string[];
-  // v5.0.1 新增
-  evidenceGapStatus: string;
-  v5_1EntryRecommended: boolean;
-  v5_1EntryBlockers: string[];
-  udpPortEvidenceItems: Array<{
-    port: number;
-    source: string;
-    confidence: string;
-    status: string;
-  }>;
+  // v5.0.2 新增
+  topicRuleStatus: string;
+  topicValueSource: string;
+  qosFrequencyStatus: string;
+  mqttTransportStatus: string;
+  udpVideoPortStatus: string;
+  udpVideoPort: number;
+  sourceUnknownPorts: number[];
+  officialStandaloneProtoStatus: string;
+  pdfMessageDefinitionStatus: string;
+  canEnterV5_1SchemaAlignmentOnly: boolean;
+  canEnterManualNetworkLab: boolean;
 }
 
 /**
@@ -78,19 +80,19 @@ export function createOfficialEvidenceReport(): OfficialEvidenceReport {
   items.push({
     id: "topic-evidence",
     name: "MQTT Topic Strings",
-    sourceKind: "TODO_VERIFY",
-    verificationStatus: "TODO_VERIFY",
+    sourceKind: "OFFICIAL_PDF",
+    verificationStatus: "CONFIRMED_BY_OFFICIAL_DOC",
     sourceFile: "docs/official/topic-evidence/TOPIC_CONFIRMATION_PATCH_V5_0.md",
     sourceVersion: "V1.3.1",
-    sourceSection: "N/A",
+    sourceSection: "2.1 指令概览",
     notes: [
-      "PDF 未提供实际 MQTT topic 字符串",
-      "所有 topic 为 DOC_CONFIRMED_BUT_NOT_LAB_VERIFIED 或 TODO_VERIFY",
-      "不能把 message name 直接当 topic",
+      "topic 为对应的指令名（CONFIRMED_BY_OFFICIAL_DOC）",
+      "指令概览表已给出指令名列表",
+      "topic values = GameStatus / RobotDynamicStatus / KeyboardMouseControl 等",
     ],
     risks: [
-      "不知道订阅哪个 topic",
-      "无法连接官方 MQTT broker",
+      "真实 MQTT 连接未验证",
+      "subscribe/publish 未验证",
     ],
   });
 
@@ -120,16 +122,17 @@ export function createOfficialEvidenceReport(): OfficialEvidenceReport {
   items.push({
     id: "qos-frequency-evidence",
     name: "QoS / Frequency",
-    sourceKind: "TODO_VERIFY",
-    verificationStatus: "TODO_VERIFY",
-    sourceFile: "N/A",
+    sourceKind: "OFFICIAL_PDF",
+    verificationStatus: "CONFIRMED_BY_OFFICIAL_DOC",
+    sourceFile: "docs/official/topic-evidence/TOPIC_CONFIRMATION_PATCH_V5_0.md",
+    sourceVersion: "V1.3.1",
+    sourceSection: "2.1 指令概览",
     notes: [
-      "PDF 未提供 QoS 级别",
-      "PDF 未提供消息频率",
+      "指令概览表给出最高 QoS 等级",
+      "指令概览表给出频率",
     ],
     risks: [
-      "无法正确配置 MQTT 客户端",
-      "可能导致消息丢失或过载",
+      "真实 MQTT 连接未验证",
     ],
   });
 
@@ -138,77 +141,69 @@ export function createOfficialEvidenceReport(): OfficialEvidenceReport {
     id: "udp-hevc-evidence",
     name: "UDP HEVC Video Stream",
     sourceKind: "OFFICIAL_PDF",
-    verificationStatus: "LAB_UNVERIFIED",
+    verificationStatus: "CONFIRMED_BY_OFFICIAL_DOC",
     sourceFile: "docs/official/extracted/COMMUNICATION_PROTOCOL_V1_3_1_EXTRACT.md",
     sourceVersion: "V1.3.1",
-    sourceSection: "Section 2.3",
+    sourceSection: "自定义客户端协议",
     notes: [
-      "PDF 确认 UDP HEVC 视频流存在",
-      "端口 6001（注意：项目中使用 3334 是错误的）",
-      "编码：HEVC (H.265)",
+      "UDP 端口 3334（CONFIRMED_BY_OFFICIAL_DOC）",
+      "编码：HEVC (H.265)（DOC_CONFIRMED_HEVC）",
+      "包头：8 bytes（帧编号、分片序号、总字节数）",
+      "6001 = SOURCE_UNKNOWN，不得作为官方端口",
     ],
     risks: [
-      "未实测验证",
-      "端口号可能不正确（6001 vs 3334）",
-      "HEVC 解码未实现",
+      "真实 UDP 收包未验证",
+      "真实 HEVC 解码未验证",
     ],
   });
 
   // 核心阻断原因
-  blockers.push("MQTT topic strings not confirmed — PDF 未提供");
-  blockers.push("Official .proto file not obtained — 只有 PDF 派生 schema");
-  blockers.push("QoS / frequency not confirmed — PDF 未提供");
-  blockers.push("Real MQTT connection not tested — 未连接真实服务器");
-  blockers.push("Real UDP/HEVC not tested — 未实测视频流");
+  blockers.push("Official standalone .proto file not found — only PDF message definitions");
+  blockers.push("Real MQTT connection not tested — 需要实验室验证");
+  blockers.push("Real UDP receive not tested — 需要实验室验证");
+  blockers.push("Real HEVC decode not tested — 需要实验室验证");
   blockers.push("PlaceholderProtoCodec still in use — 无官方 codec");
 
   // 警告
   warnings.push("official-candidate schema is derived from PDF, not official .proto");
-  warnings.push("UDP port in project (3334) may be incorrect (PDF says 6001)");
-  warnings.push("All topic evidence is NONE or TODO_VERIFY");
+  warnings.push("6001 = SOURCE_UNKNOWN, not official port");
+  warnings.push("Real MQTT / UDP / HEVC need lab verification");
 
-  // v5.0.1 新增：证据缺口状态
-  const evidenceGapStatus = "TOPIC_QOS_FREQUENCY_PROTO_UDP_UNVERIFIED";
-  const v5_1EntryRecommended = false; // 需要人工确认
-  const v5_1EntryBlockers = [
-    "MQTT topic strings not confirmed",
-    "QoS / frequency not confirmed",
-    "Official .proto file not obtained",
-    "UDP / HEVC not lab verified",
-    "broker transport not confirmed",
-  ];
-
-  // v5.0.1 新增：UDP 端口证据
-  const udpPortEvidenceItems = [
-    {
-      port: 6001,
-      source: "PDF V1.3.1 Section 2.3",
-      confidence: "HIGH",
-      status: "OFFICIAL_EVIDENCE",
-    },
-    {
-      port: 3334,
-      source: "Early project planning",
-      confidence: "LOW",
-      status: "DEPRECATED_NO_OFFICIAL_EVIDENCE",
-    },
-  ];
+  // v5.0.2 新增：证据状态
+  const topicRuleStatus = "CONFIRMED_BY_OFFICIAL_DOC";
+  const topicValueSource = "DERIVED_FROM_INSTRUCTION_NAMES";
+  const qosFrequencyStatus = "CONFIRMED_BY_OFFICIAL_DOC";
+  const mqttTransportStatus = "DOC_EXAMPLE_CONFIRMED_LAB_UNVERIFIED";
+  const udpVideoPortStatus = "CONFIRMED_BY_OFFICIAL_DOC";
+  const udpVideoPort = 3334;
+  const sourceUnknownPorts = [6001];
+  const officialStandaloneProtoStatus = "NOT_FOUND";
+  const pdfMessageDefinitionStatus = "CONFIRMED_BY_OFFICIAL_DOC";
+  const canEnterV5_1SchemaAlignmentOnly = true;
+  const canEnterManualNetworkLab = false;
 
   return {
-    version: "v5.0.1",
+    version: "v5.0.2",
     canUseInCompetition: false,
     canConnectOfficial: false,
     canOpenNetworkSockets: false,
     officialLocked: true,
-    topicEvidenceStatus: "TODO_VERIFY",
+    topicEvidenceStatus: "CONFIRMED_BY_OFFICIAL_DOC",
     protoEvidenceStatus: "DERIVED_FROM_OFFICIAL_DOC",
     labVerified: false,
     items,
     blockers,
     warnings,
-    evidenceGapStatus,
-    v5_1EntryRecommended,
-    v5_1EntryBlockers,
-    udpPortEvidenceItems,
+    topicRuleStatus,
+    topicValueSource,
+    qosFrequencyStatus,
+    mqttTransportStatus,
+    udpVideoPortStatus,
+    udpVideoPort,
+    sourceUnknownPorts,
+    officialStandaloneProtoStatus,
+    pdfMessageDefinitionStatus,
+    canEnterV5_1SchemaAlignmentOnly,
+    canEnterManualNetworkLab,
   };
 }

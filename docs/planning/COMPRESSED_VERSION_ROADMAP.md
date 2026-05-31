@@ -1,19 +1,21 @@
 # Compressed Version Roadmap
 
-> v5.0.1 — 压缩后推荐路线
+> v5.0.2 — 压缩后推荐路线
 >
-> **⚠️ 本路线基于 v5.0.0 发现的证据缺口进行调整。**
+> **⚠️ 本路线基于 v5.0.2 证据纠偏后进行调整。**
 
 ## 背景
 
-v5.0.0 发现以下证据仍 TODO_VERIFY：
-- MQTT topic 字符串
-- QoS / frequency
-- broker transport
-- 官方 .proto 文件
-- UDP / HEVC 端口与编码
+v5.0.2 证据纠偏后，以下证据状态已明确：
 
-因此，原计划中 v5.2（Manual MQTT Lab）和 v5.3（UDP Video Lab）不能合并到 v5.1。
+- **MQTT topic rule**：CONFIRMED_BY_OFFICIAL_DOC（topic 为对应指令名）
+- **QoS / frequency**：CONFIRMED_BY_OFFICIAL_DOC（指令概览表给出）
+- **broker transport**：DOC_EXAMPLE_CONFIRMED（示例代码使用 TCP MQTT）
+- **官方 .proto 文件**：NOT_FOUND（只有 PDF message definitions）
+- **UDP 端口**：3334 = CONFIRMED_BY_OFFICIAL_DOC
+- **HEVC 编码**：DOC_CONFIRMED_HEVC / LAB_UNVERIFIED
+
+因此，v5.1 可以进入 schema alignment / readiness UI only，但不能进入真实联网。
 
 ## 压缩后路线
 
@@ -21,6 +23,7 @@ v5.0.0 发现以下证据仍 TODO_VERIFY：
 |--------|-----------|-------------|-------------|
 | v5.0.0 | 原 v5.0 + 部分 v5.1 | Official evidence patch + evidence status model | 否 |
 | v5.0.1 | 证据缺口收敛 | v5.1 入口条件检查 + 端口统一 + 路线校准 | 否 |
+| v5.0.2 | 证据纠偏 | 证据状态纠正 + v5.1 入口调整 | 否 |
 | v5.1.0 | 原 v5.1 + 部分 v5.2 前置 | Official schema alignment + readiness UI candidate | 否 |
 | v5.2.0 | 原 v5.2 + v5.3 | Manual MQTT lab candidate + UDP video lab candidate | 仅 manual lab-only |
 | v5.3.0 | 原 v5.4 + v5.5 | HEVC display candidate + integrated lab release | 仅 manual lab-only |
@@ -32,10 +35,18 @@ v5.0.0 发现以下证据仍 TODO_VERIFY：
 
 ### 为什么 v5.1 不能合并 manual MQTT / UDP
 
-1. **topic 未确认** — 所有 MQTT topic 为 TODO_VERIFY
-2. **QoS / frequency 未确认** — 无法正确配置 MQTT 客户端
-3. **官方 .proto 未获取** — 只有 PDF 派生 schema
-4. **UDP 端口未验证** — 6001（官方）vs 3334（旧规划）
+1. **官方 .proto 未获取** — 只有 PDF message definitions，没有独立 .proto 文件
+2. **真实 MQTT 未验证** — 需要连接实际赛事引擎验证
+3. **真实 UDP 未验证** — 需要实验室收包验证
+4. **真实 HEVC 未验证** — 需要实验室解码显示验证
+
+### v5.0.2 纠偏后的证据状态
+
+1. **topic rule**：CONFIRMED_BY_OFFICIAL_DOC（topic 为对应指令名）
+2. **QoS / frequency**：CONFIRMED_BY_OFFICIAL_DOC（指令概览表给出）
+3. **broker transport**：DOC_EXAMPLE_CONFIRMED（示例代码使用 TCP MQTT）
+4. **UDP 3334**：CONFIRMED_BY_OFFICIAL_DOC
+5. **HEVC**：DOC_CONFIRMED_HEVC / LAB_UNVERIFIED
 
 ### 合并版本的原则
 
@@ -78,10 +89,10 @@ v5.0.0 发现以下证据仍 TODO_VERIFY：
 - 仅 manual lab-only
 
 **前提条件：**
-- 官方 topic 字符串确认
-- QoS / frequency 确认
-- broker transport 确认
-- UDP 端口确认（6001）
+- topic rule 已确认（✅ CONFIRMED_BY_OFFICIAL_DOC）
+- QoS / frequency 已确认（✅ CONFIRMED_BY_OFFICIAL_DOC）
+- broker transport 已确认（✅ DOC_EXAMPLE_CONFIRMED）
+- UDP 端口已确认（✅ 3334 CONFIRMED_BY_OFFICIAL_DOC）
 - 人工确认进入 lab
 
 **安全要求：**

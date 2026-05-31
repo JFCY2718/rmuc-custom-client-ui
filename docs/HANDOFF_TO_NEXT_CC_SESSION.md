@@ -1,29 +1,30 @@
 # RMUC Custom Client UI - Handoff to Next Claude Code Session
 
-> 最后更新：v5.0.1
+> 最后更新：v5.0.2
 
 ## Current Version
 
-* 当前最新 tag：v5.0.1
+* 当前最新 tag：v5.0.2
 * 当前分支：main
 * 远程：origin/main (https://github.com/JFCY2718/rmuc-custom-client-ui.git)
 * 工作区预期：clean
 
 ## Current Status Summary
 
-v5.0.1 已完成 Evidence Gap Closure + v5.1 Entry Gate：
+v5.0.2 已完成 Evidence Correction Patch：
 
-* Evidence Gap Closure 文档（证据缺口收敛）
-* v5.1 Entry Gate 检查脚本
-* Compressed Version Roadmap（压缩路线文档）
-* UDP 端口统一说明（6001 官方 vs 3334 旧规划）
-* topic 仍 DOC_CONFIRMED_BUT_NOT_LAB_VERIFIED（PDF 确认消息存在，但 topic 字符串未知）
+* 证据状态纠偏（topic/QoS/frequency/UDP port）
+* topic rule = CONFIRMED_BY_OFFICIAL_DOC（topic 为对应指令名）
+* QoS / frequency = CONFIRMED_BY_OFFICIAL_DOC（指令概览表给出）
+* UDP 3334 = CONFIRMED_BY_OFFICIAL_DOC
+* 6001 = SOURCE_UNKNOWN
 * proto 仍 DERIVED_FROM_OFFICIAL_DOC（从 PDF 派生，不是官方 .proto）
-* QoS / frequency 仍 TODO_VERIFY
-* UDP / HEVC 仍 LAB_UNVERIFIED
+* broker transport = DOC_EXAMPLE_CONFIRMED / LAB_UNVERIFIED
+* real MQTT / UDP / HEVC 仍 LAB_UNVERIFIED
 * canConnectOfficial 仍 false
 * OfficialLocked 仍锁定
 * 不能用于比赛
+* 可进入 v5.1 schema alignment / readiness UI only
 
 ## Completed Major Milestones
 
@@ -68,6 +69,7 @@ v5.0.1 已完成 Evidence Gap Closure + v5.1 Entry Gate：
 | v4.7.0 | UI/UX freeze + team handoff candidate |
 | v5.0.0 | Official topic / proto evidence patch |
 | v5.0.1 | Evidence gap closure + v5.1 entry gate |
+| v5.0.2 | Evidence correction patch |
 
 ## Absolute Safety Rules
 
@@ -86,12 +88,19 @@ v5.0.1 已完成 Evidence Gap Closure + v5.1 Entry Gate：
 * 不做真实 HEVC 解码
 * 所有真实网络只能 manual-only，并要求 `RMUC_ALLOW_LAB_NETWORK=I_UNDERSTAND_THIS_IS_LAB_ONLY`
 
+## Key v5.0.2 Files
+
+```
+docs/official/v5/V5_0_2_EVIDENCE_CORRECTION_PATCH.md              — 证据纠偏文档
+scripts/official/verify-v5-0-2-evidence-correction.mjs             — 证据纠偏检查脚本
+```
+
 ## Key v5.0.1 Files
 
 ```
-docs/official/v5/V5_0_1_EVIDENCE_GAP_CLOSURE.md                   — 证据缺口收敛文档
-docs/planning/COMPRESSED_VERSION_ROADMAP.md                        — 压缩路线文档
-scripts/official/verify-v5-1-entry-gate.mjs                        — v5.1 入口检查脚本
+docs/official/v5/V5_0_1_EVIDENCE_GAP_CLOSURE.md                   — 证据缺口收敛文档（已更新 v5.0.2 纠偏说明）
+docs/planning/COMPRESSED_VERSION_ROADMAP.md                        — 压缩路线文档（已更新 v5.0.2）
+scripts/official/verify-v5-1-entry-gate.mjs                        — v5.1 入口检查脚本（已更新 v5.0.2）
 ```
 
 ## Key v5.0 Files
@@ -284,15 +293,14 @@ npm run build
 
 ## Next Recommended Sprint
 
-建议下一版：**v5.1.0 Official Schema Alignment + Readiness Candidate**
+建议下一版：**v5.1.0 Official Schema Alignment + Readiness UI Candidate**
 
 目标：
 
-* 如果官方 topic 字符串确认：做 v5.1.0 Official Schema Alignment + Readiness Candidate
-* 如果官方 .proto 文件获取：做 v5.1.0 Official Schema Alignment + Readiness Candidate
-* 如果用户人工确认：即使 topic/QoS/frequency 未补齐，也只做 schema alignment / readiness UI
-* 如果官方证据仍不足且无人工确认：进入 v5.0.2 Official Evidence Supplement
-* readiness 仍 LOCKED（直到所有 topic + proto + mapper 都 CONFIRMED）
+* 进入 v5.1.0 Official Schema Alignment + Readiness UI Candidate
+* 只做 schema alignment / readiness UI，不做真实联网
+* readiness 仍 LOCKED（直到真实 MQTT / UDP / HEVC 验证通过）
+* 真实联网留到 v5.2+，且必须人工确认
 
 压缩路线详见：[docs/planning/COMPRESSED_VERSION_ROADMAP.md](docs/planning/COMPRESSED_VERSION_ROADMAP.md)
 

@@ -2,9 +2,14 @@
 
 > v5.0.0 补丁版本 — 证据缺口收敛 + v5.1 入口条件检查
 >
+> **⚠️ v5.0.2 correction note: v5.0.1 对 topic/QoS/frequency/UDP port 判断过度保守或错误。**
+> **详见：[V5_0_2_EVIDENCE_CORRECTION_PATCH.md](V5_0_2_EVIDENCE_CORRECTION_PATCH.md)**
+>
 > **⚠️ 本版本不允许真实联网。不允许比赛使用。canConnectOfficial=false。**
 
 ## 1. 当前 v5.0.0 证据状态
+
+**⚠️ v5.0.2 correction note: 以下表格中的 topic/QoS/frequency/UDP port 判断已被纠正。**
 
 | 项目 | v5.0.0 状态 | 是否阻塞 v5.1 | 说明 |
 |------|-------------|---------------|------|
@@ -19,33 +24,34 @@
 | canUseInCompetition | false | 否 | 必须保持 |
 | canOpenNetworkSockets | false | 否 | 必须保持 |
 
+**v5.0.2 纠正后：topic rule = CONFIRMED_BY_OFFICIAL_DOC，QoS/frequency = CONFIRMED_BY_OFFICIAL_DOC，UDP 3334 = CONFIRMED_BY_OFFICIAL_DOC，6001 = SOURCE_UNKNOWN。**
+
 ## 2. v5.1 入口条件
+
+**⚠️ v5.0.2 correction note: v5.1 入口条件已调整。**
 
 ### 条件 A：官方资料补齐
 
 进入 v5.1.0 前必须满足以下所有条件：
 
-- [ ] 官方 topic 字符串明确
+- [x] 官方 topic rule 明确（CONFIRMED_BY_OFFICIAL_DOC：topic 为对应指令名）
 - [ ] 官方 .proto 文件获得，或官方确认 PDF 派生 schema 可用于实现
-- [ ] QoS / frequency 明确
-- [ ] broker transport 明确
-- [ ] UDP / HEVC 端口与编码格式明确
+- [x] QoS / frequency 明确（CONFIRMED_BY_OFFICIAL_DOC：指令概览表给出）
+- [x] broker transport 明确（DOC_EXAMPLE_CONFIRMED：示例代码使用 TCP MQTT）
+- [x] UDP / HEVC 端口与编码格式明确（CONFIRMED_BY_OFFICIAL_DOC：3334 / HEVC）
 
 ### 条件 B：人工决定进入"受限 v5.1"
 
-如果用户明确确认，即使 topic/QoS/frequency 未补齐，也可以进入 v5.1.0，但必须满足：
+如果用户明确确认，即使官方 .proto 未获得，也可以进入 v5.1.0，但必须满足：
 
 - [ ] 用户明确确认：只做 schema alignment / readiness UI，不做真实联网
 - [ ] canConnectOfficial 仍 false
 - [ ] network socket 仍 false
 - [ ] 不进入 MQTT manual lab
 
-### 不满足条件时
+### v5.0.2 结论
 
-如果两个条件都不满足：
-
-- ❌ 不进入 v5.1.0
-- ⏸️ 继续停留在 v5.0.x 补证据
+**可以进入 v5.1.0 schema alignment / readiness UI only，但不能进入真实 MQTT / UDP / HEVC lab network。**
 
 ## 3. v5.1 禁止事项
 
@@ -60,18 +66,20 @@ v5.1.0 不得：
 
 ## 4. UDP 端口统一说明
 
+**⚠️ v5.0.2 correction note: v5.0.1 对 UDP 端口判断错误。**
+
 ### 端口来源分析
 
 | 端口 | 来源 | 可信度 | 说明 |
 |------|------|--------|------|
-| 6001 | PDF V1.3.1 Section 2.3 | 高（官方文档） | 官方通信协议明确指定 |
-| 3334 | 早期项目规划 | 低（推测） | 项目早期规划，非官方来源 |
+| 3334 | 通信协议 V1.3.1 自定义客户端协议 | 高（官方文档） | 官方通信协议明确指定 |
+| 6001 | 来源不明 | 无 | 当前没有可追溯官方证据 |
 
-### 统一结论
+### 统一结论（v5.0.2 纠正后）
 
-- **官方证据**：UDP HEVC 视频流端口为 **6001**
-- **旧规划**：项目早期使用 3334，但无官方依据
-- **v5.0.1 决定**：以官方证据 6001 为准，3334 标记为 deprecated
+- **官方证据**：UDP HEVC 视频流端口为 **3334**
+- **6001**：SOURCE_UNKNOWN，不得作为官方端口
+- **v5.0.2 决定**：以官方证据 3334 为准，6001 标记为 SOURCE_UNKNOWN
 
 ### 安全要求
 
@@ -81,23 +89,21 @@ v5.1.0 不得：
 
 ## 5. 后续路线建议
 
-### 如果证据补齐
+**⚠️ v5.0.2 correction note: 后续路线已调整。**
+
+### 进入 v5.1.0（可以）
 
 进入 v5.1.0 Official Schema Alignment + Readiness Candidate：
-- 对齐 official-candidate schema 与官方 .proto
+- 对齐 official-candidate schema 与官方 PDF message definitions
 - 更新 readiness UI
 - 仍不真实联网
 
-### 如果证据未补齐
+### 进入 v5.2+（需要人工确认）
 
-进入 v5.0.2 Official Evidence Supplement：
-- 继续补充官方证据
-- 更新 evidence status
-- 等待官方资料
-
-### 如果用户要求合并路线
-
-v5.1.0 只能合并"schema alignment + readiness UI"，不能合并 manual MQTT / UDP 实验室联网。
+进入 v5.2.0 Manual MQTT + UDP Video Manual Lab Candidate：
+- 需要人工确认
+- 需要实验室验证
+- canConnectOfficial 仍 false（除非人工确认）
 
 ## 6. 安全声明
 

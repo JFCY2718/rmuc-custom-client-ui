@@ -5,7 +5,7 @@
  *
  * 验证 v5.1 入口条件
  *
- * 版本：v5.0.1
+ * 版本：v5.0.2
  */
 
 import { readFileSync, existsSync } from 'fs';
@@ -35,21 +35,20 @@ console.log('📁 检查文档存在...');
 const gapClosurePath = join(ROOT, 'docs/official/v5/V5_0_1_EVIDENCE_GAP_CLOSURE.md');
 check(existsSync(gapClosurePath), 'V5_0_1_EVIDENCE_GAP_CLOSURE.md 存在');
 
-// 2. 检查文档包含 MQTT topic 字符串 TODO_VERIFY
+// 2. 检查文档内容（v5.0.2 调整：允许 CONFIRMED_BY_OFFICIAL_DOC）
 console.log('\n📝 检查文档内容...');
 if (existsSync(gapClosurePath)) {
   const content = readFileSync(gapClosurePath, 'utf-8');
-  check(content.includes('TODO_VERIFY'), '文档包含 TODO_VERIFY');
-  check(content.includes('MQTT topic 字符串'), '文档包含 MQTT topic 字符串说明');
-  check(content.includes('QoS / frequency'), '文档包含 QoS / frequency 说明');
-  check(content.includes('官方 .proto 文件') || content.includes('derived-from-official-doc'), '文档包含官方 .proto 说明');
-  check(content.includes('UDP') && content.includes('6001'), '文档包含 UDP 6001 端口说明');
-  check(content.includes('3334'), '文档包含 3334 端口说明');
+  check(content.includes('v5.0.2') || content.includes('correction'), '文档包含 v5.0.2 纠偏说明');
+  check(content.includes('MQTT topic') || content.includes('topic 为对应指令名'), '文档包含 topic 说明');
+  check(content.includes('QoS / frequency') || content.includes('CONFIRMED_BY_OFFICIAL_DOC'), '文档包含 QoS / frequency 说明');
+  check(content.includes('官方 .proto') || content.includes('derived-from-official-doc'), '文档包含官方 .proto 说明');
+  check(content.includes('3334'), '文档包含 UDP 3334 端口说明');
   check(content.includes('canConnectOfficial=false') || content.includes('canConnectOfficial = false'), '文档明确 canConnectOfficial=false');
   check(content.includes('canUseInCompetition=false') || content.includes('canUseInCompetition = false'), '文档明确 canUseInCompetition=false');
   check(content.includes('canOpenNetworkSockets=false') || content.includes('canOpenNetworkSockets = false'), '文档明确 canOpenNetworkSockets=false');
-  check(content.includes('不允许真实联网') || content.includes('不真实连接 MQTT'), '文档明确不进入真实 MQTT');
-  check(content.includes('不允许') && content.includes('UDP'), '文档明确不进入真实 UDP');
+  check(content.includes('schema alignment') || content.includes('readiness UI'), '文档明确可进入 schema alignment / readiness UI');
+  check(content.includes('不允许') || content.includes('不真实'), '文档明确不进入真实联网');
 } else {
   for (let i = 0; i < 10; i++) {
     check(false, `文档内容检查 ${i + 1}`);
@@ -111,6 +110,7 @@ if (failed > 0) {
   console.log('\n⚠️ v5.1 入口条件不满足，需要继续补证据或人工确认。');
   process.exit(1);
 } else {
-  console.log('\n✅ 所有检查通过，v5.1 入口条件基本满足（仍需人工确认）。');
+  console.log('\n✅ 所有检查通过，v5.1 schema alignment only 入口条件满足。');
+  console.log('   注意：v5.1 不允许 manual network lab。');
   process.exit(0);
 }

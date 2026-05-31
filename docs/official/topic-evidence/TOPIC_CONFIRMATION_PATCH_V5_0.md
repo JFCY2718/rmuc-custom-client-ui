@@ -2,6 +2,9 @@
 
 > v5.0.0 — Official Topic / Proto Evidence Patch
 >
+> **⚠️ v5.0.2 correction note: v5.0.0 对 topic/QoS/frequency/UDP port 判断已被纠正。**
+> **详见：[V5_0_2_EVIDENCE_CORRECTION_PATCH.md](../v5/V5_0_2_EVIDENCE_CORRECTION_PATCH.md)**
+>
 > **⚠️ 本版本不允许真实联网。不允许比赛使用。canConnectOfficial=false。**
 
 ## 1. 证据来源
@@ -25,13 +28,13 @@
 
 ### 2.2 Topic 字符串
 
-**关键发现：PDF 未提供实际 MQTT topic 字符串。**
+**v5.0.2 纠正：topic 为对应的指令名。**
 
-从 C# 示例代码（Section 3）可知：
-- 示例使用 `topic` 变量，但未给出实际值
-- 无法从 PDF 推导出真实 topic 字符串
+从通信协议 V1.3.1 自定义客户端协议可知：
+- topic 为对应的指令名（如 GameStatus、RobotDynamicStatus、KeyboardMouseControl 等）
+- 指令概览表已给出指令名列表
 
-**结论：所有 topic 仍为 UNKNOWN / TODO_VERIFY。**
+**v5.0.2 结论：topic rule = CONFIRMED_BY_OFFICIAL_DOC，topic values = DERIVED_FROM_INSTRUCTION_NAMES。**
 
 ### 2.3 ProtoBuf 消息
 
@@ -42,14 +45,25 @@
 
 ### 2.4 UDP 视频流
 
-从 PDF Section 2.3 可知：
-- UDP 端口：**6001**（注意：项目中使用 3334 是错误的）
+**v5.0.2 纠正：UDP 端口为 3334，不是 6001。**
+
+从通信协议 V1.3.1 自定义客户端协议可知：
+- UDP 端口：**3334**（CONFIRMED_BY_OFFICIAL_DOC）
 - 编码：**HEVC (H.265)**
 - 传输：原始 UDP，非 MQTT
+- 包头：8 bytes（帧编号、当前帧内分片序号、当前帧总字节数）
+
+**v5.0.2 结论：6001 = SOURCE_UNKNOWN，不得作为官方端口。**
 
 ### 2.5 QoS / Frequency
 
-**PDF 未提供 QoS 级别和消息频率信息。**
+**v5.0.2 纠正：指令概览表已给出最高 QoS 等级和频率。**
+
+从通信协议 V1.3.1 指令概览表可知：
+- 每条指令的最高 QoS 等级
+- 每条指令的频率
+
+**v5.0.2 结论：QoS / frequency = CONFIRMED_BY_OFFICIAL_DOC。**
 
 ## 3. Topic 确认状态
 

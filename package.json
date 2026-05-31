@@ -46,6 +46,7 @@
     "official:proto-source": "node scripts/official/verify-official-proto-source.mjs",
     "official:evidence-patch": "node scripts/official/verify-v5-evidence-patch.mjs",
     "official:v5-1-entry-gate": "node scripts/official/verify-v5-1-entry-gate.mjs",
+    "official:v5-0-2-evidence-correction": "node scripts/official/verify-v5-0-2-evidence-correction.mjs",
     "release:artifact-inventory": "node scripts/release/collect-release-artifact-inventory.mjs",
     "release:locked-candidate": "node scripts/release/verify-locked-lab-candidate.mjs",
     "release:locked-summary": "node scripts/release/locked-candidate-qc-summary.mjs",
