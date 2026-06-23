@@ -29,3 +29,5 @@ src-tauri/target/
 # temporary
 .tmp/
 .cache/
+CLAUDE.md
+.claude/
