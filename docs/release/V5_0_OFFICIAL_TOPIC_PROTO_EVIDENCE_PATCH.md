@@ -73,7 +73,7 @@
 ```bash
 npm run official:topic-patch
 npm run official:proto-source
-npm run official:evidence-patch
+node scripts/official/verify-v5-evidence-patch.mjs
 npm run build
 ```
 

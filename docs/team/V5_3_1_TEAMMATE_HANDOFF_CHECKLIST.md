@@ -44,15 +44,15 @@ npm run tauri:dev
 
 ```bash
 # 运行所有 v5.3.1 QC
-npm run review:v5-3-1-ui-freeze-acceptance
-npm run review:v5-3-1-operator-handoff
-npm run review:v5-3-1-no-real-network-ui
+node scripts/review/verify-v5-3-1-ui-freeze-acceptance.mjs
+node scripts/review/verify-v5-3-1-operator-handoff.mjs
+node scripts/review/verify-v5-3-1-no-real-network-ui.mjs
 
 # 运行 v5.3 QC
-npm run lab:v5-3-combined-candidate
-npm run lab:v5-3-dry-run-preview
-npm run lab:v5-3-controlled-readonly
-npm run lab:v5-3-no-real-network
+node scripts/lab/verify-v5-3-combined-candidate.mjs
+node scripts/lab/verify-v5-3-dry-run-preview.mjs
+node scripts/lab/verify-v5-3-controlled-readonly.mjs
+node scripts/lab/verify-v5-3-no-real-network.mjs
 
 # 运行核心安全 QC
 npm run build

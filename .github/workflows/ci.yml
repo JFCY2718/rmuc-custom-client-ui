@@ -35,6 +35,21 @@ jobs:
       - name: Build
         run: npx vite build
 
+  verify:
+    name: Repo verification scripts
+    runs-on: ubuntu-latest
+    # 暂不阻塞：这批脚本是按版本累积下来的，先用 CI 摸清实际通过率再决定是否设为必过。
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Run all verify-*.mjs
+        run: npm run verify:all
+
   rust:
     name: Tauri backend (fmt + clippy + check)
     runs-on: ubuntu-22.04

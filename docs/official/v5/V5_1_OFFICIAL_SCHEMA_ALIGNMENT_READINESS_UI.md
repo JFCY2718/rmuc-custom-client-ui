@@ -72,8 +72,8 @@
 ## QC 命令
 
 ```bash
-npm run official:v5-1-schema-alignment
-npm run official:v5-1-readiness-ui
+node scripts/official/verify-v5-1-schema-alignment.mjs
+node scripts/official/verify-v5-1-readiness-ui.mjs
 npm run build
 ```
 

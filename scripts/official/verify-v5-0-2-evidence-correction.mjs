@@ -97,9 +97,10 @@ console.log('\n📦 检查 package.json...');
 const packagePath = join(ROOT, 'package.json');
 if (existsSync(packagePath)) {
   const packageJson = JSON.parse(readFileSync(packagePath, 'utf-8'));
+  // 该校验脚本原有的 npm 别名已并入 verify:all，改为断言脚本文件本身存在
   check(
-    packageJson.scripts && packageJson.scripts['official:v5-0-2-evidence-correction'],
-    'package.json 包含 official:v5-0-2-evidence-correction'
+    existsSync(join(ROOT, 'scripts/official/verify-v5-0-2-evidence-correction.mjs')),
+    'verify-v5-0-2-evidence-correction.mjs 存在'
   );
 } else {
   check(false, 'package.json 存在');

@@ -76,10 +76,10 @@
 ## QC 命令
 
 ```bash
-npm run lab:v5-3-combined-candidate
-npm run lab:v5-3-dry-run-preview
-npm run lab:v5-3-controlled-readonly
-npm run lab:v5-3-no-real-network
+node scripts/lab/verify-v5-3-combined-candidate.mjs
+node scripts/lab/verify-v5-3-dry-run-preview.mjs
+node scripts/lab/verify-v5-3-controlled-readonly.mjs
+node scripts/lab/verify-v5-3-no-real-network.mjs
 npm run build
 ```
 

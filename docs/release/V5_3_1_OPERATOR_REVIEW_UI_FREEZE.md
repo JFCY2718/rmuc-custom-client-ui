@@ -63,9 +63,9 @@ UI 验收与操作手交接冻结版本。
 ## QC 命令
 
 ```bash
-npm run review:v5-3-1-ui-freeze-acceptance
-npm run review:v5-3-1-operator-handoff
-npm run review:v5-3-1-no-real-network-ui
+node scripts/review/verify-v5-3-1-ui-freeze-acceptance.mjs
+node scripts/review/verify-v5-3-1-operator-handoff.mjs
+node scripts/review/verify-v5-3-1-no-real-network-ui.mjs
 npm run build
 ```
 

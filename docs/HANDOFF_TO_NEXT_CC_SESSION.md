@@ -484,8 +484,8 @@ npm run official:unlock-criteria
 npm run official:topic-safety
 npm run official:topic-patch
 npm run official:proto-source
-npm run official:evidence-patch
-npm run official:v5-1-entry-gate
+node scripts/official/verify-v5-evidence-patch.mjs
+node scripts/official/verify-v5-1-entry-gate.mjs
 
 # Release 层
 npm run release:artifact-inventory
@@ -521,10 +521,10 @@ npm run lab:env-check
 npm run lab:preflight
 
 # v5.3 Lab 层
-npm run lab:v5-3-combined-candidate
-npm run lab:v5-3-dry-run-preview
-npm run lab:v5-3-controlled-readonly
-npm run lab:v5-3-no-real-network
+node scripts/lab/verify-v5-3-combined-candidate.mjs
+node scripts/lab/verify-v5-3-dry-run-preview.mjs
+node scripts/lab/verify-v5-3-controlled-readonly.mjs
+node scripts/lab/verify-v5-3-no-real-network.mjs
 
 # 构建
 npm run build

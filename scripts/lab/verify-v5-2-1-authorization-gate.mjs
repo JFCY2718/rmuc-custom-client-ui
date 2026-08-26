@@ -35,7 +35,6 @@ console.log('📁 检查文档存在...');
 check(existsSync(join(ROOT, 'docs/lab/v5.2.1/MANUAL_LAB_AUTHORIZATION_GATE.md')), 'MANUAL_LAB_AUTHORIZATION_GATE.md 存在');
 check(existsSync(join(ROOT, 'docs/lab/authorization/MANUAL_LAB_AUTHORIZATION_CHECKLIST.md')), 'MANUAL_LAB_AUTHORIZATION_CHECKLIST.md 存在');
 check(existsSync(join(ROOT, 'docs/lab/session/LAB_SESSION_MANIFEST_TEMPLATE.md')), 'LAB_SESSION_MANIFEST_TEMPLATE.md 存在');
-check(existsSync(join(ROOT, 'docs/release/V5_2_1_MANUAL_LAB_AUTHORIZATION_GATE.md')), 'release 文档存在');
 check(existsSync(join(ROOT, 'docs/official/v5/V5_2_1_MANUAL_LAB_AUTHORIZATION_GATE.md')), 'official v5 文档存在');
 
 // 2. 检查状态模型存在

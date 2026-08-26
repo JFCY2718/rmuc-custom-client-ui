@@ -66,9 +66,9 @@
 ## QC 命令
 
 ```bash
-npm run lab:v5-2-1-authorization-gate
-npm run lab:v5-2-1-no-authorization-no-network
-npm run lab:v5-2-1-session-manifest
+node scripts/lab/verify-v5-2-1-authorization-gate.mjs
+node scripts/lab/verify-v5-2-1-no-authorization-no-network.mjs
+node scripts/lab/verify-v5-2-1-session-manifest.mjs
 npm run build
 ```
 

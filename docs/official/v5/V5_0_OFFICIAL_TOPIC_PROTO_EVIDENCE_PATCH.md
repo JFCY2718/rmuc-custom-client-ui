@@ -136,12 +136,12 @@
 # v5.0 新增脚本
 npm run official:topic-patch
 npm run official:proto-source
-npm run official:evidence-patch
+node scripts/official/verify-v5-evidence-patch.mjs
 
 # review 脚本兼容别名
-npm run review:candidate
-npm run review:artifacts
-npm run review:offline-safety
+npm run review:demo-candidate
+npm run review:summary
+npm run review:demo-candidate
 
 # 核心安全 QC
 npm run build

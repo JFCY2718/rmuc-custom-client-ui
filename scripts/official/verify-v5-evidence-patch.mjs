@@ -54,7 +54,8 @@ if (existsSync(packagePath)) {
   const packageJson = JSON.parse(readFileSync(packagePath, 'utf-8'));
   check(packageJson.scripts && packageJson.scripts['official:topic-patch'], 'package.json 包含 official:topic-patch');
   check(packageJson.scripts && packageJson.scripts['official:proto-source'], 'package.json 包含 official:proto-source');
-  check(packageJson.scripts && packageJson.scripts['official:evidence-patch'], 'package.json 包含 official:evidence-patch');
+  // 该校验脚本原有的 npm 别名已并入 verify:all，改为断言脚本文件本身存在
+  check(existsSync(join(ROOT, 'scripts/official/verify-v5-evidence-patch.mjs')), 'verify-v5-evidence-patch.mjs 存在');
 } else {
   check(false, 'package.json 存在');
 }

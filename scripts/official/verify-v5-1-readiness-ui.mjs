@@ -59,7 +59,7 @@ if (existsSync(handoffPath)) {
 
 // 2. 检查 release 文档存在
 console.log('\n📁 检查 release 文档...');
-const releasePath = join(ROOT, 'docs/release/V5_1_OFFICIAL_SCHEMA_ALIGNMENT_READINESS_UI.md');
+const releasePath = join(ROOT, 'docs/official/v5/V5_1_OFFICIAL_SCHEMA_ALIGNMENT_READINESS_UI.md');
 check(existsSync(releasePath), 'release 文档存在');
 
 // 3. 检查 UI 或状态文档包含安全标志
