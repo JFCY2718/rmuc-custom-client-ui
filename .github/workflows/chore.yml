@@ -1,0 +1,64 @@
+name: Chore
+
+# 手动触发的维护任务。
+# 这些任务需要本地没有的工具链（Rust / Node），所以放在 runner 上跑。
+# runner 不往仓库写任何东西：结果以 patch 工件形式导出，由人下载后本地应用，
+# GITHUB_TOKEN 保持只读。
+on:
+  workflow_dispatch:
+    inputs:
+      task:
+        description: 要执行的维护任务
+        required: true
+        type: choice
+        options:
+          - rust-fmt
+          - npm-lockfile
+
+permissions:
+  contents: read
+
+jobs:
+  chore:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rust toolchain
+        if: inputs.task == 'rust-fmt'
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt
+
+      - name: Run cargo fmt
+        if: inputs.task == 'rust-fmt'
+        working-directory: src-tauri
+        run: cargo fmt --all
+
+      - name: Set up Node
+        if: inputs.task == 'npm-lockfile'
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Refresh package-lock.json
+        if: inputs.task == 'npm-lockfile'
+        run: npm install --package-lock-only
+
+      - name: Export result as patch
+        run: |
+          if git diff --quiet; then
+            echo "No changes produced by '${{ inputs.task }}'."
+            exit 0
+          fi
+          git diff > chore.patch
+          echo "--- patch summary ---"
+          git diff --stat
+
+      - name: Upload patch
+        if: hashFiles('chore.patch') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: chore-${{ inputs.task }}-patch
+          path: chore.patch
+          retention-days: 7
