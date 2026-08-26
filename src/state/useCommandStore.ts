@@ -18,7 +18,7 @@ type AddCommandInput = {
 
 type CommandStore = {
   commands: CommandIntent[];
-  addCommand: (input: AddCommandInput) => string;
+  addCommand: (input: AddCommandInput) => CommandIntent;
   updateCommandStatus: (id: string, status: CommandStatus) => void;
   clearCommands: () => void;
 };
@@ -46,7 +46,7 @@ export const useCommandStore = create<CommandStore>()(
           commands: [command, ...state.commands].slice(0, 30),
         }));
 
-        return id;
+        return command;
       },
 
       updateCommandStatus: (id, status) =>

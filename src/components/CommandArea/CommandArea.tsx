@@ -119,11 +119,14 @@ export function CommandArea() {
   const clearCommands = useCommandStore((store) => store.clearCommands);
 
   const submitCommand = async (command: CommandButton) => {
-    const id = addCommand({
+    // addCommand 已构造好完整的 CommandIntent（含时间戳），直接复用，
+    // 避免在组件内重复调用 Date.now() 造成渲染期不纯。
+    const intent = addCommand({
       type: command.type,
       label: command.label,
       payload: command.payload,
     });
+    const id = intent.id;
 
     // official_locked 模式：不发送，直接返回 failed
     if (mode === "official_locked") {
@@ -132,17 +135,6 @@ export function CommandArea() {
       setConfirmCommand(null);
       return;
     }
-
-    // 构造 CommandIntent 供 dispatcher 使用
-    const intent: CommandIntent = {
-      id,
-      type: command.type,
-      label: command.label,
-      payload: command.payload,
-      status: "pending",
-      createdAt: Date.now(),
-      updatedAt: Date.now(),
-    };
 
     const result = await dispatcher.dispatch(intent, mode);
 

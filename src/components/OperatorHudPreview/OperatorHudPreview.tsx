@@ -17,7 +17,7 @@ import { type OperatorHudComponentType } from "../../ui/operatorHud/operatorHudL
 import { getAllSceneConfigs, type OperatorHudScene } from "../../ui/operatorHud/operatorHudScenes";
 import { type OperatorHudMockMatchState } from "../../ui/operatorHud/operatorHudMockState";
 import { resolveHudComponentDisplayValue } from "../../ui/operatorHud/operatorHudDataBinding";
-import { createNoRealNetworkAlert, type OperatorHudAlert } from "../../ui/operatorHud/operatorHudAlerts";
+import { deriveMockHudAlerts, type OperatorHudAlert } from "../../ui/operatorHud/operatorHudAlerts";
 import { createMockStateForScene } from "../../ui/operatorHud/operatorHudMockScenarios";
 import { createDefaultScenarioPlaybackState, playScenarioPlayback, pauseScenarioPlayback, resetScenarioPlayback, nextScenarioPlaybackScene, previousScenarioPlaybackScene, getCurrentPlaybackScene, type OperatorHudScenarioPlaybackState } from "../../ui/operatorHud/operatorHudScenarioPlayback";
 import { createMockMatchTimeline, getTimelineEventsForScene } from "../../ui/operatorHud/operatorHudTimeline";
@@ -92,21 +92,7 @@ export function OperatorHudPreview() {
     [selectedScene]
   );
 
-  const alerts: OperatorHudAlert[] = useMemo(() => {
-    const result: OperatorHudAlert[] = [createNoRealNetworkAlert()];
-    for (const robot of mockState.ownRobots) {
-      if (!robot.online) {
-        result.push({ id: `offline-${robot.id}`, level: "error", category: "robot", message: `${robot.name} 离线`, timestamp: Date.now(), active: true });
-      }
-      if (robot.hp < robot.maxHp * 0.3 && robot.alive) {
-        result.push({ id: `lowhp-${robot.id}`, level: "warning", category: "robot", message: `${robot.name} 血量低: ${robot.hp}/${robot.maxHp}`, timestamp: Date.now(), active: true });
-      }
-    }
-    if (mockState.radarWarning.active) {
-      result.push({ id: "radar-warn", level: "warning", category: "radar", message: `雷达预警: ${mockState.radarWarning.enemyPositions.length} 敌方 (${mockState.radarWarning.warningLevel})`, timestamp: Date.now(), active: true });
-    }
-    return result;
-  }, [mockState]);
+  const alerts: OperatorHudAlert[] = useMemo(() => deriveMockHudAlerts(mockState), [mockState]);
 
   const rankedAlerts = useMemo(() => rankOperatorHudAlerts(alerts), [alerts]);
   const topAlert = useMemo(() => getTopPriorityAlert(alerts), [alerts]);

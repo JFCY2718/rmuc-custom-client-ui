@@ -23,7 +23,8 @@ export class DevJsonProtoCodec implements ProtoCodec {
       return JSON.parse(text);
     } catch (err) {
       throw new Error(
-        `[DevJsonProtoCodec] JSON 解析失败: ${err instanceof Error ? err.message : String(err)}`
+        `[DevJsonProtoCodec] JSON 解析失败: ${err instanceof Error ? err.message : String(err)}`,
+        { cause: err }
       );
     }
   }

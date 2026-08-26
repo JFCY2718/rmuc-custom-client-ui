@@ -101,11 +101,10 @@ export function ProtocolDebugPanel() {
   const [lastPayloadLen, setLastPayloadLen] = useState(0);
   const [codecMode, setCodecModeState] = useState<DevCodecMode>(getDevOfficialCodecMode());
 
-  // 只在 dev_official 模式下连接共享 runtime
+  // 只在 dev_official 模式下连接共享 runtime。
+  // 断开时的状态复位放在 cleanup 里，避免在 effect 体内同步 setState 触发级联渲染。
   useEffect(() => {
     if (!isDevOfficial) {
-      setConnected(false);
-      setSnapshot(null);
       return;
     }
 
@@ -123,14 +122,14 @@ export function ProtocolDebugPanel() {
 
     return () => {
       unsub();
+      setConnected(false);
+      setSnapshot(null);
     };
   }, [isDevOfficial, codecMode]);
 
   const handleCodecModeChange = (mode: DevCodecMode) => {
     setCodecModeState(mode);
     setDevOfficialCodecMode(mode);
-    setConnected(false);
-    setSnapshot(null);
   };
 
   const inject = (messageName: string) => {

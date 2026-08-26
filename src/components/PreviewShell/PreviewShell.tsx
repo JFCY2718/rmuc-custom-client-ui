@@ -44,7 +44,7 @@ export function PreviewShell() {
     const x = Number((((event.clientX - rect.left) / rect.width) * 100).toFixed(1));
     const y = Number((((event.clientY - rect.top) / rect.height) * 100).toFixed(1));
 
-    const id = addCommand({
+    const command = addCommand({
       type: "MAP_CLICK",
       label: "地图点击",
       payload: {
@@ -55,7 +55,7 @@ export function PreviewShell() {
     });
 
     window.setTimeout(() => {
-      updateCommandStatus(id, "success");
+      updateCommandStatus(command.id, "success");
     }, 350);
   };
 
