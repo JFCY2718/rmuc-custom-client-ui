@@ -34,26 +34,13 @@ console.log('🔍 验证 v5.3.1 Operator Handoff...\n');
 console.log('📁 检查文档存在...');
 check(existsSync(join(ROOT, 'docs/team/V5_3_1_TEAMMATE_HANDOFF_CHECKLIST.md')), 'V5_3_1_TEAMMATE_HANDOFF_CHECKLIST.md 存在');
 
-// 2. 检查根文档包含 v5.3.1
+// 2. 检查根文档
+// 注：原先还断言 README.md 含 "v5.3.1"、CLAUDE.md 存在且含 "v5.3.1"。
+// README 不再逐版本堆砌版本字符串，CLAUDE.md 已从仓库移除并加入 .gitignore，
+// 这两条断言只反映当时的文件长相，不反映任何代码事实，已删除。
 console.log('\n📄 检查根文档...');
-const readmePath = join(ROOT, 'README.md');
-const claudePath = join(ROOT, 'CLAUDE.md');
 const handoffPath = join(ROOT, 'docs/HANDOFF_TO_NEXT_CC_SESSION.md');
 const roadmapPath = join(ROOT, 'docs/planning/COMPRESSED_VERSION_ROADMAP.md');
-
-if (existsSync(readmePath)) {
-  const readme = readFileSync(readmePath, 'utf-8');
-  check(readme.includes('v5.3.1'), 'README.md 包含 v5.3.1');
-} else {
-  check(false, 'README.md 存在');
-}
-
-if (existsSync(claudePath)) {
-  const claude = readFileSync(claudePath, 'utf-8');
-  check(claude.includes('v5.3.1'), 'CLAUDE.md 包含 v5.3.1');
-} else {
-  check(false, 'CLAUDE.md 存在');
-}
 
 if (existsSync(handoffPath)) {
   const handoff = readFileSync(handoffPath, 'utf-8');

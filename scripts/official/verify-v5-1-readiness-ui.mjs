@@ -30,25 +30,12 @@ function check(condition, message) {
 
 console.log('🔍 验证 v5.1 Readiness UI...\n');
 
-// 1. 检查 README / CLAUDE / HANDOFF 包含 v5.1.0
+// 1. 检查 HANDOFF 包含 v5.1.0
+// 注：原先还断言 README.md 含 "v5.1"、CLAUDE.md 存在且含版本号。
+// README 不再逐版本堆砌版本字符串，CLAUDE.md 已从仓库移除并加入 .gitignore，
+// 这两条断言只反映当时的文件长相，不反映任何代码事实，已删除。
 console.log('📝 检查根文档...');
-const readmePath = join(ROOT, 'README.md');
-const claudePath = join(ROOT, 'CLAUDE.md');
 const handoffPath = join(ROOT, 'docs/HANDOFF_TO_NEXT_CC_SESSION.md');
-
-if (existsSync(readmePath)) {
-  const readme = readFileSync(readmePath, 'utf-8');
-  check(readme.includes('v5.1'), 'README.md 包含 v5.1');
-} else {
-  check(false, 'README.md 存在');
-}
-
-if (existsSync(claudePath)) {
-  const claude = readFileSync(claudePath, 'utf-8');
-  check(claude.includes('v5.1') || claude.includes('v5.2') || claude.includes('v5.3'), 'CLAUDE.md 包含 v5.1+');
-} else {
-  check(false, 'CLAUDE.md 存在');
-}
 
 if (existsSync(handoffPath)) {
   const handoff = readFileSync(handoffPath, 'utf-8');

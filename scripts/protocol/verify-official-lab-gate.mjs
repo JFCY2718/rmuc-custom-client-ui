@@ -151,16 +151,18 @@ if (configPanelContent.includes("Dry-run only, no network")) {
   failed++;
 }
 
-// 5. 检查 readme 是否提到 v3.0
+// 5. 检查 README 提到 OfficialLocked 锁定语义
+// 注：原先断言 README 含 "v3.0" 或 "Official Adapter Lab Gate" 字面量。
+// README 不再逐版本堆砌版本号；改为断言它仍然说明 official_locked 不连接。
 console.log("\n[5] Checking README.md...");
 const readmePath = resolve(ROOT, "README.md");
 const readmeContent = readFileSync(readmePath, "utf-8");
 
-if (readmeContent.includes("v3.0") || readmeContent.includes("Official Adapter Lab Gate")) {
-  console.log("  PASS: README mentions v3.0 or Official Adapter Lab Gate");
+if (readmeContent.includes("official_locked")) {
+  console.log("  PASS: README documents official_locked mode");
   passed++;
 } else {
-  console.error("  FAIL: README should mention v3.0 or Official Adapter Lab Gate");
+  console.error("  FAIL: README should document the official_locked mode");
   failed++;
 }
 
