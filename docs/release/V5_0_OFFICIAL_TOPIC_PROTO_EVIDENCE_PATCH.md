@@ -51,8 +51,8 @@
 8. **officialReadiness.ts** (`src/protocol/official/officialReadiness.ts`)
 9. **package.json** — 添加 3 个新脚本 + 3 个 review 兼容别名
 10. **README.md** — 添加 v5.0 小节
-11. **CLAUDE.md** — 更新版本
-12. **HANDOFF_TO_NEXT_CC_SESSION.md** — 更新到 v5.0.0
+11. **agent 指令文件**（已移除）
+12. **HANDOFF_TO_NEXT_SESSION.md** — 更新到 v5.0.0
 
 ## 安全边界
 

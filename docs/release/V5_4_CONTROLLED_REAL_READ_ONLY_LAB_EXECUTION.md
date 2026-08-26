@@ -17,7 +17,7 @@
 - ✅ 手动执行清单
 - ✅ 安全规则
 - ✅ QC 脚本
-- ❌ Claude Code 不执行真实网络
+- ❌ 自动化流程不执行真实网络（真实网络操作必须由人工手动执行）
 - ❌ 不改变 canConnectOfficial=false
 - ❌ 不改变 canOpenNetworkSockets=false
 - ❌ 不改变 canUseInCompetition=false
@@ -48,7 +48,7 @@
 **v5.4.0 明确：**
 
 - ✅ 用户已提供授权语句
-- ❌ Claude Code 不执行真实网络
+- ❌ 自动化流程不执行真实网络（真实网络操作必须由人工手动执行）
 - ❌ 真实网络必须由用户手动触发
 - ❌ 不允许 publish
 - ❌ 不允许 HEVC 解码

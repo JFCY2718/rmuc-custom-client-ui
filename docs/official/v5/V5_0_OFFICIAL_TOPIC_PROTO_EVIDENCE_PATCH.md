@@ -95,10 +95,10 @@
     - 添加 v5.0 Official Topic / Proto Evidence Patch 小节
     - 更新 Continuation / Handoff 信息
 
-11. **CLAUDE.md**
+11. **agent 指令文件**（已移除）
     - 更新当前最新版本为 v5.0.0
 
-12. **HANDOFF_TO_NEXT_CC_SESSION.md**
+12. **HANDOFF_TO_NEXT_SESSION.md**
     - 更新为 v5.0.0
     - 添加 Key v5.0 Files
     - 更新 Required Verification Commands

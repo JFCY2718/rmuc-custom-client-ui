@@ -371,7 +371,7 @@ export function ConfigPanel({ onEnterPreviewMode }: ConfigPanelProps) {
       <section className="config-section">
         <h2>v5.4.0 Controlled Real Read-Only Lab Execution</h2>
         <p style={{ fontSize: "0.8em", color: "#999", margin: "0 0 8px" }}>
-          ⚠️ Authorization verified. Ready for manual lab execution. No real network by Claude Code.
+          ⚠️ Authorization verified. Ready for manual lab execution. No real network. Manual execution required.
         </p>
         {(() => {
           const labReport = createControlledReadOnlyLabReport();

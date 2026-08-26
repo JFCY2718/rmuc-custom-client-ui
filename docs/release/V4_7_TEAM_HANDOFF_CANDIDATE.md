@@ -59,7 +59,7 @@
    - 检查团队交接文档存在性
    - 检查关键文件存在性
    - 检查 README 包含团队交接链接
-   - 检查 CLAUDE.md 包含安全规则
+   - 检查 agent 指令文件包含安全规则（该文件已移除）
    - 检查 package.json 包含 team:handoff 脚本
 
 ### 更新文档
@@ -68,11 +68,11 @@
    - 新增 v4.7 Team Handoff Candidate 小节
    - 更新 Continuation / Handoff 信息
 
-2. **CLAUDE.md**
+2. **agent 指令文件**（已移除）
    - 更新当前最新版本为 v4.7.0
    - 添加 team:handoff 到必跑验证命令
 
-3. **docs/HANDOFF_TO_NEXT_CC_SESSION.md**
+3. **docs/HANDOFF_TO_NEXT_SESSION.md**
    - 更新版本为 v4.7.0
    - 添加 Key v4.7 Files 部分
    - 添加 team:handoff 到 Required Verification Commands

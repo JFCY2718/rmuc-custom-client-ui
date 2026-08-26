@@ -1,4 +1,4 @@
-# RMUC Custom Client UI - Handoff to Next Claude Code Session
+# RMUC Custom Client UI - Handoff to Next Session
 
 > 最后更新：v5.4.6
 
@@ -21,7 +21,7 @@ v5.4.0 已完成 Controlled Real Read-Only Lab Execution：
 * 手动执行清单
 * 安全规则
 * UI 显示授权已接收
-* Claude Code 不执行真实网络
+* 自动化流程不执行真实网络（真实网络操作必须由人工手动执行）
 * 真实网络必须由用户手动触发
 * 仍不能比赛
 * canConnectOfficial 仍 false
@@ -551,7 +551,7 @@ npm run build
 * **如果 MQTT 只读测试成功：** 可以进入 UDP 3334 receive-only 测试
 * **如果 MQTT/UDP 只读测试都成功：** 可以进入 v5.5.0 HEVC Packet / Decode Preparation
 * **如果测试失败：** 记录失败 diagnostics，回滚到 v5.3.1
-* Claude Code 不执行真实网络
+* 自动化流程不执行真实网络（真实网络操作必须由人工手动执行）
 * 所有真实网络必须由用户手动触发
 
 压缩路线详见：[docs/planning/COMPRESSED_VERSION_ROADMAP.md](docs/planning/COMPRESSED_VERSION_ROADMAP.md)
@@ -560,8 +560,8 @@ npm run build
 
 新会话开始时只读取：
 
-1. `docs/HANDOFF_TO_NEXT_CC_SESSION.md`（本文件）
-2. `CLAUDE.md`
+1. `docs/HANDOFF_TO_NEXT_SESSION.md`（本文件）
+2. `agent 指令文件`（已移除）
 3. `README.md`
 4. `package.json`
 5. `docs/PROTOCOL_GAP_REGISTER.md`

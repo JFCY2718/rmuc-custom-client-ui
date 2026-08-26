@@ -31,7 +31,7 @@ npm run tauri:dev
 
 ## 3. 如何确认安全红线
 
-1. 查看 CLAUDE.md 中的绝对安全规则
+1. 查看 docs/team/WHAT_NOT_TO_CHANGE.md 中的绝对安全规则
 2. 确认以下标志：
    - canConnectOfficial=false
    - canOpenNetworkSockets=false
@@ -94,6 +94,6 @@ npm run qc:network-gate
 2. 先截图记录
 3. 导出 diagnostics
 4. 查看 docs/lab/ 目录下的文档
-5. 查看 README.md 和 CLAUDE.md
+5. 查看 README.md 和 docs/team/WHAT_NOT_TO_CHANGE.md
 6. 在 GitHub Issues 中提问
 7. 等待开发者回复

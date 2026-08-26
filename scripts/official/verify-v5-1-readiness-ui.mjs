@@ -31,11 +31,11 @@ function check(condition, message) {
 console.log('🔍 验证 v5.1 Readiness UI...\n');
 
 // 1. 检查 HANDOFF 包含 v5.1.0
-// 注：原先还断言 README.md 含 "v5.1"、CLAUDE.md 存在且含版本号。
-// README 不再逐版本堆砌版本字符串，CLAUDE.md 已从仓库移除并加入 .gitignore，
+// 注：原先还断言 README.md 含 "v5.1"、agent 指令文件存在且含版本号。
+// README 不再逐版本堆砌版本字符串，agent 指令文件已从仓库移除并加入 .gitignore，
 // 这两条断言只反映当时的文件长相，不反映任何代码事实，已删除。
 console.log('📝 检查根文档...');
-const handoffPath = join(ROOT, 'docs/HANDOFF_TO_NEXT_CC_SESSION.md');
+const handoffPath = join(ROOT, 'docs/HANDOFF_TO_NEXT_SESSION.md');
 
 if (existsSync(handoffPath)) {
   const handoff = readFileSync(handoffPath, 'utf-8');

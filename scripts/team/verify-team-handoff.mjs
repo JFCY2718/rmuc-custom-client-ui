@@ -24,10 +24,10 @@ const REQUIRED_DOCS = [
 ];
 
 // 必须存在的关键文件
-// 注：CLAUDE.md 已从仓库移除并加入 .gitignore，不再作为必需文件。
+// 注：agent 指令文件已从仓库移除并加入 .gitignore，不再作为必需文件。
 const REQUIRED_FILES = [
   'README.md',
-  'docs/HANDOFF_TO_NEXT_CC_SESSION.md',
+  'docs/HANDOFF_TO_NEXT_SESSION.md',
   'src/components/ConfigPanel/ConfigPanel.tsx',
   'src/components/DiagnosticsPanel/DiagnosticsPanel.tsx',
   'src/components/VideoStreamPanel/VideoStreamPanel.tsx',

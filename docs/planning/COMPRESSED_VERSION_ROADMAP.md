@@ -54,7 +54,7 @@ v5.0.2 证据纠偏后，以下证据状态已明确：
 
 **v5.3.1 已完成：** Operator Review + UI Freeze Acceptance Pack（UI 第一阶段完成）
 
-**下一步：** 收集真实 operator feedback 后，进入 v5.4.7 HUD Usability Fixes。如果有授权实验室 diagnostics，进入 v5.5 Diagnostics Replay Hardening / HEVC Packet Preparation。Claude Code 不执行真实网络。
+**下一步：** 收集真实 operator feedback 后，进入 v5.4.7 HUD Usability Fixes。如果有授权实验室 diagnostics，进入 v5.5 Diagnostics Replay Hardening / HEVC Packet Preparation。自动化流程不执行真实网络（真实网络操作必须由人工手动执行）。
 
 ## 重点说明
 

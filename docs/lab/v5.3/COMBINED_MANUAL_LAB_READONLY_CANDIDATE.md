@@ -9,9 +9,9 @@
 - ✅ 本版本合并 dry-run UX polish、controlled read-only candidate、safety guard hardening
 - ❌ 本版本不是自动联网版
 - ❌ 本版本不是比赛版
-- ❌ Claude Code 执行本版本时不得真实连接 MQTT
-- ❌ Claude Code 执行本版本时不得真实打开 UDP
-- ❌ Claude Code 执行本版本时不得真实 HEVC 解码
+- ❌ 自动化流程执行本版本时不得真实连接 MQTT
+- ❌ 自动化流程执行本版本时不得真实打开 UDP
+- ❌ 自动化流程执行本版本时不得真实 HEVC 解码
 - ❌ 本版本只准备未来人工授权后可用的受控只读测试候选
 - ❌ READY_FOR_LAB_TEST 仍不能通过
 - ❌ canConnectOfficial 仍 false
