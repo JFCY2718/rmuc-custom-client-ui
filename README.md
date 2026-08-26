@@ -1,5 +1,7 @@
 # RMUC 自定义客户端 UI
 
+[![CI](https://github.com/JFCY2718/rmuc-custom-client-ui/actions/workflows/ci.yml/badge.svg)](https://github.com/JFCY2718/rmuc-custom-client-ui/actions/workflows/ci.yml)
+
 RoboMaster 2026 超级对抗赛自定义客户端界面 —— React + TypeScript + Vite，通过 Tauri 打包为桌面应用。
 
 > ⚠️ **项目状态：UI 原型 + 协议骨架，不能用于比赛。**
@@ -40,13 +42,16 @@ npm run tauri:build   # 打包桌面应用
 ### 校验
 
 ```bash
-npm run lint      # ESLint
-npx tsc -b        # 类型检查
-npm run build     # 类型检查 + 生产构建
+npm run lint        # ESLint
+npx tsc -b          # 类型检查（strict）
+npm test            # 单元测试（vitest）
+npm run build       # 类型检查 + 生产构建
+npm run verify:all  # 运行 scripts/ 下全部 verify-*.mjs 协议/发布校验
 ```
 
-仓库内另有大量 `protocol:` / `official:` / `lab:` / `qc:` / `review:` 前缀的校验脚本
-（见 `package.json` 与 `scripts/`），用于逐版本核对协议证据与实验室安全约束。
+以上全部由 CI 在每次 push 与 PR 时执行，另加 Tauri 后端的
+`cargo fmt --check` / `cargo clippy -D warnings` / `cargo check`。
+单个校验脚本也可以直接 `node scripts/<路径>` 运行。
 
 ---
 
