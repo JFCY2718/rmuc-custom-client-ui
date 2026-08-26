@@ -5,7 +5,6 @@
  * 只有值严格等于 I_UNDERSTAND_THIS_IS_LAB_ONLY 才返回 true。
  * 默认 false。不在日志中输出敏感值。
  */
-
 use serde::Serialize;
 
 /// 环境变量名

@@ -5,15 +5,14 @@
  * 不连接真实网络，不实现真实 TCP/UDP/MQTT。
  * 所有 command 不得触网，不得 bind/listen/connect socket。
  */
-
 use serde::Serialize;
 
-use crate::network_guard;
-use crate::udp_video_lab;
-use crate::mqtt_tcp_lab;
 use crate::lab_env;
-use crate::udp_socket_lab_impl;
+use crate::mqtt_tcp_lab;
 use crate::mqtt_tcp_lab_impl;
+use crate::network_guard;
+use crate::udp_socket_lab_impl;
+use crate::udp_video_lab;
 
 /// Bridge ping 响应
 #[derive(Serialize)]
@@ -307,15 +306,13 @@ pub fn evaluate_gated_udp_bind_request(
     dry_run_only: bool,
     operator_note: String,
 ) -> udp_socket_lab_impl::GatedUdpBindResult {
-    udp_socket_lab_impl::evaluate_gated_udp_bind_request(
-        udp_socket_lab_impl::GatedUdpBindRequest {
-            host,
-            port,
-            acknowledged_risk: false,
-            dry_run_only,
-            operator_note,
-        },
-    )
+    udp_socket_lab_impl::evaluate_gated_udp_bind_request(udp_socket_lab_impl::GatedUdpBindRequest {
+        host,
+        port,
+        acknowledged_risk: false,
+        dry_run_only,
+        operator_note,
+    })
 }
 
 #[tauri::command]

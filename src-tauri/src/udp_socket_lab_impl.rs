@@ -12,7 +12,6 @@
  *
  * 即使 allowed=true，bind 后立即 drop socket，不做 receive loop。
  */
-
 use serde::Serialize;
 
 /// Gated UDP bind 请求
@@ -61,7 +60,8 @@ pub fn evaluate_gated_udp_bind_request(request: GatedUdpBindRequest) -> GatedUdp
 
     // 检查 env token
     if !crate::lab_env::has_lab_network_env_token() {
-        blocking_reasons.push("RMUC_ALLOW_LAB_NETWORK env token not present or invalid".to_string());
+        blocking_reasons
+            .push("RMUC_ALLOW_LAB_NETWORK env token not present or invalid".to_string());
     }
 
     // 检查端口范围

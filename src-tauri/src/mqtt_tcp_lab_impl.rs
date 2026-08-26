@@ -13,7 +13,6 @@
  * 即使 allowed=true，connect 后立即 drop stream，不读写协议。
  * 不得 publish/subscribe。不得绕过 OfficialReadiness。
  */
-
 use serde::Serialize;
 
 /// Gated TCP connect 请求
@@ -46,7 +45,9 @@ pub struct GatedTcpConnectResult {
 ///
 /// 如果实现真实 connect 分支，必须使用短 timeout，且连接后立即 drop stream，不读写协议。
 /// 不得 publish/subscribe。不得绕过 OfficialReadiness。
-pub fn evaluate_gated_mqtt_tcp_connect_request(request: GatedTcpConnectRequest) -> GatedTcpConnectResult {
+pub fn evaluate_gated_mqtt_tcp_connect_request(
+    request: GatedTcpConnectRequest,
+) -> GatedTcpConnectResult {
     let mut blocking_reasons: Vec<String> = Vec::new();
     let mut warnings: Vec<String> = Vec::new();
 
@@ -62,7 +63,8 @@ pub fn evaluate_gated_mqtt_tcp_connect_request(request: GatedTcpConnectRequest) 
 
     // 检查 env token
     if !crate::lab_env::has_lab_network_env_token() {
-        blocking_reasons.push("RMUC_ALLOW_LAB_NETWORK env token not present or invalid".to_string());
+        blocking_reasons
+            .push("RMUC_ALLOW_LAB_NETWORK env token not present or invalid".to_string());
     }
 
     // 检查端口范围
@@ -81,7 +83,8 @@ pub fn evaluate_gated_mqtt_tcp_connect_request(request: GatedTcpConnectRequest) 
     // 即使 allowed，也只做评估，不实际 connect
     // 真实 connect 需要额外的显式调用
     if allowed {
-        warnings.push("Evaluation passed. Real connect requires separate explicit call.".to_string());
+        warnings
+            .push("Evaluation passed. Real connect requires separate explicit call.".to_string());
     }
 
     GatedTcpConnectResult {
@@ -92,7 +95,10 @@ pub fn evaluate_gated_mqtt_tcp_connect_request(request: GatedTcpConnectRequest) 
         reason: if allowed {
             "Gated TCP connect evaluation passed (NOT connected)".to_string()
         } else {
-            format!("Gated TCP connect blocked: {} reasons", blocking_reasons.len())
+            format!(
+                "Gated TCP connect blocked: {} reasons",
+                blocking_reasons.len()
+            )
         },
         blocking_reasons,
         warnings,

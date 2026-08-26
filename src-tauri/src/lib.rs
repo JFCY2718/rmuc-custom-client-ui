@@ -1,3 +1,7 @@
+mod commands;
+mod lab_env;
+mod mqtt_tcp_lab;
+mod mqtt_tcp_lab_impl;
 /**
  * RMUC Custom Client UI - Tauri Library
  *
@@ -5,14 +9,9 @@
  * 不连接真实网络，不实现真实 TCP/UDP/MQTT。
  * 所有 command 不得触网，不得 bind/listen/connect socket。
  */
-
 mod network_guard;
-mod udp_video_lab;
-mod mqtt_tcp_lab;
-mod lab_env;
 mod udp_socket_lab_impl;
-mod mqtt_tcp_lab_impl;
-mod commands;
+mod udp_video_lab;
 
 use commands::*;
 

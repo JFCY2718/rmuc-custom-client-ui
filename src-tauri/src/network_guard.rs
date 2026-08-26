@@ -6,7 +6,6 @@
  *
  * 不打开 socket，不连接网络，不做真实解码。
  */
-
 use serde::Serialize;
 
 /// 网络实验室门禁状态
@@ -197,7 +196,8 @@ pub fn evaluate_lab_network_unlock(request: LabNetworkUnlockRequest) -> LabNetwo
 
     // 检查 env token
     if !request.env_allow_token_present {
-        blocking_reasons.push("RMUC_ALLOW_LAB_NETWORK env token not present or invalid".to_string());
+        blocking_reasons
+            .push("RMUC_ALLOW_LAB_NETWORK env token not present or invalid".to_string());
     }
 
     // 检查 operation
@@ -221,7 +221,10 @@ pub fn evaluate_lab_network_unlock(request: LabNetworkUnlockRequest) -> LabNetwo
         reason: if allowed {
             "Lab network gate passed (NOT a competition unlock)".to_string()
         } else {
-            format!("Lab network gate blocked: {} reasons", blocking_reasons.len())
+            format!(
+                "Lab network gate blocked: {} reasons",
+                blocking_reasons.len()
+            )
         },
         blocking_reasons,
         warnings,
