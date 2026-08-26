@@ -15,6 +15,7 @@ use serde::Serialize;
 
 /// MQTT TCP 实验室配置
 #[derive(Serialize, Clone)]
+#[allow(dead_code)] // 仅作为计划配置占位，尚未被任何 command 构造
 pub struct MqttTcpLabConfig {
     pub planned_host: String,
     pub planned_port: u16,

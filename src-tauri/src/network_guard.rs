@@ -5,6 +5,11 @@
  * All network operations are blocked by default.
  *
  * 不打开 socket，不连接网络，不做真实解码。
+ *
+ * 现状说明：本模块中除 default_network_lab_guard 外的判定函数目前都没有被
+ * 任何 Tauri command 调用——后端只把门禁状态透传给前端，真正的授权校验发生在
+ * src/protocol/official/labAuthorizationVerifier.ts。这些函数是为后端侧校验
+ * 预留的，接通前用 #[allow(dead_code)] 显式标注，以免被误认为已经生效。
  */
 use serde::Serialize;
 
@@ -21,6 +26,7 @@ pub struct NetworkLabGuardState {
 
 /// UDP 实验室权限评估结果
 #[derive(Serialize)]
+#[allow(dead_code)] // 未接通：见模块头注释
 pub struct LabPermissionResult {
     pub allowed: bool,
     pub dry_run_only: bool,
@@ -44,6 +50,7 @@ pub fn default_network_lab_guard() -> NetworkLabGuardState {
 /// 评估 UDP 实验室权限
 ///
 /// 当前永远返回 allowed=false，dry_run_only=true。
+#[allow(dead_code)] // 未接通：见模块头注释
 pub fn evaluate_udp_lab_permission(guard: &NetworkLabGuardState) -> LabPermissionResult {
     if !guard.enabled {
         return LabPermissionResult {
@@ -80,6 +87,7 @@ pub fn evaluate_udp_lab_permission(guard: &NetworkLabGuardState) -> LabPermissio
 /// 评估 MQTT TCP 实验室权限
 ///
 /// 当前永远返回 allowed=false，dry_run_only=true。
+#[allow(dead_code)] // 未接通：见模块头注释
 pub fn evaluate_mqtt_lab_permission(guard: &NetworkLabGuardState) -> LabPermissionResult {
     if !guard.enabled {
         return LabPermissionResult {
@@ -116,6 +124,7 @@ pub fn evaluate_mqtt_lab_permission(guard: &NetworkLabGuardState) -> LabPermissi
 /// 评估 HEVC 解码实验室权限
 ///
 /// 当前永远返回 allowed=false，dry_run_only=true。
+#[allow(dead_code)] // 未接通：见模块头注释
 pub fn evaluate_hevc_lab_permission(guard: &NetworkLabGuardState) -> LabPermissionResult {
     if !guard.enabled {
         return LabPermissionResult {
@@ -151,6 +160,7 @@ pub fn evaluate_hevc_lab_permission(guard: &NetworkLabGuardState) -> LabPermissi
 
 /// 实验室网络解锁请求
 #[derive(Serialize)]
+#[allow(dead_code)] // 未接通：见模块头注释
 pub struct LabNetworkUnlockRequest {
     pub requested_operation: String,
     pub acknowledged_risk: bool,
@@ -161,6 +171,7 @@ pub struct LabNetworkUnlockRequest {
 
 /// 实验室网络解锁决策
 #[derive(Serialize)]
+#[allow(dead_code)] // 未接通：见模块头注释
 pub struct LabNetworkDecision {
     pub allowed: bool,
     pub operation: String,
@@ -180,6 +191,7 @@ pub struct LabNetworkDecision {
 /// - env_allow_token_present=false 时 allowed=false
 /// - operation 未识别时 allowed=false
 /// - 即使 allowed=true，也只能代表"实验室代码路径允许继续"，不代表比赛可用
+#[allow(dead_code)] // 未接通：见模块头注释
 pub fn evaluate_lab_network_unlock(request: LabNetworkUnlockRequest) -> LabNetworkDecision {
     let mut blocking_reasons: Vec<String> = Vec::new();
     let mut warnings: Vec<String> = Vec::new();

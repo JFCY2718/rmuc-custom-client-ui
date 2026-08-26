@@ -111,8 +111,10 @@ docs/              设计、协议、实验室、发布、评审文档
 
 - **不连接真实官方服务器**。`official_locked` 模式不发起任何真实连接。
 - **不伪造证据**。协议核对状态、操作手反馈等必须来自真实来源，不得用编造数据填充。
-- 任何真实网络行为需要走 `docs/lab/` 下的授权与回滚流程，并由
-  `src-tauri/src/network_guard.rs` 与 `src/protocol/official/labAuthorizationVerifier.ts` 双重把关。
+- 任何真实网络行为需要走 `docs/lab/` 下的授权与回滚流程。授权校验目前实现在前端
+  `src/protocol/official/labAuthorizationVerifier.ts`；`src-tauri/src/network_guard.rs`
+  里的后端侧判定函数**尚未接入任何 Tauri command**（只有门禁状态被透传给前端），
+  详见该文件头部注释。
 
 ---
 
