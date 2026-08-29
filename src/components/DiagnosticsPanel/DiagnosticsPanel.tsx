@@ -10,10 +10,10 @@ import { exportDiagnosticsAsJson, createDiagnosticsSummary } from "../../state/d
 import { createDemoDiagnosticsBatch } from "../../state/diagnostics/diagnosticsSelfTest";
 
 const levelColors: Record<string, string> = {
-  info: "#3498db",
-  warning: "#f39c12",
-  error: "#e74c3c",
-  success: "#2ecc71",
+  info: "var(--theme, #3d76ff)",
+  warning: "#ffb84d",
+  error: "#ff9aa5",
+  success: "#35d07f",
 };
 
 function formatTime(ts: number) {
@@ -83,18 +83,18 @@ export function DiagnosticsPanel() {
       </div>
 
       {events.length === 0 && (
-        <p style={{ color: "#999", textAlign: "center" }}>No diagnostic events</p>
+        <p style={{ color: "var(--rmuc-info, #93a3c5)", textAlign: "center" }}>No diagnostic events</p>
       )}
 
       <div style={{ maxHeight: "300px", overflowY: "auto" }}>
         {events.map((event) => (
           <div
             key={event.id}
+            className="debug-box"
             style={{
               padding: "4px 8px",
               marginBottom: "4px",
-              borderLeft: `3px solid ${levelColors[event.level] || "#999"}`,
-              background: "#f9f9f9",
+              borderLeft: `3px solid ${levelColors[event.level] || "var(--rmuc-info, #93a3c5)"}`,
               fontSize: "0.85em",
             }}
           >
@@ -104,16 +104,16 @@ export function DiagnosticsPanel() {
                   [{event.level.toUpperCase()}]
                 </span>
                 {" "}
-                <span style={{ color: "#666" }}>[{event.category}]</span>
+                <span style={{ color: "var(--rmuc-info, #93a3c5)" }}>[{event.category}]</span>
                 {" "}
                 {event.message}
               </span>
-              <span style={{ color: "#999", fontSize: "0.8em" }}>
+              <span style={{ color: "var(--rmuc-info, #93a3c5)", fontSize: "0.8em" }}>
                 {formatTime(event.createdAt)}
               </span>
             </div>
             {event.details && (
-              <div style={{ color: "#666", fontSize: "0.8em", marginTop: "2px" }}>
+              <div style={{ color: "var(--rmuc-info, #93a3c5)", fontSize: "0.8em", marginTop: "2px" }}>
                 {event.details}
               </div>
             )}

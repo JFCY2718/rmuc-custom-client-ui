@@ -189,11 +189,11 @@ export function ConfigPanel({ onEnterPreviewMode }: ConfigPanelProps) {
             </button>
           ))}
         </div>
-        <p style={{ fontSize: "0.85em", color: "#999", margin: "6px 0 0" }}>
+        <p style={{ fontSize: "0.85em", color: "var(--rmuc-info, #93a3c5)", margin: "6px 0 0" }}>
           {MODE_DESCRIPTIONS[runtime.mode]}
         </p>
         {runtime.mode === "official_locked" && (
-          <p style={{ color: "#e74c3c", fontWeight: "bold", fontSize: "0.85em", margin: "4px 0 0" }}>
+          <p style={{ color: "var(--rmuc-danger, #ff9aa5)", fontWeight: "bold", fontSize: "0.85em", margin: "4px 0 0" }}>
             真实官方连接未启用：topic/proto/mapper 未确认
           </p>
         )}
@@ -223,7 +223,7 @@ export function ConfigPanel({ onEnterPreviewMode }: ConfigPanelProps) {
 
       <section className="config-section">
         <h2>Official Lab Unlock Criteria</h2>
-        <p style={{ fontSize: "0.8em", color: "#999", margin: "0 0 8px" }}>
+        <p style={{ fontSize: "0.8em", color: "var(--rmuc-info, #93a3c5)", margin: "0 0 8px" }}>
           Lab criteria only, Official remains locked.
         </p>
         {(() => {
@@ -235,10 +235,10 @@ export function ConfigPanel({ onEnterPreviewMode }: ConfigPanelProps) {
               <p><strong>Criteria passed:</strong> {criteriaReport.passedCount}/{criteriaReport.totalCount}</p>
               <p><strong>Blocking reasons:</strong> {criteriaReport.blockingReasons.length} 个</p>
               <details style={{ marginTop: "4px" }}>
-                <summary style={{ cursor: "pointer", color: "#3498db" }}>Show criteria details</summary>
+                <summary style={{ cursor: "pointer", color: "var(--theme, #3d76ff)" }}>Show criteria details</summary>
                 <ul style={{ margin: "4px 0", paddingLeft: "18px", fontSize: "0.8em" }}>
                   {criteriaReport.criteria.map((c) => (
-                    <li key={c.id} style={{ color: c.passed ? "#2ecc71" : "#e74c3c" }}>
+                    <li key={c.id} style={{ color: c.passed ? "var(--rmuc-success, #35d07f)" : "var(--rmuc-danger, #ff9aa5)" }}>
                       {c.passed ? "✅" : "❌"} {c.label} — {c.detail}
                     </li>
                   ))}
@@ -251,7 +251,7 @@ export function ConfigPanel({ onEnterPreviewMode }: ConfigPanelProps) {
 
       <section className="config-section">
         <h2>Official Lab Gate</h2>
-        <p style={{ fontSize: "0.8em", color: "#999", margin: "0 0 8px" }}>
+        <p style={{ fontSize: "0.8em", color: "var(--rmuc-info, #93a3c5)", margin: "0 0 8px" }}>
           ⚠️ Dry-run only, no network. 实验室门禁，不是比赛认证。
         </p>
         {(() => {
@@ -265,7 +265,7 @@ export function ConfigPanel({ onEnterPreviewMode }: ConfigPanelProps) {
               <p><strong>dryRunOnly:</strong> {labGateState.dryRunOnly ? "是" : "否"}</p>
               <p><strong>Gate 结果:</strong> {gateResult.allowed ? `允许 (${gateResult.mode})` : `阻断`}</p>
               {!gateResult.allowed && (
-                <p style={{ color: "#e74c3c" }}>{gateResult.reason}</p>
+                <p style={{ color: "var(--rmuc-danger, #ff9aa5)" }}>{gateResult.reason}</p>
               )}
               <button
                 className="wide-action"
@@ -281,7 +281,7 @@ export function ConfigPanel({ onEnterPreviewMode }: ConfigPanelProps) {
                 Run Official Dry-run Check
               </button>
               {labGateResult && (
-                <pre style={{ fontSize: "0.8em", background: "#f5f5f5", padding: "8px", marginTop: "8px", whiteSpace: "pre-wrap" }}>
+                <pre className="debug-box" style={{ fontSize: "0.8em", padding: "8px", marginTop: "8px", whiteSpace: "pre-wrap" }}>
                   {labGateResult}
                 </pre>
               )}
@@ -292,7 +292,7 @@ export function ConfigPanel({ onEnterPreviewMode }: ConfigPanelProps) {
 
       <section className="config-section">
         <h2>v5.1 Schema Alignment</h2>
-        <p style={{ fontSize: "0.8em", color: "#999", margin: "0 0 8px" }}>
+        <p style={{ fontSize: "0.8em", color: "var(--rmuc-info, #93a3c5)", margin: "0 0 8px" }}>
           ⚠️ Schema alignment only. No real network. No competition use.
         </p>
         {(() => {
@@ -310,7 +310,7 @@ export function ConfigPanel({ onEnterPreviewMode }: ConfigPanelProps) {
               <p><strong>canUseInCompetition:</strong> false</p>
               <p><strong>canOpenNetworkSockets:</strong> false</p>
               <p><strong>Official:</strong> remains locked</p>
-              <p style={{ color: "#e74c3c", fontWeight: "bold" }}>No real network in v5.1</p>
+              <p style={{ color: "var(--rmuc-danger, #ff9aa5)", fontWeight: "bold" }}>No real network in v5.1</p>
             </div>
           );
         })()}
@@ -318,7 +318,7 @@ export function ConfigPanel({ onEnterPreviewMode }: ConfigPanelProps) {
 
       <section className="config-section">
         <h2>v5.2 Manual Lab Planning</h2>
-        <p style={{ fontSize: "0.8em", color: "#999", margin: "0 0 8px" }}>
+        <p style={{ fontSize: "0.8em", color: "var(--rmuc-info, #93a3c5)", margin: "0 0 8px" }}>
           ⚠️ Manual lab planning only. No real network execution. DRY_RUN_ONLY.
         </p>
         {(() => {
@@ -335,7 +335,7 @@ export function ConfigPanel({ onEnterPreviewMode }: ConfigPanelProps) {
               <p><strong>canOpenNetworkSockets:</strong> false</p>
               <p><strong>canUseInCompetition:</strong> false</p>
               <p><strong>OfficialLocked:</strong> true</p>
-              <p style={{ color: "#e74c3c", fontWeight: "bold" }}>No real network execution in v5.2</p>
+              <p style={{ color: "var(--rmuc-danger, #ff9aa5)", fontWeight: "bold" }}>No real network execution in v5.2</p>
             </div>
           );
         })()}
@@ -343,7 +343,7 @@ export function ConfigPanel({ onEnterPreviewMode }: ConfigPanelProps) {
 
       <section className="config-section">
         <h2>v5.2.1 Manual Lab Authorization Gate</h2>
-        <p style={{ fontSize: "0.8em", color: "#999", margin: "0 0 8px" }}>
+        <p style={{ fontSize: "0.8em", color: "var(--rmuc-info, #93a3c5)", margin: "0 0 8px" }}>
           ⚠️ Authorization gate only. No real network execution. NO_AUTHORIZATION.
         </p>
         {(() => {
@@ -362,7 +362,7 @@ export function ConfigPanel({ onEnterPreviewMode }: ConfigPanelProps) {
               <p><strong>canOpenNetworkSockets:</strong> false</p>
               <p><strong>canUseInCompetition:</strong> false</p>
               <p><strong>OfficialLocked:</strong> true</p>
-              <p style={{ color: "#e74c3c", fontWeight: "bold" }}>No real network execution in v5.2.1</p>
+              <p style={{ color: "var(--rmuc-danger, #ff9aa5)", fontWeight: "bold" }}>No real network execution in v5.2.1</p>
             </div>
           );
         })()}
@@ -370,7 +370,7 @@ export function ConfigPanel({ onEnterPreviewMode }: ConfigPanelProps) {
 
       <section className="config-section">
         <h2>v5.4.0 Controlled Real Read-Only Lab Execution</h2>
-        <p style={{ fontSize: "0.8em", color: "#999", margin: "0 0 8px" }}>
+        <p style={{ fontSize: "0.8em", color: "var(--rmuc-info, #93a3c5)", margin: "0 0 8px" }}>
           ⚠️ Authorization verified. Ready for manual lab execution. No real network. Manual execution required.
         </p>
         {(() => {
@@ -404,22 +404,22 @@ export function ConfigPanel({ onEnterPreviewMode }: ConfigPanelProps) {
               <p><strong>Future manual execution required:</strong> 是</p>
               <p><strong>Blockers:</strong> {labReport.blockers.length} 个</p>
               <p><strong>Warnings:</strong> {labReport.warnings.length} 个</p>
-              <p style={{ color: "#e74c3c", fontWeight: "bold" }}>No real network execution during development</p>
+              <p style={{ color: "var(--rmuc-danger, #ff9aa5)", fontWeight: "bold" }}>No real network execution during development</p>
               <details style={{ marginTop: "8px" }}>
-                <summary style={{ cursor: "pointer", color: "#3498db" }}>Preview: Controlled Read-Only Lab Report</summary>
-                <pre style={{ fontSize: "0.75em", background: "#f5f5f5", padding: "8px", marginTop: "4px", whiteSpace: "pre-wrap", maxHeight: "200px", overflowY: "auto" }}>
+                <summary style={{ cursor: "pointer", color: "var(--theme, #3d76ff)" }}>Preview: Controlled Read-Only Lab Report</summary>
+                <pre className="debug-box" style={{ fontSize: "0.75em", padding: "8px", marginTop: "4px", whiteSpace: "pre-wrap", maxHeight: "200px", overflowY: "auto" }}>
                   {JSON.stringify(labReport, null, 2)}
                 </pre>
               </details>
               <details style={{ marginTop: "4px" }}>
-                <summary style={{ cursor: "pointer", color: "#3498db" }}>Preview: Execution Plan</summary>
-                <pre style={{ fontSize: "0.75em", background: "#f5f5f5", padding: "8px", marginTop: "4px", whiteSpace: "pre-wrap", maxHeight: "200px", overflowY: "auto" }}>
+                <summary style={{ cursor: "pointer", color: "var(--theme, #3d76ff)" }}>Preview: Execution Plan</summary>
+                <pre className="debug-box" style={{ fontSize: "0.75em", padding: "8px", marginTop: "4px", whiteSpace: "pre-wrap", maxHeight: "200px", overflowY: "auto" }}>
                   {JSON.stringify(executionPlan, null, 2)}
                 </pre>
               </details>
               <details style={{ marginTop: "4px" }}>
-                <summary style={{ cursor: "pointer", color: "#3498db" }}>Preview: Dry-Run Diagnostics</summary>
-                <pre style={{ fontSize: "0.75em", background: "#f5f5f5", padding: "8px", marginTop: "4px", whiteSpace: "pre-wrap", maxHeight: "200px", overflowY: "auto" }}>
+                <summary style={{ cursor: "pointer", color: "var(--theme, #3d76ff)" }}>Preview: Dry-Run Diagnostics</summary>
+                <pre className="debug-box" style={{ fontSize: "0.75em", padding: "8px", marginTop: "4px", whiteSpace: "pre-wrap", maxHeight: "200px", overflowY: "auto" }}>
                   {JSON.stringify(controlledDiag, null, 2)}
                 </pre>
               </details>
@@ -430,7 +430,7 @@ export function ConfigPanel({ onEnterPreviewMode }: ConfigPanelProps) {
 
       <section className="config-section">
         <h2>MQTT Client Evaluation</h2>
-        <p style={{ fontSize: "0.8em", color: "#999", margin: "0 0 8px" }}>
+        <p style={{ fontSize: "0.8em", color: "var(--rmuc-info, #93a3c5)", margin: "0 0 8px" }}>
           ⚠️ MQTT client is lab-disabled. No network connection will be made.
         </p>
         {(() => {
@@ -461,7 +461,7 @@ export function ConfigPanel({ onEnterPreviewMode }: ConfigPanelProps) {
                 Run MQTT Client Evaluation
               </button>
               {mqttEvalResult && (
-                <pre style={{ fontSize: "0.8em", background: "#f5f5f5", padding: "8px", marginTop: "8px", whiteSpace: "pre-wrap" }}>
+                <pre className="debug-box" style={{ fontSize: "0.8em", padding: "8px", marginTop: "8px", whiteSpace: "pre-wrap" }}>
                   {mqttEvalResult}
                 </pre>
               )}
@@ -472,7 +472,7 @@ export function ConfigPanel({ onEnterPreviewMode }: ConfigPanelProps) {
 
       <section className="config-section">
         <h2>Tauri Bridge Feasibility</h2>
-        <p style={{ fontSize: "0.8em", color: "#999", margin: "0 0 8px" }}>
+        <p style={{ fontSize: "0.8em", color: "var(--rmuc-info, #93a3c5)", margin: "0 0 8px" }}>
           ⚠️ Browser mode cannot assume raw TCP/UDP. Tauri bridge is planned for lab networking.
         </p>
         {(() => {
@@ -621,7 +621,7 @@ export function ConfigPanel({ onEnterPreviewMode }: ConfigPanelProps) {
                 Bridge Event Plan
               </button>
               {tauriEvalResult && (
-                <pre style={{ fontSize: "0.8em", background: "#f5f5f5", padding: "8px", marginTop: "8px", whiteSpace: "pre-wrap" }}>
+                <pre className="debug-box" style={{ fontSize: "0.8em", padding: "8px", marginTop: "8px", whiteSpace: "pre-wrap" }}>
                   {tauriEvalResult}
                 </pre>
               )}
@@ -869,7 +869,7 @@ export function ConfigPanel({ onEnterPreviewMode }: ConfigPanelProps) {
           <summary style={{ cursor: "pointer", fontWeight: "bold" }}>
             Desktop Runtime Diagnostics
           </summary>
-          <p style={{ fontSize: "0.8em", color: "#999", margin: "0 0 8px" }}>
+          <p style={{ fontSize: "0.8em", color: "var(--rmuc-info, #93a3c5)", margin: "0 0 8px" }}>
             ⚠️ All network operations are lab-disabled / dry-run.
           </p>
           <div style={{ fontSize: "0.85em" }}>
@@ -986,7 +986,7 @@ export function ConfigPanel({ onEnterPreviewMode }: ConfigPanelProps) {
               Evaluate MQTT TCP Connect Gate
             </button>
             {runtimeDiagResult && (
-              <pre style={{ fontSize: "0.8em", background: "#f5f5f5", padding: "8px", marginTop: "8px", whiteSpace: "pre-wrap" }}>
+              <pre className="debug-box" style={{ fontSize: "0.8em", padding: "8px", marginTop: "8px", whiteSpace: "pre-wrap" }}>
                 {runtimeDiagResult}
               </pre>
             )}
@@ -1008,7 +1008,7 @@ export function ConfigPanel({ onEnterPreviewMode }: ConfigPanelProps) {
           <summary style={{ cursor: "pointer", fontWeight: "bold" }}>
             Demo / Review Candidate Summary
           </summary>
-          <p style={{ fontSize: "0.8em", color: "#999", margin: "0 0 8px" }}>
+          <p style={{ fontSize: "0.8em", color: "var(--rmuc-info, #93a3c5)", margin: "0 0 8px" }}>
             Demo/review only. Official remains locked.
           </p>
           {(() => {
@@ -1048,7 +1048,7 @@ export function ConfigPanel({ onEnterPreviewMode }: ConfigPanelProps) {
           <summary style={{ cursor: "pointer", fontWeight: "bold" }}>
             Lab Readiness / Release QC
           </summary>
-          <p style={{ fontSize: "0.8em", color: "#e74c3c", margin: "0 0 8px" }}>
+          <p style={{ fontSize: "0.8em", color: "var(--rmuc-danger, #ff9aa5)", margin: "0 0 8px" }}>
             ⚠️ 当前仍不能用于比赛。所有网络操作 dry-run only。
           </p>
           {(() => {
@@ -1098,7 +1098,7 @@ export function ConfigPanel({ onEnterPreviewMode }: ConfigPanelProps) {
           <summary style={{ cursor: "pointer", fontWeight: "bold" }}>
             🎮 Operator HUD Layout Preview (v5.4.2)
           </summary>
-          <p style={{ fontSize: "0.8em", color: "#999", margin: "0 0 8px" }}>
+          <p style={{ fontSize: "0.8em", color: "var(--rmuc-info, #93a3c5)", margin: "0 0 8px" }}>
             ⚠️ Preview only. No real network. No competition use.
           </p>
           <OperatorHudPreview />

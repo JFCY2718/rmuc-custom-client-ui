@@ -146,7 +146,7 @@ export function VideoStreamPanel() {
 
   return (
     <div style={{ fontSize: "0.85em" }}>
-      <p style={{ color: "#e74c3c", fontWeight: "bold", margin: "0 0 8px" }}>
+      <p style={{ color: "var(--rmuc-danger, #ff9aa5)", fontWeight: "bold", margin: "0 0 8px" }}>
         Dry-run only. No UDP socket opened. No HEVC decode active.
       </p>
 
@@ -185,7 +185,7 @@ export function VideoStreamPanel() {
         <span>{video.lastFrameAt ? new Date(video.lastFrameAt).toLocaleString() : "null"}</span>
 
         <span><strong>error:</strong></span>
-        <span style={{ color: video.error ? "#e74c3c" : undefined }}>{video.error ?? "null"}</span>
+        <span style={{ color: video.error ? "var(--rmuc-danger, #ff9aa5)" : undefined }}>{video.error ?? "null"}</span>
       </div>
 
       {video.notes.length > 0 && (
@@ -218,13 +218,13 @@ export function VideoStreamPanel() {
       </div>
 
       {capabilityResult && (
-        <pre style={{ fontSize: "0.8em", background: "#f5f5f5", padding: "8px", marginTop: "8px", whiteSpace: "pre-wrap" }}>
+        <pre className="debug-box" style={{ fontSize: "0.8em", marginTop: "8px", whiteSpace: "pre-wrap" }}>
           {capabilityResult}
         </pre>
       )}
 
       {labPlanResult && (
-        <pre style={{ fontSize: "0.8em", background: "#f5f5f5", padding: "8px", marginTop: "8px", whiteSpace: "pre-wrap" }}>
+        <pre className="debug-box" style={{ fontSize: "0.8em", marginTop: "8px", whiteSpace: "pre-wrap" }}>
           {labPlanResult}
         </pre>
       )}

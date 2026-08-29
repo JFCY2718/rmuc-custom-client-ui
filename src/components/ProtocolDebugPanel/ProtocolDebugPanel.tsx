@@ -202,10 +202,10 @@ export function ProtocolDebugPanel() {
   if (!isDevOfficial) {
     return (
       <div style={{ fontSize: "0.85em", padding: "8px 0" }}>
-        <p style={{ color: "#e67e22", margin: "0 0 8px" }}>
+        <p style={{ color: "var(--rmuc-warning, #ffb84d)", margin: "0 0 8px" }}>
           当前模式：{MODE_LABELS[runtime.mode]}
         </p>
-        <p style={{ color: "#999", margin: 0 }}>
+        <p style={{ color: "var(--rmuc-info, #93a3c5)", margin: 0 }}>
           切换到 DevOfficial 调试模式后，注入消息可影响 DevOfficial snapshot。
         </p>
       </div>
@@ -218,14 +218,14 @@ export function ProtocolDebugPanel() {
 
   return (
     <div style={{ fontSize: "0.85em", padding: "8px 0" }}>
-      <p style={{ color: "#e74c3c", fontWeight: "bold", margin: "0 0 8px" }}>
+      <p style={{ color: "var(--rmuc-danger, #ff9aa5)", fontWeight: "bold", margin: "0 0 8px" }}>
         Dev Only，不可用于比赛
       </p>
 
       {/* Codec Mode 切换 */}
       <div style={{ display: "flex", gap: "8px", alignItems: "center", marginBottom: "8px" }}>
-        <span style={{ color: "#aaa" }}>Codec:</span>
-        <label style={{ cursor: "pointer", color: codecMode === "json" ? "#2ecc71" : "#999" }}>
+        <span style={{ color: "var(--rmuc-info, #93a3c5)" }}>Codec:</span>
+        <label style={{ cursor: "pointer", color: codecMode === "json" ? "var(--rmuc-success, #35d07f)" : "var(--rmuc-info, #93a3c5)" }}>
           <input
             type="radio"
             name="codecMode"
@@ -236,7 +236,7 @@ export function ProtocolDebugPanel() {
           />
           JSON Dev Codec
         </label>
-        <label style={{ cursor: "pointer", color: codecMode === "protobuf-dev" ? "#3498db" : "#999" }}>
+        <label style={{ cursor: "pointer", color: codecMode === "protobuf-dev" ? "var(--theme, #3d76ff)" : "var(--rmuc-info, #93a3c5)" }}>
           <input
             type="radio"
             name="codecMode"
@@ -247,7 +247,7 @@ export function ProtocolDebugPanel() {
           />
           Protobuf Dev Codec
         </label>
-        <label style={{ cursor: "pointer", color: codecMode === "protobuf-official-candidate" ? "#e67e22" : "#999" }}>
+        <label style={{ cursor: "pointer", color: codecMode === "protobuf-official-candidate" ? "var(--rmuc-warning, #ffb84d)" : "var(--rmuc-info, #93a3c5)" }}>
           <input
             type="radio"
             name="codecMode"
@@ -266,7 +266,7 @@ export function ProtocolDebugPanel() {
         <button onClick={() => inject("RobotPosition")} disabled={!connected}>注入 RobotPosition</button>
         <button onClick={() => inject("RobotDynamicStatus")} disabled={!connected}>注入 RobotDynamicStatus</button>
         <button onClick={() => inject("Event")} disabled={!connected}>注入 Event</button>
-        <button onClick={handleTestMapClickCmd} disabled={!connected} style={{ color: "#3498db" }}>测试 MapClickCmd</button>
+        <button onClick={handleTestMapClickCmd} disabled={!connected} style={{ color: "var(--theme, #3d76ff)" }}>测试 MapClickCmd</button>
         <button onClick={handleClearPublished}>清空已发布</button>
       </div>
 

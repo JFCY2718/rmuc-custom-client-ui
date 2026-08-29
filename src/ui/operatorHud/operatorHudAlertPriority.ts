@@ -111,4 +111,16 @@ function mapAlertLevelToPriority(level: OperatorHudAlert["level"]): OperatorHudA
   }
 }
 
+/**
+ * 获取告警级别对应的颜色。
+ *
+ * 此前 OperatorHudPreview 在多处用 alert.level 三元表达式重复推导颜色，
+ * 其中一处把 "error" 写成了 #c0392b，与本模块 HIGH 优先级的 #e67e22 不一致
+ * （同一级别在同一屏幕的不同位置显示成两种颜色）。统一走这个函数，颜色只有
+ * PRIORITY_COLORS 一个来源。
+ */
+export function getAlertLevelColor(level: OperatorHudAlert["level"]): string {
+  return PRIORITY_COLORS[mapAlertLevelToPriority(level)];
+}
+
 export { PRIORITY_COLORS, PRIORITY_LABELS };

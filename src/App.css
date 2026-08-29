@@ -2,6 +2,21 @@
   box-sizing: border-box;
 }
 
+:root {
+  /*
+   * 共享状态色 token。此前 success/warning/danger 语义分别在 OperatorHudPreview、
+   * DiagnosticsPanel、ConfigPanel、ProtocolDebugPanel、VideoStreamPanel 里各自
+   * 硬编码了一套 Flat UI 配色（#2ecc71/#f39c12/#e74c3c 等），与本文件已建立的
+   * 深色玻璃拟态配色（#35d07f/#ffb84d/#ff9aa5）是两套互不相干的体系，且部分
+   * 用法在浅色背景上未设文字色，继承 body 的近白色导致文字不可见（对比度
+   * 仅 1.0~1.1:1）。这四个变量是后续统一替换的落点。
+   */
+  --rmuc-success: #35d07f;
+  --rmuc-warning: #ffb84d;
+  --rmuc-danger: #ff9aa5;
+  --rmuc-info: #93a3c5;
+}
+
 body {
   background: #060914;
   color: #e8edf7;
@@ -788,6 +803,26 @@ button {
 .confirm-actions .danger-confirm {
   background: rgba(255, 75, 75, 0.28);
   color: #ffb5bf;
+}
+
+/*
+ * 深色调试信息容器：替代此前散落在 ConfigPanel / VideoStreamPanel /
+ * DiagnosticsPanel 里的 background: "#f5f5f5" / "#f8f9fa" / "#f9f9f9"。
+ * 那些浅色背景没有配套设置文字色，继承 body 的 #e8edf7（近白）后对比度
+ * 只有约 1:1，文字实质不可见。这里复用 .robot-card / .event-item 已经
+ * 验证过的 rgba(255,255,255,0.06) 深色半透明底，无需再单独指定文字色。
+ */
+.debug-box {
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 8px;
+  padding: 8px;
+}
+
+.debug-box pre {
+  margin: 0;
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
 }
 
 .clickable-map {
