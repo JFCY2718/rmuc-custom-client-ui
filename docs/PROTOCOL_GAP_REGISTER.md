@@ -12,7 +12,7 @@
 | Command Mapping | 骨架 | v1.4.0 Intent -> 官方命令映射骨架 |
 | MQTT 协议层 | 占位 | MqttClientLike 抽象接口已定义，无真实实现 |
 | ProtoBuf 编解码 | 占位 | PlaceholderProtoCodec 会抛出错误 |
-| officialMessageMapper | 空壳 | 只返回 current，不做真实字段映射 |
+| officialMessageMapper | dev-only 已实现 | v2.7 起支持 13 个消息的 dev-only 字段映射（见下方 v2.7 小节），但基于内部 DevXxxMsg 结构，未接官方 ProtoBuf 字段名，不构成官方映射 |
 | UDP 图传 | 未开始 | 3334 HEVC 图传接收与解码未实现 |
 
 **结论：当前项目是 UI 原型 + 协议骨架，不能用于真实比赛。**
