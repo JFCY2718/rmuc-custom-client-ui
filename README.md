@@ -78,7 +78,7 @@ src/
   adapters/        数据源适配器（mock / devOfficial / officialMqttProto）
   commands/        内部指令抽象 CommandIntent
   components/      UI 组件（ConfigPanel / CommandArea / DiagnosticsPanel / ...）
-  pages/           页面（TacticalDashboard / UiCustomizer）
+  pages/           页面（UiCustomizer）
   platform/tauri/  前端侧的 Tauri 桥接客户端与类型
   protocol/
     commands/      指令映射、频率限制
