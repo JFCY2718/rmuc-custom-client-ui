@@ -49,7 +49,9 @@ describe("topicRegistry", () => {
     const item = getTopicByName("ProjectileExchangeCommand_UNVERIFIED");
     expect(item).toBeDefined();
     expect(item?.topicStatus).toBe("UNVERIFIED");
-    expect(item?.topic).toBe("UNKNOWN");
+    // Not "UNKNOWN" here: DEV_TOPIC_MAP still has a (non-empty) dev placeholder
+    // string for this name, and topic falls back to that when not confirmed.
+    expect(item?.topic).toBe("TODO_UNVERIFIED/ProjectileExchangeCommand");
     expect(item?.allowedInDev).toBe(false);
   });
 
