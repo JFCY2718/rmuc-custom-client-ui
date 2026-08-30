@@ -10,42 +10,61 @@ describe("topicRegistry", () => {
     }
   });
 
-  it("SAFETY INVARIANT: no topic is allowedInOfficial until a real one is confirmed", () => {
+  it("SAFETY INVARIANT: allowedInOfficial is false regardless of topicStatus", () => {
     // This is the actual safety gate the whole "OfficialLocked" mode leans on.
-    // officialProtocolItems currently has zero topicStatus: "CONFIRMED" entries
-    // (verified below), so every registry item must have allowedInOfficial
-    // false. If this test ever fails because a topic became allowedInOfficial,
-    // that change needs to be deliberate and reviewed against real protocol
-    // evidence -- not an accidental side effect of an unrelated refactor.
+    // As of V2.0.0 evidence (see officialProtocolStatus.ts header), 36 topics
+    // are topicStatus CONFIRMED -- but knowing the topic string is not the same
+    // as it being safe to publish for real: proto field correctness, mapper
+    // correctness, and rate limits are separate, still-unconfirmed work. If
+    // this test ever fails because a topic became allowedInOfficial, that
+    // change needs to be deliberate and reviewed against real protocol
+    // evidence for ALL of those, not just the topic name.
     const confirmedCount = officialProtocolItems.filter((i) => i.topicStatus === "CONFIRMED").length;
-    expect(confirmedCount).toBe(0);
+    expect(confirmedCount).toBeGreaterThan(0); // documents that confirmation has happened
 
     for (const item of topicRegistry) {
       expect(item.allowedInOfficial, item.name).toBe(false);
     }
   });
 
-  it("marks the topic UNKNOWN for anything not confirmed", () => {
+  it("confirmed topics resolve to the message name itself; everything else stays UNKNOWN-or-dev-placeholder", () => {
     for (const item of topicRegistry) {
-      if (item.topicStatus !== "CONFIRMED") {
-        // topic is either the dev placeholder or the literal string "UNKNOWN",
-        // never something that looks like a real official topic string.
-        expect(item.evidenceStatus).toBe("UNKNOWN");
+      if (item.topicStatus === "CONFIRMED") {
+        // V2.0.0 §2 body text + Appendix III sample code: topic == message name.
+        expect(item.topic, item.name).toBe(item.name);
+        expect(item.evidenceStatus, item.name).toBe("CONFIRMED");
+      } else {
+        expect(item.evidenceStatus, item.name).toBe("UNKNOWN");
       }
     }
   });
 
-  it("ProjectileExchangeCommand_UNVERIFIED is not allowedInDev", () => {
+  it("QoS is 1 for every message (official table 2-1)", () => {
+    for (const item of topicRegistry) {
+      expect(item.qos, item.name).toBe(1);
+    }
+  });
+
+  it("ProjectileExchangeCommand_UNVERIFIED is not in the official V2.0.0 command table: stays UNVERIFIED, not allowedInDev", () => {
     const item = getTopicByName("ProjectileExchangeCommand_UNVERIFIED");
     expect(item).toBeDefined();
+    expect(item?.topicStatus).toBe("UNVERIFIED");
+    expect(item?.topic).toBe("UNKNOWN");
     expect(item?.allowedInDev).toBe(false);
   });
 
-  it("MapClickCmd resolves to a dev placeholder topic and is allowedInDev", () => {
+  it("MapClickCmd is confirmed: topic is the message name, frequency matches the official table", () => {
     const item = getTopicByName("MapClickCmd");
     expect(item).toBeDefined();
+    expect(item?.topicStatus).toBe("CONFIRMED");
+    expect(item?.topic).toBe("MapClickCmd");
     expect(item?.allowedInDev).toBe(true);
-    expect(item?.topic).not.toBe("UNKNOWN");
+    expect(item?.allowedInOfficial).toBe(false);
+    expect(item?.frequency).toContain("1.3.1 选手端下发数据");
+  });
+
+  it("RobotDynamicStatus frequency matches the official 10Hz entry", () => {
+    expect(getTopicByName("RobotDynamicStatus")?.frequency).toBe("10Hz");
   });
 
   it("getTopicByName returns undefined for names outside the registry", () => {
@@ -55,3 +74,4 @@ describe("topicRegistry", () => {
     expect(getTopicByName("UDP_HEVC_VIDEO_STREAM")).toBeUndefined();
   });
 });
+

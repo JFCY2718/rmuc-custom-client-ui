@@ -3,9 +3,17 @@
 /**
  * Topic Registry Safety Verification
  *
- * Checks that UNKNOWN / TODO_VERIFY topics do NOT have allowedInOfficial=true,
- * and that topicRegistry references the evidence register.
+ * Checks that allowedInOfficial stays false regardless of topicStatus, and
+ * that topicRegistry references the evidence register.
  * Does NOT connect to any network.
+ *
+ * v5.5: topicStatus for 36 messages moved from TODO_VERIFY to CONFIRMED
+ * (V2.0.0 PDF evidence -- topic == message name), and topics.ts now holds
+ * those real topic strings instead of made-up rmuc/... placeholders. This
+ * script's job changes accordingly: it no longer asserts nothing was
+ * confirmed (that's now false, deliberately); it asserts the one property
+ * that must hold regardless -- allowedInOfficial is false unconditionally,
+ * confirmed topic or not.
  */
 
 import { readFileSync } from "node:fs";
@@ -36,6 +44,7 @@ const registryPath = resolve(ROOT, "src/protocol/official/topicRegistry.ts");
 const registryContent = readFileSync(registryPath, "utf-8");
 
 check("allowedInOfficial is false for all topics", registryContent.includes("allowedInOfficial: false"));
+check("allowedInOfficial is not conditioned on topicConfirmed", !registryContent.includes("allowedInOfficial: topicConfirmed"));
 check("evidenceStatus field exists", registryContent.includes("evidenceStatus"));
 check("evidenceSource field exists", registryContent.includes("evidenceSource"));
 
@@ -43,21 +52,29 @@ check("evidenceSource field exists", registryContent.includes("evidenceSource"))
 console.log("\n[2] Checking evidence register reference...");
 check("references evidence register", registryContent.includes("OFFICIAL_TOPIC_EVIDENCE_REGISTER.md") || registryContent.includes("topic-evidence"));
 
-// 3. Check topics.ts is not modified with confirmed values
-console.log("\n[3] Checking topics.ts safety...");
+// 3. Check topics.ts holds the confirmed values and still flags the unverified one
+console.log("\n[3] Checking topics.ts...");
 const topicsPath = resolve(ROOT, "src/protocol/topics.ts");
 const topicsContent = readFileSync(topicsPath, "utf-8");
 
-// Topics should still have placeholder values (not confirmed)
-check("topics.ts still has placeholder topics (not confirmed)", topicsContent.includes("rmuc/game/status"));
-check("topics.ts still has TODO_UNVERIFIED marker", topicsContent.includes("TODO_UNVERIFIED"));
+check("topics.ts GameStatus matches the confirmed topic (message name)", topicsContent.includes('GameStatus: "GameStatus"'));
+check("topics.ts still has TODO_UNVERIFIED marker for the one unconfirmed command", topicsContent.includes("TODO_UNVERIFIED"));
+check("topics.ts cites the V2.0.0 evidence source", topicsContent.includes("V2.0.0"));
 
-// 4. Check officialProtocolStatus has no CONFIRMED topics
+// 4. Check officialProtocolStatus documents its evidence for any CONFIRMED entries
 console.log("\n[4] Checking officialProtocolStatus...");
 const statusPath = resolve(ROOT, "src/protocol/official/officialProtocolStatus.ts");
 const statusContent = readFileSync(statusPath, "utf-8");
 
-check("no CONFIRMED topicStatus in officialProtocolStatus", !statusContent.includes('topicStatus: "CONFIRMED"'));
+const hasConfirmed = statusContent.includes('topicStatus: "CONFIRMED"');
+check(
+  "if any topicStatus is CONFIRMED, the file cites the evidence source",
+  !hasConfirmed || (statusContent.includes("V2.0.0") && statusContent.includes("OFFICIAL_TOPIC_EVIDENCE_REGISTER.md"))
+);
+check(
+  "ProjectileExchangeCommand_UNVERIFIED stays UNVERIFIED (not in the official V2.0.0 command table)",
+  statusContent.includes('name: "ProjectileExchangeCommand_UNVERIFIED"') && statusContent.includes('topicStatus: "UNVERIFIED"')
+);
 
 // 5. Check ratePolicy has evidence fields
 console.log("\n[5] Checking ratePolicy.ts...");
@@ -78,3 +95,4 @@ if (failed > 0) {
 
 console.log("\nPASSED: Topic registry safety verification passed.");
 process.exit(0);
+

@@ -29,15 +29,17 @@ let failed = 0;
 console.log("[1] Checking officialProtocolStatus...");
 const statusContent = readFileSync(officialProtocolStatusPath, "utf-8");
 
-// 检查所有 topicStatus 不是 CONFIRMED
+// v5.5: topicStatus 现在对 36 条消息为 CONFIRMED（V2.0.0 PDF 证据：topic = 消息名）。
+// 这本身不构成"可以真实连接官方"——mapperStatus 和 protoStatus 仍未确认，
+// readiness 真正依赖的是 mapperStatus 不能是 CONFIRMED，以及下面的
+// canConnectOfficial / allowedInOfficial 硬编码。
 const hasConfirmedTopic = statusContent.includes('topicStatus: "CONFIRMED"');
 if (hasConfirmedTopic) {
-  console.error("  FAIL: Found CONFIRMED topicStatus — readiness should not allow official");
-  failed++;
+  console.log("  INFO: topicStatus has CONFIRMED entries (topic name only, see OFFICIAL_TOPIC_EVIDENCE_REGISTER.md) — not a readiness signal by itself");
 } else {
-  console.log("  PASS: No CONFIRMED topicStatus found");
-  passed++;
+  console.log("  INFO: no CONFIRMED topicStatus found");
 }
+passed++;
 
 // 检查所有 mapperStatus 不是 CONFIRMED
 const hasConfirmedMapper = statusContent.includes('mapperStatus: "CONFIRMED"');
