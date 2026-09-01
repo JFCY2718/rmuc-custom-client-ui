@@ -158,7 +158,7 @@ npm run tauri:dev  # 原生窗口，性能更好
 我们欢迎贡献！请遵循以下步骤：
 
 **开始之前：**
-1. 📖 阅读 [CONTRIBUTING.md](CONTRIBUTING.md) 了解工作流和规范
+1. 📖 阅读 [CONTRIBUTING.md](CONTRIBUTING.md#中文) 了解工作流和规范
 2. 🚫 查看 [不要改动的内容](docs/team/WHAT_NOT_TO_CHANGE.md) 了解冻结的契约
 3. 💬 对于重大功能，请先开 issue 讨论
 
