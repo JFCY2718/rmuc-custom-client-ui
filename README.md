@@ -2,8 +2,45 @@
 
 [![CI](https://github.com/JFCY2718/rmuc-custom-client-ui/actions/workflows/ci.yml/badge.svg)](https://github.com/JFCY2718/rmuc-custom-client-ui/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.5-blue.svg)](https://www.typescriptlang.org/)
+[![React](https://img.shields.io/badge/React-19-61DAFB.svg)](https://react.dev/)
+[![Tauri](https://img.shields.io/badge/Tauri-2.1-FFC131.svg)](https://tauri.app/)
 
-RoboMaster 2026 University Championship custom client UI — A desktop application built with React + TypeScript + Tauri for real-time match monitoring and control.
+> **RoboMaster 2026 超级对抗赛自定义客户端 UI**  
+> A desktop application for real-time match monitoring and robot control — Built with React + TypeScript + Tauri
+
+<details>
+<summary>📖 <strong>中文说明</strong> / Chinese Documentation</summary>
+
+## 简介
+
+RoboMaster 2026 超级对抗赛自定义客户端界面 —— 使用 React + TypeScript + Tauri 构建的桌面应用，用于实时比赛监控和机器人控制。
+
+### 快速开始
+
+```bash
+git clone https://github.com/JFCY2718/rmuc-custom-client-ui.git
+cd rmuc-custom-client-ui
+npm ci
+npm run dev  # 浏览器模式，打开 http://localhost:5173
+```
+
+### 核心特性
+
+- 🎮 实时比赛监控 — 比赛状态、机器人位置、事件流
+- 🤖 机器人状态面板 — 所有单位的 HP、热量、弹药、模块状态
+- 🗺️ 交互式地图 — 点击标记战术点位，MQTT 指令分发
+- 🔄 多模式支持 — Mock 模拟数据、协议调试模式、官方模式（锁定中）
+- 🎨 可自定义 UI — 方案系统支持导入/导出、预设模板
+- 🔒 网络安全防护 — Rust 权限系统防止未授权连接
+
+### 文档
+
+- [使用演示](docs/USAGE_DEMO.md) — 5 分钟快速上手
+- [贡献指南](CONTRIBUTING.md) — 开发流程和代码规范
+- [架构设计](ARCHITECTURE.md) — 系统架构和技术细节
+
+</details>
 
 > ⚠️ **Project Status: Development Prototype**
 >
@@ -14,28 +51,72 @@ RoboMaster 2026 University Championship custom client UI — A desktop applicati
 
 ## ✨ Features
 
-- 🎮 **Real-time Match Monitoring** — Game status, robot positions, event stream
-- 🤖 **Robot Status Dashboard** — HP, heat, ammo, module status for all units
-- 🗺️ **Interactive Map** — Click-to-mark tactical points with MQTT command dispatch
-- 🔄 **Multi-Mode Support** — Mock data for development, dev codec for protocol debugging, official mode (locked)
-- 🎨 **Customizable UI** — Profile system with import/export, preset templates
-- 🔒 **Network Safety Guard** — Rust-based permission system prevents unauthorized connections
+### 🎮 Real-time Match Monitoring
+Track game status, match phase countdown, economy points, and event stream — all updating in real time.
+
+### 🤖 Robot Status Dashboard
+Complete overview of all units on the field:
+- **HP & Armor** — Health bars with damage indicators
+- **Heat & Ammo** — Shooter heat limits and projectile counts
+- **Power & Energy** — Chassis power consumption and capacitor status
+- **Module Status** — Gimbal, friction wheel, laser sight states
+
+### 🗺️ Interactive Tactical Map
+- **Click-to-mark** — Drop tactical markers on the map
+- **MQTT dispatch** — Sends map click commands via protocol layer
+- **Position tracking** — Real-time robot position overlay
+
+### 🔄 Three Data Source Modes
+
+| Mode | Use Case | Network |
+|------|----------|---------|
+| **Mock** | Development with simulated dynamic data | Offline |
+| **DevOfficial** | Protocol debugging with message injection | Offline |
+| **OfficialLocked** | Real connection placeholder (pending protocol confirmation) | Locked |
+
+### 🎨 Customizable UI System
+- **Live preview** — Adjust spacing, opacity, border radius in real time
+- **Profile system** — Save, load, import, export configurations
+- **Preset templates** — Quick-switch between operator and commander layouts
+
+### 🔒 Network Safety Guard
+Rust-based permission system ensures no unauthorized connections:
+- All real network operations require lab authorization
+- Frontend verification + backend guard (wiring in progress)
+- Protocol evidence tracking prevents fabricated data
 
 ---
 
 ## 🚀 Quick Start
 
-### Prerequisites
+### ⚡ One-Command Launch
 
-| Tool | Version |
-|------|---------|
-| Node.js | 22.x |
-| npm | 10.x |
-| Rust | 1.96+ (desktop only) |
+```bash
+git clone https://github.com/JFCY2718/rmuc-custom-client-ui.git && cd rmuc-custom-client-ui && npm ci && npm run dev
+```
+
+Open http://localhost:5173 — you'll see the UI customizer with live mock data.
+
+**Try this first:**
+1. Switch data source mode: `Mock` → `DevOfficial` → see protocol debugging panel
+2. Adjust UI layout: drag sliders to change spacing, opacity, border radius
+3. Save your config: name it and click "Save Current Profile"
+
+Full walkthrough: [docs/USAGE_DEMO.md](docs/USAGE_DEMO.md)
+
+---
+
+### 📋 Prerequisites
+
+| Tool | Version | Required For |
+|------|---------|--------------|
+| Node.js | 22.x | All modes |
+| npm | 10.x | All modes |
+| Rust | 1.96+ | Desktop builds only |
 
 For desktop builds, Tauri requires system dependencies. Ubuntu 22.04 setup: [docs/platform/TAURI_UBUNTU_22_04_SETUP.md](docs/platform/TAURI_UBUNTU_22_04_SETUP.md)
 
-### Installation
+### 🔧 Standard Installation
 
 ```bash
 # Clone the repository
@@ -48,8 +129,6 @@ npm ci
 # Start development server (browser mode)
 npm run dev
 ```
-
-Open http://localhost:5173 in your browser.
 
 ### Desktop Mode
 
@@ -72,6 +151,25 @@ npm run verify:all    # Run all protocol/release verification scripts
 ```
 
 All checks run automatically in CI on every push and PR, plus Rust backend checks (`cargo fmt --check`, `cargo clippy -D warnings`, `cargo check`).
+
+---
+
+## 🎯 Use Cases
+
+### For Operators 操作手
+- Real-time robot status monitoring during matches
+- Quick access to critical metrics (HP, ammo, heat)
+- Custom HUD layouts for different robot roles
+
+### For Commanders 指挥
+- Full team overview on tactical map
+- Event stream monitoring for strategic decisions
+- Command dispatch with map markers
+
+### For Developers 开发者
+- Protocol debugging with DevOfficial mode
+- Message injection for testing normalizers
+- Lab-safe network testing procedures
 
 ---
 
@@ -111,16 +209,33 @@ docs/                   # Design docs, protocol specs, lab procedures, review no
 
 ## 📚 Documentation
 
-| Topic | Link |
-|-------|------|
-| **Start here** — Protocol gaps | [docs/PROTOCOL_GAP_REGISTER.md](docs/PROTOCOL_GAP_REGISTER.md) |
-| Official protocol baseline | [docs/OFFICIAL_BASELINE.md](docs/OFFICIAL_BASELINE.md) |
-| Topic audit | [docs/OFFICIAL_TOPIC_AUDIT.md](docs/OFFICIAL_TOPIC_AUDIT.md) |
-| Local setup for teammates | [docs/team/LOCAL_SETUP_FOR_TEAMMATES.md](docs/team/LOCAL_SETUP_FOR_TEAMMATES.md) |
-| Team handoff guide | [docs/team/TEAM_HANDOFF_GUIDE.md](docs/team/TEAM_HANDOFF_GUIDE.md) |
-| Known limitations & blockers | [docs/review/KNOWN_LIMITATIONS_AND_BLOCKERS.md](docs/review/KNOWN_LIMITATIONS_AND_BLOCKERS.md) |
-| Lab network testing (authorization required) | [docs/lab/](docs/lab/) |
-| Version roadmap | [docs/planning/COMPRESSED_VERSION_ROADMAP.md](docs/planning/COMPRESSED_VERSION_ROADMAP.md) |
+### 🚀 Getting Started
+| Document | Description |
+|----------|-------------|
+| [📖 Usage Demo](docs/USAGE_DEMO.md) | **Start here** — 5-minute walkthrough with examples |
+| [🏗️ Architecture](ARCHITECTURE.md) | System design, data flow, abstractions |
+| [🤝 Contributing](CONTRIBUTING.md) | Development workflow and code standards |
+
+### 🔌 Protocol & Integration
+| Document | Description |
+|----------|-------------|
+| [⚠️ Protocol Gaps](docs/PROTOCOL_GAP_REGISTER.md) | **Critical** — Why official mode is locked |
+| [📋 Official Baseline](docs/OFFICIAL_BASELINE.md) | V2.0.0 protocol baseline |
+| [🔍 Topic Audit](docs/OFFICIAL_TOPIC_AUDIT.md) | MQTT topic verification status |
+
+### 👥 Team Resources
+| Document | Description |
+|----------|-------------|
+| [💻 Local Setup](docs/team/LOCAL_SETUP_FOR_TEAMMATES.md) | Environment setup for teammates |
+| [📦 Team Handoff](docs/team/TEAM_HANDOFF_GUIDE.md) | Knowledge transfer guide |
+| [🚫 What Not to Change](docs/team/WHAT_NOT_TO_CHANGE.md) | Frozen contracts |
+
+### 🧪 Testing & Lab
+| Document | Description |
+|----------|-------------|
+| [🔬 Lab Procedures](docs/lab/) | Network testing authorization flow |
+| [⚡ Known Limitations](docs/review/KNOWN_LIMITATIONS_AND_BLOCKERS.md) | Current blockers and workarounds |
+| [🗺️ Version Roadmap](docs/planning/COMPRESSED_VERSION_ROADMAP.md) | Feature timeline |
 
 ---
 
@@ -137,14 +252,64 @@ This project enforces strict constraints pending protocol evidence completion. *
 
 ## 🤝 Contributing
 
-We welcome contributions! Before submitting:
+We welcome contributions! Please follow these steps:
 
-1. Read [docs/team/WHAT_NOT_TO_CHANGE.md](docs/team/WHAT_NOT_TO_CHANGE.md) — frozen UI/state contracts
-2. Run `npm run verify:all` — all checks must pass
-3. Follow commit convention: `feat:`, `fix:`, `docs:`, `test:`, `refactor:`, `chore:`
-4. Open a PR with clear description of changes
+### Before You Start
+1. 📖 Read [CONTRIBUTING.md](CONTRIBUTING.md) — Development workflow and standards
+2. 🚫 Check [docs/team/WHAT_NOT_TO_CHANGE.md](docs/team/WHAT_NOT_TO_CHANGE.md) — Frozen contracts
+3. 💬 For major features, open an issue first to discuss the design
 
-For major features, open an issue first to discuss the design.
+### Development Workflow
+```bash
+# 1. Fork and clone
+git clone https://github.com/YOUR_USERNAME/rmuc-custom-client-ui.git
+cd rmuc-custom-client-ui
+
+# 2. Create feature branch
+git checkout -b feat/your-feature-name
+
+# 3. Make changes and verify
+npm run verify:all  # Must pass before submitting
+
+# 4. Commit with convention
+git commit -m "feat: add your feature description"
+
+# 5. Push and open PR
+git push origin feat/your-feature-name
+```
+
+### Commit Convention
+- `feat:` — New features
+- `fix:` — Bug fixes
+- `docs:` — Documentation updates
+- `test:` — Test additions or fixes
+- `refactor:` — Code restructuring
+- `chore:` — Maintenance tasks
+
+### What We Look For
+- ✅ All checks pass (`npm run verify:all`)
+- ✅ Clear PR description with context
+- ✅ No breaking changes to frozen contracts
+- ✅ Tests for new features (when applicable)
+
+---
+
+## 🎓 Learning Resources
+
+### New to RoboMaster?
+- [RoboMaster Official Site](https://www.robomaster.com/) — Competition rules and specifications
+- [DJI Developer](https://developer.dji.com/robomaster) — Official SDK and protocol documentation
+
+### New to the Tech Stack?
+- [React 19 Docs](https://react.dev/) — UI framework we use
+- [TypeScript Handbook](https://www.typescriptlang.org/docs/) — Type system guide
+- [Tauri Docs](https://tauri.app/v2/) — Desktop app framework
+- [Zustand](https://zustand-demo.pmnd.rs/) — State management library
+
+### Project-Specific Concepts
+- [Protocol Layer Design](ARCHITECTURE.md#protocol-layer) — How we handle MQTT + Protobuf
+- [Adapter Pattern](ARCHITECTURE.md#adapter-layer) — Multi-source data abstraction
+- [Safety Guard System](docs/lab/) — Network operation authorization
 
 ---
 
@@ -164,4 +329,36 @@ Source code and authored documentation are released under [MIT License](LICENSE)
 
 ---
 
+## 📞 Support & Community
+
+### 🐛 Found a Bug?
+[Open an issue](https://github.com/JFCY2718/rmuc-custom-client-ui/issues/new) with:
+- Steps to reproduce
+- Expected vs actual behavior
+- Screenshots (if UI-related)
+- Console logs (if applicable)
+
+### 💡 Have a Feature Request?
+[Start a discussion](https://github.com/JFCY2718/rmuc-custom-client-ui/discussions) to:
+- Propose new features
+- Share use cases
+- Get feedback from maintainers
+
+### 📖 Need Help?
+- Check [docs/USAGE_DEMO.md](docs/USAGE_DEMO.md) for common workflows
+- Review [docs/review/KNOWN_LIMITATIONS_AND_BLOCKERS.md](docs/review/KNOWN_LIMITATIONS_AND_BLOCKERS.md) for known issues
+- Search [existing issues](https://github.com/JFCY2718/rmuc-custom-client-ui/issues) for similar problems
+
+---
+
 **Built with ❤️ for RoboMaster 2026**
+
+---
+
+<div align="center">
+
+**Star ⭐ this repo if you find it helpful!**
+
+[Report Bug](https://github.com/JFCY2718/rmuc-custom-client-ui/issues) · [Request Feature](https://github.com/JFCY2718/rmuc-custom-client-ui/discussions) · [View Docs](docs/)
+
+</div>
