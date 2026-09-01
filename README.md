@@ -14,10 +14,222 @@
 
 Built with React + TypeScript + Tauri
 
-[English](#english) | [中文](#中文)
+<br>
+
+[![中文](https://img.shields.io/badge/🇨🇳_中文-0B0E14?style=for-the-badge)](#中文)
+[![English](https://img.shields.io/badge/🇬🇧_English-1E293B?style=for-the-badge)](#english)
 
 </div>
 
+---
+
+## 中文
+
+> ⚠️ **开发原型** — 尚未准备用于比赛。官方 MQTT 连接已锁定，等待协议确认。详见[协议缺口登记](docs/PROTOCOL_GAP_REGISTER.md)。
+
+### 这是什么？
+
+为 RoboMaster 2026 超级对抗赛参赛队伍打造的桌面应用，用于实时监控比赛状态、追踪机器人、发送战术指令。
+
+**核心能力：**
+- 🎮 实时比赛状态（阶段、倒计时、经济、事件流）
+- 🤖 机器人仪表盘（所有单位的 HP、热量、弹药、能量）
+- 🗺️ 交互式地图，点击标记战术指令
+- 🔄 三种模式：模拟数据、协议调试、官方连接（锁定中）
+- 🎨 可自定义 UI，支持方案导入导出
+- 🔒 基于 Rust 的网络安全防护
+
+---
+
+### 🎯 数据源模式
+
+| 模式 | 用途 | 网络 |
+|------|------|------|
+| **Mock** | 使用模拟动态数据开发 | 离线 |
+| **DevOfficial** | 协议调试，可注入消息 | 离线 |
+| **OfficialLocked** | 真实连接占位（等待协议确认） | 锁定 |
+
+---
+
+### 快速开始
+
+**30 秒试用：**
+
+```bash
+git clone https://github.com/JFCY2718/rmuc-custom-client-ui.git && cd rmuc-custom-client-ui && npm ci && npm run dev
+```
+
+然后打开 http://localhost:5173
+
+**桌面应用：**
+
+```bash
+npm run tauri:dev  # 原生窗口，性能更好
+```
+
+**第一次使用？** → 查看 [5 分钟快速上手指南](docs/USAGE_DEMO.md)
+
+---
+
+### 功能特性
+
+| 功能 | 说明 |
+|------|------|
+| 🎮 **实时比赛状态** | 实时显示比赛阶段、倒计时、经济、事件流 |
+| 🤖 **机器人仪表盘** | 所有单位（基地、哨兵、无人机、步兵）的 HP、热量、弹药、能量、模块状态 |
+| 🗺️ **交互式地图** | 点击标记战术点位，通过 MQTT 向机器人分发指令 |
+| 🔄 **三种数据模式** | **Mock**（模拟数据）、**DevOfficial**（协议调试）、**OfficialLocked**（等待确认） |
+| 🎨 **UI 自定义** | 调整间距、透明度、圆角 — 保存并分享配置方案给队友 |
+| 🔍 **协议调试器** | 注入测试消息、检查 normalizer 输出、验证编解码器行为 |
+| 🔒 **网络安全** | 基于 Rust 的权限系统，防止未授权的官方连接 |
+| 🚀 **桌面 & 浏览器** | 浏览器开发模式或 Tauri 原生应用 |
+
+---
+
+### 使用场景
+
+<table>
+<tr>
+<td width="33%" valign="top">
+
+**🎮 操作手**
+
+实时监控你的机器人：
+- HP 和热量警告
+- 弹药计数
+- 能量模块状态
+- 自定义 HUD 布局
+
+</td>
+<td width="33%" valign="top">
+
+**🗺️ 指挥**
+
+战术全局视图：
+- 全队状态
+- 带单位位置的地图
+- 事件流
+- 点击标记指令
+
+</td>
+<td width="33%" valign="top">
+
+**🔧 开发者**
+
+协议测试：
+- DevOfficial 模式
+- 消息注入
+- Normalizer 调试
+- 安全实验室流程
+
+</td>
+</tr>
+</table>
+
+---
+
+### 文档
+
+#### 🚀 入门指南
+| 文档 | 说明 |
+|------|------|
+| [📖 使用演示](docs/USAGE_DEMO.md) | **从这里开始** — 5 分钟快速上手 |
+| [🏗️ 架构设计](ARCHITECTURE.md) | 系统设计、数据流、抽象层 |
+| [🤝 贡献指南](CONTRIBUTING.md) | 开发工作流和代码规范 |
+
+#### 🔌 协议与集成
+| 文档 | 说明 |
+|------|------|
+| [⚠️ 协议缺口](docs/PROTOCOL_GAP_REGISTER.md) | **重要** — 为什么官方模式被锁定 |
+| [📋 官方基线](docs/OFFICIAL_BASELINE.md) | V2.0.0 协议基线 |
+| [🔍 Topic 审计](docs/OFFICIAL_TOPIC_AUDIT.md) | MQTT topic 验证状态 |
+
+#### 👥 团队资源
+| 文档 | 说明 |
+|------|------|
+| [💻 本地配置](docs/team/LOCAL_SETUP_FOR_TEAMMATES.md) | 队友环境配置指南 |
+| [📦 团队交接](docs/team/TEAM_HANDOFF_GUIDE.md) | 知识转移指南 |
+| [🚫 不要改动](docs/team/WHAT_NOT_TO_CHANGE.md) | 冻结的接口契约 |
+
+---
+
+### 贡献
+
+我们欢迎贡献！请遵循以下步骤：
+
+**开始之前：**
+1. 📖 阅读 [CONTRIBUTING.md](CONTRIBUTING.md) 了解工作流和规范
+2. 🚫 查看 [不要改动的内容](docs/team/WHAT_NOT_TO_CHANGE.md) 了解冻结的契约
+3. 💬 对于重大功能，请先开 issue 讨论
+
+**开发工作流：**
+
+```bash
+# Fork 并克隆
+git clone https://github.com/YOUR_USERNAME/rmuc-custom-client-ui.git
+cd rmuc-custom-client-ui
+
+# 创建功能分支
+git checkout -b feat/your-feature-name
+
+# 做出更改并验证
+npm run verify:all  # 必须通过
+
+# 按规范提交
+git commit -m "feat: 添加你的功能"
+
+# 推送并开 PR
+git push origin feat/your-feature-name
+```
+
+**提交规范：** `feat:` `fix:` `docs:` `test:` `refactor:` `chore:`
+
+---
+
+### 学习资源
+
+**RoboMaster 新手？**
+- [RoboMaster 官网](https://www.robomaster.com/) — 比赛规则
+- [DJI 开发者](https://developer.dji.com/robomaster) — SDK 和协议
+
+**技术栈新手？**
+- [React 19 文档](https://react.dev/)
+- [TypeScript 手册](https://www.typescriptlang.org/docs/)
+- [Tauri 文档](https://tauri.app/v2/)
+- [Zustand 状态管理](https://zustand-demo.pmnd.rs/)
+
+**项目概念：**
+- [协议层设计](ARCHITECTURE.md#protocol-layer)
+- [适配器模式](ARCHITECTURE.md#adapter-layer)
+- [安全防护系统](docs/lab/)
+
+---
+
+### 支持
+
+**🐛 发现 Bug？** → [提交 Issue](https://github.com/JFCY2718/rmuc-custom-client-ui/issues/new)
+
+**💡 功能建议？** → [开启讨论](https://github.com/JFCY2718/rmuc-custom-client-ui/discussions)
+
+**📖 需要帮助？** → 查看 [使用演示](docs/USAGE_DEMO.md) 或 [已知限制](docs/review/KNOWN_LIMITATIONS_AND_BLOCKERS.md)
+
+---
+
+### 许可证
+
+MIT License - 详见 [LICENSE](LICENSE)
+
+---
+
+<div align="center">
+
+**用 ❤️ 为 RoboMaster 2026 打造**
+
+[⭐ Star 本仓库](https://github.com/JFCY2718/rmuc-custom-client-ui) · [报告 Bug](https://github.com/JFCY2718/rmuc-custom-client-ui/issues) · [讨论区](https://github.com/JFCY2718/rmuc-custom-client-ui/discussions)
+
+</div>
+
+---
 ---
 
 ## English
@@ -38,23 +250,6 @@ A desktop application for RoboMaster 2026 University Championship teams to monit
 
 ---
 
-## ✨ Features
-
-### 🎮 Real-time Match Monitoring
-Track game status, match phase countdown, economy points, and event stream — all updating in real time.
-
-### 🤖 Robot Status Dashboard
-Complete overview of all units on the field:
-- **HP & Armor** — Health bars with damage indicators
-- **Heat & Ammo** — Shooter heat limits and projectile counts
-- **Power & Energy** — Chassis power consumption and capacitor status
-- **Module Status** — Gimbal, friction wheel, laser sight states
-
-### 🗺️ Interactive Tactical Map
-- **Click-to-mark** — Drop tactical markers on the map
-- **MQTT dispatch** — Sends map click commands via protocol layer
-- **Position tracking** — Real-time robot position overlay
-
 ### 🎯 Data Source Modes
 
 | Mode | Use Case | Network |
@@ -62,6 +257,83 @@ Complete overview of all units on the field:
 | **Mock** | Development with simulated dynamic data | Offline |
 | **DevOfficial** | Protocol debugging with message injection | Offline |
 | **OfficialLocked** | Real connection placeholder (pending protocol confirmation) | Locked |
+
+---
+
+### Quick Start
+
+**Try in 30 seconds:**
+
+```bash
+git clone https://github.com/JFCY2718/rmuc-custom-client-ui.git && cd rmuc-custom-client-ui && npm ci && npm run dev
+```
+
+Then open http://localhost:5173
+
+**Desktop app:**
+
+```bash
+npm run tauri:dev  # Native window with better performance
+```
+
+**First time?** → Check out the [5-minute walkthrough](docs/USAGE_DEMO.md)
+
+---
+
+### Features
+
+| Feature | Description |
+|---------|-------------|
+| 🎮 **Real-time Match Status** | Live game phase, countdown, economy, and event stream |
+| 🤖 **Robot Dashboard** | HP, heat, ammo, power, and module status for all units (base, sentry, drones, infantry) |
+| 🗺️ **Interactive Map** | Click to mark tactical points, dispatches MQTT commands to robots |
+| 🔄 **Three Data Modes** | **Mock** (simulated), **DevOfficial** (protocol debugging), **OfficialLocked** (pending confirmation) |
+| 🎨 **UI Customization** | Adjust spacing, opacity, border radius — save and share profiles with teammates |
+| 🔍 **Protocol Debugger** | Inject test messages, inspect normalizer output, verify codec behavior |
+| 🔒 **Network Safety** | Rust-based permission system prevents unauthorized official connections |
+| 🚀 **Desktop & Web** | Run in browser (dev) or as native app (Tauri) |
+
+---
+
+### Use Cases
+
+<table>
+<tr>
+<td width="33%" valign="top">
+
+**🎮 For Operators**
+
+Monitor your robot in real time:
+- HP and heat warnings
+- Ammo count
+- Power module status
+- Custom HUD layouts
+
+</td>
+<td width="33%" valign="top">
+
+**🗺️ For Commanders**
+
+Tactical overview:
+- Full team status
+- Map with unit positions
+- Event stream
+- Click-to-mark commands
+
+</td>
+<td width="33%" valign="top">
+
+**🔧 For Developers**
+
+Protocol testing:
+- DevOfficial mode
+- Message injection
+- Normalizer debugging
+- Safe lab procedures
+
+</td>
+</tr>
+</table>
 
 ---
 
