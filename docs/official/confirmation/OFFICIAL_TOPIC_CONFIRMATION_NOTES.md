@@ -23,7 +23,7 @@ PDF V1.3.1 提供了：
 1. **36 个 ProtoBuf message 定义**（Section 2.2.1 - 2.2.36）— 字段名、类型、编号、枚举值
 2. **通信方向** — Server-to-Client (22) 和 Client-to-Server (12)，部分双向
 3. **C# MQTT 示例代码**（Section 3）— 展示了 MQTT 连接模式，但**未暴露 topic 字符串**
-4. **UDP HEVC 视频流**（Section 2.3）— port 6001，raw HEVC，不是 MQTT
+4. **UDP HEVC 视频流**（Section 2）— port 3334（非 6001，此前误写已订正；V2.0.0 PDF 正文再次确认），raw HEVC，不是 MQTT
 
 ## PDF 未提供什么
 

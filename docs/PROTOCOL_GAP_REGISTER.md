@@ -1,6 +1,6 @@
 # 协议差距清单 (Protocol Gap Register)
 
-> 最后更新：v5.3.0
+> 最后更新：v5.5（topic / QoS / frequency / broker 地址已由官方 V2.0.0 PDF 确认）
 
 ## 项目协议实现度评估
 
@@ -10,40 +10,50 @@
 | Mock 层 | 较完整 | v1.2.0 Mock 数据已迁移到 GameState |
 | CommandIntent | 骨架 | v1.3.0 内部指令抽象已建立 |
 | Command Mapping | 骨架 | v1.4.0 Intent -> 官方命令映射骨架 |
-| MQTT 协议层 | 占位 | MqttClientLike 抽象接口已定义，无真实实现 |
-| ProtoBuf 编解码 | 占位 | PlaceholderProtoCodec 会抛出错误 |
+| **MQTT topic / 传输参数** | **已确认** | v5.5：topic = 消息名，QoS 全部为 1，broker `192.168.12.1:3333`，UDP 图传 3334。依据官方 V2.0.0 PDF §2 正文 + 附录三示例代码 |
+| MQTT 协议层 | 占位 | MqttClientLike 抽象接口已定义，无真实实现（参数已知，链路未接） |
+| ProtoBuf 编解码 | 占位 | PlaceholderProtoCodec 会抛出错误；dev / official-candidate codec 可用于本地调试 |
+| ProtoBuf 字段定义 | candidate | 基于早期版本 PDF 推导，**V2.0.0 修订过 5 条消息字段，未重新核对** |
 | officialMessageMapper | dev-only 已实现 | v2.7 起支持 13 个消息的 dev-only 字段映射（见下方 v2.7 小节），但基于内部 DevXxxMsg 结构，未接官方 ProtoBuf 字段名，不构成官方映射 |
-| UDP 图传 | 未开始 | 3334 HEVC 图传接收与解码未实现 |
+| UDP 图传 | 未开始 | 3334 HEVC 图传接收与解码未实现（协议参数已确认） |
 
-**结论：当前项目是 UI 原型 + 协议骨架，不能用于真实比赛。**
+**结论：当前项目是 UI 原型 + 协议骨架。传输层参数已确认，但 proto 字段与真实链路未完成，不能用于真实比赛。**
 
 ## 已完成
 
 1. GameState 统一状态模型骨架 (`src/state/game/gameState.ts`)
-2. DataAdapter 接口 (`src/adapters/adapterTypes.ts`)
+2. DataAdapter 接口 (`src/adapters/dataAdapter.ts`)
 3. CommandIntent 内部指令抽象 (`src/commands/commandIntent.ts`)
 4. Command mapping skeleton (`src/protocol/commands/commandMapping.ts`)
 5. MqttClientLike / ProtoCodec 抽象接口 (`src/protocol/mqtt/`, `src/protocol/protobuf/`)
+6. **官方 topic 表核对**（v5.5）— 36 条消息 topic / QoS / frequency 全部确认，
+   见 `docs/official/topic-evidence/OFFICIAL_TOPIC_EVIDENCE_REGISTER.md`
 
 ## 未完成且必须完成
 
 | # | 项目 | 优先级 | 说明 |
 |---|------|--------|------|
-| 1 | 官方 topic 表核对 | P0 | 当前全部 topic 为占位符，必须逐项对照 2026 通信协议 V1.3.1 |
-| 2 | 官方 .proto 文件引入 | P1 | 获取官方 .proto 定义，生成 TypeScript 类型 |
-| 3 | 真实 ProtoBuf encode/decode | P1 | 实现 ProtoCodec 接口，替换 PlaceholderProtoCodec |
-| 4 | officialMessageMapper 字段映射 | P2 | 实现 GameStatus / GlobalUnitStatus / RobotDynamicStatus 等消息到 GameState 的映射 |
-| 5 | GlobalUnitStatus -> GameState 映射 | P2 | 基地血量、前哨站血量、经济等字段映射到 match 状态 |
-| 6 | UDP 3334 HEVC 图传接收与解码 | P4 | 视频流适配层 |
-| 7 | 指令回执与失败处理 | P2 | 命令发送后的 ACK / NACK 处理机制 |
-| 8 | 真实频率限制 | P3 | 按官方协议配置命令发送频率限制 |
+| 1 | ~~官方 topic 表核对~~ | ~~P0~~ | ✅ **v5.5 完成** — topic = 消息名（V2.0.0 §2 正文 + 附录三示例代码） |
+| 2 | 官方 .proto 字段誊录 | **P0** | 官方不提供可下载 `.proto`，需人工从 V2.0.0 PDF §2.2 逐条抄录 36 条消息的字段名/类型/字段号 |
+| 3 | V2.0.0 修订消息字段重新核对 | **P0** | GameStatus / SentryStatusSync / SentryCtrlCommand / AirSupportStatusSync / AirSupportCommand 这 5 条字段在 V2.0.0 有修订 |
+| 4 | 真实 ProtoBuf encode/decode | P1 | 实现 ProtoCodec 接口，替换 PlaceholderProtoCodec |
+| 5 | officialMessageMapper 字段映射 | P2 | 实现 GameStatus / GlobalUnitStatus / RobotDynamicStatus 等消息到 GameState 的映射 |
+| 6 | GlobalUnitStatus -> GameState 映射 | P2 | 基地血量、前哨站血量、经济等字段映射到 match 状态 |
+| 7 | 指令回执与失败处理 | P2 | 命令发送后的 ACK / NACK 处理机制；另外 `dispatch()` 目前吞掉 publish 异常仍返回 ok:true |
+| 8 | ~~真实频率限制~~ | ~~P3~~ | ✅ 频率数值已确认（V2.0.0 表 2-1），待写入 `ratePolicy.ts` 替换 300ms 保守默认值 |
+| 9 | UDP 3334 HEVC 图传接收与解码 | P4 | 视频流适配层（协议参数已确认：60fps/1920x1080/H.265/8 字节大端头） |
 
 ## 已知风险
 
-1. **topic 仍为占位**：当前 `TOPICS` 中的 topic 名称未经官方确认，不能直接使用
-2. **ProjectileExchangeCommand_UNVERIFIED 未核对**：此命令的 topic 为 `TODO_UNVERIFIED/ProjectileExchangeCommand`，需要对照协议确认
-3. **当前不能连接官方系统**：PlaceholderProtoCodec 会抛出错误，无法进行真实通信
-4. **当前不能用于比赛**：所有协议层均为占位或骨架状态
+1. ~~**topic 仍为占位**~~ — ✅ v5.5 已确认为消息名，`topics.ts` 已更新
+2. **ProtoBuf 字段可能过时**：official-candidate schema 基于早期版本 PDF 推导，
+   V2.0.0 修订过 5 条消息的字段定义，未重新核对
+3. **ProjectileExchangeCommand_UNVERIFIED 不在官方指令表中**：官方 V2.0.0
+   §2.2.1–2.2.36 共 36 条指令中**不存在**此消息，无法确认它是否真实存在，
+   `commandDispatcher` 硬编码拒绝发送
+4. **当前不能连接官方系统**：PlaceholderProtoCodec 会抛出错误，
+   `allowedInOfficial` / `canConnectOfficial` 恒为 false
+5. **当前不能用于比赛**：proto 字段与真实链路未完成
 
 ## v1.5 topic audit 状态
 

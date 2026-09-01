@@ -78,9 +78,16 @@ describe("CommandDispatcher.dispatch", () => {
     expect(second.ok).toBe(false);
     expect(second.reason).toContain("频率限制");
 
-    // ratePolicy's conservative default for MapClickCmd is 300ms
-    vi.advanceTimersByTime(300);
-    const third = await dispatcher.dispatch(makeIntent("MAP_CLICK", { x: 3, y: 3 }), "dev_official");
+    // MapClickCmd's official minimum is 500ms (V2.0.0 §1.3.1: 云台手 map
+    // downlink "两次发送间隔不得低于 0.5 秒"). Just under the limit must still
+    // be rejected -- this guards the specific bug where the old 300ms
+    // "conservative" default was actually *below* the official floor.
+    vi.advanceTimersByTime(499);
+    const tooSoon = await dispatcher.dispatch(makeIntent("MAP_CLICK", { x: 3, y: 3 }), "dev_official");
+    expect(tooSoon.ok).toBe(false);
+
+    vi.advanceTimersByTime(1);
+    const third = await dispatcher.dispatch(makeIntent("MAP_CLICK", { x: 4, y: 4 }), "dev_official");
     expect(third.ok).toBe(true);
   });
 

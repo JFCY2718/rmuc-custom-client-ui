@@ -35,7 +35,7 @@
 | DartCommand | UNKNOWN | Client→Server | MQTT | TODO_VERIFY | TODO_VERIFY | Custom Client | Server | 2.2.16 | Dart launch command |
 | SentryCtrlCommand | UNKNOWN | Client→Server | MQTT | TODO_VERIFY | TODO_VERIFY | Custom Client | Server | 2.2.17 | Sentry control command |
 | AirSupportCommand | UNKNOWN | Client→Server | MQTT | TODO_VERIFY | TODO_VERIFY | Custom Client | Server | 2.2.18 | Air support command |
-| UDP_HEVC_VIDEO_STREAM | N/A | Server→Client | UDP | N/A | Real-time | Server | Custom Client | 2.3 | Not MQTT; raw UDP HEVC stream on port 6001 |
+| UDP_HEVC_VIDEO_STREAM | N/A | Server→Client | UDP | N/A | Real-time | Server | Custom Client | §2 | Not MQTT; raw UDP HEVC stream on port 3334 (not 6001 — corrected per V2.0.0 PDF and this repo's own v5.0.2 patch) |
 | CustomClientCommunicationCode | N/A | N/A | N/A | N/A | N/A | N/A | N/A | Section 3 | C# MQTT example code reference |
 | RobotIdNumbering | N/A | N/A | N/A | N/A | N/A | N/A | N/A | Appendix A.1 | Robot ID encoding: 1-7 red, 101-107 blue |
 | SelectorIdNumbering | N/A | N/A | N/A | N/A | N/A | N/A | N/A | Appendix A.2 | Selector ID encoding for commands |
@@ -53,7 +53,7 @@
 
 4. **ID Encoding:** Appendix A defines robot ID numbering (1-7 red, 101-107 blue) and selector ID encoding for commands.
 
-5. **UDP Video Stream:** Section 2.3 describes UDP HEVC video stream on port 6001, NOT part of MQTT protocol.
+5. **UDP Video Stream:** Section 2 describes UDP HEVC video stream on port 3334 (not 6001 — corrected per V2.0.0 PDF and this repo's own v5.0.2 patch), NOT part of MQTT protocol.
 
 6. **C# Example Code:** Section 3 provides C# MQTT client example using MQTTnet library, but does NOT reveal actual topic strings.
 

@@ -8,7 +8,7 @@
 |---|---------|------|--------|----------|----------|----------|----------------|-------------------|----------------------|--------------------------|---------------------|-------------|
 | 1 | RoboMaster 2026 机甲大师超级对抗赛比赛规则手册 | V1.5.0 | TODO | TODO | NOT_OBTAINED | 比赛规则 | 低 — 非通信协议 | ❌ | ❌ | ❌ | ❌ | 需要获取 |
 | 2 | RoboMaster 2026 机甲大师高校系列赛机器人制作规范手册 | V1.4.1 | TODO | TODO | NOT_OBTAINED | 制作规范 | 低 — 非通信协议 | ❌ | ❌ | ❌ | ❌ | 需要获取 |
-| 3 | RoboMaster 2026 机甲大师高校系列赛通信协议 | V1.3.1 | `docs/official/assets/pdfs/RM2026_Communication_Protocol_V1.3.1.pdf` | 2026-05-28 | PARTIALLY_CHECKED | **主协议文档** — 自定义客户端 MQTT/ProtoBuf/UDP 通信 | **高** — 核心协议依据 | ⚠️ 部分（无 topic 字符串） | ✅ 字段定义完整 | ❌ 未提供 | ✅ UDP 6001 HEVC | topic 字符串未明确 |
+| 3 | RoboMaster 2026 机甲大师高校系列赛通信协议 | V1.3.1 | `docs/official/assets/pdfs/RM2026_Communication_Protocol_V1.3.1.pdf` | 2026-05-28 | PARTIALLY_CHECKED | **主协议文档** — 自定义客户端 MQTT/ProtoBuf/UDP 通信 | **高** — 核心协议依据 | ⚠️ 部分（无 topic 字符串） | ✅ 字段定义完整 | ❌ 未提供 | ✅ UDP 3334 HEVC | topic 字符串未明确；V2.0.0（20260626）已确认 topic=消息名，UDP 端口为 3334 非 6001，见 OFFICIAL_TOPIC_EVIDENCE_REGISTER.md |
 | 4 | 官方 .proto 文件 | N/A | TODO | TODO | NOT_OBTAINED | ProtoBuf 定义文件 | **高** — 生成 TypeScript 类型 | ❌ | ❌ | ❌ | ❌ | 需要获取 |
 | 5 | RoboMaster 裁判系统串口协议附录 | V1.9.0 | TODO | TODO | NOT_OBTAINED | 串口协议 | 低 — 非自定义客户端 | ❌ | ❌ | ❌ | ❌ | 需要获取 |
 
@@ -25,7 +25,7 @@
 
 1. **通信协议 V1.3.1 PDF** — 已获取并部分核对
    - ProtoBuf message 定义：36 个消息字段完整（Section 2.2）
-   - UDP HEVC 视频流：端口 6001（Section 2.3）
+   - UDP HEVC 视频流：端口 3334（Section 2，此前误写 6001，已在 v5.0.2 订正；V2.0.0 PDF 正文再次确认）
    - C# MQTT 示例代码（Section 3）
    - ID 编码规范（Appendix A）
 

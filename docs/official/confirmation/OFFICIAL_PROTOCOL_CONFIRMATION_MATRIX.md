@@ -79,7 +79,7 @@
 | Item | Category | Direction | Transport | Topic | Topic Status | QoS | Frequency | Proto Message | Proto Status | Mapper Target | Source Document | Source Section | Confirmation Level | Blocking Reason | Notes |
 |------|----------|-----------|-----------|-------|-------------|-----|-----------|---------------|-------------|---------------|----------------|---------------|-------------------|----------------|-------|
 | ProjectileExchangeCommand_UNVERIFIED | 弹药兑换 | C->S | MQTT | TODO_UNVERIFIED | UNVERIFIED | N/A | N/A | N/A | UNVERIFIED | N/A | 无官方来源 | N/A | UNVERIFIED | no official source | 不得用于正式发送 |
-| UDP_HEVC_VIDEO_STREAM | 视频流 | UDP | UDP | N/A | NOT_APPLICABLE | N/A | N/A | N/A | NOT_PROTOBUF | N/A | PDF V1.3.1 | 2.3 | NOT_APPLICABLE | N/A | UDP port 6001, raw HEVC, not MQTT |
+| UDP_HEVC_VIDEO_STREAM | 视频流 | UDP | UDP | N/A | NOT_APPLICABLE | N/A | N/A | N/A | NOT_PROTOBUF | N/A | PDF V2.0.0 | §2 | NOT_APPLICABLE | N/A | UDP port 3334（非 6001，此前误写已订正），raw HEVC, not MQTT |
 
 ## 统计
 
