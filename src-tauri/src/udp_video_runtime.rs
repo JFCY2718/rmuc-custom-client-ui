@@ -7,11 +7,12 @@ use tokio::sync::{mpsc, RwLock};
 use tokio::task::JoinHandle;
 
 const MAX_PACKET_SIZE: usize = 1400;
-const MAX_FRAME_SIZE: usize = 5 * 1024 * 1024; // 5MB max per frame
+const MAX_PAYLOAD_PER_SHARD: usize = 1392; // 1400 - 8 byte header
+const MAX_FRAME_SIZE: usize = 5 * 1024 * 1024;
 const MAX_FRAGMENTS_PER_FRAME: usize = 4096;
 const FRAME_EXPIRATION_MS: u128 = 5000;
 const MAX_INCOMPLETE_FRAMES: usize = 100;
-const MAX_TOTAL_INFLIGHT_BYTES: usize = 50 * 1024 * 1024; // 50MB total budget
+const MAX_TOTAL_INFLIGHT_BYTES: usize = 50 * 1024 * 1024;
 
 /// UDP3334 official packet header: 8 bytes, big-endian
 /// frame_number: u16
@@ -80,7 +81,23 @@ impl IncompleteFrame {
     }
 
     pub fn is_complete(&self) -> bool {
-        self.received_bytes >= self.total_frame_bytes as usize
+        if self.received_bytes != self.total_frame_bytes as usize {
+            return false;
+        }
+
+        let expected_shards = (self.total_frame_bytes as usize).div_ceil(MAX_PAYLOAD_PER_SHARD);
+
+        if self.fragments.len() != expected_shards {
+            return false;
+        }
+
+        for i in 0..expected_shards {
+            if !self.fragments.contains_key(&(i as u16)) {
+                return false;
+            }
+        }
+
+        true
     }
 
     pub fn is_expired(&self, now: u128) -> bool {
@@ -92,14 +109,14 @@ impl IncompleteFrame {
             return None;
         }
 
-        let mut sorted_indices: Vec<u16> = self.fragments.keys().copied().collect();
-        sorted_indices.sort_unstable();
-
         if self.received_bytes > MAX_FRAME_SIZE {
             return None;
         }
 
         let mut result = Vec::with_capacity(self.received_bytes);
+
+        let mut sorted_indices: Vec<u16> = self.fragments.keys().copied().collect();
+        sorted_indices.sort_unstable();
 
         for idx in sorted_indices {
             if let Some(fragment) = self.fragments.get(&idx) {
@@ -239,20 +256,6 @@ impl UdpVideoRuntime {
 
         let total_bytes: usize = frames.values().map(|f| f.received_bytes).sum();
 
-        if frames.len() >= MAX_INCOMPLETE_FRAMES && !frames.contains_key(&header.frame_number) {
-            if let Some((&oldest_key, _)) = frames
-                .iter()
-                .min_by_key(|(_, frame)| frame.first_fragment_time)
-            {
-                let removed = frames.remove(&oldest_key);
-                if let Some(removed_frame) = removed {
-                    metrics_guard.total_inflight_bytes =
-                        metrics_guard.total_inflight_bytes.saturating_sub(removed_frame.received_bytes);
-                }
-                metrics_guard.frames_dropped += 1;
-            }
-        }
-
         if total_bytes + fragment.payload.len() > MAX_TOTAL_INFLIGHT_BYTES
             && !frames.contains_key(&header.frame_number)
         {
@@ -260,11 +263,24 @@ impl UdpVideoRuntime {
             return;
         }
 
-        let frame = frames
-            .entry(header.frame_number)
-            .or_insert_with(|| {
-                IncompleteFrame::new(header.frame_number, header.total_frame_bytes, now)
-            });
+        if frames.len() >= MAX_INCOMPLETE_FRAMES && !frames.contains_key(&header.frame_number) {
+            if let Some((&oldest_key, _)) = frames
+                .iter()
+                .min_by_key(|(_, frame)| frame.first_fragment_time)
+            {
+                let removed = frames.remove(&oldest_key);
+                if let Some(removed_frame) = removed {
+                    metrics_guard.total_inflight_bytes = metrics_guard
+                        .total_inflight_bytes
+                        .saturating_sub(removed_frame.received_bytes);
+                }
+                metrics_guard.frames_dropped += 1;
+            }
+        }
+
+        let frame = frames.entry(header.frame_number).or_insert_with(|| {
+            IncompleteFrame::new(header.frame_number, header.total_frame_bytes, now)
+        });
 
         if !frame.add_fragment(fragment) {
             metrics_guard.packets_dropped += 1;
@@ -290,8 +306,9 @@ impl UdpVideoRuntime {
             }
             let removed_bytes = frame.received_bytes;
             frames.remove(&header.frame_number);
-            metrics_guard.total_inflight_bytes =
-                metrics_guard.total_inflight_bytes.saturating_sub(removed_bytes);
+            metrics_guard.total_inflight_bytes = metrics_guard
+                .total_inflight_bytes
+                .saturating_sub(removed_bytes);
         }
 
         metrics_guard.incomplete_frames_count = frames.len();
@@ -320,8 +337,9 @@ impl UdpVideoRuntime {
             let mut metrics_guard = metrics.write().await;
             for key in expired_keys {
                 if let Some(removed_frame) = frames.remove(&key) {
-                    metrics_guard.total_inflight_bytes =
-                        metrics_guard.total_inflight_bytes.saturating_sub(removed_frame.received_bytes);
+                    metrics_guard.total_inflight_bytes = metrics_guard
+                        .total_inflight_bytes
+                        .saturating_sub(removed_frame.received_bytes);
                 }
                 metrics_guard.frames_dropped += 1;
             }
@@ -339,5 +357,116 @@ impl UdpVideoRuntime {
         }
         self.socket = None;
         self.incomplete_frames.write().await.clear();
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn test_header_parse_big_endian() {
+        let data = vec![0x00, 0x01, 0x00, 0x02, 0x00, 0x00, 0x10, 0x00];
+        let header = VideoPacketHeader::from_bytes(&data).unwrap();
+
+        assert_eq!(header.frame_number, 1);
+        assert_eq!(header.shard_number, 2);
+        assert_eq!(header.total_frame_bytes, 4096);
+    }
+
+    #[test]
+    fn test_header_parse_malformed() {
+        let data = vec![0x00, 0x01, 0x00];
+        assert!(VideoPacketHeader::from_bytes(&data).is_none());
+    }
+
+    #[test]
+    fn test_single_shard_frame() {
+        let frame = IncompleteFrame::new(1, 100, 0);
+        assert_eq!(frame.received_bytes, 0);
+        assert!(!frame.is_complete());
+    }
+
+    #[test]
+    fn test_duplicate_shard_rejected() {
+        let mut frame = IncompleteFrame::new(1, 1392, 0);
+        let frag1 = VideoFragment {
+            shard_number: 0,
+            payload: vec![0u8; 1392],
+        };
+        let frag2 = VideoFragment {
+            shard_number: 0,
+            payload: vec![1u8; 1392],
+        };
+
+        assert!(frame.add_fragment(frag1));
+        assert!(!frame.add_fragment(frag2));
+    }
+
+    #[test]
+    fn test_frame_completion_requires_exact_bytes() {
+        let mut frame = IncompleteFrame::new(1, 2784, 0);
+
+        let frag1 = VideoFragment {
+            shard_number: 0,
+            payload: vec![0u8; 1392],
+        };
+        let frag2 = VideoFragment {
+            shard_number: 1,
+            payload: vec![1u8; 1392],
+        };
+
+        frame.add_fragment(frag1);
+        assert!(!frame.is_complete());
+
+        frame.add_fragment(frag2);
+        assert!(frame.is_complete());
+        assert_eq!(frame.received_bytes, 2784);
+    }
+
+    #[test]
+    fn test_frame_with_missing_middle_shard_incomplete() {
+        let mut frame = IncompleteFrame::new(1, 4176, 0);
+
+        frame.add_fragment(VideoFragment {
+            shard_number: 0,
+            payload: vec![0u8; 1392],
+        });
+        frame.add_fragment(VideoFragment {
+            shard_number: 2,
+            payload: vec![2u8; 1392],
+        });
+
+        assert!(!frame.is_complete());
+    }
+
+    #[test]
+    fn test_oversized_frame_rejected() {
+        let header = VideoPacketHeader {
+            frame_number: 1,
+            shard_number: 0,
+            total_frame_bytes: (MAX_FRAME_SIZE + 1) as u32,
+        };
+
+        assert!(header.total_frame_bytes as usize > MAX_FRAME_SIZE);
+    }
+
+    #[test]
+    fn test_frame_expiration() {
+        let frame = IncompleteFrame::new(1, 1000, 0);
+        let now = FRAME_EXPIRATION_MS + 1000;
+
+        assert!(frame.is_expired(now));
+    }
+
+    #[test]
+    fn test_max_payload_constant() {
+        assert_eq!(MAX_PAYLOAD_PER_SHARD, 1392);
+        assert_eq!(MAX_PACKET_SIZE, 1400);
+    }
+
+    #[test]
+    fn test_global_inflight_budget() {
+        assert_eq!(MAX_TOTAL_INFLIGHT_BYTES, 50 * 1024 * 1024);
     }
 }

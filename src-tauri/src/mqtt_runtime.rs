@@ -8,7 +8,10 @@ use tokio::task::JoinHandle;
 const MAX_RECONNECT_ATTEMPTS: u32 = 10;
 const MIN_RECONNECT_DELAY_MS: u64 = 1000;
 const MAX_RECONNECT_DELAY_MS: u64 = 30000;
-const MAX_INBOUND_PAYLOAD_SIZE: usize = 1024 * 1024;
+const MAX_INBOUND_PAYLOAD_SIZE: usize = 1024 * 1024; // 1MB per message
+
+#[cfg(test)]
+const INBOUND_CHANNEL_CAPACITY: usize = 500;
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub enum ConnectionProfile {
@@ -155,7 +158,8 @@ impl MqttRuntime {
                                         std::time::SystemTime::now()
                                             .duration_since(std::time::UNIX_EPOCH)
                                             .unwrap_or(Duration::from_secs(0))
-                                            .as_millis() as i64,
+                                            .as_millis()
+                                            as i64,
                                     );
                                     state.reconnect_count = reconnect_count;
                                 }
@@ -186,7 +190,8 @@ impl MqttRuntime {
                                         std::time::SystemTime::now()
                                             .duration_since(std::time::UNIX_EPOCH)
                                             .unwrap_or(Duration::from_secs(0))
-                                            .as_millis() as i64,
+                                            .as_millis()
+                                            as i64,
                                     );
                                 }
                                 _ => {}
@@ -277,5 +282,71 @@ impl MqttRuntime {
         state.connected = false;
 
         Ok(())
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn test_official_profile_denied() {
+        let (tx, _rx) = mpsc::channel(INBOUND_CHANNEL_CAPACITY);
+        let mut runtime = MqttRuntime::new(tx);
+
+        let config = MqttConfig {
+            profile: ConnectionProfile::Official,
+            broker_host: "192.168.12.1".to_string(),
+            broker_port: 3333,
+            ..Default::default()
+        };
+
+        let rt = tokio::runtime::Runtime::new().unwrap();
+        let result = rt.block_on(runtime.connect(config));
+
+        assert!(result.is_err());
+        assert!(result.unwrap_err().contains("authorization"));
+    }
+
+    #[test]
+    fn test_simulator_config_validation() {
+        let config = MqttConfig {
+            profile: ConnectionProfile::Simulator,
+            broker_host: "127.0.0.1".to_string(),
+            broker_port: 1883,
+            ..Default::default()
+        };
+
+        assert_eq!(config.broker_host, "127.0.0.1");
+        assert!(matches!(config.profile, ConnectionProfile::Simulator));
+    }
+
+    #[test]
+    fn test_publish_when_disconnected() {
+        let (tx, _rx) = mpsc::channel(INBOUND_CHANNEL_CAPACITY);
+        let runtime = MqttRuntime::new(tx);
+
+        let rt = tokio::runtime::Runtime::new().unwrap();
+        let result = rt.block_on(runtime.publish("test/topic", vec![1, 2, 3]));
+
+        assert!(result.is_err());
+        assert!(result.unwrap_err().contains("Not connected"));
+    }
+
+    #[test]
+    fn test_max_payload_size_constant() {
+        assert_eq!(MAX_INBOUND_PAYLOAD_SIZE, 1024 * 1024);
+    }
+
+    #[test]
+    fn test_reconnect_backoff_bounds() {
+        assert_eq!(MIN_RECONNECT_DELAY_MS, 1000);
+        assert_eq!(MAX_RECONNECT_DELAY_MS, 30000);
+        assert_eq!(MAX_RECONNECT_ATTEMPTS, 10);
+    }
+
+    #[test]
+    fn test_channel_capacity() {
+        assert_eq!(INBOUND_CHANNEL_CAPACITY, 500);
     }
 }
