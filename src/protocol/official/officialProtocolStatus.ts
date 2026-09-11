@@ -51,7 +51,8 @@ export const officialProtocolItems: OfficialProtocolItem[] = [
     topicStatus: "CONFIRMED",
     protoStatus: "OFFICIAL_CANDIDATE",
     mapperStatus: "NOT_IMPLEMENTED",
-    notes: "PDF V2.0.0 section 2.2.3 — 8 fields. Topic CONFIRMED (= message name, V2.0.0 §2 正文 + 附录三示例代码)。Official-candidate codec available。Mapper dev-only。Ref: OFFICIAL_PROTOCOL_CONFIRMATION_MATRIX.md",
+    notes:
+      "PDF V2.0.0 section 2.2.3 — 8 fields. Topic CONFIRMED (= message name, V2.0.0 §2 正文 + 附录三示例代码)。Official-candidate codec available。Mapper dev-only。Ref: OFFICIAL_PROTOCOL_CONFIRMATION_MATRIX.md",
   },
   {
     name: "GlobalUnitStatus",
@@ -60,7 +61,8 @@ export const officialProtocolItems: OfficialProtocolItem[] = [
     topicStatus: "CONFIRMED",
     protoStatus: "OFFICIAL_CANDIDATE",
     mapperStatus: "NOT_IMPLEMENTED",
-    notes: "PDF V2.0.0 section 2.2.4 — 14 fields. Topic CONFIRMED (= message name, V2.0.0 §2 正文 + 附录三示例代码)。Official-candidate codec available。Mapper dev-only。",
+    notes:
+      "PDF V2.0.0 section 2.2.4 — 14 fields. Topic CONFIRMED (= message name, V2.0.0 §2 正文 + 附录三示例代码)。Official-candidate codec available。Mapper dev-only。",
   },
   {
     name: "GlobalLogisticsStatus",
@@ -69,7 +71,8 @@ export const officialProtocolItems: OfficialProtocolItem[] = [
     topicStatus: "CONFIRMED",
     protoStatus: "OFFICIAL_CANDIDATE",
     mapperStatus: "NOT_IMPLEMENTED",
-    notes: "PDF V2.0.0 section 2.2.5 — 4 fields. Topic CONFIRMED (= message name, V2.0.0 §2 正文 + 附录三示例代码)。Official-candidate codec available。Mapper dev-only。",
+    notes:
+      "PDF V2.0.0 section 2.2.5 — 4 fields. Topic CONFIRMED (= message name, V2.0.0 §2 正文 + 附录三示例代码)。Official-candidate codec available。Mapper dev-only。",
   },
   {
     name: "GlobalSpecialMechanism",
@@ -78,7 +81,8 @@ export const officialProtocolItems: OfficialProtocolItem[] = [
     topicStatus: "CONFIRMED",
     protoStatus: "OFFICIAL_CANDIDATE",
     mapperStatus: "NOT_IMPLEMENTED",
-    notes: "PDF V2.0.0 section 2.2.6 — 2 repeated fields. Topic CONFIRMED (= message name, V2.0.0 §2 正文 + 附录三示例代码)。Official-candidate codec available。Mapper dev-only。",
+    notes:
+      "PDF V2.0.0 section 2.2.6 — 2 repeated fields. Topic CONFIRMED (= message name, V2.0.0 §2 正文 + 附录三示例代码)。Official-candidate codec available。Mapper dev-only。",
   },
   {
     name: "Event",
@@ -87,7 +91,8 @@ export const officialProtocolItems: OfficialProtocolItem[] = [
     topicStatus: "CONFIRMED",
     protoStatus: "OFFICIAL_CANDIDATE",
     mapperStatus: "NOT_IMPLEMENTED",
-    notes: "PDF V2.0.0 section 2.2.7 — 2 fields, event_id 1-15. Topic CONFIRMED (= message name, V2.0.0 §2 正文 + 附录三示例代码)。Official-candidate codec available。Mapper dev-only。",
+    notes:
+      "PDF V2.0.0 section 2.2.7 — 2 fields, event_id 1-15. Topic CONFIRMED (= message name, V2.0.0 §2 正文 + 附录三示例代码)。Official-candidate codec available。Mapper dev-only。",
   },
   {
     name: "RobotInjuryStat",
@@ -96,7 +101,8 @@ export const officialProtocolItems: OfficialProtocolItem[] = [
     topicStatus: "CONFIRMED",
     protoStatus: "OFFICIAL_CANDIDATE",
     mapperStatus: "NOT_IMPLEMENTED",
-    notes: "PDF V2.0.0 section 2.2.8 — 10 fields. Topic CONFIRMED (= message name, V2.0.0 §2 正文 + 附录三示例代码)。Official-candidate codec available。Mapper dev-only。",
+    notes:
+      "PDF V2.0.0 section 2.2.8 — 10 fields. Topic CONFIRMED (= message name, V2.0.0 §2 正文 + 附录三示例代码)。Official-candidate codec available。Mapper dev-only。",
   },
   {
     name: "RobotRespawnStatus",
@@ -105,7 +111,8 @@ export const officialProtocolItems: OfficialProtocolItem[] = [
     topicStatus: "CONFIRMED",
     protoStatus: "OFFICIAL_CANDIDATE",
     mapperStatus: "NOT_IMPLEMENTED",
-    notes: "PDF V2.0.0 section 2.2.9 — 6 fields. Topic CONFIRMED (= message name, V2.0.0 §2 正文 + 附录三示例代码)。Official-candidate codec available。Mapper dev-only。",
+    notes:
+      "PDF V2.0.0 section 2.2.9 — 6 fields. Topic CONFIRMED (= message name, V2.0.0 §2 正文 + 附录三示例代码)。Official-candidate codec available。Mapper dev-only。",
   },
   {
     name: "RobotStaticStatus",
@@ -114,7 +121,8 @@ export const officialProtocolItems: OfficialProtocolItem[] = [
     topicStatus: "CONFIRMED",
     protoStatus: "OFFICIAL_CANDIDATE",
     mapperStatus: "NOT_IMPLEMENTED",
-    notes: "PDF V2.0.0 section 2.2.10 — 14 fields. Topic CONFIRMED (= message name, V2.0.0 §2 正文 + 附录三示例代码)。Official-candidate codec available。Mapper dev-only。",
+    notes:
+      "PDF V2.0.0 section 2.2.10 — 14 fields. Topic CONFIRMED (= message name, V2.0.0 §2 正文 + 附录三示例代码)。Official-candidate codec available。Mapper dev-only。",
   },
   {
     name: "RobotDynamicStatus",
@@ -123,7 +131,8 @@ export const officialProtocolItems: OfficialProtocolItem[] = [
     topicStatus: "CONFIRMED",
     protoStatus: "OFFICIAL_CANDIDATE",
     mapperStatus: "NOT_IMPLEMENTED",
-    notes: "PDF V2.0.0 section 2.2.11 — 13 fields. Topic CONFIRMED (= message name, V2.0.0 §2 正文 + 附录三示例代码)。Official-candidate codec available。Mapper dev-only。",
+    notes:
+      "PDF V2.0.0 section 2.2.11 — 13 fields. Topic CONFIRMED (= message name, V2.0.0 §2 正文 + 附录三示例代码)。Official-candidate codec available。Mapper dev-only。",
   },
   {
     name: "RobotModuleStatus",
@@ -132,7 +141,8 @@ export const officialProtocolItems: OfficialProtocolItem[] = [
     topicStatus: "CONFIRMED",
     protoStatus: "OFFICIAL_CANDIDATE",
     mapperStatus: "NOT_IMPLEMENTED",
-    notes: "PDF V2.0.0 section 2.2.12 — 11 module fields. Topic CONFIRMED (= message name, V2.0.0 §2 正文 + 附录三示例代码)。Official-candidate codec available。Mapper dev-only。",
+    notes:
+      "PDF V2.0.0 section 2.2.12 — 11 module fields. Topic CONFIRMED (= message name, V2.0.0 §2 正文 + 附录三示例代码)。Official-candidate codec available。Mapper dev-only。",
   },
   {
     name: "RobotPosition",
@@ -141,7 +151,8 @@ export const officialProtocolItems: OfficialProtocolItem[] = [
     topicStatus: "CONFIRMED",
     protoStatus: "OFFICIAL_CANDIDATE",
     mapperStatus: "NOT_IMPLEMENTED",
-    notes: "PDF V2.0.0 section 2.2.13 — x,y,z,yaw,robot_id. Topic CONFIRMED (= message name, V2.0.0 §2 正文 + 附录三示例代码)。Official-candidate codec available。Mapper dev-only。",
+    notes:
+      "PDF V2.0.0 section 2.2.13 — x,y,z,yaw,robot_id. Topic CONFIRMED (= message name, V2.0.0 §2 正文 + 附录三示例代码)。Official-candidate codec available。Mapper dev-only。",
   },
   {
     name: "PenaltyInfo",
@@ -150,7 +161,8 @@ export const officialProtocolItems: OfficialProtocolItem[] = [
     topicStatus: "CONFIRMED",
     protoStatus: "OFFICIAL_CANDIDATE",
     mapperStatus: "NOT_IMPLEMENTED",
-    notes: "PDF V2.0.0 section 2.2.15 — penalty_type 1-6. Topic CONFIRMED (= message name, V2.0.0 §2 正文 + 附录三示例代码)。Official-candidate codec available。Mapper dev-only。",
+    notes:
+      "PDF V2.0.0 section 2.2.15 — penalty_type 1-6. Topic CONFIRMED (= message name, V2.0.0 §2 正文 + 附录三示例代码)。Official-candidate codec available。Mapper dev-only。",
   },
   {
     name: "MapClickInfo",
@@ -159,7 +171,8 @@ export const officialProtocolItems: OfficialProtocolItem[] = [
     topicStatus: "CONFIRMED",
     protoStatus: "OFFICIAL_CANDIDATE",
     mapperStatus: "NOT_IMPLEMENTED",
-    notes: "PDF V2.0.0 section 2.2.17 — 8 fields. Topic CONFIRMED (= message name, V2.0.0 §2 正文 + 附录三示例代码)。Official-candidate codec available。Mapper dev-only。",
+    notes:
+      "PDF V2.0.0 section 2.2.17 — 8 fields. Topic CONFIRMED (= message name, V2.0.0 §2 正文 + 附录三示例代码)。Official-candidate codec available。Mapper dev-only。",
   },
   // ======================================================================
   // Client-to-Server Messages (PDF V1.3.1 Section 2.2)
@@ -171,7 +184,8 @@ export const officialProtocolItems: OfficialProtocolItem[] = [
     topicStatus: "CONFIRMED",
     protoStatus: "OFFICIAL_CANDIDATE",
     mapperStatus: "NOT_IMPLEMENTED",
-    notes: "PDF V2.0.0 section 2.2.18 — same fields as MapClickInfo. Topic CONFIRMED (= message name, V2.0.0 §2 正文 + 附录三示例代码)。Official-candidate codec available。Command dev-publish tested。",
+    notes:
+      "PDF V2.0.0 section 2.2.18 — same fields as MapClickInfo. Topic CONFIRMED (= message name, V2.0.0 §2 正文 + 附录三示例代码)。Official-candidate codec available。Command dev-publish tested。",
   },
   {
     name: "RobotPerformanceSelectionCommand",
@@ -180,7 +194,8 @@ export const officialProtocolItems: OfficialProtocolItem[] = [
     topicStatus: "CONFIRMED",
     protoStatus: "OFFICIAL_CANDIDATE",
     mapperStatus: "NOT_IMPLEMENTED",
-    notes: "PDF V2.0.0 section 2.2.23 — shooter/chassis 1-4. Topic CONFIRMED (= message name, V2.0.0 §2 正文 + 附录三示例代码)。Official-candidate codec available。Command dev-publish tested。",
+    notes:
+      "PDF V2.0.0 section 2.2.23 — shooter/chassis 1-4. Topic CONFIRMED (= message name, V2.0.0 §2 正文 + 附录三示例代码)。Official-candidate codec available。Command dev-publish tested。",
   },
   {
     name: "DartCommand",
@@ -189,7 +204,8 @@ export const officialProtocolItems: OfficialProtocolItem[] = [
     topicStatus: "CONFIRMED",
     protoStatus: "OFFICIAL_CANDIDATE",
     mapperStatus: "NOT_IMPLEMENTED",
-    notes: "PDF V2.0.0 section 2.2.31 — target_id 1-5. Topic CONFIRMED (= message name, V2.0.0 §2 正文 + 附录三示例代码)。Official-candidate codec available。Command dev-publish tested。",
+    notes:
+      "PDF V2.0.0 section 2.2.31 — target_id 1-5. Topic CONFIRMED (= message name, V2.0.0 §2 正文 + 附录三示例代码)。Official-candidate codec available。Command dev-publish tested。",
   },
   {
     name: "SentryCtrlCommand",
@@ -198,7 +214,8 @@ export const officialProtocolItems: OfficialProtocolItem[] = [
     topicStatus: "CONFIRMED",
     protoStatus: "OFFICIAL_CANDIDATE",
     mapperStatus: "NOT_IMPLEMENTED",
-    notes: "PDF V2.0.0 section 2.2.33 — command_id 0-9. Topic CONFIRMED (= message name, V2.0.0 §2 正文 + 附录三示例代码)。Official-candidate codec available。Command dev-publish tested。",
+    notes:
+      "PDF V2.0.0 section 2.2.33 — command_id 0-9. Topic CONFIRMED (= message name, V2.0.0 §2 正文 + 附录三示例代码)。Official-candidate codec available。Command dev-publish tested。",
   },
   {
     name: "AirSupportCommand",
@@ -207,7 +224,8 @@ export const officialProtocolItems: OfficialProtocolItem[] = [
     topicStatus: "CONFIRMED",
     protoStatus: "OFFICIAL_CANDIDATE",
     mapperStatus: "NOT_IMPLEMENTED",
-    notes: "PDF V2.0.0 section 2.2.35 — command_id 0-2. Topic CONFIRMED (= message name, V2.0.0 §2 正文 + 附录三示例代码)。Official-candidate codec available。Command dev-publish tested。",
+    notes:
+      "PDF V2.0.0 section 2.2.35 — command_id 0-2. Topic CONFIRMED (= message name, V2.0.0 §2 正文 + 附录三示例代码)。Official-candidate codec available。Command dev-publish tested。",
   },
   // ======================================================================
   // S->C messages added in v2.3 field audit (not in original v1.5 set)
@@ -219,7 +237,8 @@ export const officialProtocolItems: OfficialProtocolItem[] = [
     topicStatus: "CONFIRMED",
     protoStatus: "OFFICIAL_CANDIDATE",
     mapperStatus: "NOT_IMPLEMENTED",
-    notes: "PDF V2.0.0 section 2.2.14 — buff_type 1-7. Topic CONFIRMED (= message name, V2.0.0 §2 正文 + 附录三示例代码)。Official-candidate codec available。Mapper TODO。",
+    notes:
+      "PDF V2.0.0 section 2.2.14 — buff_type 1-7. Topic CONFIRMED (= message name, V2.0.0 §2 正文 + 附录三示例代码)。Official-candidate codec available。Mapper TODO。",
   },
   {
     name: "RobotPathPlanInfo",
@@ -228,7 +247,8 @@ export const officialProtocolItems: OfficialProtocolItem[] = [
     topicStatus: "CONFIRMED",
     protoStatus: "FIELD_AUDITED",
     mapperStatus: "NOT_IMPLEMENTED",
-    notes: "PDF V2.0.0 section 2.2.16 — intention 1-3. Topic CONFIRMED (= message name, V2.0.0 §2 正文 + 附录三示例代码)。Proto field audit 完成。Mapper TODO。",
+    notes:
+      "PDF V2.0.0 section 2.2.16 — intention 1-3. Topic CONFIRMED (= message name, V2.0.0 §2 正文 + 附录三示例代码)。Proto field audit 完成。Mapper TODO。",
   },
   {
     name: "RadarInfoToClient",
@@ -237,7 +257,8 @@ export const officialProtocolItems: OfficialProtocolItem[] = [
     topicStatus: "CONFIRMED",
     protoStatus: "OFFICIAL_CANDIDATE",
     mapperStatus: "NOT_IMPLEMENTED",
-    notes: "PDF V2.0.0 section 2.2.19 — nested RadarSingleRobotInfo. Topic CONFIRMED (= message name, V2.0.0 §2 正文 + 附录三示例代码)。Official-candidate codec available。Mapper TODO。",
+    notes:
+      "PDF V2.0.0 section 2.2.19 — nested RadarSingleRobotInfo. Topic CONFIRMED (= message name, V2.0.0 §2 正文 + 附录三示例代码)。Official-candidate codec available。Mapper TODO。",
   },
   {
     name: "TechCoreMotionStateSync",
@@ -246,7 +267,8 @@ export const officialProtocolItems: OfficialProtocolItem[] = [
     topicStatus: "CONFIRMED",
     protoStatus: "FIELD_AUDITED",
     mapperStatus: "NOT_IMPLEMENTED",
-    notes: "PDF V2.0.0 section 2.2.22. Topic CONFIRMED (= message name, V2.0.0 §2 正文 + 附录三示例代码)。Proto field audit 完成。Mapper TODO。",
+    notes:
+      "PDF V2.0.0 section 2.2.22. Topic CONFIRMED (= message name, V2.0.0 §2 正文 + 附录三示例代码)。Proto field audit 完成。Mapper TODO。",
   },
   {
     name: "RobotPerformanceSelectionSync",
@@ -255,7 +277,8 @@ export const officialProtocolItems: OfficialProtocolItem[] = [
     topicStatus: "CONFIRMED",
     protoStatus: "FIELD_AUDITED",
     mapperStatus: "NOT_IMPLEMENTED",
-    notes: "PDF V2.0.0 section 2.2.24. Topic CONFIRMED (= message name, V2.0.0 §2 正文 + 附录三示例代码)。Proto field audit 完成。Mapper TODO。",
+    notes:
+      "PDF V2.0.0 section 2.2.24. Topic CONFIRMED (= message name, V2.0.0 §2 正文 + 附录三示例代码)。Proto field audit 完成。Mapper TODO。",
   },
   {
     name: "DeployModeStatusSync",
@@ -264,7 +287,8 @@ export const officialProtocolItems: OfficialProtocolItem[] = [
     topicStatus: "CONFIRMED",
     protoStatus: "FIELD_AUDITED",
     mapperStatus: "NOT_IMPLEMENTED",
-    notes: "PDF V2.0.0 section 2.2.27. Topic CONFIRMED (= message name, V2.0.0 §2 正文 + 附录三示例代码)。Proto field audit 完成。Mapper TODO。",
+    notes:
+      "PDF V2.0.0 section 2.2.27. Topic CONFIRMED (= message name, V2.0.0 §2 正文 + 附录三示例代码)。Proto field audit 完成。Mapper TODO。",
   },
   {
     name: "RuneStatusSync",
@@ -273,7 +297,8 @@ export const officialProtocolItems: OfficialProtocolItem[] = [
     topicStatus: "CONFIRMED",
     protoStatus: "FIELD_AUDITED",
     mapperStatus: "NOT_IMPLEMENTED",
-    notes: "PDF V2.0.0 section 2.2.29. Topic CONFIRMED (= message name, V2.0.0 §2 正文 + 附录三示例代码)。Proto field audit 完成。Mapper TODO。",
+    notes:
+      "PDF V2.0.0 section 2.2.29. Topic CONFIRMED (= message name, V2.0.0 §2 正文 + 附录三示例代码)。Proto field audit 完成。Mapper TODO。",
   },
   {
     name: "SentryStatusSync",
@@ -282,7 +307,8 @@ export const officialProtocolItems: OfficialProtocolItem[] = [
     topicStatus: "CONFIRMED",
     protoStatus: "OFFICIAL_CANDIDATE",
     mapperStatus: "NOT_IMPLEMENTED",
-    notes: "PDF V2.0.0 section 2.2.30. Topic CONFIRMED (= message name, V2.0.0 §2 正文 + 附录三示例代码)。Official-candidate codec available。Mapper TODO。",
+    notes:
+      "PDF V2.0.0 section 2.2.30. Topic CONFIRMED (= message name, V2.0.0 §2 正文 + 附录三示例代码)。Official-candidate codec available。Mapper TODO。",
   },
   {
     name: "DartSelectTargetStatusSync",
@@ -291,7 +317,8 @@ export const officialProtocolItems: OfficialProtocolItem[] = [
     topicStatus: "CONFIRMED",
     protoStatus: "OFFICIAL_CANDIDATE",
     mapperStatus: "NOT_IMPLEMENTED",
-    notes: "PDF V2.0.0 section 2.2.32. Topic CONFIRMED (= message name, V2.0.0 §2 正文 + 附录三示例代码)。Official-candidate codec available。Mapper TODO。",
+    notes:
+      "PDF V2.0.0 section 2.2.32. Topic CONFIRMED (= message name, V2.0.0 §2 正文 + 附录三示例代码)。Official-candidate codec available。Mapper TODO。",
   },
   {
     name: "SentryCtrlResult",
@@ -300,7 +327,8 @@ export const officialProtocolItems: OfficialProtocolItem[] = [
     topicStatus: "CONFIRMED",
     protoStatus: "OFFICIAL_CANDIDATE",
     mapperStatus: "NOT_IMPLEMENTED",
-    notes: "PDF V2.0.0 section 2.2.34. Topic CONFIRMED (= message name, V2.0.0 §2 正文 + 附录三示例代码)。Official-candidate codec available。Mapper TODO。",
+    notes:
+      "PDF V2.0.0 section 2.2.34. Topic CONFIRMED (= message name, V2.0.0 §2 正文 + 附录三示例代码)。Official-candidate codec available。Mapper TODO。",
   },
   {
     name: "AirSupportStatusSync",
@@ -309,7 +337,8 @@ export const officialProtocolItems: OfficialProtocolItem[] = [
     topicStatus: "CONFIRMED",
     protoStatus: "OFFICIAL_CANDIDATE",
     mapperStatus: "NOT_IMPLEMENTED",
-    notes: "PDF V2.0.0 section 2.2.36. Topic CONFIRMED (= message name, V2.0.0 §2 正文 + 附录三示例代码)。Official-candidate codec available。Mapper TODO。",
+    notes:
+      "PDF V2.0.0 section 2.2.36. Topic CONFIRMED (= message name, V2.0.0 §2 正文 + 附录三示例代码)。Official-candidate codec available。Mapper TODO。",
   },
   // ======================================================================
   // C->S messages added in v2.3 field audit (not in original v1.5 set)
@@ -321,7 +350,8 @@ export const officialProtocolItems: OfficialProtocolItem[] = [
     topicStatus: "CONFIRMED",
     protoStatus: "FIELD_AUDITED",
     mapperStatus: "NOT_IMPLEMENTED",
-    notes: "PDF V2.0.0 section 2.2.1. Topic CONFIRMED (= message name, V2.0.0 §2 正文 + 附录三示例代码)。Proto field audit 完成。",
+    notes:
+      "PDF V2.0.0 section 2.2.1. Topic CONFIRMED (= message name, V2.0.0 §2 正文 + 附录三示例代码)。Proto field audit 完成。",
   },
   {
     name: "CustomControl",
@@ -330,7 +360,8 @@ export const officialProtocolItems: OfficialProtocolItem[] = [
     topicStatus: "CONFIRMED",
     protoStatus: "FIELD_AUDITED",
     mapperStatus: "NOT_IMPLEMENTED",
-    notes: "PDF V2.0.0 section 2.2.2. Topic CONFIRMED (= message name, V2.0.0 §2 正文 + 附录三示例代码)。Proto field audit 完成。",
+    notes:
+      "PDF V2.0.0 section 2.2.2. Topic CONFIRMED (= message name, V2.0.0 §2 正文 + 附录三示例代码)。Proto field audit 完成。",
   },
   {
     name: "CustomByteBlock",
@@ -339,7 +370,8 @@ export const officialProtocolItems: OfficialProtocolItem[] = [
     topicStatus: "CONFIRMED",
     protoStatus: "FIELD_AUDITED",
     mapperStatus: "NOT_IMPLEMENTED",
-    notes: "PDF V2.0.0 section 2.2.20. Topic CONFIRMED (= message name, V2.0.0 §2 正文 + 附录三示例代码)。Proto field audit 完成。",
+    notes:
+      "PDF V2.0.0 section 2.2.20. Topic CONFIRMED (= message name, V2.0.0 §2 正文 + 附录三示例代码)。Proto field audit 完成。",
   },
   {
     name: "AssemblyCommand",
@@ -348,7 +380,8 @@ export const officialProtocolItems: OfficialProtocolItem[] = [
     topicStatus: "CONFIRMED",
     protoStatus: "FIELD_AUDITED",
     mapperStatus: "NOT_IMPLEMENTED",
-    notes: "PDF V2.0.0 section 2.2.21. Topic CONFIRMED (= message name, V2.0.0 §2 正文 + 附录三示例代码)。Proto field audit 完成。",
+    notes:
+      "PDF V2.0.0 section 2.2.21. Topic CONFIRMED (= message name, V2.0.0 §2 正文 + 附录三示例代码)。Proto field audit 完成。",
   },
   {
     name: "CommonCommand",
@@ -357,7 +390,8 @@ export const officialProtocolItems: OfficialProtocolItem[] = [
     topicStatus: "CONFIRMED",
     protoStatus: "FIELD_AUDITED",
     mapperStatus: "NOT_IMPLEMENTED",
-    notes: "PDF V2.0.0 section 2.2.25. Topic CONFIRMED (= message name, V2.0.0 §2 正文 + 附录三示例代码)。Proto field audit 完成。",
+    notes:
+      "PDF V2.0.0 section 2.2.25. Topic CONFIRMED (= message name, V2.0.0 §2 正文 + 附录三示例代码)。Proto field audit 完成。",
   },
   {
     name: "HeroDeployModeEventCommand",
@@ -366,7 +400,8 @@ export const officialProtocolItems: OfficialProtocolItem[] = [
     topicStatus: "CONFIRMED",
     protoStatus: "FIELD_AUDITED",
     mapperStatus: "NOT_IMPLEMENTED",
-    notes: "PDF V2.0.0 section 2.2.26. Topic CONFIRMED (= message name, V2.0.0 §2 正文 + 附录三示例代码)。Proto field audit 完成。",
+    notes:
+      "PDF V2.0.0 section 2.2.26. Topic CONFIRMED (= message name, V2.0.0 §2 正文 + 附录三示例代码)。Proto field audit 完成。",
   },
   {
     name: "RuneActivateCommand",
@@ -375,7 +410,8 @@ export const officialProtocolItems: OfficialProtocolItem[] = [
     topicStatus: "CONFIRMED",
     protoStatus: "FIELD_AUDITED",
     mapperStatus: "NOT_IMPLEMENTED",
-    notes: "PDF V2.0.0 section 2.2.28. Topic CONFIRMED (= message name, V2.0.0 §2 正文 + 附录三示例代码)。Proto field audit 完成。",
+    notes:
+      "PDF V2.0.0 section 2.2.28. Topic CONFIRMED (= message name, V2.0.0 §2 正文 + 附录三示例代码)。Proto field audit 完成。",
   },
   // ======================================================================
   // Special items
@@ -396,6 +432,7 @@ export const officialProtocolItems: OfficialProtocolItem[] = [
     topicStatus: "NOT_IMPLEMENTED",
     protoStatus: "NOT_IMPLEMENTED",
     mapperStatus: "NOT_IMPLEMENTED",
-    notes: "PDF V2.0.0 §2 正文（约 p.44）— 不属于 MQTT/ProtoBuf。UDP 端口 3334（非 6001，6001 SOURCE_UNKNOWN 已在 v5.0.2 更正，本条此前误写 6001，现已订正）。60fps 1920x1080 HEVC(H.265)，无重传，每包前 8 字节为帧编号(2B)+分片序号(2B)+总字节数(4B)大端头，单包最大 1400B(含 8B 头，负载 1392B)。当前未实现解码。",
+    notes:
+      "PDF V2.0.0 §2 正文（约 p.44）— 不属于 MQTT/ProtoBuf。UDP 端口 3334（非 6001，6001 SOURCE_UNKNOWN 已在 v5.0.2 更正，本条此前误写 6001，现已订正）。60fps 1920x1080 HEVC(H.265)，无重传，每包前 8 字节为帧编号(2B)+分片序号(2B)+总字节数(4B)大端头，单包最大 1400B(含 8B 头，负载 1392B)。当前未实现解码。",
   },
 ];

@@ -39,9 +39,7 @@ export type OfficialAdapterResult = {
  * @param mode "dry-run" | "real-disabled" | "mqttjs-lab-disabled"
  * @returns OfficialAdapterResult
  */
-export function createOfficialAdapter(
-  mode: OfficialAdapterMode
-): OfficialAdapterResult {
+export function createOfficialAdapter(mode: OfficialAdapterMode): OfficialAdapterResult {
   if (mode === "real-disabled") {
     return {
       adapter: null,
@@ -63,7 +61,8 @@ export function createOfficialAdapter(
       }),
       codec: new PlaceholderProtoCodec(),
       mode: "mqttjs-lab-disabled",
-      disabledReason: "MQTT.js lab-disabled 模式：需要显式启用并通过 OfficialReadiness + OfficialLabGate 检查",
+      disabledReason:
+        "MQTT.js lab-disabled 模式：需要显式启用并通过 OfficialReadiness + OfficialLabGate 检查",
     };
   }
 

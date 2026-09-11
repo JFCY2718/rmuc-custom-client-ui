@@ -11,10 +11,7 @@ import type { VerificationStatus, OfficialProtocolItem } from "./officialProtoco
 import { officialProtocolItems } from "./officialProtocolStatus";
 
 export type OfficialReadinessStatus =
-  | "LOCKED"
-  | "DEV_ONLY"
-  | "PARTIAL_READY"
-  | "READY_FOR_LAB_TEST";
+  "LOCKED" | "DEV_ONLY" | "PARTIAL_READY" | "READY_FOR_LAB_TEST";
 
 export type OfficialReadinessReport = {
   status: OfficialReadinessStatus;
@@ -64,9 +61,7 @@ export function evaluateOfficialReadiness(
 
   // 1. missing official topic — 所有 MQTT 消息的 topic 未确认
   const mqttItems = items.filter((item) => item.transport === "mqtt");
-  const unconfirmedTopics = mqttItems.filter(
-    (item) => item.topicStatus !== "CONFIRMED"
-  );
+  const unconfirmedTopics = mqttItems.filter((item) => item.topicStatus !== "CONFIRMED");
   if (unconfirmedTopics.length > 0) {
     blockingReasons.push(
       `missing official topic — ${unconfirmedTopics.length} 个 MQTT topic 未确认`
@@ -104,14 +99,10 @@ export function evaluateOfficialReadiness(
 
   // UNVERIFIED 消息额外阻断
   const unverifiedItems = items.filter(
-    (item) =>
-      item.topicStatus === "UNVERIFIED" ||
-      item.protoStatus === "UNVERIFIED"
+    (item) => item.topicStatus === "UNVERIFIED" || item.protoStatus === "UNVERIFIED"
   );
   if (unverifiedItems.length > 0) {
-    blockingReasons.push(
-      `no official source — ${unverifiedItems.length} 个消息为 UNVERIFIED`
-    );
+    blockingReasons.push(`no official source — ${unverifiedItems.length} 个消息为 UNVERIFIED`);
   }
 
   // 确定状态
@@ -147,7 +138,9 @@ export function getOfficialUnlockCriteriaReport(
   const mqttItems = items.filter((item) => item.transport === "mqtt");
   const confirmedTopics = mqttItems.filter((item) => item.topicStatus === "CONFIRMED");
   const candidateProtos = items.filter(
-    (item) => (item.protoStatus === "OFFICIAL_CANDIDATE" || item.protoStatus === "CONFIRMED") && item.transport === "mqtt"
+    (item) =>
+      (item.protoStatus === "OFFICIAL_CANDIDATE" || item.protoStatus === "CONFIRMED") &&
+      item.transport === "mqtt"
   );
 
   const criteria: UnlockCriterion[] = [
@@ -217,7 +210,9 @@ export function getOfficialUnlockCriteriaReport(
   const blockingReasons: string[] = [];
 
   if (confirmedTopics.length < mqttItems.length) {
-    blockingReasons.push(`missing official topic — ${mqttItems.length - confirmedTopics.length} topics unconfirmed`);
+    blockingReasons.push(
+      `missing official topic — ${mqttItems.length - confirmedTopics.length} topics unconfirmed`
+    );
   }
   blockingReasons.push("official QoS not confirmed");
   blockingReasons.push("official frequency not confirmed");

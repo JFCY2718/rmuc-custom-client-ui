@@ -1,11 +1,6 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
-import {
-  defaultUiConfig,
-  type LayoutMode,
-  type UiConfig,
-  type UiProfile,
-} from "./uiConfig";
+import { defaultUiConfig, type LayoutMode, type UiConfig, type UiProfile } from "./uiConfig";
 
 function makeId() {
   if (typeof crypto !== "undefined" && "randomUUID" in crypto) {
@@ -105,9 +100,7 @@ export const useUiConfigStore = create<UiConfigStore>()(
         set((state) => {
           const trimmedName = name.trim() || "未命名方案";
           const now = Date.now();
-          const existing = state.profiles.find(
-            (profile) => profile.name === trimmedName
-          );
+          const existing = state.profiles.find((profile) => profile.name === trimmedName);
 
           if (existing) {
             return {
@@ -163,9 +156,7 @@ export const useUiConfigStore = create<UiConfigStore>()(
       importProfiles: (incomingProfiles) =>
         set((state) => {
           const existingIds = new Set(state.profiles.map((profile) => profile.id));
-          const imported = incomingProfiles.filter(
-            (profile) => !existingIds.has(profile.id)
-          );
+          const imported = incomingProfiles.filter((profile) => !existingIds.has(profile.id));
 
           return {
             profiles: [...imported, ...state.profiles],

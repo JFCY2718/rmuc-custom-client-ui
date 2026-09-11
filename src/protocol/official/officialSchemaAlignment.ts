@@ -21,11 +21,7 @@ export type OfficialSchemaAlignmentStatus =
   | "NOT_APPLICABLE";
 
 export type OfficialLabVerificationStatus =
-  | "DOC_CONFIRMED"
-  | "LAB_UNVERIFIED"
-  | "LAB_VERIFIED"
-  | "NOT_FOUND"
-  | "SOURCE_UNKNOWN";
+  "DOC_CONFIRMED" | "LAB_UNVERIFIED" | "LAB_VERIFIED" | "NOT_FOUND" | "SOURCE_UNKNOWN";
 
 export interface OfficialInstructionEvidence {
   instructionName: string;

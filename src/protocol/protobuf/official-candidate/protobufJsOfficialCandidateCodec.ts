@@ -71,7 +71,9 @@ export class ProtobufJsOfficialCandidateCodec implements ProtoCodec {
       );
     }
     const message = type.create(value as object);
-    return type.encode(message).finish();
+    const buffer = type.encode(message).finish();
+    // Ensure we return Uint8Array, not Buffer (Node.js specific)
+    return buffer instanceof Uint8Array ? buffer : new Uint8Array(buffer);
   }
 
   decode(messageName: ProtoMessageName, payload: Uint8Array): unknown {

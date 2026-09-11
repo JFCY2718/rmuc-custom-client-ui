@@ -33,9 +33,7 @@ const REQUIRED_AUTHORIZATION_PHRASE = "我确认当前处于授权实验室环�
  * 只做字符串匹配，不执行网络操作。
  * 返回验证结果，不触发任何真实连接。
  */
-export function verifyLabAuthorization(
-  authorizationText: string
-): LabAuthorizationVerification {
+export function verifyLabAuthorization(authorizationText: string): LabAuthorizationVerification {
   const blockers: string[] = [];
   const warnings: string[] = [];
 

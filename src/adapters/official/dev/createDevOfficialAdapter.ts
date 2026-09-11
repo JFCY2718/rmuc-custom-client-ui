@@ -18,8 +18,10 @@ import { OfficialMqttProtoAdapter } from "../officialMqttProtoAdapter";
 import type { ProtoCodec, ProtoMessageName } from "../../../protocol/protobuf/protoCodec";
 import { devNormalizeMessage } from "../../../protocol/official/devMessageNormalizer";
 import { officialCandidateNormalizeMessage } from "../../../protocol/official/officialCandidateMessageNormalizer";
+import { officialV2NormalizeMessage } from "../../../protocol/official/officialV2MessageNormalizer";
 
-export type DevCodecMode = "json" | "protobuf-dev" | "protobuf-official-candidate";
+export type DevCodecMode =
+  "json" | "protobuf-dev" | "protobuf-official-candidate" | "protobuf-official-v2";
 
 export function createDevOfficialAdapter(codecMode: DevCodecMode = "json") {
   const fakeMqttClient = new FakeMqttClient();
@@ -28,6 +30,8 @@ export function createDevOfficialAdapter(codecMode: DevCodecMode = "json") {
   if (codecMode === "protobuf-dev") {
     codec = createProtobufJsDevCodec();
   } else if (codecMode === "protobuf-official-candidate") {
+    codec = createProtobufJsOfficialCandidateCodec();
+  } else if (codecMode === "protobuf-official-v2") {
     codec = createProtobufJsOfficialCandidateCodec();
   } else {
     codec = new DevJsonProtoCodec();
@@ -44,6 +48,9 @@ export function createDevOfficialAdapter(codecMode: DevCodecMode = "json") {
       }
       if (codecMode === "protobuf-official-candidate") {
         return officialCandidateNormalizeMessage(messageName, decoded) ?? decoded;
+      }
+      if (codecMode === "protobuf-official-v2") {
+        return officialV2NormalizeMessage(messageName, decoded) ?? decoded;
       }
       return decoded;
     },

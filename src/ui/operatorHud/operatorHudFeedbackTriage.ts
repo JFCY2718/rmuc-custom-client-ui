@@ -13,10 +13,7 @@
  */
 
 export type OperatorFeedbackStatus =
-  | "WAITING_FOR_OPERATOR_INPUT"
-  | "FEEDBACK_COLLECTED"
-  | "TRIAGED"
-  | "FIX_PLAN_READY";
+  "WAITING_FOR_OPERATOR_INPUT" | "FEEDBACK_COLLECTED" | "TRIAGED" | "FIX_PLAN_READY";
 
 export interface OperatorFeedbackTriageReport {
   version: "v5.4.6";

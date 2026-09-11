@@ -24,11 +24,21 @@ import type {
 } from "./devNormalizedMessages";
 
 const VALID_MATCH_PHASES = new Set<string>([
-  "preparing", "self_check", "countdown", "running", "finished",
+  "preparing",
+  "self_check",
+  "countdown",
+  "running",
+  "finished",
 ]);
 
 const VALID_ROBOT_IDS = new Set<string>([
-  "hero", "engineer", "infantry1", "infantry2", "infantry3", "sentry", "aerial",
+  "hero",
+  "engineer",
+  "infantry1",
+  "infantry2",
+  "infantry3",
+  "sentry",
+  "aerial",
 ]);
 
 function isValidMatchPhase(phase: string | undefined): phase is MatchPhase {
@@ -60,16 +70,24 @@ function applyGlobalUnitStatus(current: GameState, decoded: unknown): GameState 
   const d = decoded as DevGlobalUnitStatusMsg;
   if (typeof d !== "object" || d === null) return current;
 
-  const teamSide = d.teamSide === "red" || d.teamSide === "blue" ? d.teamSide : current.global.teamSide;
+  const teamSide =
+    d.teamSide === "red" || d.teamSide === "blue" ? d.teamSide : current.global.teamSide;
   const economy = typeof d.economy === "number" ? d.economy : current.global.economy;
   const baseHp = typeof d.baseHp === "number" ? d.baseHp : current.global.base.hp;
   const baseMaxHp = typeof d.baseMaxHp === "number" ? d.baseMaxHp : current.global.base.maxHp;
   const outpostHp = typeof d.outpostHp === "number" ? d.outpostHp : current.global.outpost.hp;
-  const outpostMaxHp = typeof d.outpostMaxHp === "number" ? d.outpostMaxHp : current.global.outpost.maxHp;
-  const baseShieldHp = typeof d.baseShieldHp === "number" ? d.baseShieldHp : current.global.base.shieldHp;
+  const outpostMaxHp =
+    typeof d.outpostMaxHp === "number" ? d.outpostMaxHp : current.global.outpost.maxHp;
+  const baseShieldHp =
+    typeof d.baseShieldHp === "number" ? d.baseShieldHp : current.global.base.shieldHp;
 
-  const aerialStatus = d.aerialStatus === "ready" || d.aerialStatus === "flying" || d.aerialStatus === "cooldown" || d.aerialStatus === "unavailable"
-    ? d.aerialStatus : current.global.aerial.status;
+  const aerialStatus =
+    d.aerialStatus === "ready" ||
+    d.aerialStatus === "flying" ||
+    d.aerialStatus === "cooldown" ||
+    d.aerialStatus === "unavailable"
+      ? d.aerialStatus
+      : current.global.aerial.status;
 
   return {
     ...current,
@@ -93,7 +111,9 @@ function applyGlobalUnitStatus(current: GameState, decoded: unknown): GameState 
         ...current.global.aerial,
         status: aerialStatus,
         available: aerialStatus !== "unavailable",
-        ...(typeof d.remainingFlightSeconds === "number" ? { remainingFlightSeconds: d.remainingFlightSeconds } : {}),
+        ...(typeof d.remainingFlightSeconds === "number"
+          ? { remainingFlightSeconds: d.remainingFlightSeconds }
+          : {}),
         ...(typeof d.supportCount === "number" ? { supportCount: d.supportCount } : {}),
         ...(typeof d.maxSupportCount === "number" ? { maxSupportCount: d.maxSupportCount } : {}),
       },
@@ -186,13 +206,17 @@ function applyRobotStaticStatus(current: GameState, decoded: unknown): GameState
         ...(typeof d.maxHealth === "number" ? { maxHp: d.maxHealth } : {}),
         ...(typeof d.maxHeat === "number" ? { heatLimit: d.maxHeat } : {}),
         ...(typeof d.level === "number" ? { level: d.level } : {}),
-        ...(typeof d.aliveState === "number" ? {
-          alive: d.aliveState === 1,
-          online: d.aliveState === 1,
-        } : {}),
-        ...(typeof d.connectionState === "number" ? {
-          connected: d.connectionState === 1,
-        } : {}),
+        ...(typeof d.aliveState === "number"
+          ? {
+              alive: d.aliveState === 1,
+              online: d.aliveState === 1,
+            }
+          : {}),
+        ...(typeof d.connectionState === "number"
+          ? {
+              connected: d.connectionState === 1,
+            }
+          : {}),
       },
     },
     updatedAt: Date.now(),

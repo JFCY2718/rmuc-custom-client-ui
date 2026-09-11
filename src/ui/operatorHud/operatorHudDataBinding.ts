@@ -58,9 +58,20 @@ export function resolveHudComponentDisplayValue(
       ];
     case "ALERT_BANNER":
       return [
-        { field: "radarWarning", value: mockState.radarWarning.active ? `⚠️ ${mockState.radarWarning.warningLevel}` : "None" },
-        { field: "offlineRobots", value: String(mockState.ownRobots.filter((r) => !r.online).length) },
-        { field: "lowHpRobots", value: String(mockState.ownRobots.filter((r) => r.hp < r.maxHp * 0.3).length) },
+        {
+          field: "radarWarning",
+          value: mockState.radarWarning.active
+            ? `⚠️ ${mockState.radarWarning.warningLevel}`
+            : "None",
+        },
+        {
+          field: "offlineRobots",
+          value: String(mockState.ownRobots.filter((r) => !r.online).length),
+        },
+        {
+          field: "lowHpRobots",
+          value: String(mockState.ownRobots.filter((r) => r.hp < r.maxHp * 0.3).length),
+        },
       ];
     case "VIDEO_OVERLAY_BOX":
       return [

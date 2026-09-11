@@ -21,7 +21,10 @@ describe("CommandDispatcher.dispatch", () => {
 
   it("propagates mapping failures (e.g. MAP_CLICK without numeric x/y)", async () => {
     const dispatcher = new CommandDispatcher();
-    const result = await dispatcher.dispatch(makeIntent("MAP_CLICK", { source: "test" }), "dev_official");
+    const result = await dispatcher.dispatch(
+      makeIntent("MAP_CLICK", { source: "test" }),
+      "dev_official"
+    );
 
     expect(result.ok).toBe(false);
     expect(result.reason).toContain("x 和 y");
@@ -38,7 +41,10 @@ describe("CommandDispatcher.dispatch", () => {
 
   it("blocks every command in official_locked mode", async () => {
     const dispatcher = new CommandDispatcher();
-    const result = await dispatcher.dispatch(makeIntent("MAP_CLICK", { x: 1, y: 2 }), "official_locked");
+    const result = await dispatcher.dispatch(
+      makeIntent("MAP_CLICK", { x: 1, y: 2 }),
+      "official_locked"
+    );
 
     expect(result.ok).toBe(false);
     expect(result.reason).toContain("official_locked");
@@ -60,7 +66,10 @@ describe("CommandDispatcher.dispatch", () => {
 
   it("succeeds in dev_official mode, which skips the topic-allowed check", async () => {
     const dispatcher = new CommandDispatcher();
-    const result = await dispatcher.dispatch(makeIntent("MAP_CLICK", { x: 10, y: 20 }), "dev_official");
+    const result = await dispatcher.dispatch(
+      makeIntent("MAP_CLICK", { x: 10, y: 20 }),
+      "dev_official"
+    );
 
     expect(result.ok).toBe(true);
     expect(result.envelope?.type).toBe("MapClickCmd");
@@ -71,10 +80,16 @@ describe("CommandDispatcher.dispatch", () => {
     vi.setSystemTime(new Date("2026-01-01T00:00:00Z"));
 
     const dispatcher = new CommandDispatcher();
-    const first = await dispatcher.dispatch(makeIntent("MAP_CLICK", { x: 1, y: 1 }), "dev_official");
+    const first = await dispatcher.dispatch(
+      makeIntent("MAP_CLICK", { x: 1, y: 1 }),
+      "dev_official"
+    );
     expect(first.ok).toBe(true);
 
-    const second = await dispatcher.dispatch(makeIntent("MAP_CLICK", { x: 2, y: 2 }), "dev_official");
+    const second = await dispatcher.dispatch(
+      makeIntent("MAP_CLICK", { x: 2, y: 2 }),
+      "dev_official"
+    );
     expect(second.ok).toBe(false);
     expect(second.reason).toContain("频率限制");
 
@@ -83,11 +98,17 @@ describe("CommandDispatcher.dispatch", () => {
     // be rejected -- this guards the specific bug where the old 300ms
     // "conservative" default was actually *below* the official floor.
     vi.advanceTimersByTime(499);
-    const tooSoon = await dispatcher.dispatch(makeIntent("MAP_CLICK", { x: 3, y: 3 }), "dev_official");
+    const tooSoon = await dispatcher.dispatch(
+      makeIntent("MAP_CLICK", { x: 3, y: 3 }),
+      "dev_official"
+    );
     expect(tooSoon.ok).toBe(false);
 
     vi.advanceTimersByTime(1);
-    const third = await dispatcher.dispatch(makeIntent("MAP_CLICK", { x: 4, y: 4 }), "dev_official");
+    const third = await dispatcher.dispatch(
+      makeIntent("MAP_CLICK", { x: 4, y: 4 }),
+      "dev_official"
+    );
     expect(third.ok).toBe(true);
   });
 
@@ -109,7 +130,10 @@ describe("CommandDispatcher.dispatch", () => {
     const encode = vi.fn().mockReturnValue(new Uint8Array([1, 2, 3]));
     const dispatcher = new CommandDispatcher({ publish, encode });
 
-    const result = await dispatcher.dispatch(makeIntent("MAP_CLICK", { x: 5, y: 6 }), "dev_official");
+    const result = await dispatcher.dispatch(
+      makeIntent("MAP_CLICK", { x: 5, y: 6 }),
+      "dev_official"
+    );
 
     expect(result.ok).toBe(true);
     expect(encode).toHaveBeenCalledTimes(1);
@@ -126,7 +150,10 @@ describe("CommandDispatcher.dispatch", () => {
     const encode = vi.fn().mockReturnValue(new Uint8Array([1]));
     const dispatcher = new CommandDispatcher({ publish, encode });
 
-    const result = await dispatcher.dispatch(makeIntent("MAP_CLICK", { x: 1, y: 1 }), "dev_official");
+    const result = await dispatcher.dispatch(
+      makeIntent("MAP_CLICK", { x: 1, y: 1 }),
+      "dev_official"
+    );
 
     expect(result.ok).toBe(true);
     expect(publish).toHaveBeenCalledTimes(1);

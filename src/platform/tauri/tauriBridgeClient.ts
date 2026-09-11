@@ -75,7 +75,11 @@ export interface TauriBridgeClient {
   /**
    * 模拟 UDP 视频状态。
    */
-  simulateUdpVideoStatus(): Promise<{ socket_opened: boolean; dry_run_only: boolean; notes: string[] }>;
+  simulateUdpVideoStatus(): Promise<{
+    socket_opened: boolean;
+    dry_run_only: boolean;
+    notes: string[];
+  }>;
 
   /**
    * 模拟 UDP 数据包统计。
@@ -150,7 +154,12 @@ export class BrowserFallbackTauriBridgeClient implements TauriBridgeClient {
       mqtt_tcp: { transport: "mqtt-tcp", planned_port: 3333, status: "planned", dry_run: true },
       udp_video: { transport: "udp-video", planned_port: 3334, status: "planned", dry_run: true },
       hevc_decode: { transport: "hevc-decode", planned_port: 0, status: "planned", dry_run: true },
-      event_channel: { transport: "event-channel", planned_port: 0, status: "planned", dry_run: true },
+      event_channel: {
+        transport: "event-channel",
+        planned_port: 0,
+        status: "planned",
+        dry_run: true,
+      },
       blocking_reasons: ["Tauri 未初始化，浏览器模式"],
       notes: ["浏览器模式不支持原生 TCP/UDP，需要 Tauri/Rust bridge"],
     };
@@ -292,7 +301,10 @@ export class BrowserFallbackTauriBridgeClient implements TauriBridgeClient {
     };
   }
 
-  async evaluateGatedMqttTcpConnectRequest(host: string, port: number): Promise<GatedTcpConnectResult> {
+  async evaluateGatedMqttTcpConnectRequest(
+    host: string,
+    port: number
+  ): Promise<GatedTcpConnectResult> {
     return {
       ok: false,
       tcp_connected: false,
@@ -394,8 +406,18 @@ export class TauriApiBridgeClient implements TauriBridgeClient {
         no_network: true,
         mqtt_tcp: { transport: "mqtt-tcp", planned_port: 3333, status: "planned", dry_run: true },
         udp_video: { transport: "udp-video", planned_port: 3334, status: "planned", dry_run: true },
-        hevc_decode: { transport: "hevc-decode", planned_port: 0, status: "planned", dry_run: true },
-        event_channel: { transport: "event-channel", planned_port: 0, status: "planned", dry_run: true },
+        hevc_decode: {
+          transport: "hevc-decode",
+          planned_port: 0,
+          status: "planned",
+          dry_run: true,
+        },
+        event_channel: {
+          transport: "event-channel",
+          planned_port: 0,
+          status: "planned",
+          dry_run: true,
+        },
         blocking_reasons: ["Tauri API 不可用"],
         notes: ["浏览器模式，需要 Tauri/Rust bridge"],
       };
@@ -412,7 +434,12 @@ export class TauriApiBridgeClient implements TauriBridgeClient {
         mqtt_tcp: { transport: "mqtt-tcp", planned_port: 0, status: "error", dry_run: true },
         udp_video: { transport: "udp-video", planned_port: 0, status: "error", dry_run: true },
         hevc_decode: { transport: "hevc-decode", planned_port: 0, status: "error", dry_run: true },
-        event_channel: { transport: "event-channel", planned_port: 0, status: "error", dry_run: true },
+        event_channel: {
+          transport: "event-channel",
+          planned_port: 0,
+          status: "error",
+          dry_run: true,
+        },
         blocking_reasons: [`获取状态失败: ${err}`],
         notes: [],
       };
@@ -780,7 +807,10 @@ export class TauriApiBridgeClient implements TauriBridgeClient {
     }
   }
 
-  async evaluateGatedMqttTcpConnectRequest(host: string, port: number): Promise<GatedTcpConnectResult> {
+  async evaluateGatedMqttTcpConnectRequest(
+    host: string,
+    port: number
+  ): Promise<GatedTcpConnectResult> {
     await this.init();
 
     if (!this.invoke) {

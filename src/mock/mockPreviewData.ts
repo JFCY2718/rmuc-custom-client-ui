@@ -162,16 +162,8 @@ export function generatePreviewFrame(now = Date.now()): PreviewFrame {
       yaw: (robot.yaw + elapsed * 7 + index * 13) % 360,
       hp: clamp(Math.round(robot.hp + hpWave), 0, robot.maxHp),
       heat: clamp(Math.round(robot.heat + heatWave), 0, robot.heatLimit),
-      energy: clamp(
-        Math.round(robot.energy + Math.sin(t + index) * 18),
-        0,
-        300
-      ),
-      ammo: clamp(
-        Math.round(robot.ammo + Math.cos(t * 0.5 + index) * 8),
-        0,
-        200
-      ),
+      energy: clamp(Math.round(robot.energy + Math.sin(t + index) * 18), 0, 300),
+      ammo: clamp(Math.round(robot.ammo + Math.cos(t * 0.5 + index) * 8), 0, 200),
       online: sentryOffline ? false : robot.online,
     };
   });

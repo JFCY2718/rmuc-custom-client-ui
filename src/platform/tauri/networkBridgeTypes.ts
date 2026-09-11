@@ -6,11 +6,7 @@
  */
 
 export type PlannedTransport =
-  | "mqtt-tcp"
-  | "udp-video"
-  | "hevc-decode"
-  | "event-channel"
-  | "unknown";
+  "mqtt-tcp" | "udp-video" | "hevc-decode" | "event-channel" | "unknown";
 
 export type BridgeComponentStatus = {
   transport: PlannedTransport;

@@ -19,7 +19,9 @@ describe("topicRegistry", () => {
     // this test ever fails because a topic became allowedInOfficial, that
     // change needs to be deliberate and reviewed against real protocol
     // evidence for ALL of those, not just the topic name.
-    const confirmedCount = officialProtocolItems.filter((i) => i.topicStatus === "CONFIRMED").length;
+    const confirmedCount = officialProtocolItems.filter(
+      (i) => i.topicStatus === "CONFIRMED"
+    ).length;
     expect(confirmedCount).toBeGreaterThan(0); // documents that confirmation has happened
 
     for (const item of topicRegistry) {
@@ -76,4 +78,3 @@ describe("topicRegistry", () => {
     expect(getTopicByName("UDP_HEVC_VIDEO_STREAM")).toBeUndefined();
   });
 });
-

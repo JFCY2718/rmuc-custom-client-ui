@@ -81,7 +81,8 @@ export function createManualLabAuthorizationReport(): ManualLabAuthorizationRepo
     publishAllowed: false,
     hevcDecodeAllowed: false,
     requiresExplicitUserAuthorization: true,
-    requiredUserAuthorizationText: "我确认当前处于授权实验室环境，可以进行 manual lab-only MQTT/UDP receive 测试。允许在人工触发、dry-run 预检查通过、网络门禁开启的前提下，进行一次受控的 MQTT 只读订阅和 UDP 3334 receive-only 测试。不得 publish 控制指令，不得启用 HEVC 解码，不得用于比赛。",
+    requiredUserAuthorizationText:
+      "我确认当前处于授权实验室环境，可以进行 manual lab-only MQTT/UDP receive 测试。允许在人工触发、dry-run 预检查通过、网络门禁开启的前提下，进行一次受控的 MQTT 只读订阅和 UDP 3334 receive-only 测试。不得 publish 控制指令，不得启用 HEVC 解码，不得用于比赛。",
     allowedFutureActions: [
       "MQTT subscribe (read-only, with explicit authorization)",
       "UDP 3334 receive-only (with explicit authorization)",

@@ -36,37 +36,28 @@ describe("normalizeUiConfig", () => {
   });
 
   it("NaN 与非数字回落到默认值", () => {
-    expect(normalizeUiConfig({ fontScale: Number.NaN }).fontScale).toBe(
-      defaultUiConfig.fontScale
+    expect(normalizeUiConfig({ fontScale: Number.NaN }).fontScale).toBe(defaultUiConfig.fontScale);
+    expect(normalizeUiConfig({ backgroundLevel: "10" as unknown as number }).backgroundLevel).toBe(
+      defaultUiConfig.backgroundLevel
     );
-    expect(
-      normalizeUiConfig({ backgroundLevel: "10" as unknown as number })
-        .backgroundLevel
-    ).toBe(defaultUiConfig.backgroundLevel);
   });
 
   it("未知 layoutMode 回落到默认视图", () => {
-    expect(normalizeUiConfig({ layoutMode: "operator" }).layoutMode).toBe(
-      "operator"
+    expect(normalizeUiConfig({ layoutMode: "operator" }).layoutMode).toBe("operator");
+    expect(normalizeUiConfig({ layoutMode: "not-a-mode" as never }).layoutMode).toBe(
+      defaultUiConfig.layoutMode
     );
-    expect(
-      normalizeUiConfig({ layoutMode: "not-a-mode" as never }).layoutMode
-    ).toBe(defaultUiConfig.layoutMode);
   });
 
   it("空白 themeColor 回落到默认色", () => {
-    expect(normalizeUiConfig({ themeColor: "   " }).themeColor).toBe(
-      defaultUiConfig.themeColor
-    );
-    expect(normalizeUiConfig({ themeColor: "#ff0000" }).themeColor).toBe(
-      "#ff0000"
-    );
+    expect(normalizeUiConfig({ themeColor: "   " }).themeColor).toBe(defaultUiConfig.themeColor);
+    expect(normalizeUiConfig({ themeColor: "#ff0000" }).themeColor).toBe("#ff0000");
   });
 
   it("非布尔的开关值回落到默认值", () => {
-    expect(
-      normalizeUiConfig({ showMiniMap: "yes" as unknown as boolean }).showMiniMap
-    ).toBe(defaultUiConfig.showMiniMap);
+    expect(normalizeUiConfig({ showMiniMap: "yes" as unknown as boolean }).showMiniMap).toBe(
+      defaultUiConfig.showMiniMap
+    );
     expect(normalizeUiConfig({ showMiniMap: false }).showMiniMap).toBe(false);
   });
 });
@@ -111,17 +102,13 @@ describe("parseUiConfigJson", () => {
 
 describe("parseUiProfileBundleJson", () => {
   it("解析方案合集", () => {
-    const profiles = parseUiProfileBundleJson(
-      '{"profiles":[{"name":"A"},{"name":"B"}]}'
-    );
+    const profiles = parseUiProfileBundleJson('{"profiles":[{"name":"A"},{"name":"B"}]}');
     expect(profiles).toHaveLength(2);
     expect(profiles.map((p) => p.name)).toEqual(["A", "B"]);
   });
 
   it("缺 profiles 字段时抛出明确错误", () => {
-    expect(() => parseUiProfileBundleJson('{"items":[]}')).toThrow(
-      "不是有效的方案合集 JSON"
-    );
+    expect(() => parseUiProfileBundleJson('{"items":[]}')).toThrow("不是有效的方案合集 JSON");
   });
 
   it("profiles 不是数组时抛错", () => {

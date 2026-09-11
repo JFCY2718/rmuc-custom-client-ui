@@ -83,7 +83,12 @@ export function createOperatorHudAcceptanceCriteria(): OperatorHudAcceptanceCrit
  *
  * 不执行网络操作。
  */
-export function evaluateMockHudAcceptance(): { passed: boolean; total: number; passedCount: number; failedCount: number } {
+export function evaluateMockHudAcceptance(): {
+  passed: boolean;
+  total: number;
+  passedCount: number;
+  failedCount: number;
+} {
   const criteria = createOperatorHudAcceptanceCriteria();
   const passedCount = criteria.filter((c) => c.passed).length;
   const failedCount = criteria.filter((c) => !c.passed).length;

@@ -9,22 +9,22 @@
 
 ## 与 dev/ 的区别
 
-| 方面 | dev/ | official-candidate/ |
-|------|------|---------------------|
-| package | rmuc.dev | rmuc.official_candidate |
-| 消息数量 | 18 | 22 |
-| 字段号 | 顺序编号（非官方） | 基于 PDF 推导（标注来源） |
-| 字段名 | 基于 PDF | 基于 PDF，更完整 |
-| 用途 | 本地开发验证 | PDF 字段审计推导 |
+| 方面     | dev/               | official-candidate/       |
+| -------- | ------------------ | ------------------------- |
+| package  | rmuc.dev           | rmuc.official_candidate   |
+| 消息数量 | 18                 | 22                        |
+| 字段号   | 顺序编号（非官方） | 基于 PDF 推导（标注来源） |
+| 字段名   | 基于 PDF           | 基于 PDF，更完整          |
+| 用途     | 本地开发验证       | PDF 字段审计推导          |
 
 ## 与 official/ 的区别
 
-| 方面 | official-candidate/ | official/ |
-|------|---------------------|-----------|
-| 来源 | PDF 字段审计推导 | 官方 .proto 文件 |
-| 字段号 | 推导值（标注来源） | 官方确认 |
-| 可用于比赛 | ❌ | ✅（如果有官方 .proto） |
-| 位置 | schema-draft/ | protobuf/official/ |
+| 方面       | official-candidate/ | official/               |
+| ---------- | ------------------- | ----------------------- |
+| 来源       | PDF 字段审计推导    | 官方 .proto 文件        |
+| 字段号     | 推导值（标注来源）  | 官方确认                |
+| 可用于比赛 | ❌                  | ✅（如果有官方 .proto） |
+| 位置       | schema-draft/       | protobuf/official/      |
 
 ## 进入 official/ 的条件
 

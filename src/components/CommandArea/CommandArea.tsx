@@ -179,9 +179,7 @@ export function CommandArea() {
         </div>
 
         <div className="command-log">
-          {commands.length === 0 && (
-            <p className="empty-command">暂无指令记录</p>
-          )}
+          {commands.length === 0 && <p className="empty-command">暂无指令记录</p>}
 
           {commands.slice(0, 6).map((command) => (
             <article className={`command-log-item ${command.status}`} key={command.id}>
@@ -207,9 +205,7 @@ export function CommandArea() {
           ))}
         </div>
 
-        <p className="hint">
-          v1.0：本地 CommandIntent 调试完成；后续接入 MQTT publish。
-        </p>
+        <p className="hint">v1.0：本地 CommandIntent 调试完成；后续接入 MQTT publish。</p>
       </section>
 
       {confirmCommand && (

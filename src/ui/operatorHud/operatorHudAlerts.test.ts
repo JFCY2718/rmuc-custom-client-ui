@@ -54,9 +54,7 @@ describe("deriveMockHudAlerts", () => {
     robot.maxHp = 600;
     robot.hp = 180;
 
-    expect(
-      deriveMockHudAlerts(state).some((a) => a.id === `lowhp-${robot.id}`)
-    ).toBe(false);
+    expect(deriveMockHudAlerts(state).some((a) => a.id === `lowhp-${robot.id}`)).toBe(false);
   });
 
   it("阵亡机器人不产生低血量告警", () => {
@@ -65,9 +63,7 @@ describe("deriveMockHudAlerts", () => {
     robot.hp = 0;
     robot.alive = false;
 
-    expect(
-      deriveMockHudAlerts(state).some((a) => a.id === `lowhp-${robot.id}`)
-    ).toBe(false);
+    expect(deriveMockHudAlerts(state).some((a) => a.id === `lowhp-${robot.id}`)).toBe(false);
   });
 
   it("雷达预警激活时带上敌方数量与等级", () => {

@@ -24,14 +24,27 @@ import { CommandDispatcher } from "../../protocol/commands/commandDispatcher";
 const JSON_PAYLOADS: Record<string, Record<string, unknown>> = {
   GameStatus: { phase: "running", remainingSeconds: 300, economy: 200 },
   GlobalUnitStatus: {
-    teamSide: "red", economy: 250, baseHp: 1200, baseMaxHp: 1500,
-    outpostHp: 600, outpostMaxHp: 750, aerialStatus: "flying",
-    remainingFlightSeconds: 8, supportCount: 2, maxSupportCount: 3,
+    teamSide: "red",
+    economy: 250,
+    baseHp: 1200,
+    baseMaxHp: 1500,
+    outpostHp: 600,
+    outpostMaxHp: 750,
+    aerialStatus: "flying",
+    remainingFlightSeconds: 8,
+    supportCount: 2,
+    maxSupportCount: 3,
   },
   RobotPosition: { robotId: "hero", x: 50, y: 50, yaw: 90 },
   RobotDynamicStatus: {
-    robotId: "hero", hp: 550, maxHp: 600, heat: 30,
-    heatLimit: 120, energy: 250, ammo: 50, online: true,
+    robotId: "hero",
+    hp: 550,
+    maxHp: 600,
+    heat: 30,
+    heatLimit: 120,
+    energy: 250,
+    ammo: 50,
+    online: true,
   },
   Event: { level: "warning", text: `[Dev] 调试事件 ${new Date().toLocaleTimeString()}` },
 };
@@ -39,26 +52,46 @@ const JSON_PAYLOADS: Record<string, Record<string, unknown>> = {
 // Protobuf dev codec 使用的 proto field name payload（keepCase: true）
 const PROTO_PAYLOADS: Record<string, Record<string, unknown>> = {
   GameStatus: {
-    current_round: 1, total_rounds: 3, red_score: 100, blue_score: 50,
-    current_stage: 4, stage_countdown_sec: 300, stage_elapsed_sec: 60, is_paused: false,
+    current_round: 1,
+    total_rounds: 3,
+    red_score: 100,
+    blue_score: 50,
+    current_stage: 4,
+    stage_countdown_sec: 300,
+    stage_elapsed_sec: 60,
+    is_paused: false,
   },
   GlobalUnitStatus: {
-    base_health: 1200, base_status: 2, base_shield: 100,
-    outpost_health: 600, outpost_status: 1,
-    enemy_base_health: 1500, enemy_base_status: 1, enemy_base_shield: 200,
-    enemy_outpost_health: 700, enemy_outpost_status: 2,
+    base_health: 1200,
+    base_status: 2,
+    base_shield: 100,
+    outpost_health: 600,
+    outpost_status: 1,
+    enemy_base_health: 1500,
+    enemy_base_status: 1,
+    enemy_base_shield: 200,
+    enemy_outpost_health: 700,
+    enemy_outpost_status: 2,
     robot_health: [550, 400, 450, 380, 500, 300, 600],
     robot_bullets: [200, 150, 180, 160, 190, 100, 0],
-    total_damage_ally: 5000, total_damage_enemy: 4000,
+    total_damage_ally: 5000,
+    total_damage_enemy: 4000,
   },
   RobotPosition: { x: 50, y: 50, z: 0, yaw: 90, robot_id: 1 },
   RobotDynamicStatus: {
-    current_health: 550, current_heat: 30, last_projectile_fire_rate: 10,
-    current_chassis_energy: 250, current_buffer_energy: 50,
-    current_experience: 1000, experience_for_upgrade: 2000,
-    total_projectiles_fired: 100, remaining_ammo: 50,
-    is_out_of_combat: false, out_of_combat_countdown: 0,
-    can_remote_heal: true, can_remote_ammo: false,
+    current_health: 550,
+    current_heat: 30,
+    last_projectile_fire_rate: 10,
+    current_chassis_energy: 250,
+    current_buffer_energy: 50,
+    current_experience: 1000,
+    experience_for_upgrade: 2000,
+    total_projectiles_fired: 100,
+    remaining_ammo: 50,
+    is_out_of_combat: false,
+    out_of_combat_countdown: 0,
+    can_remote_heal: true,
+    can_remote_ammo: false,
   },
   Event: { event_id: 1, param: "1,101" },
 };
@@ -66,26 +99,46 @@ const PROTO_PAYLOADS: Record<string, Record<string, unknown>> = {
 // Official-candidate codec 使用的 payload（field name 与 dev 相同，类型差异由 normalizer 处理）
 const OFFICIAL_CANDIDATE_PAYLOADS: Record<string, Record<string, unknown>> = {
   GameStatus: {
-    current_round: 1, total_rounds: 3, red_score: 100, blue_score: 50,
-    current_stage: 4, stage_countdown_sec: 300, stage_elapsed_sec: 60, is_paused: false,
+    current_round: 1,
+    total_rounds: 3,
+    red_score: 100,
+    blue_score: 50,
+    current_stage: 4,
+    stage_countdown_sec: 300,
+    stage_elapsed_sec: 60,
+    is_paused: false,
   },
   GlobalUnitStatus: {
-    base_health: 1200, base_status: 2, base_shield: 100,
-    outpost_health: 600, outpost_status: 1,
-    enemy_base_health: 1500, enemy_base_status: 1, enemy_base_shield: 200,
-    enemy_outpost_health: 700, enemy_outpost_status: 2,
+    base_health: 1200,
+    base_status: 2,
+    base_shield: 100,
+    outpost_health: 600,
+    outpost_status: 1,
+    enemy_base_health: 1500,
+    enemy_base_status: 1,
+    enemy_base_shield: 200,
+    enemy_outpost_health: 700,
+    enemy_outpost_status: 2,
     robot_health: [550, 400, 450, 380, 500, 300, 600],
     robot_bullets: [200, 150, 180, 160, 190, 100, 0],
-    total_damage_ally: 5000, total_damage_enemy: 4000,
+    total_damage_ally: 5000,
+    total_damage_enemy: 4000,
   },
   RobotPosition: { x: 50, y: 50, z: 0, yaw: 90, robot_id: 1 },
   RobotDynamicStatus: {
-    current_health: 550, current_heat: 30, last_projectile_fire_rate: 10,
-    current_chassis_energy: 250, current_buffer_energy: 50,
-    current_experience: 1000, experience_for_upgrade: 2000,
-    total_projectiles_fired: 100, remaining_ammo: 50,
-    is_out_of_combat: false, out_of_combat_countdown: 0,
-    can_remote_heal: true, can_remote_ammo: false,
+    current_health: 550,
+    current_heat: 30,
+    last_projectile_fire_rate: 10,
+    current_chassis_energy: 250,
+    current_buffer_energy: 50,
+    current_experience: 1000,
+    experience_for_upgrade: 2000,
+    total_projectiles_fired: 100,
+    remaining_ammo: 50,
+    is_out_of_combat: false,
+    out_of_combat_countdown: 0,
+    can_remote_heal: true,
+    can_remote_ammo: false,
   },
   Event: { event_id: 1, param: "1,101" },
 };
@@ -147,9 +200,12 @@ export function ProtocolDebugPanel() {
     const topic = topicMap[messageName];
     if (!topic) return;
 
-    const payloads = codecMode === "protobuf-dev" ? PROTO_PAYLOADS
-      : codecMode === "protobuf-official-candidate" ? OFFICIAL_CANDIDATE_PAYLOADS
-      : JSON_PAYLOADS;
+    const payloads =
+      codecMode === "protobuf-dev"
+        ? PROTO_PAYLOADS
+        : codecMode === "protobuf-official-candidate"
+          ? OFFICIAL_CANDIDATE_PAYLOADS
+          : JSON_PAYLOADS;
     const payload = payloads[messageName];
     if (!payload) return;
 
@@ -225,7 +281,13 @@ export function ProtocolDebugPanel() {
       {/* Codec Mode 切换 */}
       <div style={{ display: "flex", gap: "8px", alignItems: "center", marginBottom: "8px" }}>
         <span style={{ color: "var(--rmuc-info, #93a3c5)" }}>Codec:</span>
-        <label style={{ cursor: "pointer", color: codecMode === "json" ? "var(--rmuc-success, #35d07f)" : "var(--rmuc-info, #93a3c5)" }}>
+        <label
+          style={{
+            cursor: "pointer",
+            color:
+              codecMode === "json" ? "var(--rmuc-success, #35d07f)" : "var(--rmuc-info, #93a3c5)",
+          }}
+        >
           <input
             type="radio"
             name="codecMode"
@@ -236,7 +298,13 @@ export function ProtocolDebugPanel() {
           />
           JSON Dev Codec
         </label>
-        <label style={{ cursor: "pointer", color: codecMode === "protobuf-dev" ? "var(--theme, #3d76ff)" : "var(--rmuc-info, #93a3c5)" }}>
+        <label
+          style={{
+            cursor: "pointer",
+            color:
+              codecMode === "protobuf-dev" ? "var(--theme, #3d76ff)" : "var(--rmuc-info, #93a3c5)",
+          }}
+        >
           <input
             type="radio"
             name="codecMode"
@@ -247,7 +315,15 @@ export function ProtocolDebugPanel() {
           />
           Protobuf Dev Codec
         </label>
-        <label style={{ cursor: "pointer", color: codecMode === "protobuf-official-candidate" ? "var(--rmuc-warning, #ffb84d)" : "var(--rmuc-info, #93a3c5)" }}>
+        <label
+          style={{
+            cursor: "pointer",
+            color:
+              codecMode === "protobuf-official-candidate"
+                ? "var(--rmuc-warning, #ffb84d)"
+                : "var(--rmuc-info, #93a3c5)",
+          }}
+        >
           <input
             type="radio"
             name="codecMode"
@@ -261,29 +337,68 @@ export function ProtocolDebugPanel() {
       </div>
 
       <div style={{ display: "flex", gap: "4px", flexWrap: "wrap", marginBottom: "8px" }}>
-        <button onClick={() => inject("GameStatus")} disabled={!connected}>注入 GameStatus</button>
-        <button onClick={() => inject("GlobalUnitStatus")} disabled={!connected}>注入 GlobalUnitStatus</button>
-        <button onClick={() => inject("RobotPosition")} disabled={!connected}>注入 RobotPosition</button>
-        <button onClick={() => inject("RobotDynamicStatus")} disabled={!connected}>注入 RobotDynamicStatus</button>
-        <button onClick={() => inject("Event")} disabled={!connected}>注入 Event</button>
-        <button onClick={handleTestMapClickCmd} disabled={!connected} style={{ color: "var(--theme, #3d76ff)" }}>测试 MapClickCmd</button>
+        <button onClick={() => inject("GameStatus")} disabled={!connected}>
+          注入 GameStatus
+        </button>
+        <button onClick={() => inject("GlobalUnitStatus")} disabled={!connected}>
+          注入 GlobalUnitStatus
+        </button>
+        <button onClick={() => inject("RobotPosition")} disabled={!connected}>
+          注入 RobotPosition
+        </button>
+        <button onClick={() => inject("RobotDynamicStatus")} disabled={!connected}>
+          注入 RobotDynamicStatus
+        </button>
+        <button onClick={() => inject("Event")} disabled={!connected}>
+          注入 Event
+        </button>
+        <button
+          onClick={handleTestMapClickCmd}
+          disabled={!connected}
+          style={{ color: "var(--theme, #3d76ff)" }}
+        >
+          测试 MapClickCmd
+        </button>
         <button onClick={handleClearPublished}>清空已发布</button>
       </div>
 
-      <div style={{ background: "rgba(0,0,0,0.2)", padding: "6px 8px", borderRadius: "4px", lineHeight: 1.6 }}>
-        <div>状态: {connected ? "已连接" : "未连接"} · Codec: {codecMode}</div>
+      <div
+        style={{
+          background: "rgba(0,0,0,0.2)",
+          padding: "6px 8px",
+          borderRadius: "4px",
+          lineHeight: 1.6,
+        }}
+      >
+        <div>
+          状态: {connected ? "已连接" : "未连接"} · Codec: {codecMode}
+        </div>
         {snapshot && baseStatus && outpostStatus && aerialStatus && (
           <>
-            <div>阶段: {snapshot.match.phase} · 剩余 {snapshot.match.remainingSeconds}s</div>
-            <div>match.economy: {snapshot.match.economy} · global.economy: {snapshot.global.economy}</div>
-            <div>基地 HP: {baseStatus.hp}/{baseStatus.maxHp} ({baseStatus.status})</div>
-            <div>前哨站 HP: {outpostStatus.hp}/{outpostStatus.maxHp} ({outpostStatus.status})</div>
-            <div>空中: {aerialStatus.status} · 飞行 {aerialStatus.remainingFlightSeconds}s · 支援 {aerialStatus.supportCount}/{aerialStatus.maxSupportCount}</div>
+            <div>
+              阶段: {snapshot.match.phase} · 剩余 {snapshot.match.remainingSeconds}s
+            </div>
+            <div>
+              match.economy: {snapshot.match.economy} · global.economy: {snapshot.global.economy}
+            </div>
+            <div>
+              基地 HP: {baseStatus.hp}/{baseStatus.maxHp} ({baseStatus.status})
+            </div>
+            <div>
+              前哨站 HP: {outpostStatus.hp}/{outpostStatus.maxHp} ({outpostStatus.status})
+            </div>
+            <div>
+              空中: {aerialStatus.status} · 飞行 {aerialStatus.remainingFlightSeconds}s · 支援{" "}
+              {aerialStatus.supportCount}/{aerialStatus.maxSupportCount}
+            </div>
             <div>机器人: {Object.values(snapshot.robots).filter((r) => r.online).length} 在线</div>
             <div>事件: {snapshot.events.length} 条</div>
           </>
         )}
-        <div>已发布消息: {publishedCount} 条{lastTopic ? ` · 最近 topic: ${lastTopic}` : ""}{lastPayloadLen ? ` · payload: ${lastPayloadLen}B` : ""}</div>
+        <div>
+          已发布消息: {publishedCount} 条{lastTopic ? ` · 最近 topic: ${lastTopic}` : ""}
+          {lastPayloadLen ? ` · payload: ${lastPayloadLen}B` : ""}
+        </div>
       </div>
     </div>
   );

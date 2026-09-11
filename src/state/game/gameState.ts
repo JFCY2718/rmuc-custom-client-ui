@@ -6,13 +6,7 @@
  */
 
 export type RobotId =
-  | "hero"
-  | "engineer"
-  | "infantry1"
-  | "infantry2"
-  | "infantry3"
-  | "sentry"
-  | "aerial";
+  "hero" | "engineer" | "infantry1" | "infantry2" | "infantry3" | "sentry" | "aerial";
 
 export type TeamSide = "red" | "blue" | "unknown";
 
@@ -46,12 +40,7 @@ export type GlobalUnitState = {
   updatedAt: number;
 };
 
-export type MatchPhase =
-  | "preparing"
-  | "self_check"
-  | "countdown"
-  | "running"
-  | "finished";
+export type MatchPhase = "preparing" | "self_check" | "countdown" | "running" | "finished";
 
 export type MatchState = {
   phase: MatchPhase;

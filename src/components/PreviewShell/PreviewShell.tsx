@@ -59,9 +59,24 @@ export function PreviewShell() {
     }, 350);
   };
 
-  const phaseText = gameState.match.phase === "running" ? "比赛中" : gameState.match.phase === "preparing" ? "准备中" : "结算中";
-  const mqttStatus = gameState.link.mqtt === "online" ? "online" : gameState.link.mqtt === "connecting" ? "unstable" : "offline";
-  const videoStatus = gameState.link.video === "online" ? "online" : gameState.link.video === "connecting" ? "unstable" : "offline";
+  const phaseText =
+    gameState.match.phase === "running"
+      ? "比赛中"
+      : gameState.match.phase === "preparing"
+        ? "准备中"
+        : "结算中";
+  const mqttStatus =
+    gameState.link.mqtt === "online"
+      ? "online"
+      : gameState.link.mqtt === "connecting"
+        ? "unstable"
+        : "offline";
+  const videoStatus =
+    gameState.link.video === "online"
+      ? "online"
+      : gameState.link.video === "connecting"
+        ? "unstable"
+        : "offline";
 
   return (
     <section className={`preview-shell ${config.layoutMode}`} style={style}>
@@ -82,8 +97,7 @@ export function PreviewShell() {
           <div className={`metric-card link-card ${mqttStatus}`}>
             <span>链路状态</span>
             <strong>
-              MQTT {connectionText(mqttStatus)} · Video{" "}
-              {connectionText(videoStatus)}
+              MQTT {connectionText(mqttStatus)} · Video {connectionText(videoStatus)}
             </strong>
             <em>{gameState.link.latencyMs ?? 0}ms</em>
           </div>
@@ -173,8 +187,7 @@ export function PreviewShell() {
                   </div>
 
                   <p>
-                    HP {robot.hp}/{robot.maxHp} · 热量 {robot.heat}/
-                    {robot.heatLimit}
+                    HP {robot.hp}/{robot.maxHp} · 热量 {robot.heat}/{robot.heatLimit}
                   </p>
                   <p>
                     能量 {robot.energy} · 弹量 {robot.ammo}

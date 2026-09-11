@@ -66,7 +66,7 @@ npm run tauri:dev
 |------|------|------|
 | **Mock** | 模拟动态数据，离线开发 | 可用 |
 | **DevOfficial** | 协议调试，手动注入消息 | 可用 |
-| **OfficialLocked** | 官方 MQTT 连接 | 锁定，等待协议确认 |
+| **official_locked** | 官方 MQTT 连接 | 锁定，等待协议确认 |
 
 ### 文档
 
@@ -166,7 +166,7 @@ npm run tauri:dev
 |------|-------------|--------|
 | **Mock** | Simulated dynamic data, offline development | Available |
 | **DevOfficial** | Protocol debugging, manual message injection | Available |
-| **OfficialLocked** | Official MQTT connection | Locked, awaiting protocol confirmation |
+| **official_locked** | Official MQTT connection | Locked, awaiting protocol confirmation |
 
 ### Documentation
 

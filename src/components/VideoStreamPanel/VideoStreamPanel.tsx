@@ -107,13 +107,13 @@ export function VideoStreamPanel() {
       const result = await client.getUdpVideoLabPlan();
       setLabPlanResult(
         `UDP Video Lab Plan\n` +
-        `OK: ${result.ok}\n` +
-        `Dry-run: ${result.dry_run_only}\n` +
-        `Socket opened: ${result.socket_opened}\n` +
-        `Bind allowed: ${result.bind_allowed}\n` +
-        `Planned port: ${result.planned_port}\n` +
-        `Blocking: ${result.blocking_reasons.join(", ")}\n` +
-        `Notes:\n${result.notes.map(n => `  - ${n}`).join("\n")}`
+          `OK: ${result.ok}\n` +
+          `Dry-run: ${result.dry_run_only}\n` +
+          `Socket opened: ${result.socket_opened}\n` +
+          `Bind allowed: ${result.bind_allowed}\n` +
+          `Planned port: ${result.planned_port}\n` +
+          `Blocking: ${result.blocking_reasons.join(", ")}\n` +
+          `Notes:\n${result.notes.map((n) => `  - ${n}`).join("\n")}`
       );
     } catch {
       setLabPlanResult("Failed to query UDP lab plan");
@@ -132,12 +132,12 @@ export function VideoStreamPanel() {
       });
       setLabPlanResult(
         `UDP Packet Stats (Simulated)\n` +
-        `Dry-run: ${result.dry_run}\n` +
-        `Packets received: ${result.packets_received}\n` +
-        `Bytes received: ${result.bytes_received}\n` +
-        `Packets dropped: ${result.packets_dropped}\n` +
-        `Avg packet size: ${result.avg_packet_size}\n` +
-        `Notes:\n${result.notes.map(n => `  - ${n}`).join("\n")}`
+          `Dry-run: ${result.dry_run}\n` +
+          `Packets received: ${result.packets_received}\n` +
+          `Bytes received: ${result.bytes_received}\n` +
+          `Packets dropped: ${result.packets_dropped}\n` +
+          `Avg packet size: ${result.avg_packet_size}\n` +
+          `Notes:\n${result.notes.map((n) => `  - ${n}`).join("\n")}`
       );
     } catch {
       setLabPlanResult("Failed to simulate packet stats");
@@ -151,41 +151,69 @@ export function VideoStreamPanel() {
       </p>
 
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "4px 12px" }}>
-        <span><strong>transportStatus:</strong></span>
+        <span>
+          <strong>transportStatus:</strong>
+        </span>
         <span>{video.transportStatus}</span>
 
-        <span><strong>decodeStatus:</strong></span>
+        <span>
+          <strong>decodeStatus:</strong>
+        </span>
         <span>{video.decodeStatus}</span>
 
-        <span><strong>source:</strong></span>
+        <span>
+          <strong>source:</strong>
+        </span>
         <span>{video.source}</span>
 
-        <span><strong>plannedPort:</strong></span>
+        <span>
+          <strong>plannedPort:</strong>
+        </span>
         <span>{video.plannedPort}</span>
 
-        <span><strong>codec:</strong></span>
+        <span>
+          <strong>codec:</strong>
+        </span>
         <span>{video.codec}</span>
 
-        <span><strong>fps:</strong></span>
+        <span>
+          <strong>fps:</strong>
+        </span>
         <span>{video.fps}</span>
 
-        <span><strong>bitrateKbps:</strong></span>
+        <span>
+          <strong>bitrateKbps:</strong>
+        </span>
         <span>{video.bitrateKbps}</span>
 
-        <span><strong>frame size:</strong></span>
-        <span>{video.frameWidth}x{video.frameHeight}</span>
+        <span>
+          <strong>frame size:</strong>
+        </span>
+        <span>
+          {video.frameWidth}x{video.frameHeight}
+        </span>
 
-        <span><strong>frameCount:</strong></span>
+        <span>
+          <strong>frameCount:</strong>
+        </span>
         <span>{video.frameCount}</span>
 
-        <span><strong>droppedFrames:</strong></span>
+        <span>
+          <strong>droppedFrames:</strong>
+        </span>
         <span>{video.droppedFrames}</span>
 
-        <span><strong>lastFrameAt:</strong></span>
+        <span>
+          <strong>lastFrameAt:</strong>
+        </span>
         <span>{video.lastFrameAt ? new Date(video.lastFrameAt).toLocaleString() : "null"}</span>
 
-        <span><strong>error:</strong></span>
-        <span style={{ color: video.error ? "var(--rmuc-danger, #ff9aa5)" : undefined }}>{video.error ?? "null"}</span>
+        <span>
+          <strong>error:</strong>
+        </span>
+        <span style={{ color: video.error ? "var(--rmuc-danger, #ff9aa5)" : undefined }}>
+          {video.error ?? "null"}
+        </span>
       </div>
 
       {video.notes.length > 0 && (
@@ -218,13 +246,19 @@ export function VideoStreamPanel() {
       </div>
 
       {capabilityResult && (
-        <pre className="debug-box" style={{ fontSize: "0.8em", marginTop: "8px", whiteSpace: "pre-wrap" }}>
+        <pre
+          className="debug-box"
+          style={{ fontSize: "0.8em", marginTop: "8px", whiteSpace: "pre-wrap" }}
+        >
           {capabilityResult}
         </pre>
       )}
 
       {labPlanResult && (
-        <pre className="debug-box" style={{ fontSize: "0.8em", marginTop: "8px", whiteSpace: "pre-wrap" }}>
+        <pre
+          className="debug-box"
+          style={{ fontSize: "0.8em", marginTop: "8px", whiteSpace: "pre-wrap" }}
+        >
           {labPlanResult}
         </pre>
       )}

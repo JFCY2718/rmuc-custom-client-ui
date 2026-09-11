@@ -54,7 +54,10 @@ export function createOfflineAlert(robotName: string): OperatorHudAlert {
 /**
  * 创建雷达预警。
  */
-export function createRadarWarningAlert(enemyCount: number, warningLevel: "low" | "medium" | "high"): OperatorHudAlert {
+export function createRadarWarningAlert(
+  enemyCount: number,
+  warningLevel: "low" | "medium" | "high"
+): OperatorHudAlert {
   return {
     id: `radar-warning-${Date.now()}`,
     level: warningLevel === "high" ? "critical" : warningLevel === "medium" ? "warning" : "info",

@@ -117,11 +117,12 @@ export function buildTopicRegistry(): TopicRegistryItem[] {
         name: item.name,
         direction: item.direction as TopicDirection,
         transport: item.transport as TopicTransport,
-        topic: topicConfirmed ? item.name : (devTopic || "UNKNOWN"),
+        topic: topicConfirmed ? item.name : devTopic || "UNKNOWN",
         topicStatus: item.topicStatus,
         qos: 1, // 官方表 2-1：全部消息均为 QoS 1（已确认，非默认猜测）
         frequency: OFFICIAL_FREQUENCY_MAP[item.name] ?? "TODO_VERIFY",
-        source: "RoboMaster 2026 通信协议 V2.0.0（20260626）表 2-1；ref: OFFICIAL_TOPIC_EVIDENCE_REGISTER.md",
+        source:
+          "RoboMaster 2026 通信协议 V2.0.0（20260626）表 2-1；ref: OFFICIAL_TOPIC_EVIDENCE_REGISTER.md",
         allowedInDev: !!devTopic && item.topicStatus !== "UNVERIFIED",
         allowedInOfficial: false, // topic 确认不等于允许真实发送，恒为 false
         evidenceStatus,
@@ -138,4 +139,3 @@ export const topicRegistry: TopicRegistryItem[] = buildTopicRegistry();
 export function getTopicByName(name: string): TopicRegistryItem | undefined {
   return topicRegistry.find((item) => item.name === name);
 }
-

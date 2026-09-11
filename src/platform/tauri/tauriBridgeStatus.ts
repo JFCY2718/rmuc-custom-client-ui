@@ -9,11 +9,7 @@
  */
 
 export type TauriBridgeStatus =
-  | "NOT_INITIALIZED"
-  | "SCAFFOLD_ONLY"
-  | "API_AVAILABLE"
-  | "DRY_RUN_READY"
-  | "LAB_READY_DISABLED";
+  "NOT_INITIALIZED" | "SCAFFOLD_ONLY" | "API_AVAILABLE" | "DRY_RUN_READY" | "LAB_READY_DISABLED";
 
 export type TauriBridgeEvaluation = {
   hasSrcTauri: boolean;

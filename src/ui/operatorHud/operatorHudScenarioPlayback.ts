@@ -79,7 +79,9 @@ export function createDefaultScenarioPlaybackState(): OperatorHudScenarioPlaybac
  *
  * 只改变 mock state，不触发网络。
  */
-export function playScenarioPlayback(state: OperatorHudScenarioPlaybackState): OperatorHudScenarioPlaybackState {
+export function playScenarioPlayback(
+  state: OperatorHudScenarioPlaybackState
+): OperatorHudScenarioPlaybackState {
   return {
     ...state,
     playback: {
@@ -94,7 +96,9 @@ export function playScenarioPlayback(state: OperatorHudScenarioPlaybackState): O
  *
  * 只改变 mock state，不触发网络。
  */
-export function pauseScenarioPlayback(state: OperatorHudScenarioPlaybackState): OperatorHudScenarioPlaybackState {
+export function pauseScenarioPlayback(
+  state: OperatorHudScenarioPlaybackState
+): OperatorHudScenarioPlaybackState {
   return {
     ...state,
     playback: {
@@ -109,7 +113,9 @@ export function pauseScenarioPlayback(state: OperatorHudScenarioPlaybackState): 
  *
  * 只改变 mock state，不触发网络。
  */
-export function resetScenarioPlayback(state: OperatorHudScenarioPlaybackState): OperatorHudScenarioPlaybackState {
+export function resetScenarioPlayback(
+  state: OperatorHudScenarioPlaybackState
+): OperatorHudScenarioPlaybackState {
   return {
     ...state,
     playback: {
@@ -126,8 +132,13 @@ export function resetScenarioPlayback(state: OperatorHudScenarioPlaybackState): 
  *
  * 只改变 mock state，不触发网络。
  */
-export function nextScenarioPlaybackScene(state: OperatorHudScenarioPlaybackState): OperatorHudScenarioPlaybackState {
-  const nextIndex = Math.min(state.playback.currentSceneIndex + 1, state.playback.scenes.length - 1);
+export function nextScenarioPlaybackScene(
+  state: OperatorHudScenarioPlaybackState
+): OperatorHudScenarioPlaybackState {
+  const nextIndex = Math.min(
+    state.playback.currentSceneIndex + 1,
+    state.playback.scenes.length - 1
+  );
   const isEnded = nextIndex === state.playback.scenes.length - 1;
   return {
     ...state,
@@ -144,7 +155,9 @@ export function nextScenarioPlaybackScene(state: OperatorHudScenarioPlaybackStat
  *
  * 只改变 mock state，不触发网络。
  */
-export function previousScenarioPlaybackScene(state: OperatorHudScenarioPlaybackState): OperatorHudScenarioPlaybackState {
+export function previousScenarioPlaybackScene(
+  state: OperatorHudScenarioPlaybackState
+): OperatorHudScenarioPlaybackState {
   const prevIndex = Math.max(state.playback.currentSceneIndex - 1, 0);
   return {
     ...state,

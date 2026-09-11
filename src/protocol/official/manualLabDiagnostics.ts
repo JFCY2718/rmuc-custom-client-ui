@@ -121,9 +121,7 @@ export function createDryRunLabDiagnosticsExport(): ManualLabDiagnosticsExport {
  *
  * 返回诊断摘要字符串。
  */
-export function summarizeManualLabDiagnostics(
-  diagnostics: ManualLabDiagnosticsExport
-): string {
+export function summarizeManualLabDiagnostics(diagnostics: ManualLabDiagnosticsExport): string {
   const lines: string[] = [];
 
   lines.push(`Session: ${diagnostics.sessionId}`);
