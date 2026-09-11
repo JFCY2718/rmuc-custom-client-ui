@@ -5,11 +5,15 @@
  * Integrates with existing officialMqttProtoAdapter → ProtoCodec → normalizer chain.
  */
 
-import { invoke } from '@tauri-apps/api/core';
-import { listen, type UnlistenFn } from '@tauri-apps/api/event';
-import type { MqttClientLike, MqttConnectionStatus, MqttMessage } from '../../protocol/mqtt/mqttTypes';
+import { invoke } from "@tauri-apps/api/core";
+import { listen, type UnlistenFn } from "@tauri-apps/api/event";
+import type {
+  MqttClientLike,
+  MqttConnectionStatus,
+  MqttMessage,
+} from "../../protocol/mqtt/mqttTypes";
 
-export type ConnectionProfile = 'Mock' | 'Simulator' | 'Lab' | 'Official';
+export type ConnectionProfile = "Mock" | "Simulator" | "Lab" | "Official";
 
 export interface MqttConfig {
   profile: ConnectionProfile;
@@ -40,7 +44,7 @@ interface ConnectionState {
  */
 export class TauriMqttClient implements MqttClientLike {
   private config: MqttConfig;
-  private status: MqttConnectionStatus = 'idle';
+  private status: MqttConnectionStatus = "idle";
   private handlers: Map<string, (message: MqttMessage) => void> = new Map();
   private unlisten?: UnlistenFn;
 
@@ -49,54 +53,54 @@ export class TauriMqttClient implements MqttClientLike {
   }
 
   async connect(): Promise<void> {
-    this.status = 'connecting';
+    this.status = "connecting";
 
     try {
       // Set up event listener before connecting
-      this.unlisten = await listen<InboundMessage>('mqtt-inbound', (event) => {
+      this.unlisten = await listen<InboundMessage>("mqtt-inbound", (event) => {
         this.handleInboundMessage(event.payload);
       });
 
-      await invoke('mqtt_connect', { config: this.config });
-      this.status = 'connected';
+      await invoke("mqtt_connect", { config: this.config });
+      this.status = "connected";
     } catch (error) {
-      this.status = 'error';
+      this.status = "error";
       throw error;
     }
   }
 
   async disconnect(): Promise<void> {
     try {
-      await invoke('mqtt_disconnect');
+      await invoke("mqtt_disconnect");
       if (this.unlisten) {
         this.unlisten();
         this.unlisten = undefined;
       }
       this.handlers.clear();
-      this.status = 'disconnected';
+      this.status = "disconnected";
     } catch (error) {
-      this.status = 'error';
+      this.status = "error";
       throw error;
     }
   }
 
   async publish(topic: string, payload: Uint8Array): Promise<void> {
-    if (this.status !== 'connected') {
-      throw new Error('MQTT client not connected');
+    if (this.status !== "connected") {
+      throw new Error("MQTT client not connected");
     }
 
-    await invoke('mqtt_publish', {
+    await invoke("mqtt_publish", {
       topic,
       payload: Array.from(payload),
     });
   }
 
   async subscribe(topic: string, handler: (message: MqttMessage) => void): Promise<() => void> {
-    if (this.status !== 'connected') {
-      throw new Error('MQTT client not connected');
+    if (this.status !== "connected") {
+      throw new Error("MQTT client not connected");
     }
 
-    await invoke('mqtt_subscribe', { topic });
+    await invoke("mqtt_subscribe", { topic });
     this.handlers.set(topic, handler);
 
     return () => {
@@ -128,7 +132,7 @@ export class TauriMqttClient implements MqttClientLike {
    * Get current connection state from runtime
    */
   async getConnectionState(): Promise<ConnectionState> {
-    return invoke('mqtt_get_state');
+    return invoke("mqtt_get_state");
   }
 }
 
@@ -137,33 +141,33 @@ export class TauriMqttClient implements MqttClientLike {
  */
 export const PRESET_CONFIGS: Record<ConnectionProfile, MqttConfig> = {
   Mock: {
-    profile: 'Mock',
-    broker_host: '',
+    profile: "Mock",
+    broker_host: "",
     broker_port: 0,
-    client_id: 'mock-client',
+    client_id: "mock-client",
     keep_alive: 60,
   },
   Simulator: {
-    profile: 'Simulator',
-    broker_host: '127.0.0.1',
+    profile: "Simulator",
+    broker_host: "127.0.0.1",
     broker_port: 1883,
-    client_id: 'rmuc-client-sim',
+    client_id: "rmuc-client-sim",
     keep_alive: 60,
   },
   Lab: {
-    profile: 'Lab',
-    broker_host: '192.168.12.1',
+    profile: "Lab",
+    broker_host: "192.168.12.1",
     broker_port: 1883,
-    client_id: 'rmuc-client-lab',
+    client_id: "rmuc-client-lab",
     keep_alive: 60,
   },
   Official: {
-    profile: 'Official',
-    broker_host: '192.168.12.1',
+    profile: "Official",
+    broker_host: "192.168.12.1",
     broker_port: 1883,
-    client_id: 'rmuc-client-official',
-    username: '',
-    password: '',
+    client_id: "rmuc-client-official",
+    username: "",
+    password: "",
     keep_alive: 60,
   },
 };
