@@ -29,10 +29,11 @@ unit tests alone do not establish these properties.
 ## Run locally
 
 1. Run `npm run tauri:dev` with `CARGO_TARGET_DIR` pointing to your build cache.
-2. Expand **视频面板（本地 HEVC / Dry Run）** in the customizer.
-3. Click **启动本地视频**, then run `python simulator/video_sender.py --loops 50`.
+2. In the default operator station, click **连接本地图传**. For the diagnostics panel,
+   open **设置 → 进入工作台 → 视频面板（本地 HEVC / Dry Run）**.
+3. In diagnostics click **启动本地视频**; then run `python simulator/video_sender.py --loops 50`.
 4. The default synthetic sample should display 320x180; after the sender finishes,
-   the panel should report 视频中断. Click **停止视频** to release UDP 3334.
+   the panel should report 视频中断. Click **断开图传** (or diagnostics **停止视频**) to release UDP 3334.
 
 The old `simulator.py` random video bytes remain transport-only test data and are
 not decodable HEVC. `video_sender.py` reuses its packetization helper but needs no MQTT.

@@ -1,0 +1,71 @@
+const { chromium } = require('playwright');
+const assert = require('node:assert/strict');
+const { mkdir } = require('node:fs/promises');
+
+(async () => {
+  const browser = await chromium.launch({ channel: process.env.BROWSER_CHANNEL || 'msedge', headless: true });
+  const page = await browser.newPage({viewport:{width:1280,height:720}});
+  const failures=[];
+  page.on('pageerror', error => failures.push(error.message));
+  await mkdir('.tmp', {recursive:true});
+  try {
+    await page.goto(process.env.OPERATOR_URL || 'http://127.0.0.1:5173');
+    await page.getByRole('region',{name:'主视频',exact:true}).waitFor();
+    assert.equal(await page.getByText('演示数据',{exact:true}).count(),1);
+    await page.getByRole('button',{name:'查看步兵 2状态',exact:true}).click();
+    assert.match(await page.getByRole('region',{name:'所选机器人遥测'}).innerText(), /步兵 2/);
+    assert.equal(await page.getByRole('button',{name:'选择步兵 2',exact:true}).getAttribute('aria-pressed'),'true');
+    await page.getByRole('button',{name:'战术态势',exact:true}).click();
+    const initial = await page.getByRole('button',{name:'选择步兵 2',exact:true}).evaluate(el=>el.style.left);
+    await page.getByRole('button',{name:'切换地图视角'}).click();
+    const mirrored = await page.getByRole('button',{name:'选择步兵 2',exact:true}).evaluate(el=>el.style.left);
+    assert(Math.abs(parseFloat(initial) + parseFloat(mirrored) - 100) < 3, 'Mirrored position changed incorrectly');
+    await page.getByRole('button',{name:'本地标记',exact:true}).click();
+    const map=page.getByRole('group',{name:'地图标记：方向键移动，Enter 放置'});
+    await map.focus(); await page.keyboard.press('ArrowRight'); await page.keyboard.press('Enter');
+    assert.match(await page.getByRole('region',{name:'战术地图'}).getByRole('status').innerText(), /本地标记.*未发送/);
+    await page.getByRole('button',{name:'设置',exact:true}).click();
+    const dialog=page.getByRole('dialog',{name:'客户端设置'});
+    await dialog.waitFor();
+    const field=dialog.getByRole('textbox'); await field.fill('hev1.testv');
+    assert.equal(await page.getByRole('button',{name:'战术态势',exact:true}).getAttribute('aria-pressed'),'true');
+    await page.keyboard.press('Escape');
+    await dialog.waitFor({state:'hidden'});
+    await page.locator('body').click({position:{x:10,y:400}});
+    await page.keyboard.press('v');
+    assert.equal(await page.getByRole('button',{name:'视频作战',exact:true}).getAttribute('aria-pressed'),'true');
+    await page.getByRole('button',{name:'指令演练 打开面板 ↗'}).click();
+    const commands=page.getByRole('dialog',{name:'本地指令演练'});
+    assert(await commands.getByRole('button',{name:'兑换弹量',exact:true}).isDisabled());
+    await commands.getByRole('button',{name:'哨兵控制',exact:true}).click();
+    await commands.getByRole('button',{name:'确认演练',exact:true}).click();
+    assert.match(await commands.innerText(),/本地处理完成|已拒绝/);
+    assert(!await commands.getByText('确认发送高风险指令？').count());
+    await page.keyboard.press('Escape');
+    for(const [width,height] of [[1280,720],[1920,1080],[1024,768],[390,844]]) {
+      await page.setViewportSize({width,height});
+      await page.waitForTimeout(100);
+      const sizes=await page.locator('body').evaluate(el=>({width:el.scrollWidth,height:el.scrollHeight}));
+      assert(sizes.width<=width, `Horizontal overflow at ${width}: ${sizes.width}`);
+      if(width>=1000) assert(sizes.height<=height, `Vertical overflow at ${width}: ${sizes.height}`);
+      const controls=await page.locator('.station-topbar button, .view-switch button, .command-trigger').evaluateAll(elements=>elements.map(el=>({text:el.textContent,rect:el.getBoundingClientRect().toJSON()})));
+      assert(controls.every(x=>x.rect.right<=width+1&&x.rect.left>=-1), `Clipped main control at ${width}`);
+      const names = await page.locator('.squad-name').evaluateAll(elements => elements.map(el => ({right: el.getBoundingClientRect().right, parentRight: el.closest('button').getBoundingClientRect().right})));
+      assert(names.every(x => x.right <= x.parentRight), `Clipped robot name at ${width}`);
+      await page.screenshot({path:`.tmp/operator-${width}.png`,fullPage:true});
+      console.log('LAYOUT',width,height,'PASS');
+    }
+    await page.setViewportSize({width:1280,height:720});
+    await page.getByRole('button',{name:'设置',exact:true}).click();
+    await page.getByRole('button',{name:'进入工作台 ↗'}).click();
+    await page.getByRole('button',{name:'返回操作台 ↗'}).waitFor();
+    await page.getByRole('button',{name:'Official 锁定模式',exact:true}).click();
+    await page.getByRole('button',{name:'返回操作台 ↗'}).click();
+    assert.match(await page.getByRole('region',{name:'比赛状态'}).innerText(),/等待比赛数据/);
+    assert(!await page.getByRole('region',{name:'比赛状态'}).getByText('比赛进行中').count());
+    assert(await page.getByRole('button',{name:'指令演练 打开面板 ↗'}).isDisabled());
+    assert.equal(await page.getByRole('region',{name:'战术地图'}).locator('.map-unit').count(),0);
+    assert.deepEqual(failures,[]);
+    console.log('INTERACTION PASS: selection, mirror, keyboard marker, dialog/shortcuts, local command, workbench, locked source');
+  } finally { await browser.close(); }
+})().catch(error=>{console.error(error);process.exitCode=1;});

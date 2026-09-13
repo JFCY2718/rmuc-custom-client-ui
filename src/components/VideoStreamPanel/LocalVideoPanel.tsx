@@ -1,73 +1,32 @@
-import { useEffect, useRef, useState } from "react";
 import { isTauri } from "@tauri-apps/api/core";
-import { DEFAULT_HEVC_CODEC } from "../../platform/tauri/video/hevcDecoder";
-import { LocalVideoSession } from "../../platform/tauri/video/localVideoSession";
+import { useLocalVideo } from "../../platform/tauri/video/useLocalVideo";
 
 export function LocalVideoPanel() {
-  const canvas = useRef<HTMLCanvasElement>(null);
-  const session = useRef<LocalVideoSession | null>(null);
-  const [codec, setCodec] = useState(DEFAULT_HEVC_CODEC);
-  const [running, setRunning] = useState(false);
-  const [busy, setBusy] = useState(false);
-  const [status, setStatus] = useState("未启动");
-
-  useEffect(() => {
-    const timer = setInterval(() => {
-      const current = session.current;
-      if (!current) return;
-      if (current.error) {
-        setStatus(current.error);
-        return;
-      }
-      const decoder = current.decoder;
-      if (!decoder) return;
-      const age = decoder.lastFrameAt ? Date.now() - decoder.lastFrameAt : Infinity;
-      const state = decoder.waiting ? "等待带参数集的关键帧" : age > 1500 ? "视频中断" : "正在显示";
-      setStatus(
-        `${state} · ${decoder.width}×${decoder.height} · 已显示 ${decoder.decoded} 帧 · 解码丢弃 ${decoder.dropped} 帧`
-      );
-    }, 250);
-    return () => {
-      clearInterval(timer);
-      void session.current
-        ?.stop()
-        .catch((error: unknown) => console.error("Video cleanup failed", error));
-    };
-  }, []);
-
-  const start = async () => {
-    if (!canvas.current || session.current) return;
-    setBusy(true);
-    setStatus("正在检测 HEVC 解码能力…");
-    const current = new LocalVideoSession();
-    session.current = current;
-    try {
-      await current.start(canvas.current, codec);
-      setRunning(true);
-    } catch (error) {
-      setStatus(String(error));
-      session.current = null;
-    } finally {
-      setBusy(false);
-    }
-  };
-
-  const stop = async () => {
-    setBusy(true);
-    try {
-      await session.current?.stop();
-      session.current = null;
-      setRunning(false);
-      setStatus("已停止");
-      const element = canvas.current;
-      if (element) element.getContext("2d")?.clearRect(0, 0, element.width, element.height);
-    } catch (error) {
-      setStatus(String(error));
-    } finally {
-      setBusy(false);
-    }
-  };
-
+  const {
+    canvas,
+    codec,
+    setCodec,
+    running,
+    busy,
+    status: state,
+    error,
+    stats,
+    start,
+    stop,
+  } = useLocalVideo();
+  const label = {
+    idle: "已停止",
+    starting: "正在检测 HEVC 解码能力…",
+    waiting: "等待带参数集的关键帧",
+    playing: "正在显示",
+    stalled: "视频中断",
+    error: "解码错误",
+  }[state];
+  const status =
+    error ||
+    (state === "idle"
+      ? label
+      : `${label} · ${stats.width}×${stats.height} · 已显示 ${stats.decoded} 帧 · 解码丢弃 ${stats.dropped} 帧`);
   return (
     <section aria-label="本地 HEVC 视频" style={{ marginBottom: 16 }}>
       <strong>本地 HEVC 视频</strong>

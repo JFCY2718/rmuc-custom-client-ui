@@ -7,6 +7,10 @@ const assert = require('node:assert/strict');
   const browser = await chromium.connectOverCDP('http://127.0.0.1:9223');
   const page = browser.contexts().flatMap(c => c.pages()).find(p => p.url().includes('localhost:5173'));
   assert(page, 'Tauri WebView2 page missing');
+  if (await page.getByRole('button', { name: '设置', exact: true }).isVisible()) {
+    await page.getByRole('button', { name: '设置', exact: true }).click();
+    await page.getByRole('button', { name: '进入工作台 ↗' }).click();
+  }
   const panel = page.getByRole('region', { name: '本地 HEVC 视频' });
   if (!(await panel.isVisible())) await page.getByText('视频面板（本地 HEVC / Dry Run）', { exact: true }).click();
   if (await panel.getByRole('button', { name: '停止视频' }).isEnabled()) {
