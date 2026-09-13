@@ -1,4 +1,5 @@
 import { useState, useMemo } from "react";
+import type { RobotId } from "../../state/game/gameState";
 import type { CommandIntent, CommandType } from "../../commands/commandIntent";
 import { useCommandStore } from "../../state/useCommandStore";
 import { CommandDispatcher } from "../../protocol/commands/commandDispatcher";
@@ -96,7 +97,10 @@ async function copyCommand(command: CommandIntent) {
   }
 }
 
-export function CommandArea() {
+export function CommandArea({
+  operator = false,
+  robotId,
+}: { operator?: boolean; robotId?: RobotId } = {}) {
   const [confirmCommand, setConfirmCommand] = useState<CommandButton | null>(null);
   const mode = useClientRuntimeStore((store) => store.runtime.mode);
 
@@ -124,7 +128,10 @@ export function CommandArea() {
     const intent = addCommand({
       type: command.type,
       label: command.label,
-      payload: command.payload,
+      payload:
+        robotId && "robot" in command.payload
+          ? { ...command.payload, robot: robotId }
+          : command.payload,
     });
     const id = intent.id;
 
@@ -162,12 +169,16 @@ export function CommandArea() {
       <section className="preview-card command-card">
         <div className="card-title">
           <h2>指令面板</h2>
-          <span>CommandIntent v1.0</span>
+          <span>{operator ? "本地演练" : "CommandIntent v1.0"}</span>
         </div>
 
         <div className="command-grid">
           {commandButtons.map((command) => (
-            <button key={command.type} onClick={() => handleClick(command)}>
+            <button
+              key={command.type}
+              disabled={operator && command.type === "PROJECTILE_EXCHANGE"}
+              onClick={() => handleClick(command)}
+            >
               {command.label}
             </button>
           ))}
@@ -179,9 +190,7 @@ export function CommandArea() {
         </div>
 
         <div className="command-log">
-          {commands.length === 0 && (
-            <p className="empty-command">暂无指令记录</p>
-          )}
+          {commands.length === 0 && <p className="empty-command">暂无指令记录</p>}
 
           {commands.slice(0, 6).map((command) => (
             <article className={`command-log-item ${command.status}`} key={command.id}>
@@ -192,37 +201,49 @@ export function CommandArea() {
                     {formatTime(command.createdAt)} · {typeText(command.type)}
                   </span>
                 </div>
-                <em>{statusText(command.status)}</em>
+                <em>
+                  {operator
+                    ? { pending: "本地处理中", success: "本地处理完成", failed: "已拒绝" }[
+                        command.status
+                      ]
+                    : statusText(command.status)}
+                </em>
               </div>
 
-              <details className="command-detail">
-                <summary>查看 payload</summary>
-                <pre>{JSON.stringify(command.payload, null, 2)}</pre>
-              </details>
+              {!operator && (
+                <details className="command-detail">
+                  <summary>查看 payload</summary>
+                  <pre>{JSON.stringify(command.payload, null, 2)}</pre>
+                </details>
+              )}
 
-              <button className="copy-command-button" onClick={() => copyCommand(command)}>
-                复制此指令 JSON
-              </button>
+              {!operator && (
+                <button className="copy-command-button" onClick={() => copyCommand(command)}>
+                  复制此指令 JSON
+                </button>
+              )}
             </article>
           ))}
         </div>
 
         <p className="hint">
-          v1.0：本地 CommandIntent 调试完成；后续接入 MQTT publish。
+          {operator
+            ? "弹量兑换暂不可用。所有结果仅表示本地演练处理，不代表机器人执行回执。"
+            : "v1.0：本地 CommandIntent 调试完成；后续接入 MQTT publish。"}
         </p>
       </section>
 
       {confirmCommand && (
         <div className="confirm-mask">
           <div className="confirm-dialog">
-            <h3>确认发送高风险指令？</h3>
+            <h3>{operator ? "确认本地演练操作" : "确认发送高风险指令？"}</h3>
             <p>{confirmCommand.description}</p>
-            <pre>{JSON.stringify(confirmCommand.payload, null, 2)}</pre>
+            {!operator && <pre>{JSON.stringify(confirmCommand.payload, null, 2)}</pre>}
 
             <div className="confirm-actions">
               <button onClick={() => setConfirmCommand(null)}>取消</button>
               <button className="danger-confirm" onClick={() => submitCommand(confirmCommand)}>
-                确认发送
+                {operator ? "确认演练" : "确认发送"}
               </button>
             </div>
           </div>

@@ -6,7 +6,10 @@
  */
 
 import { useDiagnosticsStore } from "../../state/diagnostics/useDiagnosticsStore";
-import { exportDiagnosticsAsJson, createDiagnosticsSummary } from "../../state/diagnostics/diagnosticsExport";
+import {
+  exportDiagnosticsAsJson,
+  createDiagnosticsSummary,
+} from "../../state/diagnostics/diagnosticsExport";
 import { createDemoDiagnosticsBatch } from "../../state/diagnostics/diagnosticsSelfTest";
 
 const levelColors: Record<string, string> = {
@@ -83,7 +86,9 @@ export function DiagnosticsPanel() {
       </div>
 
       {events.length === 0 && (
-        <p style={{ color: "var(--rmuc-info, #93a3c5)", textAlign: "center" }}>No diagnostic events</p>
+        <p style={{ color: "var(--rmuc-info, #93a3c5)", textAlign: "center" }}>
+          No diagnostic events
+        </p>
       )}
 
       <div style={{ maxHeight: "300px", overflowY: "auto" }}>
@@ -102,10 +107,8 @@ export function DiagnosticsPanel() {
               <span>
                 <span style={{ color: levelColors[event.level], fontWeight: "bold" }}>
                   [{event.level.toUpperCase()}]
-                </span>
-                {" "}
-                <span style={{ color: "var(--rmuc-info, #93a3c5)" }}>[{event.category}]</span>
-                {" "}
+                </span>{" "}
+                <span style={{ color: "var(--rmuc-info, #93a3c5)" }}>[{event.category}]</span>{" "}
                 {event.message}
               </span>
               <span style={{ color: "var(--rmuc-info, #93a3c5)", fontSize: "0.8em" }}>
@@ -113,7 +116,9 @@ export function DiagnosticsPanel() {
               </span>
             </div>
             {event.details && (
-              <div style={{ color: "var(--rmuc-info, #93a3c5)", fontSize: "0.8em", marginTop: "2px" }}>
+              <div
+                style={{ color: "var(--rmuc-info, #93a3c5)", fontSize: "0.8em", marginTop: "2px" }}
+              >
                 {event.details}
               </div>
             )}

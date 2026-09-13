@@ -49,9 +49,7 @@ export class ProtobufJsDevCodec implements ProtoCodec {
     }
     const type = this.root.lookupType(fullName);
     if (!type) {
-      throw new Error(
-        `[ProtobufJsDevCodec] Message type not found in proto: ${fullName}`
-      );
+      throw new Error(`[ProtobufJsDevCodec] Message type not found in proto: ${fullName}`);
     }
     return type;
   }
@@ -60,16 +58,16 @@ export class ProtobufJsDevCodec implements ProtoCodec {
     const type = this.resolveType(messageName);
     const errMsg = type.verify(value as object);
     if (errMsg) {
-      throw new Error(
-        `[ProtobufJsDevCodec] Verification failed for ${messageName}: ${errMsg}`
-      );
+      throw new Error(`[ProtobufJsDevCodec] Verification failed for ${messageName}: ${errMsg}`);
     }
     const message = type.create(value as object);
-    return type.encode(message).finish();
+    const buffer = type.encode(message).finish();
+    // Ensure we return Uint8Array, not Buffer (Node.js specific)
+    return buffer instanceof Uint8Array ? buffer : new Uint8Array(buffer);
   }
 
   decode(messageName: ProtoMessageName, payload: Uint8Array): unknown {
     const type = this.resolveType(messageName);
-    return type.decode(payload).toJSON();
+    return type.toObject(type.decode(payload), { defaults: true, longs: String, bytes: String });
   }
 }

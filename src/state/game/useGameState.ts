@@ -11,7 +11,10 @@ import type { ClientDataSourceMode } from "../runtime/clientRuntime";
  * 创建适配器。返回 adapter 和是否为共享实例。
  * 共享实例不应在 cleanup 时 disconnect。
  */
-function createAdapterForMode(mode: ClientDataSourceMode): { adapter: DataAdapter; shared: boolean } {
+function createAdapterForMode(mode: ClientDataSourceMode): {
+  adapter: DataAdapter;
+  shared: boolean;
+} {
   switch (mode) {
     case "dev_official":
       return { adapter: getDevOfficialRuntime().adapter, shared: true };
@@ -39,7 +42,10 @@ export function useGameState(adapter?: DataAdapter): GameState {
     if (adapter) {
       adapter.connect().then(() => setState(adapter.getSnapshot()));
       const unsub = adapter.subscribe((s) => setState(s));
-      return () => { unsub(); adapter.disconnect(); };
+      return () => {
+        unsub();
+        adapter.disconnect();
+      };
     }
 
     const { adapter: currentAdapter, shared } = createAdapterForMode(mode);

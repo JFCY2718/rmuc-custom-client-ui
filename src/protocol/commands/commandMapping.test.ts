@@ -56,7 +56,10 @@ describe("mapIntentToEnvelope", () => {
 
     expect(result.ok).toBe(true);
     if (result.ok) {
-      expect(result.envelope.payload).toEqual({ target: "outpost", sourceIntentType: "DART_COMMAND" });
+      expect(result.envelope.payload).toEqual({
+        target: "outpost",
+        sourceIntentType: "DART_COMMAND",
+      });
     }
   });
 

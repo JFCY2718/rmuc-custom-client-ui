@@ -1,8 +1,5 @@
 import { useEffect, useState } from "react";
-import {
-  generatePreviewFrame,
-  type PreviewFrame,
-} from "./mockPreviewData";
+import { generatePreviewFrame, type PreviewFrame } from "./mockPreviewData";
 
 export function useMockPreviewFrame(): PreviewFrame {
   const [frame, setFrame] = useState(() => generatePreviewFrame());

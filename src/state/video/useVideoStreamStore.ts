@@ -6,11 +6,7 @@
  */
 
 import { create } from "zustand";
-import type {
-  VideoStreamState,
-  VideoTransportStatus,
-  VideoDecodeStatus,
-} from "./videoStreamState";
+import type { VideoStreamState, VideoTransportStatus, VideoDecodeStatus } from "./videoStreamState";
 import { defaultVideoStreamState } from "./videoStreamState";
 
 type VideoFrameDryRunEvent = {
@@ -22,11 +18,7 @@ type VideoFrameDryRunEvent = {
 type VideoStreamStore = {
   video: VideoStreamState;
   resetVideoStream: () => void;
-  applyDryRunPlan: (plan: {
-    transport: string;
-    plannedPort: number;
-    notes: string[];
-  }) => void;
+  applyDryRunPlan: (plan: { transport: string; plannedPort: number; notes: string[] }) => void;
   markDecodeSupport: (status: VideoDecodeStatus, notes?: string[]) => void;
   recordDryRunFrameEvent: (event: VideoFrameDryRunEvent) => void;
   setVideoError: (error: string) => void;

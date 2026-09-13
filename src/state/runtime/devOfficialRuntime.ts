@@ -31,9 +31,7 @@ let currentCodecMode: DevCodecMode = "json";
  * 获取 dev official runtime 单例。
  * 如果 codecMode 与当前缓存的不同，会 reset 并重建。
  */
-export function getDevOfficialRuntime(
-  options?: { codecMode?: DevCodecMode }
-): DevOfficialRuntime {
+export function getDevOfficialRuntime(options?: { codecMode?: DevCodecMode }): DevOfficialRuntime {
   const requestedMode = options?.codecMode ?? currentCodecMode;
 
   if (cached && cached.codecMode !== requestedMode) {

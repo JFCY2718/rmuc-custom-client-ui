@@ -57,7 +57,13 @@ export function getAllSceneConfigs(): OperatorHudSceneConfig[] {
       id: "NORMAL_MATCH",
       name: "正常比赛",
       description: "显示比赛状态、机器人状态、小地图",
-      suggestedComponents: ["STATUS_CARD", "ROBOT_CARD", "MINI_MAP_PLACEHOLDER", "VIDEO_OVERLAY_BOX", "EVENT_TIMELINE"],
+      suggestedComponents: [
+        "STATUS_CARD",
+        "ROBOT_CARD",
+        "MINI_MAP_PLACEHOLDER",
+        "VIDEO_OVERLAY_BOX",
+        "EVENT_TIMELINE",
+      ],
       safety: {
         canConnectOfficial: false,
         canOpenNetworkSockets: false,
@@ -96,7 +102,12 @@ export function getAllSceneConfigs(): OperatorHudSceneConfig[] {
       id: "LAB_DRY_RUN",
       name: "实验室 Dry-Run",
       description: "LabSafetyBadge 突出显示，诊断信息全显，无真实网络",
-      suggestedComponents: ["LAB_SAFETY_BADGE", "DIAGNOSTICS_BADGE", "STATUS_CARD", "EVENT_TIMELINE"],
+      suggestedComponents: [
+        "LAB_SAFETY_BADGE",
+        "DIAGNOSTICS_BADGE",
+        "STATUS_CARD",
+        "EVENT_TIMELINE",
+      ],
       safety: {
         canConnectOfficial: false,
         canOpenNetworkSockets: false,

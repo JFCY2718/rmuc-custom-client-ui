@@ -87,7 +87,11 @@ export function createLabDryRunChecklistPreview(): LabDryRunChecklistPreview {
     mode: "DRY_RUN_ONLY",
     checklistItems: [
       { category: "实验室环境", item: "确认当前处于授权实验室环境", completed: false },
-      { category: "实验室环境", item: "确认赛事引擎 / 裁判系统环境由队伍或官方授权", completed: false },
+      {
+        category: "实验室环境",
+        item: "确认赛事引擎 / 裁判系统环境由队伍或官方授权",
+        completed: false,
+      },
       { category: "实验室环境", item: "确认不在比赛现场", completed: false },
       { category: "设备网络", item: "确认本机 IP 可设置为 192.168.12.2", completed: false },
       { category: "设备网络", item: "确认普通启动路径不会打开网络", completed: false },

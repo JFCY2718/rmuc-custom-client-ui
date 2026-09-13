@@ -6,11 +6,7 @@
  */
 
 import { create } from "zustand";
-import type {
-  DiagnosticEvent,
-  DiagnosticCategory,
-  DiagnosticsState,
-} from "./diagnosticsState";
+import type { DiagnosticEvent, DiagnosticCategory, DiagnosticsState } from "./diagnosticsState";
 
 type DiagnosticsStore = DiagnosticsState & {
   addDiagnostic: (event: Omit<DiagnosticEvent, "id" | "createdAt">) => void;

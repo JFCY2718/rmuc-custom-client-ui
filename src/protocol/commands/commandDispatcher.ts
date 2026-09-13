@@ -78,7 +78,10 @@ export class CommandDispatcher {
     // 检查 topic 是否允许 official (dev_official 模式下跳过此检查)
     const topicItem = getTopicByName(envelope.type);
     if (topicItem && !topicItem.allowedInOfficial && mode !== "dev_official") {
-      return { ok: false, reason: `命令 ${envelope.type} 的 topic 未确认，不允许 official publish` };
+      return {
+        ok: false,
+        reason: `命令 ${envelope.type} 的 topic 未确认，不允许 official publish`,
+      };
     }
 
     // 如果注入了 publish/encode，尝试发送
@@ -90,9 +93,14 @@ export class CommandDispatcher {
         }
         const payload = this.encode(envelope.type, normalizedPayload);
         await this.publish(envelope.topic, payload);
-        console.debug("[CommandDispatcher] 已 publish 到 topic", envelope.topic, "bytes:", payload.length);
+        console.debug(
+          "[CommandDispatcher] 已 publish 到 topic",
+          envelope.topic,
+          "bytes:",
+          payload.length
+        );
       } catch (err) {
-        console.debug("[CommandDispatcher] publish 失败，降级为本地模拟", err);
+        return { ok: false, reason: `publish 失败: ${String(err)}` };
       }
     } else {
       console.debug("[CommandDispatcher] 本地模拟调度", envelope);

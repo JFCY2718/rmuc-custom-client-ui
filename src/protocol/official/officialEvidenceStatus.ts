@@ -92,10 +92,7 @@ export function createOfficialEvidenceReport(): OfficialEvidenceReport {
       "指令概览表已给出指令名列表",
       "topic values = GameStatus / RobotDynamicStatus / KeyboardMouseControl 等",
     ],
-    risks: [
-      "真实 MQTT 连接未验证",
-      "subscribe/publish 未验证",
-    ],
+    risks: ["真实 MQTT 连接未验证", "subscribe/publish 未验证"],
   });
 
   // Proto 证据
@@ -113,11 +110,7 @@ export function createOfficialEvidenceReport(): OfficialEvidenceReport {
       "但是 PDF 中的定义是文本格式，不是官方 .proto 文件",
       "official-candidate schema 是从 PDF 派生的候选实现",
     ],
-    risks: [
-      "字段号可能不正确",
-      "可能存在字段遗漏或类型错误",
-      "需要官方 .proto 文件确认",
-    ],
+    risks: ["字段号可能不正确", "可能存在字段遗漏或类型错误", "需要官方 .proto 文件确认"],
   });
 
   // QoS / Frequency 证据
@@ -129,13 +122,8 @@ export function createOfficialEvidenceReport(): OfficialEvidenceReport {
     sourceFile: "docs/official/topic-evidence/TOPIC_CONFIRMATION_PATCH_V5_0.md",
     sourceVersion: "V1.3.1",
     sourceSection: "2.1 指令概览",
-    notes: [
-      "指令概览表给出最高 QoS 等级",
-      "指令概览表给出频率",
-    ],
-    risks: [
-      "真实 MQTT 连接未验证",
-    ],
+    notes: ["指令概览表给出最高 QoS 等级", "指令概览表给出频率"],
+    risks: ["真实 MQTT 连接未验证"],
   });
 
   // UDP / HEVC 证据
@@ -153,10 +141,7 @@ export function createOfficialEvidenceReport(): OfficialEvidenceReport {
       "包头：8 bytes（帧编号、分片序号、总字节数）",
       "6001 = SOURCE_UNKNOWN，不得作为官方端口",
     ],
-    risks: [
-      "真实 UDP 收包未验证",
-      "真实 HEVC 解码未验证",
-    ],
+    risks: ["真实 UDP 收包未验证", "真实 HEVC 解码未验证"],
   });
 
   // 核心阻断原因

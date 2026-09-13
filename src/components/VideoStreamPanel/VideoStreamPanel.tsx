@@ -7,6 +7,7 @@
  * Dry-run only. No UDP socket opened. No HEVC decode active.
  */
 
+import { LocalVideoPanel } from "./LocalVideoPanel";
 import { useState } from "react";
 import { useVideoStreamStore } from "../../state/video/useVideoStreamStore";
 import { createTauriBridgeClient } from "../../platform/tauri/tauriBridgeClient";
@@ -107,13 +108,13 @@ export function VideoStreamPanel() {
       const result = await client.getUdpVideoLabPlan();
       setLabPlanResult(
         `UDP Video Lab Plan\n` +
-        `OK: ${result.ok}\n` +
-        `Dry-run: ${result.dry_run_only}\n` +
-        `Socket opened: ${result.socket_opened}\n` +
-        `Bind allowed: ${result.bind_allowed}\n` +
-        `Planned port: ${result.planned_port}\n` +
-        `Blocking: ${result.blocking_reasons.join(", ")}\n` +
-        `Notes:\n${result.notes.map(n => `  - ${n}`).join("\n")}`
+          `OK: ${result.ok}\n` +
+          `Dry-run: ${result.dry_run_only}\n` +
+          `Socket opened: ${result.socket_opened}\n` +
+          `Bind allowed: ${result.bind_allowed}\n` +
+          `Planned port: ${result.planned_port}\n` +
+          `Blocking: ${result.blocking_reasons.join(", ")}\n` +
+          `Notes:\n${result.notes.map((n) => `  - ${n}`).join("\n")}`
       );
     } catch {
       setLabPlanResult("Failed to query UDP lab plan");
@@ -132,12 +133,12 @@ export function VideoStreamPanel() {
       });
       setLabPlanResult(
         `UDP Packet Stats (Simulated)\n` +
-        `Dry-run: ${result.dry_run}\n` +
-        `Packets received: ${result.packets_received}\n` +
-        `Bytes received: ${result.bytes_received}\n` +
-        `Packets dropped: ${result.packets_dropped}\n` +
-        `Avg packet size: ${result.avg_packet_size}\n` +
-        `Notes:\n${result.notes.map(n => `  - ${n}`).join("\n")}`
+          `Dry-run: ${result.dry_run}\n` +
+          `Packets received: ${result.packets_received}\n` +
+          `Bytes received: ${result.bytes_received}\n` +
+          `Packets dropped: ${result.packets_dropped}\n` +
+          `Avg packet size: ${result.avg_packet_size}\n` +
+          `Notes:\n${result.notes.map((n) => `  - ${n}`).join("\n")}`
       );
     } catch {
       setLabPlanResult("Failed to simulate packet stats");
@@ -146,88 +147,126 @@ export function VideoStreamPanel() {
 
   return (
     <div style={{ fontSize: "0.85em" }}>
-      <p style={{ color: "var(--rmuc-danger, #ff9aa5)", fontWeight: "bold", margin: "0 0 8px" }}>
-        Dry-run only. No UDP socket opened. No HEVC decode active.
-      </p>
+      <LocalVideoPanel />
+      <details>
+        <summary>Dry-run 视频诊断工具</summary>
+        <p style={{ color: "var(--rmuc-danger, #ff9aa5)", fontWeight: "bold", margin: "0 0 8px" }}>
+          Dry-run only. No UDP socket opened. No HEVC decode active.
+        </p>
 
-      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "4px 12px" }}>
-        <span><strong>transportStatus:</strong></span>
-        <span>{video.transportStatus}</span>
+        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "4px 12px" }}>
+          <span>
+            <strong>transportStatus:</strong>
+          </span>
+          <span>{video.transportStatus}</span>
 
-        <span><strong>decodeStatus:</strong></span>
-        <span>{video.decodeStatus}</span>
+          <span>
+            <strong>decodeStatus:</strong>
+          </span>
+          <span>{video.decodeStatus}</span>
 
-        <span><strong>source:</strong></span>
-        <span>{video.source}</span>
+          <span>
+            <strong>source:</strong>
+          </span>
+          <span>{video.source}</span>
 
-        <span><strong>plannedPort:</strong></span>
-        <span>{video.plannedPort}</span>
+          <span>
+            <strong>plannedPort:</strong>
+          </span>
+          <span>{video.plannedPort}</span>
 
-        <span><strong>codec:</strong></span>
-        <span>{video.codec}</span>
+          <span>
+            <strong>codec:</strong>
+          </span>
+          <span>{video.codec}</span>
 
-        <span><strong>fps:</strong></span>
-        <span>{video.fps}</span>
+          <span>
+            <strong>fps:</strong>
+          </span>
+          <span>{video.fps}</span>
 
-        <span><strong>bitrateKbps:</strong></span>
-        <span>{video.bitrateKbps}</span>
+          <span>
+            <strong>bitrateKbps:</strong>
+          </span>
+          <span>{video.bitrateKbps}</span>
 
-        <span><strong>frame size:</strong></span>
-        <span>{video.frameWidth}x{video.frameHeight}</span>
+          <span>
+            <strong>frame size:</strong>
+          </span>
+          <span>
+            {video.frameWidth}x{video.frameHeight}
+          </span>
 
-        <span><strong>frameCount:</strong></span>
-        <span>{video.frameCount}</span>
+          <span>
+            <strong>frameCount:</strong>
+          </span>
+          <span>{video.frameCount}</span>
 
-        <span><strong>droppedFrames:</strong></span>
-        <span>{video.droppedFrames}</span>
+          <span>
+            <strong>droppedFrames:</strong>
+          </span>
+          <span>{video.droppedFrames}</span>
 
-        <span><strong>lastFrameAt:</strong></span>
-        <span>{video.lastFrameAt ? new Date(video.lastFrameAt).toLocaleString() : "null"}</span>
+          <span>
+            <strong>lastFrameAt:</strong>
+          </span>
+          <span>{video.lastFrameAt ? new Date(video.lastFrameAt).toLocaleString() : "null"}</span>
 
-        <span><strong>error:</strong></span>
-        <span style={{ color: video.error ? "var(--rmuc-danger, #ff9aa5)" : undefined }}>{video.error ?? "null"}</span>
-      </div>
+          <span>
+            <strong>error:</strong>
+          </span>
+          <span style={{ color: video.error ? "var(--rmuc-danger, #ff9aa5)" : undefined }}>
+            {video.error ?? "null"}
+          </span>
+        </div>
 
-      {video.notes.length > 0 && (
-        <ul style={{ margin: "8px 0", paddingLeft: "18px" }}>
-          {video.notes.map((note, i) => (
-            <li key={i}>{note}</li>
-          ))}
-        </ul>
-      )}
+        {video.notes.length > 0 && (
+          <ul style={{ margin: "8px 0", paddingLeft: "18px" }}>
+            {video.notes.map((note, i) => (
+              <li key={i}>{note}</li>
+            ))}
+          </ul>
+        )}
 
-      <div style={{ display: "flex", flexDirection: "column", gap: "4px", marginTop: "8px" }}>
-        <button className="wide-action" onClick={handleApplyDryRunPlan}>
-          Apply UDP 3334 Dry-run Plan
-        </button>
-        <button className="wide-action" onClick={handleCheckDecodeCapability}>
-          Check HEVC Decode Capability
-        </button>
-        <button className="wide-action" onClick={handleSimulateFrameEvent}>
-          Simulate Dry-run Frame Event
-        </button>
-        <button className="wide-action" onClick={handleQueryUdpLabPlan}>
-          Query UDP Lab Plan
-        </button>
-        <button className="wide-action" onClick={handleSimulatePacketStats}>
-          Simulate UDP Packet Stats
-        </button>
-        <button className="wide-action danger" onClick={handleReset}>
-          Reset Video State
-        </button>
-      </div>
+        <div style={{ display: "flex", flexDirection: "column", gap: "4px", marginTop: "8px" }}>
+          <button className="wide-action" onClick={handleApplyDryRunPlan}>
+            Apply UDP 3334 Dry-run Plan
+          </button>
+          <button className="wide-action" onClick={handleCheckDecodeCapability}>
+            Check HEVC Decode Capability
+          </button>
+          <button className="wide-action" onClick={handleSimulateFrameEvent}>
+            Simulate Dry-run Frame Event
+          </button>
+          <button className="wide-action" onClick={handleQueryUdpLabPlan}>
+            Query UDP Lab Plan
+          </button>
+          <button className="wide-action" onClick={handleSimulatePacketStats}>
+            Simulate UDP Packet Stats
+          </button>
+          <button className="wide-action danger" onClick={handleReset}>
+            Reset Video State
+          </button>
+        </div>
 
-      {capabilityResult && (
-        <pre className="debug-box" style={{ fontSize: "0.8em", marginTop: "8px", whiteSpace: "pre-wrap" }}>
-          {capabilityResult}
-        </pre>
-      )}
+        {capabilityResult && (
+          <pre
+            className="debug-box"
+            style={{ fontSize: "0.8em", marginTop: "8px", whiteSpace: "pre-wrap" }}
+          >
+            {capabilityResult}
+          </pre>
+        )}
 
-      {labPlanResult && (
-        <pre className="debug-box" style={{ fontSize: "0.8em", marginTop: "8px", whiteSpace: "pre-wrap" }}>
-          {labPlanResult}
-        </pre>
-      )}
+        {labPlanResult && (
+          <pre
+            className="debug-box"
+            style={{ fontSize: "0.8em", marginTop: "8px", whiteSpace: "pre-wrap" }}
+          >
+            {labPlanResult}
+          </pre>
+        )}
+      </details>
     </div>
   );
 }

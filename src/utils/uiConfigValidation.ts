@@ -1,9 +1,4 @@
-import {
-  defaultUiConfig,
-  type LayoutMode,
-  type UiConfig,
-  type UiProfile,
-} from "../state/uiConfig";
+import { defaultUiConfig, type LayoutMode, type UiConfig, type UiProfile } from "../state/uiConfig";
 
 const layoutModes: LayoutMode[] = ["commander", "operator", "compact"];
 
@@ -39,43 +34,26 @@ function timeValue(value: unknown) {
 }
 
 export function normalizeUiConfig(input: unknown): UiConfig {
-  const raw =
-    typeof input === "object" && input !== null
-      ? (input as Partial<UiConfig>)
-      : {};
+  const raw = typeof input === "object" && input !== null ? (input as Partial<UiConfig>) : {};
 
   return {
     themeColor: stringValue(raw.themeColor, defaultUiConfig.themeColor),
-    backgroundLevel: clampNumber(
-      raw.backgroundLevel,
-      0,
-      30,
-      defaultUiConfig.backgroundLevel
-    ),
+    backgroundLevel: clampNumber(raw.backgroundLevel, 0, 30, defaultUiConfig.backgroundLevel),
     cardRadius: clampNumber(raw.cardRadius, 0, 32, defaultUiConfig.cardRadius),
     fontScale: clampNumber(raw.fontScale, 0.8, 1.25, defaultUiConfig.fontScale),
     layoutMode: layoutValue(raw.layoutMode),
 
     showTopBar: boolValue(raw.showTopBar, defaultUiConfig.showTopBar),
     showMiniMap: boolValue(raw.showMiniMap, defaultUiConfig.showMiniMap),
-    showRobotStatus: boolValue(
-      raw.showRobotStatus,
-      defaultUiConfig.showRobotStatus
-    ),
+    showRobotStatus: boolValue(raw.showRobotStatus, defaultUiConfig.showRobotStatus),
     showEventLog: boolValue(raw.showEventLog, defaultUiConfig.showEventLog),
     showVideoPanel: boolValue(raw.showVideoPanel, defaultUiConfig.showVideoPanel),
-    showCommandPanel: boolValue(
-      raw.showCommandPanel,
-      defaultUiConfig.showCommandPanel
-    ),
+    showCommandPanel: boolValue(raw.showCommandPanel, defaultUiConfig.showCommandPanel),
   };
 }
 
 export function normalizeUiProfile(input: unknown, index = 0): UiProfile {
-  const raw =
-    typeof input === "object" && input !== null
-      ? (input as Partial<UiProfile>)
-      : {};
+  const raw = typeof input === "object" && input !== null ? (input as Partial<UiProfile>) : {};
 
   const now = Date.now();
 
@@ -105,19 +83,14 @@ export function parseUiProfileBundleJson(text: string): UiProfile[] {
     throw new Error("不是有效的方案合集 JSON");
   }
 
-  return parsed.profiles.map((item: unknown, index: number) =>
-    normalizeUiProfile(item, index)
-  );
+  return parsed.profiles.map((item: unknown, index: number) => normalizeUiProfile(item, index));
 }
 
 export function isProfileBundleJson(text: string) {
   try {
     const parsed = JSON.parse(text);
     return (
-      parsed &&
-      typeof parsed === "object" &&
-      "profiles" in parsed &&
-      Array.isArray(parsed.profiles)
+      parsed && typeof parsed === "object" && "profiles" in parsed && Array.isArray(parsed.profiles)
     );
   } catch {
     return false;

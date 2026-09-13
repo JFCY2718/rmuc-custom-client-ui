@@ -38,7 +38,7 @@ export class MqttJsClientAdapter implements MqttClientLike {
     if (!this.enabled) {
       throw new Error(
         "MqttJsClientAdapter: 未启用 (enabled=false)。" +
-        "需要显式启用并通过 OfficialReadiness + OfficialLabGate 检查。"
+          "需要显式启用并通过 OfficialReadiness + OfficialLabGate 检查。"
       );
     }
 
@@ -56,8 +56,7 @@ export class MqttJsClientAdapter implements MqttClientLike {
 
     // 真实连接 - 当前不应该到达这里
     throw new Error(
-      "MqttJsClientAdapter: 真实连接模式当前未实现。" +
-      "mqtt.js 未安装，或需要 Tauri/Node bridge。"
+      "MqttJsClientAdapter: 真实连接模式当前未实现。" + "mqtt.js 未安装，或需要 Tauri/Node bridge。"
     );
   }
 
@@ -82,10 +81,7 @@ export class MqttJsClientAdapter implements MqttClientLike {
     throw new Error("MqttJsClientAdapter: 真实 publish 当前未实现");
   }
 
-  async subscribe(
-    topic: string,
-    handler: (message: MqttMessage) => void
-  ): Promise<() => void> {
+  async subscribe(topic: string, handler: (message: MqttMessage) => void): Promise<() => void> {
     if (this.status !== "connected") {
       throw new Error("MqttJsClientAdapter: 未连接，无法 subscribe");
     }
@@ -93,10 +89,7 @@ export class MqttJsClientAdapter implements MqttClientLike {
     this.subscriptions.set(topic, handler);
 
     if (this.dryRunOnly) {
-      console.debug(
-        "[MqttJsClientAdapter] dry-run subscribe",
-        `topic=${topic}`
-      );
+      console.debug("[MqttJsClientAdapter] dry-run subscribe", `topic=${topic}`);
     }
 
     // 返回 unsubscribe 函数

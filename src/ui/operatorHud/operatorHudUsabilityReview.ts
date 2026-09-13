@@ -33,20 +33,90 @@ export interface OperatorHudUsabilityReviewItem {
  */
 export function createOperatorHudUsabilityReview(): OperatorHudUsabilityReviewItem[] {
   return [
-    { category: "LAYOUT_CLARITY", question: "HUD 布局是否清晰易读？", rating: 3, notes: "待操作手评审" },
-    { category: "LAYOUT_CLARITY", question: "组件位置是否合理？", rating: 3, notes: "待操作手评审" },
-    { category: "ALERT_VISIBILITY", question: "CRITICAL 告警是否在 3 秒内可见？", rating: 3, notes: "待操作手评审" },
-    { category: "ALERT_VISIBILITY", question: "告警颜色是否一致且醒目？", rating: 3, notes: "待操作手评审" },
-    { category: "ALERT_VISIBILITY", question: "告警是否遮挡核心 HUD 信息？", rating: 3, notes: "待操作手评审" },
-    { category: "SCENARIO_PLAYBACK_CLARITY", question: "Play/Pause/Reset 按钮是否清楚？", rating: 3, notes: "待操作手评审" },
-    { category: "SCENARIO_PLAYBACK_CLARITY", question: "场景切换是否可理解？", rating: 3, notes: "待操作手评审" },
-    { category: "SCENARIO_PLAYBACK_CLARITY", question: "timeline 事件是否清楚？", rating: 3, notes: "待操作手评审" },
-    { category: "PRESET_SUITABILITY", question: "预设是否符合操作习惯？", rating: 3, notes: "待操作手评审" },
-    { category: "PRESET_SUITABILITY", question: "预设说明是否清楚？", rating: 3, notes: "待操作手评审" },
-    { category: "SAFETY_VISIBILITY", question: "no-real-network 标签是否持续可见？", rating: 3, notes: "待操作手评审" },
-    { category: "SAFETY_VISIBILITY", question: "是否可能误以为可以比赛？", rating: 3, notes: "待操作手评审" },
-    { category: "DIAGNOSTICS_READABILITY", question: "diagnostics 是否不遮挡核心 HUD？", rating: 3, notes: "待操作手评审" },
-    { category: "DIAGNOSTICS_READABILITY", question: "diagnostics 信息是否易读？", rating: 3, notes: "待操作手评审" },
+    {
+      category: "LAYOUT_CLARITY",
+      question: "HUD 布局是否清晰易读？",
+      rating: 3,
+      notes: "待操作手评审",
+    },
+    {
+      category: "LAYOUT_CLARITY",
+      question: "组件位置是否合理？",
+      rating: 3,
+      notes: "待操作手评审",
+    },
+    {
+      category: "ALERT_VISIBILITY",
+      question: "CRITICAL 告警是否在 3 秒内可见？",
+      rating: 3,
+      notes: "待操作手评审",
+    },
+    {
+      category: "ALERT_VISIBILITY",
+      question: "告警颜色是否一致且醒目？",
+      rating: 3,
+      notes: "待操作手评审",
+    },
+    {
+      category: "ALERT_VISIBILITY",
+      question: "告警是否遮挡核心 HUD 信息？",
+      rating: 3,
+      notes: "待操作手评审",
+    },
+    {
+      category: "SCENARIO_PLAYBACK_CLARITY",
+      question: "Play/Pause/Reset 按钮是否清楚？",
+      rating: 3,
+      notes: "待操作手评审",
+    },
+    {
+      category: "SCENARIO_PLAYBACK_CLARITY",
+      question: "场景切换是否可理解？",
+      rating: 3,
+      notes: "待操作手评审",
+    },
+    {
+      category: "SCENARIO_PLAYBACK_CLARITY",
+      question: "timeline 事件是否清楚？",
+      rating: 3,
+      notes: "待操作手评审",
+    },
+    {
+      category: "PRESET_SUITABILITY",
+      question: "预设是否符合操作习惯？",
+      rating: 3,
+      notes: "待操作手评审",
+    },
+    {
+      category: "PRESET_SUITABILITY",
+      question: "预设说明是否清楚？",
+      rating: 3,
+      notes: "待操作手评审",
+    },
+    {
+      category: "SAFETY_VISIBILITY",
+      question: "no-real-network 标签是否持续可见？",
+      rating: 3,
+      notes: "待操作手评审",
+    },
+    {
+      category: "SAFETY_VISIBILITY",
+      question: "是否可能误以为可以比赛？",
+      rating: 3,
+      notes: "待操作手评审",
+    },
+    {
+      category: "DIAGNOSTICS_READABILITY",
+      question: "diagnostics 是否不遮挡核心 HUD？",
+      rating: 3,
+      notes: "待操作手评审",
+    },
+    {
+      category: "DIAGNOSTICS_READABILITY",
+      question: "diagnostics 信息是否易读？",
+      rating: 3,
+      notes: "待操作手评审",
+    },
   ];
 }
 

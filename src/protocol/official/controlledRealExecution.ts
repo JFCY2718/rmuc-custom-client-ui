@@ -208,8 +208,8 @@ export function createControlledRealExecutionReport(
     authorizationVerified && dryRunPassed
       ? "READY_FOR_MANUAL_EXECUTION"
       : authorizationVerified
-      ? "AUTHORIZATION_VERIFIED"
-      : "NOT_STARTED";
+        ? "AUTHORIZATION_VERIFIED"
+        : "NOT_STARTED";
 
   return {
     version: "v5.4.0",

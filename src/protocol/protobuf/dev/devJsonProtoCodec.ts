@@ -14,7 +14,9 @@ const decoder = new TextDecoder();
 
 export class DevJsonProtoCodec implements ProtoCodec {
   encode(_messageName: ProtoMessageName, value: unknown): Uint8Array {
-    return encoder.encode(JSON.stringify(value));
+    const result = encoder.encode(JSON.stringify(value));
+    // Ensure we return Uint8Array (some environments return subclasses)
+    return result instanceof Uint8Array ? result : new Uint8Array(result);
   }
 
   decode(_messageName: ProtoMessageName, payload: Uint8Array): unknown {

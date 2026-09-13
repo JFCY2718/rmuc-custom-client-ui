@@ -5,17 +5,30 @@ import { createProtobufJsOfficialCandidateCodec } from "./createProtobufJsOffici
 // codec at runtime (OFFICIAL_CANDIDATE_PAYLOADS) -- field names come from the
 // official-candidate schema draft, not a guess.
 const GAME_STATUS = {
-  current_round: 1, total_rounds: 3, red_score: 100, blue_score: 50,
-  current_stage: 4, stage_countdown_sec: 300, stage_elapsed_sec: 60, is_paused: false,
+  current_round: 1,
+  total_rounds: 3,
+  red_score: 100,
+  blue_score: 50,
+  current_stage: 4,
+  stage_countdown_sec: 300,
+  stage_elapsed_sec: 60,
+  is_paused: false,
 };
 
 const ROBOT_DYNAMIC_STATUS = {
-  current_health: 550, current_heat: 30, last_projectile_fire_rate: 10,
-  current_chassis_energy: 250, current_buffer_energy: 50,
-  current_experience: 1000, experience_for_upgrade: 2000,
-  total_projectiles_fired: 100, remaining_ammo: 50,
-  is_out_of_combat: false, out_of_combat_countdown: 0,
-  can_remote_heal: true, can_remote_ammo: false,
+  current_health: 550,
+  current_heat: 30,
+  last_projectile_fire_rate: 10,
+  current_chassis_energy: 250,
+  current_buffer_energy: 50,
+  current_experience: 1000,
+  experience_for_upgrade: 2000,
+  total_projectiles_fired: 100,
+  remaining_ammo: 50,
+  is_out_of_combat: false,
+  out_of_combat_countdown: 0,
+  can_remote_heal: true,
+  can_remote_ammo: false,
 };
 
 const ROBOT_POSITION = { x: 50, y: 50, z: 0, yaw: 90, robot_id: 1 };

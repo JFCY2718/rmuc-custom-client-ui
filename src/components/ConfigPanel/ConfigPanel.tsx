@@ -6,9 +6,16 @@ import { OperatorHudPreview } from "../OperatorHudPreview/OperatorHudPreview";
 import { useDiagnosticsStore } from "../../state/diagnostics/useDiagnosticsStore";
 import { layoutModeText, type LayoutMode } from "../../state/uiConfig";
 import { useClientRuntimeStore } from "../../state/runtime/useClientRuntimeStore";
-import { MODE_LABELS, MODE_DESCRIPTIONS, type ClientDataSourceMode } from "../../state/runtime/clientRuntime";
+import {
+  MODE_LABELS,
+  MODE_DESCRIPTIONS,
+  type ClientDataSourceMode,
+} from "../../state/runtime/clientRuntime";
 import { useUiConfigStore } from "../../state/useUiConfigStore";
-import { evaluateOfficialReadiness, getOfficialUnlockCriteriaReport } from "../../protocol/official/officialReadiness";
+import {
+  evaluateOfficialReadiness,
+  getOfficialUnlockCriteriaReport,
+} from "../../protocol/official/officialReadiness";
 import {
   createDefaultOfficialLabGateState,
   evaluateOfficialLabGate,
@@ -25,11 +32,7 @@ import {
   parseUiConfigJson,
   parseUiProfileBundleJson,
 } from "../../utils/uiConfigValidation";
-import {
-  downloadJsonFile,
-  makeExportFilename,
-  readTextFile,
-} from "../../utils/fileTransfer";
+import { downloadJsonFile, makeExportFilename, readTextFile } from "../../utils/fileTransfer";
 
 type ConfigPanelProps = {
   onEnterPreviewMode: () => void;
@@ -193,7 +196,14 @@ export function ConfigPanel({ onEnterPreviewMode }: ConfigPanelProps) {
           {MODE_DESCRIPTIONS[runtime.mode]}
         </p>
         {runtime.mode === "official_locked" && (
-          <p style={{ color: "var(--rmuc-danger, #ff9aa5)", fontWeight: "bold", fontSize: "0.85em", margin: "4px 0 0" }}>
+          <p
+            style={{
+              color: "var(--rmuc-danger, #ff9aa5)",
+              fontWeight: "bold",
+              fontSize: "0.85em",
+              margin: "4px 0 0",
+            }}
+          >
             真实官方连接未启用：topic/proto/mapper 未确认
           </p>
         )}
@@ -205,9 +215,15 @@ export function ConfigPanel({ onEnterPreviewMode }: ConfigPanelProps) {
           const readiness = evaluateOfficialReadiness();
           return (
             <div style={{ fontSize: "0.85em" }}>
-              <p><strong>状态:</strong> {readiness.status}</p>
-              <p><strong>canConnectOfficial:</strong> {readiness.canConnectOfficial ? "是" : "否"}</p>
-              <p><strong>blockingReasons:</strong> {readiness.blockingReasons.length} 个</p>
+              <p>
+                <strong>状态:</strong> {readiness.status}
+              </p>
+              <p>
+                <strong>canConnectOfficial:</strong> {readiness.canConnectOfficial ? "是" : "否"}
+              </p>
+              <p>
+                <strong>blockingReasons:</strong> {readiness.blockingReasons.length} 个
+              </p>
               {readiness.blockingReasons.length > 0 && (
                 <ul style={{ margin: "4px 0", paddingLeft: "18px" }}>
                   {readiness.blockingReasons.slice(0, 3).map((r, i) => (
@@ -230,15 +246,33 @@ export function ConfigPanel({ onEnterPreviewMode }: ConfigPanelProps) {
           const criteriaReport = getOfficialUnlockCriteriaReport();
           return (
             <div style={{ fontSize: "0.85em" }}>
-              <p><strong>Readiness:</strong> LOCKED</p>
-              <p><strong>canConnectOfficial:</strong> 否</p>
-              <p><strong>Criteria passed:</strong> {criteriaReport.passedCount}/{criteriaReport.totalCount}</p>
-              <p><strong>Blocking reasons:</strong> {criteriaReport.blockingReasons.length} 个</p>
+              <p>
+                <strong>Readiness:</strong> LOCKED
+              </p>
+              <p>
+                <strong>canConnectOfficial:</strong> 否
+              </p>
+              <p>
+                <strong>Criteria passed:</strong> {criteriaReport.passedCount}/
+                {criteriaReport.totalCount}
+              </p>
+              <p>
+                <strong>Blocking reasons:</strong> {criteriaReport.blockingReasons.length} 个
+              </p>
               <details style={{ marginTop: "4px" }}>
-                <summary style={{ cursor: "pointer", color: "var(--theme, #3d76ff)" }}>Show criteria details</summary>
+                <summary style={{ cursor: "pointer", color: "var(--theme, #3d76ff)" }}>
+                  Show criteria details
+                </summary>
                 <ul style={{ margin: "4px 0", paddingLeft: "18px", fontSize: "0.8em" }}>
                   {criteriaReport.criteria.map((c) => (
-                    <li key={c.id} style={{ color: c.passed ? "var(--rmuc-success, #35d07f)" : "var(--rmuc-danger, #ff9aa5)" }}>
+                    <li
+                      key={c.id}
+                      style={{
+                        color: c.passed
+                          ? "var(--rmuc-success, #35d07f)"
+                          : "var(--rmuc-danger, #ff9aa5)",
+                      }}
+                    >
                       {c.passed ? "✅" : "❌"} {c.label} — {c.detail}
                     </li>
                   ))}
@@ -259,11 +293,22 @@ export function ConfigPanel({ onEnterPreviewMode }: ConfigPanelProps) {
           const gateResult = evaluateOfficialLabGate(readiness, labGateState);
           return (
             <div style={{ fontSize: "0.85em" }}>
-              <p><strong>Readiness:</strong> {readiness.status}</p>
-              <p><strong>canConnectOfficial:</strong> {readiness.canConnectOfficial ? "是" : "否"}</p>
-              <p><strong>Gate enabled:</strong> {labGateState.enabled ? "是" : "否"}</p>
-              <p><strong>dryRunOnly:</strong> {labGateState.dryRunOnly ? "是" : "否"}</p>
-              <p><strong>Gate 结果:</strong> {gateResult.allowed ? `允许 (${gateResult.mode})` : `阻断`}</p>
+              <p>
+                <strong>Readiness:</strong> {readiness.status}
+              </p>
+              <p>
+                <strong>canConnectOfficial:</strong> {readiness.canConnectOfficial ? "是" : "否"}
+              </p>
+              <p>
+                <strong>Gate enabled:</strong> {labGateState.enabled ? "是" : "否"}
+              </p>
+              <p>
+                <strong>dryRunOnly:</strong> {labGateState.dryRunOnly ? "是" : "否"}
+              </p>
+              <p>
+                <strong>Gate 结果:</strong>{" "}
+                {gateResult.allowed ? `允许 (${gateResult.mode})` : `阻断`}
+              </p>
               {!gateResult.allowed && (
                 <p style={{ color: "var(--rmuc-danger, #ff9aa5)" }}>{gateResult.reason}</p>
               )}
@@ -273,15 +318,23 @@ export function ConfigPanel({ onEnterPreviewMode }: ConfigPanelProps) {
                   const result = evaluateOfficialLabGate(readiness, labGateState);
                   setLabGateResult(
                     `Gate: ${result.allowed ? "允许" : "阻断"} (${result.mode})\n` +
-                    `Reason: ${result.reason}\n` +
-                    `Blocking: ${result.blockingReasons.length} 个`
+                      `Reason: ${result.reason}\n` +
+                      `Blocking: ${result.blockingReasons.length} 个`
                   );
                 }}
               >
                 Run Official Dry-run Check
               </button>
               {labGateResult && (
-                <pre className="debug-box" style={{ fontSize: "0.8em", padding: "8px", marginTop: "8px", whiteSpace: "pre-wrap" }}>
+                <pre
+                  className="debug-box"
+                  style={{
+                    fontSize: "0.8em",
+                    padding: "8px",
+                    marginTop: "8px",
+                    whiteSpace: "pre-wrap",
+                  }}
+                >
                   {labGateResult}
                 </pre>
               )}
@@ -298,19 +351,45 @@ export function ConfigPanel({ onEnterPreviewMode }: ConfigPanelProps) {
         {(() => {
           return (
             <div style={{ fontSize: "0.85em" }}>
-              <p><strong>Version:</strong> v5.1.0 Schema Alignment + Readiness UI Candidate</p>
-              <p><strong>Topic rule:</strong> CONFIRMED_BY_OFFICIAL_DOC (topic = instruction name)</p>
-              <p><strong>QoS / frequency:</strong> CONFIRMED_BY_OFFICIAL_DOC</p>
-              <p><strong>MQTT server:</strong> 192.168.12.1:3333 (disabled / lab-unverified)</p>
-              <p><strong>UDP video:</strong> 3334 (doc-confirmed, receive/decode lab-unverified)</p>
-              <p><strong>6001:</strong> SOURCE_UNKNOWN (not official)</p>
-              <p><strong>Official standalone .proto:</strong> NOT_FOUND</p>
-              <p><strong>PDF message definitions:</strong> CONFIRMED_BY_OFFICIAL_DOC</p>
-              <p><strong>canConnectOfficial:</strong> false</p>
-              <p><strong>canUseInCompetition:</strong> false</p>
-              <p><strong>canOpenNetworkSockets:</strong> false</p>
-              <p><strong>Official:</strong> remains locked</p>
-              <p style={{ color: "var(--rmuc-danger, #ff9aa5)", fontWeight: "bold" }}>No real network in v5.1</p>
+              <p>
+                <strong>Version:</strong> v5.1.0 Schema Alignment + Readiness UI Candidate
+              </p>
+              <p>
+                <strong>Topic rule:</strong> CONFIRMED_BY_OFFICIAL_DOC (topic = instruction name)
+              </p>
+              <p>
+                <strong>QoS / frequency:</strong> CONFIRMED_BY_OFFICIAL_DOC
+              </p>
+              <p>
+                <strong>MQTT server:</strong> 192.168.12.1:3333 (disabled / lab-unverified)
+              </p>
+              <p>
+                <strong>UDP video:</strong> 3334 (doc-confirmed, receive/decode lab-unverified)
+              </p>
+              <p>
+                <strong>6001:</strong> SOURCE_UNKNOWN (not official)
+              </p>
+              <p>
+                <strong>Official standalone .proto:</strong> NOT_FOUND
+              </p>
+              <p>
+                <strong>PDF message definitions:</strong> CONFIRMED_BY_OFFICIAL_DOC
+              </p>
+              <p>
+                <strong>canConnectOfficial:</strong> false
+              </p>
+              <p>
+                <strong>canUseInCompetition:</strong> false
+              </p>
+              <p>
+                <strong>canOpenNetworkSockets:</strong> false
+              </p>
+              <p>
+                <strong>Official:</strong> remains locked
+              </p>
+              <p style={{ color: "var(--rmuc-danger, #ff9aa5)", fontWeight: "bold" }}>
+                No real network in v5.1
+              </p>
             </div>
           );
         })()}
@@ -324,18 +403,43 @@ export function ConfigPanel({ onEnterPreviewMode }: ConfigPanelProps) {
         {(() => {
           return (
             <div style={{ fontSize: "0.85em" }}>
-              <p><strong>Version:</strong> v5.2.0 Manual MQTT + UDP Video Lab Candidate Planning</p>
-              <p><strong>Mode:</strong> DRY_RUN_ONLY</p>
-              <p><strong>MQTT server:</strong> 192.168.12.1:3333 (doc-confirmed, disabled, lab-unverified)</p>
-              <p><strong>Topic rule:</strong> INSTRUCTION_NAME (doc-confirmed)</p>
-              <p><strong>UDP video:</strong> 3334 (doc-confirmed, bind disabled, lab-unverified)</p>
-              <p><strong>6001:</strong> SOURCE_UNKNOWN (not official)</p>
-              <p><strong>HEVC:</strong> doc-confirmed, decode disabled</p>
-              <p><strong>canConnectOfficial:</strong> false</p>
-              <p><strong>canOpenNetworkSockets:</strong> false</p>
-              <p><strong>canUseInCompetition:</strong> false</p>
-              <p><strong>OfficialLocked:</strong> true</p>
-              <p style={{ color: "var(--rmuc-danger, #ff9aa5)", fontWeight: "bold" }}>No real network execution in v5.2</p>
+              <p>
+                <strong>Version:</strong> v5.2.0 Manual MQTT + UDP Video Lab Candidate Planning
+              </p>
+              <p>
+                <strong>Mode:</strong> DRY_RUN_ONLY
+              </p>
+              <p>
+                <strong>MQTT server:</strong> 192.168.12.1:3333 (doc-confirmed, disabled,
+                lab-unverified)
+              </p>
+              <p>
+                <strong>Topic rule:</strong> INSTRUCTION_NAME (doc-confirmed)
+              </p>
+              <p>
+                <strong>UDP video:</strong> 3334 (doc-confirmed, bind disabled, lab-unverified)
+              </p>
+              <p>
+                <strong>6001:</strong> SOURCE_UNKNOWN (not official)
+              </p>
+              <p>
+                <strong>HEVC:</strong> doc-confirmed, decode disabled
+              </p>
+              <p>
+                <strong>canConnectOfficial:</strong> false
+              </p>
+              <p>
+                <strong>canOpenNetworkSockets:</strong> false
+              </p>
+              <p>
+                <strong>canUseInCompetition:</strong> false
+              </p>
+              <p>
+                <strong>OfficialLocked:</strong> true
+              </p>
+              <p style={{ color: "var(--rmuc-danger, #ff9aa5)", fontWeight: "bold" }}>
+                No real network execution in v5.2
+              </p>
             </div>
           );
         })()}
@@ -349,20 +453,48 @@ export function ConfigPanel({ onEnterPreviewMode }: ConfigPanelProps) {
         {(() => {
           return (
             <div style={{ fontSize: "0.85em" }}>
-              <p><strong>Version:</strong> v5.2.1 Manual Lab Authorization Gate</p>
-              <p><strong>Authorization Level:</strong> NO_AUTHORIZATION</p>
-              <p><strong>Requires explicit user authorization:</strong> 是</p>
-              <p><strong>Required phrase:</strong> 我确认当前处于授权实验室环境</p>
-              <p><strong>MQTT read-only lab:</strong> prepared but disabled</p>
-              <p><strong>UDP 3334 receive-only lab:</strong> prepared but disabled</p>
-              <p><strong>MQTT publish:</strong> forbidden</p>
-              <p><strong>HEVC decode:</strong> forbidden</p>
-              <p><strong>Competition use:</strong> forbidden</p>
-              <p><strong>canConnectOfficial:</strong> false</p>
-              <p><strong>canOpenNetworkSockets:</strong> false</p>
-              <p><strong>canUseInCompetition:</strong> false</p>
-              <p><strong>OfficialLocked:</strong> true</p>
-              <p style={{ color: "var(--rmuc-danger, #ff9aa5)", fontWeight: "bold" }}>No real network execution in v5.2.1</p>
+              <p>
+                <strong>Version:</strong> v5.2.1 Manual Lab Authorization Gate
+              </p>
+              <p>
+                <strong>Authorization Level:</strong> NO_AUTHORIZATION
+              </p>
+              <p>
+                <strong>Requires explicit user authorization:</strong> 是
+              </p>
+              <p>
+                <strong>Required phrase:</strong> 我确认当前处于授权实验室环境
+              </p>
+              <p>
+                <strong>MQTT read-only lab:</strong> prepared but disabled
+              </p>
+              <p>
+                <strong>UDP 3334 receive-only lab:</strong> prepared but disabled
+              </p>
+              <p>
+                <strong>MQTT publish:</strong> forbidden
+              </p>
+              <p>
+                <strong>HEVC decode:</strong> forbidden
+              </p>
+              <p>
+                <strong>Competition use:</strong> forbidden
+              </p>
+              <p>
+                <strong>canConnectOfficial:</strong> false
+              </p>
+              <p>
+                <strong>canOpenNetworkSockets:</strong> false
+              </p>
+              <p>
+                <strong>canUseInCompetition:</strong> false
+              </p>
+              <p>
+                <strong>OfficialLocked:</strong> true
+              </p>
+              <p style={{ color: "var(--rmuc-danger, #ff9aa5)", fontWeight: "bold" }}>
+                No real network execution in v5.2.1
+              </p>
             </div>
           );
         })()}
@@ -371,7 +503,8 @@ export function ConfigPanel({ onEnterPreviewMode }: ConfigPanelProps) {
       <section className="config-section">
         <h2>v5.4.0 Controlled Real Read-Only Lab Execution</h2>
         <p style={{ fontSize: "0.8em", color: "var(--rmuc-info, #93a3c5)", margin: "0 0 8px" }}>
-          ⚠️ Authorization verified. Ready for manual lab execution. No real network. Manual execution required.
+          ⚠️ Authorization verified. Ready for manual lab execution. No real network. Manual
+          execution required.
         </p>
         {(() => {
           const labReport = createControlledReadOnlyLabReport();
@@ -380,46 +513,133 @@ export function ConfigPanel({ onEnterPreviewMode }: ConfigPanelProps) {
           const controlledDiag = createControlledReadOnlyDryRunDiagnostics();
           return (
             <div style={{ fontSize: "0.85em" }}>
-              <p><strong>Version:</strong> v5.4.0 Controlled Real Read-Only Lab Execution</p>
-              <p><strong>Authorization Level:</strong> AUTHORIZED_BUT_NOT_EXECUTED</p>
-              <p><strong>Mode:</strong> READY_FOR_MANUAL_EXECUTION</p>
-              <p><strong>Authorization status:</strong> ✅ 用户已提供授权语句</p>
-              <p><strong>Required phrase:</strong> 我确认当前处于授权实验室环境</p>
-              <p><strong>Next step:</strong> 用户手动设置 RMUC_ALLOW_LAB_NETWORK 并触发测试</p>
-              <p><strong>Checklist Preview:</strong> available ({checklistPreview.checklistItems.length} items)</p>
-              <p><strong>Session Manifest Preview:</strong> available</p>
-              <p><strong>Diagnostics Preview:</strong> available</p>
-              <p><strong>MQTT read-only candidate:</strong> prepared, disabled by default</p>
-              <p><strong>First MQTT topic:</strong> {labReport.mqttReadOnly.firstTopic}</p>
-              <p><strong>MQTT publish:</strong> forbidden</p>
-              <p><strong>UDP 3334 receive-only candidate:</strong> prepared, disabled by default</p>
-              <p><strong>UDP 6001:</strong> SOURCE_UNKNOWN</p>
-              <p><strong>HEVC decode:</strong> forbidden</p>
-              <p><strong>Competition use:</strong> forbidden</p>
-              <p><strong>canConnectOfficial:</strong> false</p>
-              <p><strong>canOpenNetworkSockets:</strong> false</p>
-              <p><strong>canUseInCompetition:</strong> false</p>
-              <p><strong>OfficialLocked:</strong> true</p>
-              <p><strong>Execution plan executable:</strong> {executionPlan.executable ? "是" : "否"}</p>
-              <p><strong>Future manual execution required:</strong> 是</p>
-              <p><strong>Blockers:</strong> {labReport.blockers.length} 个</p>
-              <p><strong>Warnings:</strong> {labReport.warnings.length} 个</p>
-              <p style={{ color: "var(--rmuc-danger, #ff9aa5)", fontWeight: "bold" }}>No real network execution during development</p>
+              <p>
+                <strong>Version:</strong> v5.4.0 Controlled Real Read-Only Lab Execution
+              </p>
+              <p>
+                <strong>Authorization Level:</strong> AUTHORIZED_BUT_NOT_EXECUTED
+              </p>
+              <p>
+                <strong>Mode:</strong> READY_FOR_MANUAL_EXECUTION
+              </p>
+              <p>
+                <strong>Authorization status:</strong> ✅ 用户已提供授权语句
+              </p>
+              <p>
+                <strong>Required phrase:</strong> 我确认当前处于授权实验室环境
+              </p>
+              <p>
+                <strong>Next step:</strong> 用户手动设置 RMUC_ALLOW_LAB_NETWORK 并触发测试
+              </p>
+              <p>
+                <strong>Checklist Preview:</strong> available (
+                {checklistPreview.checklistItems.length} items)
+              </p>
+              <p>
+                <strong>Session Manifest Preview:</strong> available
+              </p>
+              <p>
+                <strong>Diagnostics Preview:</strong> available
+              </p>
+              <p>
+                <strong>MQTT read-only candidate:</strong> prepared, disabled by default
+              </p>
+              <p>
+                <strong>First MQTT topic:</strong> {labReport.mqttReadOnly.firstTopic}
+              </p>
+              <p>
+                <strong>MQTT publish:</strong> forbidden
+              </p>
+              <p>
+                <strong>UDP 3334 receive-only candidate:</strong> prepared, disabled by default
+              </p>
+              <p>
+                <strong>UDP 6001:</strong> SOURCE_UNKNOWN
+              </p>
+              <p>
+                <strong>HEVC decode:</strong> forbidden
+              </p>
+              <p>
+                <strong>Competition use:</strong> forbidden
+              </p>
+              <p>
+                <strong>canConnectOfficial:</strong> false
+              </p>
+              <p>
+                <strong>canOpenNetworkSockets:</strong> false
+              </p>
+              <p>
+                <strong>canUseInCompetition:</strong> false
+              </p>
+              <p>
+                <strong>OfficialLocked:</strong> true
+              </p>
+              <p>
+                <strong>Execution plan executable:</strong> {executionPlan.executable ? "是" : "否"}
+              </p>
+              <p>
+                <strong>Future manual execution required:</strong> 是
+              </p>
+              <p>
+                <strong>Blockers:</strong> {labReport.blockers.length} 个
+              </p>
+              <p>
+                <strong>Warnings:</strong> {labReport.warnings.length} 个
+              </p>
+              <p style={{ color: "var(--rmuc-danger, #ff9aa5)", fontWeight: "bold" }}>
+                No real network execution during development
+              </p>
               <details style={{ marginTop: "8px" }}>
-                <summary style={{ cursor: "pointer", color: "var(--theme, #3d76ff)" }}>Preview: Controlled Read-Only Lab Report</summary>
-                <pre className="debug-box" style={{ fontSize: "0.75em", padding: "8px", marginTop: "4px", whiteSpace: "pre-wrap", maxHeight: "200px", overflowY: "auto" }}>
+                <summary style={{ cursor: "pointer", color: "var(--theme, #3d76ff)" }}>
+                  Preview: Controlled Read-Only Lab Report
+                </summary>
+                <pre
+                  className="debug-box"
+                  style={{
+                    fontSize: "0.75em",
+                    padding: "8px",
+                    marginTop: "4px",
+                    whiteSpace: "pre-wrap",
+                    maxHeight: "200px",
+                    overflowY: "auto",
+                  }}
+                >
                   {JSON.stringify(labReport, null, 2)}
                 </pre>
               </details>
               <details style={{ marginTop: "4px" }}>
-                <summary style={{ cursor: "pointer", color: "var(--theme, #3d76ff)" }}>Preview: Execution Plan</summary>
-                <pre className="debug-box" style={{ fontSize: "0.75em", padding: "8px", marginTop: "4px", whiteSpace: "pre-wrap", maxHeight: "200px", overflowY: "auto" }}>
+                <summary style={{ cursor: "pointer", color: "var(--theme, #3d76ff)" }}>
+                  Preview: Execution Plan
+                </summary>
+                <pre
+                  className="debug-box"
+                  style={{
+                    fontSize: "0.75em",
+                    padding: "8px",
+                    marginTop: "4px",
+                    whiteSpace: "pre-wrap",
+                    maxHeight: "200px",
+                    overflowY: "auto",
+                  }}
+                >
                   {JSON.stringify(executionPlan, null, 2)}
                 </pre>
               </details>
               <details style={{ marginTop: "4px" }}>
-                <summary style={{ cursor: "pointer", color: "var(--theme, #3d76ff)" }}>Preview: Dry-Run Diagnostics</summary>
-                <pre className="debug-box" style={{ fontSize: "0.75em", padding: "8px", marginTop: "4px", whiteSpace: "pre-wrap", maxHeight: "200px", overflowY: "auto" }}>
+                <summary style={{ cursor: "pointer", color: "var(--theme, #3d76ff)" }}>
+                  Preview: Dry-Run Diagnostics
+                </summary>
+                <pre
+                  className="debug-box"
+                  style={{
+                    fontSize: "0.75em",
+                    padding: "8px",
+                    marginTop: "4px",
+                    whiteSpace: "pre-wrap",
+                    maxHeight: "200px",
+                    overflowY: "auto",
+                  }}
+                >
                   {JSON.stringify(controlledDiag, null, 2)}
                 </pre>
               </details>
@@ -437,31 +657,53 @@ export function ConfigPanel({ onEnterPreviewMode }: ConfigPanelProps) {
           const mqttEval = getMqttClientEvaluation();
           return (
             <div style={{ fontSize: "0.85em" }}>
-              <p><strong>Library:</strong> {mqttEval.libraryName}</p>
-              <p><strong>Installed:</strong> {mqttEval.installed ? "是" : "否"}</p>
-              <p><strong>Browser raw TCP:</strong> {mqttEval.rawTcpSupportedInBrowser ? "支持" : "不支持"}</p>
-              <p><strong>WebSocket required:</strong> {mqttEval.websocketRequiredInBrowser ? "是" : "否"}</p>
-              <p><strong>Recommended transport:</strong> {mqttEval.recommendedTransport}</p>
-              <p><strong>Status:</strong> {mqttEval.status}</p>
+              <p>
+                <strong>Library:</strong> {mqttEval.libraryName}
+              </p>
+              <p>
+                <strong>Installed:</strong> {mqttEval.installed ? "是" : "否"}
+              </p>
+              <p>
+                <strong>Browser raw TCP:</strong>{" "}
+                {mqttEval.rawTcpSupportedInBrowser ? "支持" : "不支持"}
+              </p>
+              <p>
+                <strong>WebSocket required:</strong>{" "}
+                {mqttEval.websocketRequiredInBrowser ? "是" : "否"}
+              </p>
+              <p>
+                <strong>Recommended transport:</strong> {mqttEval.recommendedTransport}
+              </p>
+              <p>
+                <strong>Status:</strong> {mqttEval.status}
+              </p>
               <button
                 className="wide-action"
                 onClick={() => {
                   const evalResult = getMqttClientEvaluation();
                   setMqttEvalResult(
                     `Library: ${evalResult.libraryName}\n` +
-                    `Installed: ${evalResult.installed}\n` +
-                    `Browser raw TCP: ${evalResult.rawTcpSupportedInBrowser}\n` +
-                    `WebSocket required: ${evalResult.websocketRequiredInBrowser}\n` +
-                    `Recommended: ${evalResult.recommendedTransport}\n` +
-                    `Status: ${evalResult.status}\n` +
-                    `Notes: ${evalResult.notes}`
+                      `Installed: ${evalResult.installed}\n` +
+                      `Browser raw TCP: ${evalResult.rawTcpSupportedInBrowser}\n` +
+                      `WebSocket required: ${evalResult.websocketRequiredInBrowser}\n` +
+                      `Recommended: ${evalResult.recommendedTransport}\n` +
+                      `Status: ${evalResult.status}\n` +
+                      `Notes: ${evalResult.notes}`
                   );
                 }}
               >
                 Run MQTT Client Evaluation
               </button>
               {mqttEvalResult && (
-                <pre className="debug-box" style={{ fontSize: "0.8em", padding: "8px", marginTop: "8px", whiteSpace: "pre-wrap" }}>
+                <pre
+                  className="debug-box"
+                  style={{
+                    fontSize: "0.8em",
+                    padding: "8px",
+                    marginTop: "8px",
+                    whiteSpace: "pre-wrap",
+                  }}
+                >
                   {mqttEvalResult}
                 </pre>
               )}
@@ -479,10 +721,20 @@ export function ConfigPanel({ onEnterPreviewMode }: ConfigPanelProps) {
           const tauriEval = evaluateTauriBridgeStatus();
           return (
             <div style={{ fontSize: "0.85em" }}>
-              <p><strong>Status:</strong> {tauriEval.status}</p>
-              <p><strong>Frontend invoke available:</strong> {tauriEval.frontendInvokeAvailable ? "是" : "否"}</p>
-              <p><strong>Rust backend available:</strong> {tauriEval.rustBackendAvailable ? "是" : "否"}</p>
-              <p><strong>Recommended next step:</strong> {tauriEval.recommendedNextStep}</p>
+              <p>
+                <strong>Status:</strong> {tauriEval.status}
+              </p>
+              <p>
+                <strong>Frontend invoke available:</strong>{" "}
+                {tauriEval.frontendInvokeAvailable ? "是" : "否"}
+              </p>
+              <p>
+                <strong>Rust backend available:</strong>{" "}
+                {tauriEval.rustBackendAvailable ? "是" : "否"}
+              </p>
+              <p>
+                <strong>Recommended next step:</strong> {tauriEval.recommendedNextStep}
+              </p>
               {tauriEval.notes.length > 0 && (
                 <ul style={{ margin: "4px 0", paddingLeft: "18px" }}>
                   {tauriEval.notes.map((note, i) => (
@@ -496,10 +748,10 @@ export function ConfigPanel({ onEnterPreviewMode }: ConfigPanelProps) {
                   const evalResult = evaluateTauriBridgeStatus();
                   setTauriEvalResult(
                     `Status: ${evalResult.status}\n` +
-                    `Frontend invoke: ${evalResult.frontendInvokeAvailable}\n` +
-                    `Rust backend: ${evalResult.rustBackendAvailable}\n` +
-                    `Recommended: ${evalResult.recommendedNextStep}\n` +
-                    `Notes:\n${evalResult.notes.map(n => `  - ${n}`).join("\n")}`
+                      `Frontend invoke: ${evalResult.frontendInvokeAvailable}\n` +
+                      `Rust backend: ${evalResult.rustBackendAvailable}\n` +
+                      `Recommended: ${evalResult.recommendedNextStep}\n` +
+                      `Notes:\n${evalResult.notes.map((n) => `  - ${n}`).join("\n")}`
                   );
                 }}
               >
@@ -512,9 +764,9 @@ export function ConfigPanel({ onEnterPreviewMode }: ConfigPanelProps) {
                   const result = await client.dryRunPing();
                   setTauriEvalResult(
                     `Tauri Bridge Ping (Dry-run)\n` +
-                    `Available: ${client.isAvailable()}\n` +
-                    `OK: ${result.ok}\n` +
-                    `Message: ${result.message}`
+                      `Available: ${client.isAvailable()}\n` +
+                      `OK: ${result.ok}\n` +
+                      `Message: ${result.message}`
                   );
                 }}
               >
@@ -527,9 +779,9 @@ export function ConfigPanel({ onEnterPreviewMode }: ConfigPanelProps) {
                   const result = await client.getNetworkPlan();
                   setTauriEvalResult(
                     `Network Plan\n` +
-                    `OK: ${result.ok}\n` +
-                    `Transport: ${result.transport}\n` +
-                    `Notes:\n${result.notes.map(n => `  - ${n}`).join("\n")}`
+                      `OK: ${result.ok}\n` +
+                      `Transport: ${result.transport}\n` +
+                      `Notes:\n${result.notes.map((n) => `  - ${n}`).join("\n")}`
                   );
                 }}
               >
@@ -542,13 +794,13 @@ export function ConfigPanel({ onEnterPreviewMode }: ConfigPanelProps) {
                   const result = await client.getNetworkBridgeStatus();
                   setTauriEvalResult(
                     `Network Bridge Status (Dry-run only, no socket opened)\n` +
-                    `OK: ${result.ok}\n` +
-                    `MQTT TCP: port ${result.mqtt_tcp.planned_port} (${result.mqtt_tcp.status})\n` +
-                    `UDP Video: port ${result.udp_video.planned_port} (${result.udp_video.status})\n` +
-                    `HEVC Decode: ${result.hevc_decode.status}\n` +
-                    `Event Channel: ${result.event_channel.status}\n` +
-                    `Blocking: ${result.blocking_reasons.length} reasons\n` +
-                    `Notes:\n${result.notes.map(n => `  - ${n}`).join("\n")}`
+                      `OK: ${result.ok}\n` +
+                      `MQTT TCP: port ${result.mqtt_tcp.planned_port} (${result.mqtt_tcp.status})\n` +
+                      `UDP Video: port ${result.udp_video.planned_port} (${result.udp_video.status})\n` +
+                      `HEVC Decode: ${result.hevc_decode.status}\n` +
+                      `Event Channel: ${result.event_channel.status}\n` +
+                      `Blocking: ${result.blocking_reasons.length} reasons\n` +
+                      `Notes:\n${result.notes.map((n) => `  - ${n}`).join("\n")}`
                   );
                 }}
               >
@@ -561,11 +813,11 @@ export function ConfigPanel({ onEnterPreviewMode }: ConfigPanelProps) {
                   const result = await client.dryRunMqttTcpPlan();
                   setTauriEvalResult(
                     `MQTT TCP Plan (Dry-run only, no socket opened)\n` +
-                    `OK: ${result.ok}\n` +
-                    `Transport: ${result.transport}\n` +
-                    `Planned Port: ${result.planned_port}\n` +
-                    `Blocking: ${result.blocking_reasons.join(", ")}\n` +
-                    `Notes:\n${result.notes.map(n => `  - ${n}`).join("\n")}`
+                      `OK: ${result.ok}\n` +
+                      `Transport: ${result.transport}\n` +
+                      `Planned Port: ${result.planned_port}\n` +
+                      `Blocking: ${result.blocking_reasons.join(", ")}\n` +
+                      `Notes:\n${result.notes.map((n) => `  - ${n}`).join("\n")}`
                   );
                 }}
               >
@@ -578,11 +830,11 @@ export function ConfigPanel({ onEnterPreviewMode }: ConfigPanelProps) {
                   const result = await client.dryRunUdpVideoPlan();
                   setTauriEvalResult(
                     `UDP Video Plan (Dry-run only, no socket opened)\n` +
-                    `OK: ${result.ok}\n` +
-                    `Transport: ${result.transport}\n` +
-                    `Planned Port: ${result.planned_port}\n` +
-                    `Blocking: ${result.blocking_reasons.join(", ")}\n` +
-                    `Notes:\n${result.notes.map(n => `  - ${n}`).join("\n")}`
+                      `OK: ${result.ok}\n` +
+                      `Transport: ${result.transport}\n` +
+                      `Planned Port: ${result.planned_port}\n` +
+                      `Blocking: ${result.blocking_reasons.join(", ")}\n` +
+                      `Notes:\n${result.notes.map((n) => `  - ${n}`).join("\n")}`
                   );
                 }}
               >
@@ -595,10 +847,10 @@ export function ConfigPanel({ onEnterPreviewMode }: ConfigPanelProps) {
                   const result = await client.dryRunHevcDecodePlan();
                   setTauriEvalResult(
                     `HEVC Decode Plan (Dry-run only, no decode performed)\n` +
-                    `OK: ${result.ok}\n` +
-                    `Transport: ${result.transport}\n` +
-                    `Blocking: ${result.blocking_reasons.join(", ")}\n` +
-                    `Notes:\n${result.notes.map(n => `  - ${n}`).join("\n")}`
+                      `OK: ${result.ok}\n` +
+                      `Transport: ${result.transport}\n` +
+                      `Blocking: ${result.blocking_reasons.join(", ")}\n` +
+                      `Notes:\n${result.notes.map((n) => `  - ${n}`).join("\n")}`
                   );
                 }}
               >
@@ -611,17 +863,25 @@ export function ConfigPanel({ onEnterPreviewMode }: ConfigPanelProps) {
                   const result = await client.dryRunBridgeEventPlan();
                   setTauriEvalResult(
                     `Bridge Event Plan (Dry-run only, no events sent)\n` +
-                    `OK: ${result.ok}\n` +
-                    `Transport: ${result.transport}\n` +
-                    `Blocking: ${result.blocking_reasons.join(", ")}\n` +
-                    `Notes:\n${result.notes.map(n => `  - ${n}`).join("\n")}`
+                      `OK: ${result.ok}\n` +
+                      `Transport: ${result.transport}\n` +
+                      `Blocking: ${result.blocking_reasons.join(", ")}\n` +
+                      `Notes:\n${result.notes.map((n) => `  - ${n}`).join("\n")}`
                   );
                 }}
               >
                 Bridge Event Plan
               </button>
               {tauriEvalResult && (
-                <pre className="debug-box" style={{ fontSize: "0.8em", padding: "8px", marginTop: "8px", whiteSpace: "pre-wrap" }}>
+                <pre
+                  className="debug-box"
+                  style={{
+                    fontSize: "0.8em",
+                    padding: "8px",
+                    marginTop: "8px",
+                    whiteSpace: "pre-wrap",
+                  }}
+                >
                   {tauriEvalResult}
                 </pre>
               )}
@@ -663,9 +923,7 @@ export function ConfigPanel({ onEnterPreviewMode }: ConfigPanelProps) {
         </button>
 
         <div className="profile-list">
-          {profiles.length === 0 && (
-            <p className="empty-profile">还没有保存方案</p>
-          )}
+          {profiles.length === 0 && <p className="empty-profile">还没有保存方案</p>}
 
           {profiles.map((profile) => (
             <article className="profile-item" key={profile.id}>
@@ -676,10 +934,7 @@ export function ConfigPanel({ onEnterPreviewMode }: ConfigPanelProps) {
 
               <div className="profile-actions">
                 <button onClick={() => loadProfile(profile.id)}>加载</button>
-                <button
-                  className="danger-mini"
-                  onClick={() => deleteProfile(profile.id)}
-                >
+                <button className="danger-mini" onClick={() => deleteProfile(profile.id)}>
                   删除
                 </button>
               </div>
@@ -707,9 +962,7 @@ export function ConfigPanel({ onEnterPreviewMode }: ConfigPanelProps) {
             min="0"
             max="30"
             value={config.backgroundLevel}
-            onChange={(event) =>
-              updateConfig({ backgroundLevel: Number(event.target.value) })
-            }
+            onChange={(event) => updateConfig({ backgroundLevel: Number(event.target.value) })}
           />
         </label>
 
@@ -720,9 +973,7 @@ export function ConfigPanel({ onEnterPreviewMode }: ConfigPanelProps) {
             min="0"
             max="32"
             value={config.cardRadius}
-            onChange={(event) =>
-              updateConfig({ cardRadius: Number(event.target.value) })
-            }
+            onChange={(event) => updateConfig({ cardRadius: Number(event.target.value) })}
           />
         </label>
 
@@ -734,9 +985,7 @@ export function ConfigPanel({ onEnterPreviewMode }: ConfigPanelProps) {
             max="1.25"
             step="0.05"
             value={config.fontScale}
-            onChange={(event) =>
-              updateConfig({ fontScale: Number(event.target.value) })
-            }
+            onChange={(event) => updateConfig({ fontScale: Number(event.target.value) })}
           />
         </label>
       </section>
@@ -766,9 +1015,7 @@ export function ConfigPanel({ onEnterPreviewMode }: ConfigPanelProps) {
           <input
             type="checkbox"
             checked={config.showRobotStatus}
-            onChange={(event) =>
-              updateConfig({ showRobotStatus: event.target.checked })
-            }
+            onChange={(event) => updateConfig({ showRobotStatus: event.target.checked })}
           />
           <span>机器人状态</span>
         </label>
@@ -777,9 +1024,7 @@ export function ConfigPanel({ onEnterPreviewMode }: ConfigPanelProps) {
           <input
             type="checkbox"
             checked={config.showVideoPanel}
-            onChange={(event) =>
-              updateConfig({ showVideoPanel: event.target.checked })
-            }
+            onChange={(event) => updateConfig({ showVideoPanel: event.target.checked })}
           />
           <span>图传 HUD 占位</span>
         </label>
@@ -788,9 +1033,7 @@ export function ConfigPanel({ onEnterPreviewMode }: ConfigPanelProps) {
           <input
             type="checkbox"
             checked={config.showCommandPanel}
-            onChange={(event) =>
-              updateConfig({ showCommandPanel: event.target.checked })
-            }
+            onChange={(event) => updateConfig({ showCommandPanel: event.target.checked })}
           />
           <span>指令面板</span>
         </label>
@@ -832,9 +1075,7 @@ export function ConfigPanel({ onEnterPreviewMode }: ConfigPanelProps) {
           <button onClick={exportConfig}>复制当前配置 JSON</button>
           <button onClick={downloadCurrentConfig}>下载当前配置 .json</button>
           <button onClick={importConfig}>导入文本框 JSON</button>
-          <button onClick={() => fileInputRef.current?.click()}>
-            从 .json 文件导入
-          </button>
+          <button onClick={() => fileInputRef.current?.click()}>从 .json 文件导入</button>
           <button onClick={exportProfiles}>复制全部方案 JSON</button>
           <button onClick={downloadAllProfiles}>下载全部方案 .json</button>
           <button className="danger" onClick={resetConfig}>
@@ -858,7 +1099,7 @@ export function ConfigPanel({ onEnterPreviewMode }: ConfigPanelProps) {
       <section className="config-section">
         <details>
           <summary style={{ cursor: "pointer", fontWeight: "bold" }}>
-            Video Stream Panel（Dry Run）
+            视频面板（本地 HEVC / Dry Run）
           </summary>
           <VideoStreamPanel />
         </details>
@@ -873,7 +1114,12 @@ export function ConfigPanel({ onEnterPreviewMode }: ConfigPanelProps) {
             ⚠️ All network operations are lab-disabled / dry-run.
           </p>
           <div style={{ fontSize: "0.85em" }}>
-            <p><strong>Rust/Cargo:</strong> {typeof window !== "undefined" && "__TAURI_INTERNALS__" in window ? "Tauri environment detected" : "Browser mode (Rust not available in browser)"}</p>
+            <p>
+              <strong>Rust/Cargo:</strong>{" "}
+              {typeof window !== "undefined" && "__TAURI_INTERNALS__" in window
+                ? "Tauri environment detected"
+                : "Browser mode (Rust not available in browser)"}
+            </p>
             <button
               className="wide-action"
               onClick={async () => {
@@ -881,12 +1127,12 @@ export function ConfigPanel({ onEnterPreviewMode }: ConfigPanelProps) {
                 const guard = await client.getNetworkLabGuardStatus();
                 setRuntimeDiagResult(
                   `Network Lab Guard Status\n` +
-                  `Enabled: ${guard.enabled}\n` +
-                  `Dry-run only: ${guard.dry_run_only}\n` +
-                  `Allow UDP bind: ${guard.allow_udp_bind}\n` +
-                  `Allow MQTT TCP: ${guard.allow_mqtt_tcp_connect}\n` +
-                  `Allow HEVC decode: ${guard.allow_hevc_decode}\n` +
-                  `Reason: ${guard.reason}`
+                    `Enabled: ${guard.enabled}\n` +
+                    `Dry-run only: ${guard.dry_run_only}\n` +
+                    `Allow UDP bind: ${guard.allow_udp_bind}\n` +
+                    `Allow MQTT TCP: ${guard.allow_mqtt_tcp_connect}\n` +
+                    `Allow HEVC decode: ${guard.allow_hevc_decode}\n` +
+                    `Reason: ${guard.reason}`
                 );
               }}
             >
@@ -899,14 +1145,14 @@ export function ConfigPanel({ onEnterPreviewMode }: ConfigPanelProps) {
                 const plan = await client.getMqttTcpLabPlan();
                 setRuntimeDiagResult(
                   `MQTT TCP Lab Plan\n` +
-                  `OK: ${plan.ok}\n` +
-                  `Dry-run: ${plan.dry_run_only}\n` +
-                  `TCP connected: ${plan.tcp_connected}\n` +
-                  `Connect allowed: ${plan.connect_allowed}\n` +
-                  `Host: ${plan.planned_host}\n` +
-                  `Port: ${plan.planned_port}\n` +
-                  `Blocking: ${plan.blocking_reasons.join(", ")}\n` +
-                  `Notes:\n${plan.notes.map(n => `  - ${n}`).join("\n")}`
+                    `OK: ${plan.ok}\n` +
+                    `Dry-run: ${plan.dry_run_only}\n` +
+                    `TCP connected: ${plan.tcp_connected}\n` +
+                    `Connect allowed: ${plan.connect_allowed}\n` +
+                    `Host: ${plan.planned_host}\n` +
+                    `Port: ${plan.planned_port}\n` +
+                    `Blocking: ${plan.blocking_reasons.join(", ")}\n` +
+                    `Notes:\n${plan.notes.map((n) => `  - ${n}`).join("\n")}`
                 );
               }}
             >
@@ -919,13 +1165,13 @@ export function ConfigPanel({ onEnterPreviewMode }: ConfigPanelProps) {
                 const plan = await client.getUdpVideoLabPlan();
                 setRuntimeDiagResult(
                   `UDP Video Lab Plan\n` +
-                  `OK: ${plan.ok}\n` +
-                  `Dry-run: ${plan.dry_run_only}\n` +
-                  `Socket opened: ${plan.socket_opened}\n` +
-                  `Bind allowed: ${plan.bind_allowed}\n` +
-                  `Planned port: ${plan.planned_port}\n` +
-                  `Blocking: ${plan.blocking_reasons.join(", ")}\n` +
-                  `Notes:\n${plan.notes.map(n => `  - ${n}`).join("\n")}`
+                    `OK: ${plan.ok}\n` +
+                    `Dry-run: ${plan.dry_run_only}\n` +
+                    `Socket opened: ${plan.socket_opened}\n` +
+                    `Bind allowed: ${plan.bind_allowed}\n` +
+                    `Planned port: ${plan.planned_port}\n` +
+                    `Blocking: ${plan.blocking_reasons.join(", ")}\n` +
+                    `Notes:\n${plan.notes.map((n) => `  - ${n}`).join("\n")}`
                 );
               }}
             >
@@ -938,10 +1184,10 @@ export function ConfigPanel({ onEnterPreviewMode }: ConfigPanelProps) {
                 const env = await client.getLabEnvSummary();
                 setRuntimeDiagResult(
                   `Lab Env Summary\n` +
-                  `Token present: ${env.env_token_present}\n` +
-                  `Token valid: ${env.env_token_valid}\n` +
-                  `Env key: ${env.env_key}\n` +
-                  `Checked at: ${env.checked_at}`
+                    `Token present: ${env.env_token_present}\n` +
+                    `Token valid: ${env.env_token_valid}\n` +
+                    `Env key: ${env.env_key}\n` +
+                    `Checked at: ${env.checked_at}`
                 );
               }}
             >
@@ -954,13 +1200,13 @@ export function ConfigPanel({ onEnterPreviewMode }: ConfigPanelProps) {
                 const result = await client.evaluateGatedUdpBindRequest("0.0.0.0", 3334);
                 setRuntimeDiagResult(
                   `Evaluate UDP Bind Gate (dry-run only)\n` +
-                  `OK: ${result.ok}\n` +
-                  `Socket opened: ${result.socket_opened}\n` +
-                  `Host: ${result.host}\n` +
-                  `Port: ${result.port}\n` +
-                  `Reason: ${result.reason}\n` +
-                  `Blocking: ${result.blocking_reasons.join(", ")}\n` +
-                  `Warnings:\n${result.warnings.map(w => `  - ${w}`).join("\n")}`
+                    `OK: ${result.ok}\n` +
+                    `Socket opened: ${result.socket_opened}\n` +
+                    `Host: ${result.host}\n` +
+                    `Port: ${result.port}\n` +
+                    `Reason: ${result.reason}\n` +
+                    `Blocking: ${result.blocking_reasons.join(", ")}\n` +
+                    `Warnings:\n${result.warnings.map((w) => `  - ${w}`).join("\n")}`
                 );
               }}
             >
@@ -970,23 +1216,34 @@ export function ConfigPanel({ onEnterPreviewMode }: ConfigPanelProps) {
               className="wide-action"
               onClick={async () => {
                 const client = createTauriBridgeClient();
-                const result = await client.evaluateGatedMqttTcpConnectRequest("192.168.12.1", 3333);
+                const result = await client.evaluateGatedMqttTcpConnectRequest(
+                  "192.168.12.1",
+                  3333
+                );
                 setRuntimeDiagResult(
                   `Evaluate MQTT TCP Connect Gate (dry-run only)\n` +
-                  `OK: ${result.ok}\n` +
-                  `TCP connected: ${result.tcp_connected}\n` +
-                  `Host: ${result.host}\n` +
-                  `Port: ${result.port}\n` +
-                  `Reason: ${result.reason}\n` +
-                  `Blocking: ${result.blocking_reasons.join(", ")}\n` +
-                  `Warnings:\n${result.warnings.map(w => `  - ${w}`).join("\n")}`
+                    `OK: ${result.ok}\n` +
+                    `TCP connected: ${result.tcp_connected}\n` +
+                    `Host: ${result.host}\n` +
+                    `Port: ${result.port}\n` +
+                    `Reason: ${result.reason}\n` +
+                    `Blocking: ${result.blocking_reasons.join(", ")}\n` +
+                    `Warnings:\n${result.warnings.map((w) => `  - ${w}`).join("\n")}`
                 );
               }}
             >
               Evaluate MQTT TCP Connect Gate
             </button>
             {runtimeDiagResult && (
-              <pre className="debug-box" style={{ fontSize: "0.8em", padding: "8px", marginTop: "8px", whiteSpace: "pre-wrap" }}>
+              <pre
+                className="debug-box"
+                style={{
+                  fontSize: "0.8em",
+                  padding: "8px",
+                  marginTop: "8px",
+                  whiteSpace: "pre-wrap",
+                }}
+              >
                 {runtimeDiagResult}
               </pre>
             )}
@@ -996,9 +1253,7 @@ export function ConfigPanel({ onEnterPreviewMode }: ConfigPanelProps) {
 
       <section className="config-section">
         <details>
-          <summary style={{ cursor: "pointer", fontWeight: "bold" }}>
-            Diagnostics Panel
-          </summary>
+          <summary style={{ cursor: "pointer", fontWeight: "bold" }}>Diagnostics Panel</summary>
           <DiagnosticsPanel />
         </details>
       </section>
@@ -1015,14 +1270,30 @@ export function ConfigPanel({ onEnterPreviewMode }: ConfigPanelProps) {
             const readiness = evaluateOfficialReadiness();
             return (
               <div style={{ fontSize: "0.85em" }}>
-                <p><strong>Review status:</strong> DEMO_READY_LOCKED</p>
-                <p><strong>demoReady:</strong> 是</p>
-                <p><strong>reviewReady:</strong> 是</p>
-                <p><strong>competitionReady:</strong> 否</p>
-                <p><strong>officialLocked:</strong> 是</p>
-                <p><strong>topicsConfirmed:</strong> 否</p>
-                <p><strong>desktopArtifactsDetected:</strong> 是</p>
-                <p><strong>blockingReasons:</strong> {readiness.blockingReasons.length} 个</p>
+                <p>
+                  <strong>Review status:</strong> DEMO_READY_LOCKED
+                </p>
+                <p>
+                  <strong>demoReady:</strong> 是
+                </p>
+                <p>
+                  <strong>reviewReady:</strong> 是
+                </p>
+                <p>
+                  <strong>competitionReady:</strong> 否
+                </p>
+                <p>
+                  <strong>officialLocked:</strong> 是
+                </p>
+                <p>
+                  <strong>topicsConfirmed:</strong> 否
+                </p>
+                <p>
+                  <strong>desktopArtifactsDetected:</strong> 是
+                </p>
+                <p>
+                  <strong>blockingReasons:</strong> {readiness.blockingReasons.length} 个
+                </p>
                 <button
                   className="wide-action"
                   onClick={() => {
@@ -1055,12 +1326,24 @@ export function ConfigPanel({ onEnterPreviewMode }: ConfigPanelProps) {
             const readiness = evaluateOfficialReadiness();
             return (
               <div style={{ fontSize: "0.85em" }}>
-                <p><strong>Official readiness:</strong> {readiness.status}</p>
-                <p><strong>canConnectOfficial:</strong> {readiness.canConnectOfficial ? "是" : "否"}</p>
-                <p><strong>Official lab gate:</strong> 默认锁定 (enabled=false)</p>
-                <p><strong>Tauri env:</strong> 需手动检查 (npm run qc:tauri-env)</p>
-                <p><strong>Diagnostics export:</strong> 可用 (Export JSON / Copy Summary)</p>
-                <p><strong>Video:</strong> 仍为 dry-run，不接真实 UDP/HEVC</p>
+                <p>
+                  <strong>Official readiness:</strong> {readiness.status}
+                </p>
+                <p>
+                  <strong>canConnectOfficial:</strong> {readiness.canConnectOfficial ? "是" : "否"}
+                </p>
+                <p>
+                  <strong>Official lab gate:</strong> 默认锁定 (enabled=false)
+                </p>
+                <p>
+                  <strong>Tauri env:</strong> 需手动检查 (npm run qc:tauri-env)
+                </p>
+                <p>
+                  <strong>Diagnostics export:</strong> 可用 (Export JSON / Copy Summary)
+                </p>
+                <p>
+                  <strong>Video:</strong> 仍为 dry-run，不接真实 UDP/HEVC
+                </p>
                 <button
                   className="wide-action"
                   onClick={() => {

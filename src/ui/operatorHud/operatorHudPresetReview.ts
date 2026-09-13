@@ -98,7 +98,8 @@ export function compareOperatorHudPresets(
   lines.push(`  优势: ${presetB.strengths.join(", ")}`);
   lines.push(`  风险: ${presetB.risks.join(", ")}`);
 
-  const winner = presetA.strengths.length >= presetB.strengths.length ? presetA.presetName : presetB.presetName;
+  const winner =
+    presetA.strengths.length >= presetB.strengths.length ? presetA.presetName : presetB.presetName;
   lines.push(`\n推荐: ${winner}（优势更多）`);
 
   return { comparison: lines.join("\n"), winner };

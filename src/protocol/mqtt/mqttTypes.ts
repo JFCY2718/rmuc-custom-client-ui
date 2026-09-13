@@ -5,12 +5,7 @@
  * 后续可接入 mqtt.js、paho 或其他实现。
  */
 
-export type MqttConnectionStatus =
-  | "idle"
-  | "connecting"
-  | "connected"
-  | "disconnected"
-  | "error";
+export type MqttConnectionStatus = "idle" | "connecting" | "connected" | "disconnected" | "error";
 
 export type MqttMessage = {
   topic: string;

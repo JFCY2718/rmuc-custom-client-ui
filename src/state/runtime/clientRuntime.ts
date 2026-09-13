@@ -5,10 +5,7 @@
  * official_locked 模式默认禁止真实连接。
  */
 
-export type ClientDataSourceMode =
-  | "mock"
-  | "dev_official"
-  | "official_locked";
+export type ClientDataSourceMode = "mock" | "dev_official" | "official_locked";
 
 export type ClientRuntimeState = {
   mode: ClientDataSourceMode;

@@ -9,21 +9,10 @@
  */
 
 export type VideoTransportStatus =
-  | "idle"
-  | "planned"
-  | "dry_run"
-  | "connecting"
-  | "receiving"
-  | "error"
-  | "unsupported";
+  "idle" | "planned" | "dry_run" | "connecting" | "receiving" | "error" | "unsupported";
 
 export type VideoDecodeStatus =
-  | "idle"
-  | "planned"
-  | "checking"
-  | "supported"
-  | "unsupported"
-  | "error";
+  "idle" | "planned" | "checking" | "supported" | "unsupported" | "error";
 
 export type VideoStreamState = {
   transportStatus: VideoTransportStatus;

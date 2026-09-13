@@ -91,7 +91,8 @@ export function useVideoBridgeEvents(): VideoBridgeEventsState {
             notes: string[];
           };
           store.markDecodeSupport(
-            payload.decodeStatus as "idle" | "planned" | "checking" | "supported" | "unsupported" | "error",
+            payload.decodeStatus as
+              "idle" | "planned" | "checking" | "supported" | "unsupported" | "error",
             payload.notes
           );
         });

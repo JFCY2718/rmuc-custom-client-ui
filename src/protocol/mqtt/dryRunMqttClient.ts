@@ -58,10 +58,7 @@ export class DryRunMqttClient implements MqttClientLike {
     });
   }
 
-  async subscribe(
-    topic: string,
-    handler: (message: MqttMessage) => void
-  ): Promise<() => void> {
+  async subscribe(topic: string, handler: (message: MqttMessage) => void): Promise<() => void> {
     if (this.status !== "connected") {
       throw new Error("DryRunMqttClient: 未连接，无法 subscribe");
     }

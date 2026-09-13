@@ -88,13 +88,43 @@ export function summarizeAlertPriority(alerts: OperatorHudAlert[]): string {
  *
  * 不执行网络操作。
  */
-export function createAlertPriorityLegend(): { priority: OperatorHudAlertPriority; label: string; color: string; description: string }[] {
+export function createAlertPriorityLegend(): {
+  priority: OperatorHudAlertPriority;
+  label: string;
+  color: string;
+  description: string;
+}[] {
   return [
-    { priority: "CRITICAL", label: PRIORITY_LABELS.CRITICAL, color: PRIORITY_COLORS.CRITICAL, description: "机器人掉线 / safety gate broken" },
-    { priority: "HIGH", label: PRIORITY_LABELS.HIGH, color: PRIORITY_COLORS.HIGH, description: "雷达预警 / 低血量" },
-    { priority: "MEDIUM", label: PRIORITY_LABELS.MEDIUM, color: PRIORITY_COLORS.MEDIUM, description: "buff zone / diagnostics warning" },
-    { priority: "LOW", label: PRIORITY_LABELS.LOW, color: PRIORITY_COLORS.LOW, description: "mock replay note" },
-    { priority: "INFO", label: PRIORITY_LABELS.INFO, color: PRIORITY_COLORS.INFO, description: "no real network / dry-run" },
+    {
+      priority: "CRITICAL",
+      label: PRIORITY_LABELS.CRITICAL,
+      color: PRIORITY_COLORS.CRITICAL,
+      description: "机器人掉线 / safety gate broken",
+    },
+    {
+      priority: "HIGH",
+      label: PRIORITY_LABELS.HIGH,
+      color: PRIORITY_COLORS.HIGH,
+      description: "雷达预警 / 低血量",
+    },
+    {
+      priority: "MEDIUM",
+      label: PRIORITY_LABELS.MEDIUM,
+      color: PRIORITY_COLORS.MEDIUM,
+      description: "buff zone / diagnostics warning",
+    },
+    {
+      priority: "LOW",
+      label: PRIORITY_LABELS.LOW,
+      color: PRIORITY_COLORS.LOW,
+      description: "mock replay note",
+    },
+    {
+      priority: "INFO",
+      label: PRIORITY_LABELS.INFO,
+      color: PRIORITY_COLORS.INFO,
+      description: "no real network / dry-run",
+    },
   ];
 }
 
@@ -103,11 +133,16 @@ export function createAlertPriorityLegend(): { priority: OperatorHudAlertPriorit
  */
 function mapAlertLevelToPriority(level: OperatorHudAlert["level"]): OperatorHudAlertPriority {
   switch (level) {
-    case "critical": return "CRITICAL";
-    case "error": return "HIGH";
-    case "warning": return "MEDIUM";
-    case "info": return "INFO";
-    default: return "INFO";
+    case "critical":
+      return "CRITICAL";
+    case "error":
+      return "HIGH";
+    case "warning":
+      return "MEDIUM";
+    case "info":
+      return "INFO";
+    default:
+      return "INFO";
   }
 }
 

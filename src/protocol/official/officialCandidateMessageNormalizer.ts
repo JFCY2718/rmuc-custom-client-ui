@@ -106,8 +106,8 @@ export function officialCandidateNormalizeMessage(
         remainingFlightSeconds: 0,
         supportCount: 0,
         maxSupportCount: 0,
-        robotHealth: Array.isArray(d.robot_health) ? d.robot_health as number[] : [],
-        robotBullets: Array.isArray(d.robot_bullets) ? d.robot_bullets as number[] : [],
+        robotHealth: Array.isArray(d.robot_health) ? (d.robot_health as number[]) : [],
+        robotBullets: Array.isArray(d.robot_bullets) ? (d.robot_bullets as number[]) : [],
         totalDamageAlly: safeNumber(d.total_damage_ally),
         totalDamageEnemy: safeNumber(d.total_damage_enemy),
       };
@@ -171,8 +171,16 @@ export function officialCandidateNormalizeMessage(
 
     case "RobotModuleStatus": {
       const fields = [
-        "power_manager", "rfid", "light_strip", "small_shooter", "big_shooter",
-        "uwb", "armor", "video_transmission", "capacitor", "main_controller",
+        "power_manager",
+        "rfid",
+        "light_strip",
+        "small_shooter",
+        "big_shooter",
+        "uwb",
+        "armor",
+        "video_transmission",
+        "capacitor",
+        "main_controller",
         "laser_detection_module",
       ];
       const offline = fields.filter((f) => safeNumber(d[f]) === 0);
@@ -205,8 +213,8 @@ export function officialCandidateNormalizeMessage(
       };
 
     case "GlobalSpecialMechanism": {
-      const ids = Array.isArray(d.mechanism_id) ? d.mechanism_id as number[] : [];
-      const times = Array.isArray(d.mechanism_time_sec) ? d.mechanism_time_sec as number[] : [];
+      const ids = Array.isArray(d.mechanism_id) ? (d.mechanism_id as number[]) : [];
+      const times = Array.isArray(d.mechanism_time_sec) ? (d.mechanism_time_sec as number[]) : [];
       const parts = ids.map((id, i) => `机制${id}=${times[i] ?? 0}s`);
       return {
         level: "info",
@@ -226,7 +234,7 @@ export function officialCandidateNormalizeMessage(
     }
 
     case "RadarInfoToClient": {
-      const infos = Array.isArray(d.robot_info) ? d.robot_info as Record<string, unknown>[] : [];
+      const infos = Array.isArray(d.robot_info) ? (d.robot_info as Record<string, unknown>[]) : [];
       return {
         level: "info",
         text: `[雷达] ${infos.length} 个目标${infos.length > 0 ? " " + infos.map((r, i) => `#${i + 1}(${safeNumber(r.target_pos_x)},${safeNumber(r.target_pos_y)})`).join(" ") : ""}`,

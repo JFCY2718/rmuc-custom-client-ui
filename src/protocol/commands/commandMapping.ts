@@ -43,8 +43,7 @@ function validateMapClickPayload(payload: Record<string, unknown>): string | nul
 }
 
 export type MappingResult =
-  | { ok: true; envelope: OfficialCommandEnvelope }
-  | { ok: false; reason: string };
+  { ok: true; envelope: OfficialCommandEnvelope } | { ok: false; reason: string };
 
 export function mapIntentToEnvelope(intent: CommandIntent): MappingResult {
   const officialType = INTENT_TO_OFFICIAL_TYPE[intent.type];

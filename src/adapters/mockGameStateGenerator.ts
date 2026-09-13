@@ -1,4 +1,10 @@
-import type { GameState, RobotId, RobotState, GameEvent, GlobalUnitState } from "../state/game/gameState";
+import type {
+  GameState,
+  RobotId,
+  RobotState,
+  GameEvent,
+  GlobalUnitState,
+} from "../state/game/gameState";
 
 const robotBaseData: Array<{
   id: RobotId;
@@ -13,20 +19,104 @@ const robotBaseData: Array<{
   y: number;
   yaw: number;
 }> = [
-  { id: "hero", name: "英雄", hp: 520, maxHp: 600, heat: 42, heatLimit: 120, energy: 260, ammo: 40, x: 18, y: 25, yaw: 20 },
-  { id: "engineer", name: "工程", hp: 480, maxHp: 500, heat: 0, heatLimit: 120, energy: 210, ammo: 0, x: 28, y: 42, yaw: 80 },
-  { id: "infantry1", name: "步兵 1", hp: 360, maxHp: 450, heat: 76, heatLimit: 120, energy: 180, ammo: 128, x: 46, y: 55, yaw: 160 },
-  { id: "infantry2", name: "步兵 2", hp: 310, maxHp: 450, heat: 92, heatLimit: 120, energy: 155, ammo: 90, x: 58, y: 46, yaw: 230 },
-  { id: "infantry3", name: "步兵 3", hp: 400, maxHp: 450, heat: 50, heatLimit: 120, energy: 200, ammo: 100, x: 35, y: 60, yaw: 120 },
-  { id: "sentry", name: "哨兵", hp: 610, maxHp: 650, heat: 34, heatLimit: 120, energy: 300, ammo: 180, x: 74, y: 35, yaw: 310 },
-  { id: "aerial", name: "空中", hp: 300, maxHp: 400, heat: 20, heatLimit: 80, energy: 250, ammo: 60, x: 50, y: 20, yaw: 270 },
+  {
+    id: "hero",
+    name: "英雄",
+    hp: 520,
+    maxHp: 600,
+    heat: 42,
+    heatLimit: 120,
+    energy: 260,
+    ammo: 40,
+    x: 18,
+    y: 25,
+    yaw: 20,
+  },
+  {
+    id: "engineer",
+    name: "工程",
+    hp: 480,
+    maxHp: 500,
+    heat: 0,
+    heatLimit: 120,
+    energy: 210,
+    ammo: 0,
+    x: 28,
+    y: 42,
+    yaw: 80,
+  },
+  {
+    id: "infantry1",
+    name: "步兵 1",
+    hp: 360,
+    maxHp: 450,
+    heat: 76,
+    heatLimit: 120,
+    energy: 180,
+    ammo: 128,
+    x: 46,
+    y: 55,
+    yaw: 160,
+  },
+  {
+    id: "infantry2",
+    name: "步兵 2",
+    hp: 310,
+    maxHp: 450,
+    heat: 92,
+    heatLimit: 120,
+    energy: 155,
+    ammo: 90,
+    x: 58,
+    y: 46,
+    yaw: 230,
+  },
+  {
+    id: "infantry3",
+    name: "步兵 3",
+    hp: 400,
+    maxHp: 450,
+    heat: 50,
+    heatLimit: 120,
+    energy: 200,
+    ammo: 100,
+    x: 35,
+    y: 60,
+    yaw: 120,
+  },
+  {
+    id: "sentry",
+    name: "哨兵",
+    hp: 610,
+    maxHp: 650,
+    heat: 34,
+    heatLimit: 120,
+    energy: 300,
+    ammo: 180,
+    x: 74,
+    y: 35,
+    yaw: 310,
+  },
+  {
+    id: "aerial",
+    name: "空中",
+    hp: 300,
+    maxHp: 400,
+    heat: 20,
+    heatLimit: 80,
+    energy: 250,
+    ammo: 60,
+    x: 50,
+    y: 20,
+    yaw: 270,
+  },
 ];
 
 function clamp(value: number, min: number, max: number) {
   return Math.max(min, Math.min(max, value));
 }
 
-function makeRobot(base: typeof robotBaseData[0], t: number, elapsed: number): RobotState {
+function makeRobot(base: (typeof robotBaseData)[0], t: number, elapsed: number): RobotState {
   const index = robotBaseData.indexOf(base);
   const moveX = Math.sin(t * 0.7 + index * 1.4) * 4.5;
   const moveY = Math.cos(t * 0.55 + index * 1.1) * 4.5;
@@ -99,7 +189,12 @@ function makeEvents(elapsed: number, now: number): GameEvent[] {
   ];
 
   if (elapsed % 12 > 7) {
-    events.push({ id: "evt-2", timestamp: now - 1500, level: "warning", text: "步兵 2 热量接近上限" });
+    events.push({
+      id: "evt-2",
+      timestamp: now - 1500,
+      level: "warning",
+      text: "步兵 2 热量接近上限",
+    });
   }
 
   if (elapsed % 20 > 15) {
@@ -107,7 +202,12 @@ function makeEvents(elapsed: number, now: number): GameEvent[] {
   }
 
   if (elapsed % 30 > 24) {
-    events.push({ id: "evt-4", timestamp: now - 200, level: "info", text: "空中支援指令入口待接入" });
+    events.push({
+      id: "evt-4",
+      timestamp: now - 200,
+      level: "info",
+      text: "空中支援指令入口待接入",
+    });
   }
 
   return events;
