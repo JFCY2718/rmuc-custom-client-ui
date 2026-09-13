@@ -23,6 +23,8 @@ Tauri inbound event → V2 codec → liveTelemetry → OperatorStation。
 - 断线拒绝新的控制发送；发送失败不得降级成“本地成功”。
 - 每个显示字段记录时间戳；未知、断线和过期时遮蔽。
 
+官网核对和新增设备配置手册见 [官方基线与实机资源](COMPETITION_READINESS.md)。
+
 ## 协议依据
 
 用户提供的 RoboMaster 2026 通信协议 V2.0.0（20260626）：

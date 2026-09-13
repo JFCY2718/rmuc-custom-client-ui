@@ -3,7 +3,9 @@
 // Extracted from: RoboMaster 2026 通信协议 V2.0.0 (20260626)
 // Status: Field numbers and types are OFFICIAL_CANDIDATE — extracted from PDF.
 //         NOT confirmed by .proto source file from RoboMaster committee.
-// Do NOT use for competition without official .proto confirmation.
+// The manual permits writing .proto from its message definitions (printed p44).
+// Hardware/wire validation remains pending; the radar declaration is incomplete.
+// Official PDF hash and current version verified 2026-09-13: docs/reference/official-resources-2026.json.
 //
 // 36 messages extracted with field numbers, types, and labels.
 

@@ -237,6 +237,10 @@ node scripts/ui/smoke-mqtt.cjs
 
 ## 11. 距离比赛可用还缺什么
 
+2026-09-13 已核对官网最新列出的 2026 文档；五份 PDF 与用户现有资料哈希一致。
+默认底图已更新为规则 V2.2.0 图 4-1，坐标仍未标定。
+详见 [官方版本、设备/接口清单与验收路线](docs/development/COMPETITION_READINESS.md)。
+
 当前无真实裁判系统硬件证据，不能宣称比赛可用。设备到位后需要：
 
 1. 校验真实 V2 抓包、阵营/机器人身份及全部所需 topic。
@@ -245,7 +249,8 @@ node scripts/ui/smoke-mqtt.cjs
 4. 验收实际 UDP 码流、1920×1080@60 解码、延迟及长时间稳定性。
 5. 在明确设备配置下开放实验室网络入口，完成比赛环境验收。
 
-官方协议参数：设备 broker 192.168.12.1:3333、客户端 IP 192.168.12.2、图传 UDP 3334。
+官方协议参数：对端 broker 192.168.12.1:3333、客户端 IP 192.168.12.2、图传 UDP 3334。
+实验室官方选手端需双有线网卡，双方登录同一机器人 ID；官方选手端先显示视频，才会转发图传。
 **这不表示当前版本已经开放该连接。** 证据与剩余工作见 [本机联调说明](docs/development/LOCAL_INTEGRATION.md)。
 
 ## 12. RM26_Client 复用与许可
@@ -254,10 +259,10 @@ node scripts/ui/smoke-mqtt.cjs
 （社区项目，复旦大学星云 EGA，并非官方客户端）。
 快照：e291f2f65f5a5924509e4e2fe1b148ff9d4b24af。
 
-- 原样复用赛场底图及 hero/engineer/infantry/sentry/drone 图标。
+- 继续复用 hero/engineer/infantry/sentry/drone 图标；早期社区底图已由官方规则 V2.2.0 图 4-1 替换。
 - 借鉴视频/战术双视图和地图镜像处理。
 - 协议对照其 MQTT 定义与模拟器发布顺序，再以所提供的 V2.0.0 PDF 为准。
 - 保留本项目 React/Tauri、MQTT runtime、视频会话和验证工具，没有迁入整套 Qt 工程。
 
 素材来源见 [NOTICE](src/assets/rm26/NOTICE.md) 和 [参考许可证](src/assets/rm26/LICENSE.txt)。
-本项目代码采用 [MIT](LICENSE)。
+官方底图来源与独立版权见 [官方素材说明](src/assets/official-2026/NOTICE.md)。本项目代码采用 [MIT](LICENSE)。

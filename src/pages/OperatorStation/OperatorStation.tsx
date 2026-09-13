@@ -575,7 +575,7 @@ export function OperatorStation({ onDeveloper }: { onDeveloper: () => void }) {
               </span>
             </div>
             <p className="reference-credit">
-              地图与角色素材参考 RM26_Client · 复旦大学星云 EGA
+              底图：官方规则 V2.2.0 图 4-1 · 角色图标：RM26_Client / 复旦大学星云 EGA
               <br />
               本地联调界面 · 比赛链路尚未完成实机验收
             </p>

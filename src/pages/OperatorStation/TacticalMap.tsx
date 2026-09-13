@@ -1,6 +1,6 @@
 import { useState, type KeyboardEvent, type MouseEvent } from "react";
 import type { RobotId, RobotState } from "../../state/game/gameState";
-import mapImage from "../../assets/rm26/minimap.png";
+import mapImage from "../../assets/official-2026/field-v2.2.0.png";
 import { mapPoint, ROBOT_ROLES } from "./operatorModel";
 
 export function TacticalMap({
@@ -94,7 +94,7 @@ export function TacticalMap({
           <img
             className="map-background"
             src={mapImage}
-            alt="RoboMaster 赛场底图"
+            alt="RMUC 2026 规则 V2.2.0 图 4-1 场地示意图，坐标未标定"
             style={{ transform: mirrored ? "rotate(180deg)" : undefined }}
             draggable={false}
           />
@@ -161,7 +161,7 @@ export function TacticalMap({
           ? "点击地图，或用方向键和 Enter 放置；不发送指令"
           : waypoint
             ? `本地标记 ${waypoint.x.toFixed(1)}, ${waypoint.y.toFixed(1)} · 未发送`
-            : "点击编号查看机器人 · 位置尚未完成实地标定"}
+            : "官方 V2.2.0 底图 · 坐标未标定 · 点击编号查看机器人"}
       </div>
     </section>
   );

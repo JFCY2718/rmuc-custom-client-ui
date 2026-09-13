@@ -1,0 +1,123 @@
+{
+  "checkedAt": "2026-09-13",
+  "season": 2026,
+  "documents": [
+    {
+      "id": "rules",
+      "filename": "RoboMaster 2026 机甲大师超级对抗赛比赛规则手册V2.2.0（20260807）.pdf",
+      "url": "https://bbs-web-static.robomaster.com/e354d2750e17485e8f67e5b5a9d1a2891786094242879/RoboMaster%202026%20%E6%9C%BA%E7%94%B2%E5%A4%A7%E5%B8%88%E8%B6%85%E7%BA%A7%E5%AF%B9%E6%8A%97%E8%B5%9B%E6%AF%94%E8%B5%9B%E8%A7%84%E5%88%99%E6%89%8B%E5%86%8CV2.2.0%EF%BC%8820260807%EF%BC%89.pdf",
+      "sha256": "88ae3c7d0bbd7312c8095eff2603910437e292a0b53f46c9378f26144c09a6f5",
+      "bytes": 21018604,
+      "matchesUserFile": true,
+      "role": "2026-current-listed"
+    },
+    {
+      "id": "building",
+      "filename": "RoboMaster 2026 机甲大师高校系列赛机器人制作规范手册V2.0.0（20260626）.pdf",
+      "url": "https://bbs-web-static.robomaster.com/413aa7734f004c9bb2a9da532c503f111782458120014/RoboMaster%202026%20%E6%9C%BA%E7%94%B2%E5%A4%A7%E5%B8%88%E9%AB%98%E6%A0%A1%E7%B3%BB%E5%88%97%E8%B5%9B%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%88%B6%E4%BD%9C%E8%A7%84%E8%8C%83%E6%89%8B%E5%86%8CV2.0.0%EF%BC%8820260626%EF%BC%89.pdf",
+      "sha256": "77010458d06616b2bafad4400aad384f72e1b7007269c58061384de8fd0fb41b",
+      "bytes": 11067197,
+      "matchesUserFile": true,
+      "role": "2026-current-listed"
+    },
+    {
+      "id": "participant",
+      "filename": "RoboMaster 2026 机甲大师超级对抗赛·全国总决赛参赛手册V2.1.0（20260716）.pdf",
+      "url": "https://bbs-web-static.robomaster.com/1faec94eda6e4304a234ab225c8ac0731784189010856/RoboMaster%202026%20%E6%9C%BA%E7%94%B2%E5%A4%A7%E5%B8%88%E8%B6%85%E7%BA%A7%E5%AF%B9%E6%8A%97%E8%B5%9B%C2%B7%E5%85%A8%E5%9B%BD%E6%80%BB%E5%86%B3%E8%B5%9B%E5%8F%82%E8%B5%9B%E6%89%8B%E5%86%8CV2.1.0%EF%BC%8820260716%EF%BC%89.pdf",
+      "sha256": "5895303cd578be2fefa5d1593c2f27904d77019783c303330dab11765945dfaa",
+      "bytes": 10077218,
+      "matchesUserFile": true,
+      "role": "2026-current-listed"
+    },
+    {
+      "id": "protocol",
+      "filename": "RoboMaster 2026 机甲大师高校系列赛通信协议 V2.0.0（20260626）.pdf",
+      "url": "https://bbs-web-static.robomaster.com/2568625171b44e49a44541ec0dbdd2d51782458406243/RoboMaster%202026%20%E6%9C%BA%E7%94%B2%E5%A4%A7%E5%B8%88%E9%AB%98%E6%A0%A1%E7%B3%BB%E5%88%97%E8%B5%9B%E9%80%9A%E4%BF%A1%E5%8D%8F%E8%AE%AE%20V2.0.0%EF%BC%8820260626%EF%BC%89.pdf",
+      "sha256": "8fdc484c58d503a3fb68f7c0515ae618b68eb2b058a8c876e1add5eeb8a7d81b",
+      "bytes": 2039054,
+      "matchesUserFile": true,
+      "role": "2026-current-listed"
+    },
+    {
+      "id": "legacy-serial",
+      "filename": "RoboMaster 裁判系统串口协议附录 V1.9.0（20250703）.pdf",
+      "url": "https://bbs-web-static.robomaster.com/3760caf4c3f6463a981d9dcb58f4fbc71764044485377/RoboMaster%20%E8%A3%81%E5%88%A4%E7%B3%BB%E7%BB%9F%E4%B8%B2%E5%8F%A3%E5%8D%8F%E8%AE%AE%E9%99%84%E5%BD%95%20V1.9.0%EF%BC%8820250703%EF%BC%89.pdf",
+      "sha256": "05472b95bacd42c5750231130be238f982c19c9c505f2f7eb2942c932aa65ba9",
+      "bytes": 1486528,
+      "matchesUserFile": true,
+      "role": "historical-reference"
+    }
+  ],
+  "indexUrls": [
+    "https://bbs.robomaster.com/wiki/20204847/809871",
+    "https://bbs.robomaster.com/wiki/20204847/811363"
+  ],
+  "map": {
+    "asset": "src/assets/official-2026/field-v2.2.0.png",
+    "sourceDocument": "rules",
+    "printedPage": 32,
+    "figure": "4-1",
+    "pixels": [
+      1683,
+      938
+    ],
+    "sha256": "895fd4a2528cc952466a082d20b0961a73cdb2e0ba9e68fe5f067ad68bd839c4",
+    "calibrated": false,
+    "fieldMeters": [
+      28,
+      15
+    ],
+    "cadVersion": "2.0.0",
+    "cadIndex": "https://bbs.robomaster.com/article/814728",
+    "cadUrl": "https://bbs-web-static.robomaster.com/f637e13eadfc4602a76c7a05c54f71271782803452461/RMUC2026_V2.0.0.stp",
+    "cadDownloaded": false
+  },
+  "supplementalManuals": [
+    {
+      "id": "referee-ui",
+      "filename": "RoboMaster 2026 机甲大师超级对抗赛裁判端界面说明手册-学生版（202607）.pdf",
+      "url": "https://bbs-web-static.robomaster.com/f451b6fdba094266871e10522af0845d1783394586866/RoboMaster%202026%20%E6%9C%BA%E7%94%B2%E5%A4%A7%E5%B8%88%E8%B6%85%E7%BA%A7%E5%AF%B9%E6%8A%97%E8%B5%9B%E8%A3%81%E5%88%A4%E7%AB%AF%E7%95%8C%E9%9D%A2%E8%AF%B4%E6%98%8E%E6%89%8B%E5%86%8C-%E5%AD%A6%E7%94%9F%E7%89%88%EF%BC%88202607%EF%BC%89.pdf",
+      "sha256": "518c7cfd2f8da628301a7ae2c877d36a5b00445c897fbea035674b7ad404bf8b",
+      "bytes": 8515728,
+      "pages": 36,
+      "role": "supplemental-official-manual"
+    },
+    {
+      "id": "player-ui",
+      "filename": "RoboMaster 2026 机甲大师超级对抗赛选手端界面说明手册-学生版（202607）.pdf",
+      "url": "https://bbs-web-static.robomaster.com/cf180b8481fb42c1b00caa9ce642707d1783394580519/RoboMaster%202026%20%E6%9C%BA%E7%94%B2%E5%A4%A7%E5%B8%88%E8%B6%85%E7%BA%A7%E5%AF%B9%E6%8A%97%E8%B5%9B%E9%80%89%E6%89%8B%E7%AB%AF%E7%95%8C%E9%9D%A2%E8%AF%B4%E6%98%8E%E6%89%8B%E5%86%8C-%E5%AD%A6%E7%94%9F%E7%89%88%EF%BC%88202607%EF%BC%89.pdf",
+      "sha256": "98e696e20023ad6e46926608e7c29b0b4cf49159de33ed21864006921801ff0d",
+      "bytes": 8627486,
+      "pages": 30,
+      "role": "supplemental-official-manual"
+    },
+    {
+      "id": "network-setup",
+      "filename": "RoboMaster赛事引擎联网操作手册（202604）.pdf",
+      "url": "https://bbs-web-static.robomaster.com/7e0383f768f947b0a79e5e4d404199401776680893885/RoboMaster%E8%B5%9B%E4%BA%8B%E5%BC%95%E6%93%8E%E8%81%94%E7%BD%91%E6%93%8D%E4%BD%9C%E6%89%8B%E5%86%8C%EF%BC%88202604%EF%BC%89.pdf",
+      "sha256": "a8d18937502117b456b407e42b068d82f5181502aa597939ef80201cf9e77462",
+      "bytes": 1348967,
+      "pages": 13,
+      "role": "supplemental-official-manual"
+    },
+    {
+      "id": "custom-client-setup",
+      "filename": "RoboMaster赛事引擎自定义客户端配置说明手册（202604）.pdf",
+      "url": "https://bbs-web-static.robomaster.com/89561459842d4ee5b979ac55af1ca7781776680883135/RoboMaster%E8%B5%9B%E4%BA%8B%E5%BC%95%E6%93%8E%E8%87%AA%E5%AE%9A%E4%B9%89%E5%AE%A2%E6%88%B7%E7%AB%AF%E9%85%8D%E7%BD%AE%E8%AF%B4%E6%98%8E%E6%89%8B%E5%86%8C%EF%BC%88202604%EF%BC%89.pdf",
+      "sha256": "9aafc518a6acb1d55eed1a6894866fe70e8efe84bbceea8043879f6873665fc1",
+      "bytes": 1025556,
+      "pages": 11,
+      "role": "supplemental-official-manual"
+    }
+  ],
+  "engine": {
+    "index": "https://bbs.robomaster.com/wiki/20204847/804784",
+    "server": "12.0.0.137_Student",
+    "serverDate": "2026-07-30",
+    "player": "12.0.0.213_Student",
+    "playerDate": "2026-07-07",
+    "serverUrl": "https://bbs-web-static.robomaster.com/ca2ace25e37c4568b399569db0de8db61785413857676/RoboMasterEngine%2012.0.0.137_Student.zip",
+    "playerUrl": "https://bbs-web-static.robomaster.com/55bea4d5b5f94a8d8adc2a5f40c225d81783394887530/RoboMasterClient%2012.0.0.213_Student.zip",
+    "installed": false
+  }
+}

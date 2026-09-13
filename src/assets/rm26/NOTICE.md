@@ -12,3 +12,7 @@ footage is reused. The MIT source license is included alongside the assets; asse
 redistribution relies on the upstream asset notice, not the code license alone.
 Map view coordinates remain the current client's normalized local preview coordinates;
 this reuse does not certify field calibration or a competition-ready radar map.
+
+2026-09-13: minimap.png is retained as a historical community asset. The default
+operator station now uses ../official-2026/field-v2.2.0.png from Rule Manual V2.2.0.
+Robot-role icons continue to use the assets credited above.

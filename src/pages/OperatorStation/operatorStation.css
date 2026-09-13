@@ -579,8 +579,8 @@
   margin: 12px;
 }
 .battle-map {
-  width: min(100cqw, calc(100cqh * 848 / 480));
-  aspect-ratio: 848/480;
+  width: min(100cqw, calc(100cqh * 1683 / 938));
+  aspect-ratio: 1683/938;
   position: absolute;
   top: 50%;
   left: 50%;

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { SEASON_BASELINE } from "../../protocol/official/seasonBaseline";
 import { isTauri } from "@tauri-apps/api/core";
 import { useSimulatorStore } from "../../state/live/useSimulatorStore";
 import { ROBOT_ROLES } from "./operatorModel";
@@ -14,6 +15,7 @@ export function SimulatorSettings() {
     const report = {
       at: new Date().toISOString(),
       source: "localhost-simulator",
+      baseline: SEASON_BASELINE,
       status: live.status,
       config: live.config,
       received: live.received,
@@ -97,7 +99,10 @@ export function SimulatorSettings() {
           />
         </label>
       </div>
-      <p>地图尺寸用于本地预览，需实地标定。动态消息归属连接机器人，不随界面观察对象切换。</p>
+      <p>
+        默认 28×15 米来自 2026
+        规则；底图像素与定位坐标仍需标定。动态消息归属连接机器人，不随观察对象切换。
+      </p>
       <div className="simulator-actions">
         <button
           className="primary-action"
