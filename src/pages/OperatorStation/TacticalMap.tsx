@@ -11,6 +11,8 @@ export function TacticalMap({
   onMirror,
   stale,
   enabled,
+  visibleIds,
+  sourceLabel = "演示位置",
 }: {
   robots: Record<RobotId, RobotState>;
   selected: RobotId;
@@ -19,6 +21,8 @@ export function TacticalMap({
   onMirror: () => void;
   stale: boolean;
   enabled: boolean;
+  visibleIds?: RobotId[];
+  sourceLabel?: string;
 }) {
   const [marking, setMarking] = useState(false);
   const [waypoint, setWaypoint] = useState<{ x: number; y: number } | null>(null);
@@ -96,29 +100,31 @@ export function TacticalMap({
           />
           <div className="map-grid" aria-hidden="true" />
           {enabled &&
-            ROBOT_ROLES.map((role) => {
-              const robot = robots[role.id];
-              const point = mapPoint(robot.x, robot.y, mirrored);
-              return (
-                <button
-                  key={role.id}
-                  className={`map-unit ${selected === role.id ? "selected" : ""} ${!robot.online || stale ? "stale" : ""}`}
-                  style={{ left: `${point.x}%`, top: `${point.y}%` }}
-                  aria-label={`选择${role.name}`}
-                  aria-pressed={selected === role.id}
-                  onClick={(event) => {
-                    event.stopPropagation();
-                    onSelect(role.id);
-                  }}
-                >
-                  <span
-                    className="unit-direction"
-                    style={{ transform: `rotate(${robot.yaw + (mirrored ? 180 : 0)}deg)` }}
-                  />
-                  <span>{role.number}</span>
-                </button>
-              );
-            })}
+            ROBOT_ROLES.filter((role) => !visibleIds || visibleIds.includes(role.id)).map(
+              (role) => {
+                const robot = robots[role.id];
+                const point = mapPoint(robot.x, robot.y, mirrored);
+                return (
+                  <button
+                    key={role.id}
+                    className={`map-unit ${selected === role.id ? "selected" : ""} ${!robot.online || stale ? "stale" : ""}`}
+                    style={{ left: `${point.x}%`, top: `${point.y}%` }}
+                    aria-label={`选择${role.name}`}
+                    aria-pressed={selected === role.id}
+                    onClick={(event) => {
+                      event.stopPropagation();
+                      onSelect(role.id);
+                    }}
+                  >
+                    <span
+                      className="unit-direction"
+                      style={{ transform: `rotate(${robot.yaw + (mirrored ? 180 : 0)}deg)` }}
+                    />
+                    <span>{role.number}</span>
+                  </button>
+                );
+              }
+            )}
           {(waypoint || marking) && (
             <span
               className="map-waypoint"
@@ -134,7 +140,7 @@ export function TacticalMap({
       <footer className="map-toolbar">
         <span className="map-legend">
           <i />
-          所选机器人 <span>·</span> {stale ? "位置已过期" : "演示位置"}
+          所选机器人 <span>·</span> {stale ? "位置已过期" : sourceLabel}
         </span>
         <button
           className={marking ? "small-button active" : "small-button"}

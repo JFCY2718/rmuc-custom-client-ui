@@ -60,7 +60,8 @@
     "team:handoff": "node scripts/team/verify-team-handoff.mjs",
     "verify:all": "node scripts/run-all-verifications.mjs",
     "tauri:dev": "tauri dev",
-    "tauri:build": "tauri build"
+    "tauri:build": "tauri build",
+    "simulator": "node simulator/mqtt-simulator.mjs"
   },
   "dependencies": {
     "@tauri-apps/api": "^2.11.0",
@@ -77,6 +78,7 @@
     "@types/react-dom": "^19.2.3",
     "@vitejs/plugin-react": "^6.0.1",
     "@vitest/ui": "^4.1.11",
+    "aedes": "^1.1.2",
     "eslint": "^10.3.0",
     "eslint-config-prettier": "^10.1.8",
     "eslint-plugin-react-hooks": "^7.1.1",

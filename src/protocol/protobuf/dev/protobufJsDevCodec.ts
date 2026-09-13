@@ -68,6 +68,6 @@ export class ProtobufJsDevCodec implements ProtoCodec {
 
   decode(messageName: ProtoMessageName, payload: Uint8Array): unknown {
     const type = this.resolveType(messageName);
-    return type.decode(payload).toJSON();
+    return type.toObject(type.decode(payload), { defaults: true, longs: String, bytes: String });
   }
 }

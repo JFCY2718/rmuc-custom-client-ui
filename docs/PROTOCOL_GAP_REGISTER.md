@@ -1,3 +1,7 @@
+> 当前状态（2026-09-13）：本机 MQTT/V2 Protobuf 和 UDP/HEVC 已接入操作台。
+> 下方是历史记录，部分“未实现”描述已过时；当前事实与设备验收缺口以
+> [LOCAL_INTEGRATION](development/LOCAL_INTEGRATION.md) 为准。
+
 # 协议差距清单 (Protocol Gap Register)
 
 > 最后更新：v5.5（topic / QoS / frequency / broker 地址已由官方 V2.0.0 PDF 确认）

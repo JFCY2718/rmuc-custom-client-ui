@@ -142,10 +142,8 @@ describe("CommandDispatcher.dispatch", () => {
     expect(publish.mock.calls[0][1]).toEqual(new Uint8Array([1, 2, 3]));
   });
 
-  it("still reports ok:true when the injected publish rejects (failure is swallowed, not surfaced)", async () => {
-    // Characterization test: dispatch() catches publish errors and falls back
-    // to "local simulation" logging, but always returns ok:true afterwards --
-    // a real publish failure is currently invisible to the caller.
+  it("surfaces publish failure instead of reporting simulated success", async () => {
+    // A failed real publish must remain visible to the caller.
     const publish = vi.fn().mockRejectedValue(new Error("network down"));
     const encode = vi.fn().mockReturnValue(new Uint8Array([1]));
     const dispatcher = new CommandDispatcher({ publish, encode });
@@ -155,7 +153,8 @@ describe("CommandDispatcher.dispatch", () => {
       "dev_official"
     );
 
-    expect(result.ok).toBe(true);
+    expect(result.ok).toBe(false);
+    expect(result.reason).toContain("network down");
     expect(publish).toHaveBeenCalledTimes(1);
   });
 });

@@ -100,7 +100,7 @@ export class CommandDispatcher {
           payload.length
         );
       } catch (err) {
-        console.debug("[CommandDispatcher] publish 失败，降级为本地模拟", err);
+        return { ok: false, reason: `publish 失败: ${String(err)}` };
       }
     } else {
       console.debug("[CommandDispatcher] 本地模拟调度", envelope);

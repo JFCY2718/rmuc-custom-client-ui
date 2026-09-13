@@ -10,6 +10,7 @@
  * - "protobuf-official-candidate"：使用 ProtobufJsOfficialCandidateCodec，payload 为 official-candidate protobuf 二进制
  */
 
+import { createOfficialV2Codec } from "../../../protocol/protobuf/official-v2/createOfficialV2Codec";
 import { FakeMqttClient } from "../../../protocol/mqtt/dev/fakeMqttClient";
 import { DevJsonProtoCodec } from "../../../protocol/protobuf/dev/devJsonProtoCodec";
 import { createProtobufJsDevCodec } from "../../../protocol/protobuf/dev/createProtobufJsDevCodec";
@@ -32,7 +33,7 @@ export function createDevOfficialAdapter(codecMode: DevCodecMode = "json") {
   } else if (codecMode === "protobuf-official-candidate") {
     codec = createProtobufJsOfficialCandidateCodec();
   } else if (codecMode === "protobuf-official-v2") {
-    codec = createProtobufJsOfficialCandidateCodec();
+    codec = createOfficialV2Codec();
   } else {
     codec = new DevJsonProtoCodec();
   }

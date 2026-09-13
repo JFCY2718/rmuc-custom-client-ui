@@ -1426,3 +1426,50 @@
     font-size: 10px;
   }
 }
+
+.simulator-settings {
+  border-bottom: 1px solid var(--station-line);
+  padding-bottom: 18px;
+  margin-bottom: 18px;
+}
+.simulator-settings h3 {
+  margin: 0 0 10px;
+}
+.simulator-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.simulator-fields label,
+.simulator-commands label {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  color: #b4c3d2;
+  font-size: 12px;
+}
+.station-dialog input,
+.station-dialog select {
+  background: #0c141c;
+  color: #e0e9f2;
+  border: 1px solid #3e4c5a;
+  border-radius: 3px;
+  padding: 9px;
+  min-width: 0;
+}
+.simulator-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.simulator-commands .primary-action {
+  margin: 16px 0;
+}
+.simulator-command-log {
+  max-height: 240px;
+  overflow: auto;
+}
+.station-dialog [role="alert"] {
+  color: #ff8c91;
+  overflow-wrap: anywhere;
+}

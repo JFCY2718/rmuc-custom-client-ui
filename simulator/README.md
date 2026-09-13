@@ -1,3 +1,15 @@
+# 当前推荐入口
+
+在项目根目录执行 npm ci，然后 npm run simulator。
+该入口包含本机 MQTT broker、V2 Protobuf 发送、哨兵回执及故障注入。
+完整步骤见 [根 README](../README.md)。
+视频使用 py -3 simulator/video_sender.py --loops 100。
+
+> 下方 simulator.py 是历史传输演示：简化 struct GameStatus 和随机视频字节
+> 均不能用来验证当前 V2 Protobuf/HEVC 链路。
+
+---
+
 # RMUC Simulator
 
 Independent MQTT/UDP protocol simulator for local development and testing.

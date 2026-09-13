@@ -1,154 +1,94 @@
-/**
- * Official V2.0.0 message normalizer
- *
- * ⚠️ V2.0.0 SPECIFIC: 处理 V2.0.0 协议的字段变更
- *
- * 主要变更（相对 V1.3.1）:
- * 1. GameStatus: 新增 game_result, end_reason; stage_countdown_sec/stage_elapsed_sec 改为 int32
- * 2. SentryStatusSync: V2.0.0 修订版本
- * 3. SentryCtrlCommand: V2.0.0 修订版本
- * 4. AirSupportStatusSync: V2.0.0 修订版本
- * 5. AirSupportCommand: V2.0.0 修订版本
- *
- * 其他消息与 candidate 版本相同，复用 officialCandidateMessageNormalizer
- */
-
 import type { ProtoMessageName } from "../protobuf/protoCodec";
 import { officialCandidateNormalizeMessage } from "./officialCandidateMessageNormalizer";
 
-const GAME_RESULT_MAP: Record<number, string> = {
-  0: "进行中",
-  1: "红方胜",
-  2: "蓝方胜",
-  3: "平局",
+// V2.0.0 PDF pp.51-52, 70-74 (printed). Never infer completion from game_result.
+export const V2_STAGES = [
+  "preparing",
+  "preparing",
+  "self_check",
+  "countdown",
+  "running",
+  "finished",
+] as const;
+const RESULTS: Record<number, string> = { 0: "平局", 1: "红方胜", 2: "蓝方胜" };
+const REASONS: Record<number, string> = {
+  1: "基地被摧毁",
+  2: "基地剩余血量",
+  3: "前哨站剩余血量",
+  4: "前哨站是否被击毁过",
+  5: "全队总攻击伤害",
+  6: "全队机器人总剩余血量",
+  7: "平局",
+  8: "异常终止",
+  9: "主裁判手动判定胜负",
 };
-
-const END_REASON_MAP: Record<number, string> = {
-  0: "未结束",
-  1: "时间到",
-  2: "基地被摧毁",
-  3: "投降",
-  4: "裁判终止",
-  5: "网络异常",
+export const SENTRY_COMMANDS: Record<number, string> = {
+  1: "补血点补弹",
+  3: "远程补弹",
+  4: "远程回血",
+  5: "确认复活",
+  6: "花费金币复活",
+  7: "进攻姿态",
+  8: "防御姿态",
+  9: "移动姿态",
+  10: "强化进攻姿态",
+  11: "强化防御姿态",
+  12: "强化移动姿态",
 };
-
-const SENTRY_COMMAND_TYPE_MAP: Record<number, string> = {
-  1: "移动",
-  2: "射击",
-  3: "停止",
+export const AIR_COMMANDS: Record<number, string> = {
+  0: "取消空中支援",
+  1: "免费呼叫空中支援",
+  2: "花费金币呼叫空中支援",
+  3: "花费金币解除反制",
 };
-
-const AERIAL_STATUS_MAP: Record<number, string> = {
-  0: "待命",
-  1: "飞行中",
-  2: "已降落",
-};
-
-const AIR_COMMAND_TYPE_MAP: Record<number, string> = {
-  1: "起飞",
-  2: "降落",
-  3: "紧急停止",
-};
-
-function safeNumber(v: unknown, fallback: number = 0): number {
-  return typeof v === "number" ? v : fallback;
-}
-
-function safeBool(v: unknown, fallback: boolean = false): boolean {
-  return typeof v === "boolean" ? v : fallback;
-}
-
-/**
- * V2.0.0 消息归一化
- *
- * 对于 5 条变更的消息使用新逻辑，其他消息回退到 candidate normalizer
- */
 export function officialV2NormalizeMessage(
   messageName: ProtoMessageName,
   decoded: unknown
 ): unknown {
-  if (typeof decoded !== "object" || decoded === null) return null;
+  if (!decoded || typeof decoded !== "object" || Array.isArray(decoded)) return null;
   const d = decoded as Record<string, unknown>;
-
+  const number = (key: string) =>
+    typeof d[key] === "number" && Number.isFinite(d[key]) ? (d[key] as number) : 0;
+  const event = (text: string) => ({ level: "info", text });
   switch (messageName) {
-    // V2.0.0 变更消息 #1: GameStatus
     case "GameStatus": {
-      const gameResult = safeNumber(d.game_result);
-      const endReason = safeNumber(d.end_reason);
-      const isFinished = gameResult !== 0;
-
+      const isFinished = d.current_stage === 5;
       return {
-        phase: isFinished ? "finished" : getPhaseFromStage(safeNumber(d.current_stage)),
-        remainingSeconds: safeNumber(d.stage_countdown_sec),
-        economy: 0,
-        gameResult: GAME_RESULT_MAP[gameResult] ?? "未知",
-        endReason: END_REASON_MAP[endReason] ?? "未知",
+        ...(typeof d.current_stage === "number" && V2_STAGES[d.current_stage]
+          ? { phase: V2_STAGES[d.current_stage] }
+          : {}),
+        ...(typeof d.stage_countdown_sec === "number"
+          ? { remainingSeconds: d.stage_countdown_sec }
+          : {}),
+        gameResult: isFinished ? (RESULTS[number("game_result")] ?? "未知") : "进行中",
+        endReason: isFinished ? (REASONS[number("end_reason")] ?? "未知") : "未结束",
         isFinished,
-        currentRound: safeNumber(d.current_round),
-        totalRounds: safeNumber(d.total_rounds),
-        redScore: safeNumber(d.red_score),
-        blueScore: safeNumber(d.blue_score),
-        elapsedSeconds: safeNumber(d.stage_elapsed_sec),
-        isPaused: safeBool(d.is_paused),
+        currentRound: number("current_round"),
+        totalRounds: number("total_rounds"),
+        redScore: number("red_score"),
+        blueScore: number("blue_score"),
+        elapsedSeconds: number("stage_elapsed_sec"),
+        isPaused: d.is_paused === true,
       };
     }
-
-    // V2.0.0 变更消息 #2: SentryStatusSync
     case "SentryStatusSync":
+      return event(
+        `[哨兵姿态] ${{ 1: "进攻", 2: "防御", 3: "移动" }[number("posture_id")] ?? "未知"} ${d.is_weakened ? "弱化" : ""} ${d.is_powered ? "强化" : ""}`
+      );
+    case "SentryCtrlCommand":
+      return event(`[哨兵控制] ${SENTRY_COMMANDS[number("command_id")] ?? "无效指令"}`);
+    case "SentryCtrlResult":
       return {
-        level: "info",
-        text: `[哨兵状态] ID#${safeNumber(d.sentry_id)} HP:${safeNumber(d.current_health)}/${safeNumber(d.max_health)} ${safeBool(d.is_online) ? "在线" : "离线"}`,
+        level: number("result_code") === 0 ? "info" : "warning",
+        text: `[哨兵回执] 指令 ${number("command_id")} 结果 ${number("result_code")}`,
       };
-
-    // V2.0.0 变更消息 #3: SentryCtrlCommand
-    case "SentryCtrlCommand": {
-      const cmdType = safeNumber(d.command_type);
-      const cmdDesc = SENTRY_COMMAND_TYPE_MAP[cmdType] ?? `命令#${cmdType}`;
-      const paramBytes = d.param instanceof Uint8Array ? d.param.length : 0;
-      return {
-        level: "info",
-        text: `[哨兵控制] ID#${safeNumber(d.sentry_id)} ${cmdDesc} 参数:${paramBytes}字节`,
-      };
-    }
-
-    // V2.0.0 变更消息 #4: AirSupportStatusSync
-    case "AirSupportStatusSync": {
-      const status = safeNumber(d.aerial_status);
-      const statusDesc = AERIAL_STATUS_MAP[status] ?? `状态#${status}`;
-      return {
-        level: "info",
-        text: `[空中支援] ${statusDesc} 剩余飞行:${safeNumber(d.remaining_flight_seconds)}s 次数:${safeNumber(d.support_count)}/${safeNumber(d.max_support_count)} 冷却:${safeNumber(d.cooldown_seconds)}s`,
-      };
-    }
-
-    // V2.0.0 变更消息 #5: AirSupportCommand
-    case "AirSupportCommand": {
-      const cmdType = safeNumber(d.command_type);
-      const cmdDesc = AIR_COMMAND_TYPE_MAP[cmdType] ?? `命令#${cmdType}`;
-      const hasTarget = cmdType === 1;
-      const targetInfo = hasTarget
-        ? ` 目标:(${safeNumber(d.target_x)},${safeNumber(d.target_y)})`
-        : "";
-      return {
-        level: "info",
-        text: `[空中支援指令] ${cmdDesc}${targetInfo}`,
-      };
-    }
-
-    // 其他所有消息使用 candidate normalizer
+    case "AirSupportCommand":
+      return event(`[空中支援指令] ${AIR_COMMANDS[number("command_id")] ?? "未知"}`);
+    case "AirSupportStatusSync":
+      return event(
+        `[空中支援] ${number("airsupport_status") === 1 ? "进行中" : "未进行"} 免费剩余 ${number("left_time")}s 花费 ${number("cost_coins")} 金币 被照射 ${number("is_being_targeted")} 发射机构状态 ${number("shooter_status")}`
+      );
     default:
       return officialCandidateNormalizeMessage(messageName, decoded);
   }
-}
-
-function getPhaseFromStage(stage: number): string {
-  const STAGE_MAP: Record<number, string> = {
-    0: "preparing",
-    1: "self_check",
-    2: "self_check",
-    3: "countdown",
-    4: "running",
-    5: "finished",
-  };
-  return STAGE_MAP[stage] ?? "preparing";
 }

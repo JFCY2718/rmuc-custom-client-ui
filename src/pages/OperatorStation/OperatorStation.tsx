@@ -1,4 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { useSimulatorStore } from "../../state/live/useSimulatorStore";
+import { SimulatorSettings, SimulatorCommands } from "./SimulatorSettings";
 import { isTauri } from "@tauri-apps/api/core";
 import { useGameState } from "../../state/game/useGameState";
 import type { RobotId } from "../../state/game/gameState";
@@ -26,7 +28,9 @@ const VIDEO_NAMES = {
 };
 
 export function OperatorStation({ onDeveloper }: { onDeveloper: () => void }) {
-  const game = useGameState();
+  const demoGame = useGameState();
+  const live = useSimulatorStore();
+  const game = live.enabled ? live.telemetry.game : demoGame;
   const mode = useClientRuntimeStore((s) => s.runtime.mode);
   const [selected, setSelected] = useState<RobotId>("hero");
   const [layout, setLayout] = useState<"video" | "map">("video");
@@ -50,11 +54,20 @@ export function OperatorStation({ onDeveloper }: { onDeveloper: () => void }) {
     start: startVideo,
     stop: stopVideo,
   } = useLocalVideo();
-  const available = mode !== "official_locked";
+  const available = live.enabled || mode !== "official_locked";
   const stale = available && (!game.updatedAt || (now > 0 && now - game.updatedAt > 2000));
   const robot = game.robots[selected];
   const role = ROBOT_ROLES.find((r) => r.id === selected)!;
-  const read = (value: number) => (available && !stale ? String(Math.round(value)) : "—");
+  const fresh = (key: string) =>
+    !live.enabled ||
+    (live.status === "connected" &&
+      Boolean(live.telemetry.seen[key]) &&
+      now - live.telemetry.seen[key] < 3000);
+  const read = (value: number, key?: string) =>
+    available && !stale && (!live.enabled || (!!key && fresh(key)))
+      ? String(Math.round(value))
+      : "—";
+  const robotRead = (value: number, field: string) => read(value, selected + "." + field);
   const events = useMemo(
     () =>
       rankOperatorHudAlerts(
@@ -138,11 +151,15 @@ export function OperatorStation({ onDeveloper }: { onDeveloper: () => void }) {
         <div className="station-top-actions">
           <span className="data-badge">
             <i />
-            {mode === "mock"
-              ? "演示数据"
-              : mode === "dev_official"
-                ? "本地协议调试"
-                : "正式连接锁定"}
+            {live.enabled
+              ? live.status === "connected"
+                ? "本机 MQTT"
+                : "MQTT 未连接"
+              : mode === "mock"
+                ? "演示数据"
+                : mode === "dev_official"
+                  ? "本地协议调试"
+                  : "正式连接锁定"}
           </span>
           <button
             className="chrome-button"
@@ -166,16 +183,22 @@ export function OperatorStation({ onDeveloper }: { onDeveloper: () => void }) {
             <span>RED ALLIANCE</span>
           </div>
           <strong className="base-hp">
-            {read(game.match.redBaseHp)}
+            {read(game.match.redBaseHp, "redBaseHp")}
             <small>HP</small>
           </strong>
           <span className="outpost">
-            前哨站 <b>{read(game.match.redOutpostHp)}</b>
+            前哨站 <b>{read(game.match.redOutpostHp, "redOutpostHp")}</b>
           </span>
         </div>
         <div className="match-clock">
-          <span>{available ? PHASE_NAMES[game.match.phase] : "等待比赛数据"}</span>
-          <strong>{available && !stale ? matchClock(game.match.remainingSeconds) : "—:—"}</strong>
+          <span>
+            {available && fresh("phase") ? PHASE_NAMES[game.match.phase] : "等待比赛数据"}
+          </span>
+          <strong>
+            {available && !stale && fresh("clock")
+              ? matchClock(game.match.remainingSeconds)
+              : "—:—"}
+          </strong>
           <span className="clock-detail">{stale ? "遥测已过期" : "ROBO MASTER · 2026"}</span>
         </div>
         <div className="team-status blue-side">
@@ -185,11 +208,11 @@ export function OperatorStation({ onDeveloper }: { onDeveloper: () => void }) {
             <span>BLUE ALLIANCE</span>
           </div>
           <strong className="base-hp">
-            {read(game.match.blueBaseHp)}
+            {read(game.match.blueBaseHp, "blueBaseHp")}
             <small>HP</small>
           </strong>
           <span className="outpost">
-            前哨站 <b>{read(game.match.blueOutpostHp)}</b>
+            前哨站 <b>{read(game.match.blueOutpostHp, "blueOutpostHp")}</b>
           </span>
         </div>
       </section>
@@ -245,7 +268,9 @@ export function OperatorStation({ onDeveloper }: { onDeveloper: () => void }) {
               </div>
             )}
             <div className="video-corner top-left">
-              <span className="corner-label">TELEMETRY / {available ? "DEMO" : "UNAVAILABLE"}</span>
+              <span className="corner-label">
+                TELEMETRY / {live.enabled ? "LOCAL MQTT" : available ? "DEMO" : "UNAVAILABLE"}
+              </span>
               <strong>
                 {role.number}
                 <span>{role.name}</span>
@@ -259,19 +284,21 @@ export function OperatorStation({ onDeveloper }: { onDeveloper: () => void }) {
             <div className="video-corner bottom-left">
               <span className="corner-label">机器人状态</span>
               <strong>
-                {read(robot.hp)}
-                <small> / {read(robot.maxHp)} HP</small>
+                {robotRead(robot.hp, "hp")}
+                <small> / {robotRead(robot.maxHp, "maxHp")} HP</small>
               </strong>
               <div className="hud-hp">
                 <i
-                  style={{ width: `${available && !stale ? ratio(robot.hp, robot.maxHp) : 0}%` }}
+                  style={{
+                    width: `${available && !stale && fresh(selected + ".hp") && fresh(selected + ".maxHp") ? ratio(robot.hp, robot.maxHp) : 0}%`,
+                  }}
                 />
               </div>
             </div>
             <div className="video-corner bottom-right">
               <span className="corner-label">剩余弹量</span>
               <strong>
-                {read(robot.ammo)}
+                {robotRead(robot.ammo, "ammo")}
                 <small>发</small>
               </strong>
             </div>
@@ -319,6 +346,12 @@ export function OperatorStation({ onDeveloper }: { onDeveloper: () => void }) {
           onMirror={() => setMirrored(!mirrored)}
           stale={stale}
           enabled={available}
+          visibleIds={
+            live.enabled
+              ? ROBOT_ROLES.filter((role) => fresh(role.id + ".position")).map((role) => role.id)
+              : undefined
+          }
+          sourceLabel={live.enabled ? "本机 MQTT 位置" : "演示位置"}
         />
 
         <section className="station-panel squad-panel" aria-label="机器人列表">
@@ -327,7 +360,9 @@ export function OperatorStation({ onDeveloper }: { onDeveloper: () => void }) {
               <span className="section-index">03</span>
               <h2>机器人状态</h2>
             </div>
-            <span className="panel-note">{available ? "演示遥测" : "未连接"}</span>
+            <span className="panel-note">
+              {live.enabled ? "本机 MQTT" : available ? "演示遥测" : "未连接"}
+            </span>
           </header>
           <div className="squad-list">
             {ROBOT_ROLES.map((item) => {
@@ -345,11 +380,11 @@ export function OperatorStation({ onDeveloper }: { onDeveloper: () => void }) {
                   <img src={icons[item.icon]} alt="" />
                   <span className="squad-name">{item.name}</span>
                   <span className="squad-health">
-                    <b>{read(unit.hp)}</b>
+                    <b>{read(unit.hp, item.id + ".hp")}</b>
                     <i>
                       <span
                         style={{
-                          width: `${available && !stale ? ratio(unit.hp, unit.maxHp) : 0}%`,
+                          width: `${available && !stale && fresh(item.id + ".hp") && fresh(item.id + ".maxHp") ? ratio(unit.hp, unit.maxHp) : 0}%`,
                         }}
                       />
                     </i>
@@ -357,7 +392,11 @@ export function OperatorStation({ onDeveloper }: { onDeveloper: () => void }) {
                   <span
                     className={`unit-state ${available && !stale && unit.online ? "good" : ""}`}
                   >
-                    {!available || stale ? "未知" : unit.online ? "在线" : "离线"}
+                    {!available || stale || !fresh(item.id + ".online")
+                      ? "未知"
+                      : unit.online
+                        ? "在线"
+                        : "离线"}
                   </span>
                 </button>
               );
@@ -373,49 +412,54 @@ export function OperatorStation({ onDeveloper }: { onDeveloper: () => void }) {
             <small>当前观察</small>
             <strong>{role.name}</strong>
           </div>
-          <span className="demo-tag">{available ? "演示" : "无数据"}</span>
+          <span className="demo-tag">{live.enabled ? "本机" : available ? "演示" : "无数据"}</span>
         </div>
         <div className="console-metric heat-metric">
           <span>
             枪口热量{" "}
             <b>
-              {read(robot.heat)}
-              <small> / {read(robot.heatLimit)}</small>
+              {robotRead(robot.heat, "heat")}
+              <small> / {robotRead(robot.heatLimit, "heatLimit")}</small>
             </b>
           </span>
           <div className="metric-track">
             <i
-              style={{ width: `${available && !stale ? ratio(robot.heat, robot.heatLimit) : 0}%` }}
+              style={{
+                width: `${available && !stale && fresh(selected + ".heat") && fresh(selected + ".heatLimit") ? ratio(robot.heat, robot.heatLimit) : 0}%`,
+              }}
             />
           </div>
         </div>
         <div className="console-metric">
           <span>剩余弹量</span>
           <strong>
-            {read(robot.ammo)}
+            {robotRead(robot.ammo, "ammo")}
             <small>发</small>
           </strong>
         </div>
         <div className="console-metric">
-          <span>底盘功率</span>
+          <span>{live.enabled ? "底盘能量" : "底盘功率"}</span>
           <strong>
-            {read(robot.chassisPower)}
-            <small>W</small>
+            {live.enabled
+              ? robotRead(robot.chassisEnergy, "chassisEnergy")
+              : read(robot.chassisPower)}
+            <small>{live.enabled ? "" : "W"}</small>
           </strong>
         </div>
         <div className="console-metric">
           <span>队伍经济</span>
           <strong>
-            {read(game.match.economy)}
+            {read(game.match.economy, "economy")}
             <small>金币</small>
           </strong>
         </div>
         <button
           className="command-trigger"
           onClick={() => setModal("commands")}
-          disabled={!available}
+          disabled={!available || (live.enabled && live.status !== "connected")}
         >
-          指令演练<span>打开面板 ↗</span>
+          {live.enabled ? "指令联调" : "指令演练"}
+          <span>打开面板 ↗</span>
         </button>
       </section>
 
@@ -426,7 +470,8 @@ export function OperatorStation({ onDeveloper }: { onDeveloper: () => void }) {
           <b>{available ? events.length : 0}</b>
         </button>
         <span className="footer-source">
-          遥测：{available ? "演示 / 本地" : "未连接"}
+          遥测：
+          {live.enabled ? "MQTT · " + live.received + " 包" : available ? "演示 / 本地" : "未连接"}
           <i />
           视频：{VIDEO_NAMES[videoStatus]}
         </span>
@@ -465,7 +510,12 @@ export function OperatorStation({ onDeveloper }: { onDeveloper: () => void }) {
         </header>
         {modal === "settings" && (
           <div className="settings-content">
-            <p>当前遥测为{available ? "演示 / 本地调试数据" : "锁定状态"}。本地图传可独立接入。</p>
+            <SimulatorSettings />
+            <p>
+              当前遥测为
+              {live.enabled ? "本机 MQTT 数据" : available ? "演示 / 本地调试数据" : "锁定状态"}
+              。本地图传可独立接入。
+            </p>
             <label className="settings-field">
               <span>HEVC codec</span>
               <input
@@ -495,7 +545,7 @@ export function OperatorStation({ onDeveloper }: { onDeveloper: () => void }) {
               </div>
               <button
                 className="primary-action"
-                disabled={videoBusy}
+                disabled={videoBusy || live.busy}
                 onClick={async () => {
                   if (!(await stopVideo())) return;
                   if (document.fullscreenElement) {
@@ -506,6 +556,7 @@ export function OperatorStation({ onDeveloper }: { onDeveloper: () => void }) {
                       return;
                     }
                   }
+                  if (!(await live.disconnect())) return;
                   onDeveloper();
                 }}
               >
@@ -532,10 +583,16 @@ export function OperatorStation({ onDeveloper }: { onDeveloper: () => void }) {
         )}
         {modal === "commands" && (
           <div className="command-dialog-content">
-            <p className="local-only-note">
-              本地演练，不发送比赛控制指令。选择操作后可查看本地处理结果。
-            </p>
-            <CommandArea operator robotId={selected} />
+            {live.enabled ? (
+              <SimulatorCommands />
+            ) : (
+              <>
+                <p className="local-only-note">
+                  本地演练，不发送比赛控制指令。选择操作后可查看本地处理结果。
+                </p>
+                <CommandArea operator robotId={selected} />
+              </>
+            )}
           </div>
         )}
         {modal === "events" && (

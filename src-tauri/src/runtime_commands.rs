@@ -64,16 +64,20 @@ pub async fn mqtt_connect(
             }
         }
         ConnectionProfile::Mock => {
-            // Mock is always allowed (no real network)
+            return Err("Mock profile has no MQTT transport".to_string());
         }
     }
 
+    let mut active = state.mqtt.lock().await;
+    if active.is_some() {
+        return Err("MQTT session already exists; disconnect it first".to_string());
+    }
     let (tx, mut rx) = mpsc::channel::<InboundMessage>(MQTT_INBOUND_CHANNEL_CAPACITY);
 
     let mut runtime = MqttRuntime::new(tx);
     runtime.connect(config).await?;
 
-    *state.mqtt.lock().await = Some(runtime);
+    *active = Some(runtime);
 
     // Forward inbound messages to frontend
     let app_clone = app.clone();
