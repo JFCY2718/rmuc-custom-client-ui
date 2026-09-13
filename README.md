@@ -212,6 +212,9 @@ npm run tauri:build
 
 ## 10. 开发与验证
 
+原工作台的 official_locked 模式保持禁用网络；本机联调从操作台设置进入。
+历史流程见 [团队交接指南](docs/team/TEAM_HANDOFF_GUIDE.md)，当前能力以本文为准。
+
 ~~~powershell
 npx vitest run src/state/live/liveTelemetry.test.ts src/lib/tauri/runtime.test.ts src/protocol/official/__tests__/officialV2MessageNormalizer.test.ts
 cargo test --manifest-path src-tauri/Cargo.toml mqtt_runtime
