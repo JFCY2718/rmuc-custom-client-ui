@@ -1099,7 +1099,7 @@ export function ConfigPanel({ onEnterPreviewMode }: ConfigPanelProps) {
       <section className="config-section">
         <details>
           <summary style={{ cursor: "pointer", fontWeight: "bold" }}>
-            Video Stream Panel（Dry Run）
+            视频面板（本地 HEVC / Dry Run）
           </summary>
           <VideoStreamPanel />
         </details>

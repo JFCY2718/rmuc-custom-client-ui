@@ -43,6 +43,7 @@ pub fn run() {
             mqtt_disconnect,
             udp_video_start,
             udp_video_get_metrics,
+            udp_video_next_frame,
             udp_video_stop
         ])
         .run(tauri::generate_context!())

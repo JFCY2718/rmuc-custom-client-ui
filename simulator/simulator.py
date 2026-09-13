@@ -17,6 +17,7 @@ import sys
 import time
 from pathlib import Path
 from typing import Optional
+from video_packets import packetize
 
 try:
     import paho.mqtt.client as mqtt
@@ -145,25 +146,7 @@ class VideoSimulator:
             frame_size = random.randint(1024, 5120)
             frame_data = bytes([random.randint(0, 255) for _ in range(frame_size)])
 
-        # Fragment size: 1392 bytes (1400 - 8 byte header)
-        max_payload_size = 1392
-        total_shards = (frame_size + max_payload_size - 1) // max_payload_size
-
-        for shard_idx in range(total_shards):
-            start = shard_idx * max_payload_size
-            end = min(start + max_payload_size, frame_size)
-            payload = frame_data[start:end]
-
-            # Pack header: frame_number(u16) + shard_number(u16) + total_frame_bytes(u32)
-            # Big-endian as per UDP3334 spec
-            header = struct.pack(
-                '>HHI',
-                self.frame_number % 65536,  # u16 frame_number
-                shard_idx,                   # u16 shard_number
-                frame_size                   # u32 total_frame_bytes
-            )
-
-            packet = header + payload
+        for packet in packetize(self.frame_number, frame_data):
             try:
                 self.sock.sendto(packet, self.target)
             except Exception as e:

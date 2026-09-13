@@ -52,7 +52,7 @@ npm run dev
 
 The client will connect to:
 - MQTT: `localhost:1883`
-- UDP Video: `0.0.0.0:3334`
+- UDP Video: `127.0.0.1:3334`
 
 ## What It Does
 
@@ -78,7 +78,7 @@ The simulator generates realistic RoboMaster protocol traffic:
 
 Implements V2.0.0 protocol subset:
 - GameStatus with revised int32 fields (6/7) and new fields (9/10)
-- UDP video packet header: frame_index + fragment_index + total_fragments + payload_length
+- UDP video packet header: frame_number (u16) + shard_number (u16) + total_frame_bytes (u32), big-endian
 - MQTT QoS 1 for reliable delivery
 
 ## Architecture
@@ -98,7 +98,7 @@ React UI
 ```
 Simulator (Python)
     ↓ UDP
-0.0.0.0:3334
+127.0.0.1:3334
     ↓ UDP
 Tauri UDP Runtime (Rust)
     ↓ Frame reassembly
@@ -151,3 +151,12 @@ lsof -i :1883
 - Verify `ConnectionProfile::Simulator` in client config
 - Check `broker_host: "127.0.0.1"`
 - Ensure no other process on port 1883 or 3334
+
+
+## Real local HEVC video
+
+`python video_sender.py --loops 50` sends the included synthetic HEVC fixture to
+127.0.0.1:3334, using the shared UDP packetizer. Start the local video panel in the
+Tauri client first. This command needs only Python's standard library, no MQTT broker.
+The legacy simulator's random video payloads test transport only and cannot be decoded.
+See [video runtime](../docs/development/VIDEO_RUNTIME.md) for the full procedure.

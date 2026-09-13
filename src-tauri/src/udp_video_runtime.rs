@@ -67,6 +67,15 @@ impl IncompleteFrame {
     }
 
     pub fn add_fragment(&mut self, fragment: VideoFragment) -> bool {
+        let total = self.total_frame_bytes as usize;
+        let offset = fragment.shard_number as usize * MAX_PAYLOAD_PER_SHARD;
+        if total == 0
+            || total > MAX_FRAME_SIZE
+            || offset >= total
+            || fragment.payload.len() != (total - offset).min(MAX_PAYLOAD_PER_SHARD)
+        {
+            return false;
+        }
         if self.fragments.len() >= MAX_FRAGMENTS_PER_FRAME {
             return false;
         }
@@ -170,6 +179,9 @@ impl UdpVideoRuntime {
     }
 
     pub async fn start(&mut self, bind_addr: &str) -> Result<(), String> {
+        if self.socket.is_some() {
+            return Err("UDP video is already running".to_string());
+        }
         let socket = UdpSocket::bind(bind_addr)
             .await
             .map_err(|e| format!("Failed to bind UDP socket: {}", e))?;
@@ -182,10 +194,16 @@ impl UdpVideoRuntime {
         let frame_tx = self.frame_tx.clone();
 
         let handle = tokio::spawn(async move {
-            let mut buf = vec![0u8; MAX_PACKET_SIZE];
+            // Receive the full datagram so oversized packets cannot be silently truncated.
+            let mut buf = vec![0u8; 65536];
+            let mut interval = tokio::time::interval(Duration::from_secs(1));
 
             loop {
-                match socket.recv_from(&mut buf).await {
+                tokio::select! {
+                    _ = interval.tick() => {
+                        Self::expire_incomplete_frames(&incomplete_frames, &metrics).await;
+                    }
+                    result = socket.recv_from(&mut buf) => match result {
                     Ok((len, _addr)) => {
                         Self::handle_packet(&buf[..len], &incomplete_frames, &metrics, &frame_tx)
                             .await;
@@ -194,21 +212,12 @@ impl UdpVideoRuntime {
                         eprintln!("UDP receive error: {}", e);
                         tokio::time::sleep(Duration::from_millis(100)).await;
                     }
+                    }
                 }
             }
         });
 
         *self.task_handle.write().await = Some(handle);
-
-        let incomplete_frames_exp = self.incomplete_frames.clone();
-        let metrics_exp = self.metrics.clone();
-        tokio::spawn(async move {
-            let mut interval = tokio::time::interval(Duration::from_secs(1));
-            loop {
-                interval.tick().await;
-                Self::expire_incomplete_frames(&incomplete_frames_exp, &metrics_exp).await;
-            }
-        });
 
         Ok(())
     }
@@ -219,6 +228,11 @@ impl UdpVideoRuntime {
         metrics: &Arc<RwLock<VideoMetrics>>,
         frame_tx: &mpsc::Sender<CompletedFrame>,
     ) {
+        metrics.write().await.packets_received += 1;
+        if data.len() > MAX_PACKET_SIZE {
+            metrics.write().await.packets_dropped += 1;
+            return;
+        }
         let header = match VideoPacketHeader::from_bytes(data) {
             Some(h) => h,
             None => {
@@ -227,7 +241,7 @@ impl UdpVideoRuntime {
             }
         };
 
-        if header.total_frame_bytes as usize > MAX_FRAME_SIZE {
+        if header.total_frame_bytes == 0 || header.total_frame_bytes as usize > MAX_FRAME_SIZE {
             metrics.write().await.packets_dropped += 1;
             return;
         }
@@ -252,13 +266,9 @@ impl UdpVideoRuntime {
         let mut frames = incomplete_frames.write().await;
         let mut metrics_guard = metrics.write().await;
 
-        metrics_guard.packets_received += 1;
-
         let total_bytes: usize = frames.values().map(|f| f.received_bytes).sum();
 
-        if total_bytes + fragment.payload.len() > MAX_TOTAL_INFLIGHT_BYTES
-            && !frames.contains_key(&header.frame_number)
-        {
+        if total_bytes + fragment.payload.len() > MAX_TOTAL_INFLIGHT_BYTES {
             metrics_guard.packets_dropped += 1;
             return;
         }
@@ -282,7 +292,7 @@ impl UdpVideoRuntime {
             IncompleteFrame::new(header.frame_number, header.total_frame_bytes, now)
         });
 
-        if !frame.add_fragment(fragment) {
+        if frame.total_frame_bytes != header.total_frame_bytes || !frame.add_fragment(fragment) {
             metrics_guard.packets_dropped += 1;
             return;
         }
@@ -354,9 +364,13 @@ impl UdpVideoRuntime {
     pub async fn stop(&mut self) {
         if let Some(handle) = self.task_handle.write().await.take() {
             handle.abort();
+            let _ = handle.await;
         }
         self.socket = None;
         self.incomplete_frames.write().await.clear();
+        let mut metrics = self.metrics.write().await;
+        metrics.incomplete_frames_count = 0;
+        metrics.total_inflight_bytes = 0;
     }
 }
 
@@ -468,5 +482,101 @@ mod tests {
     #[test]
     fn test_global_inflight_budget() {
         assert_eq!(MAX_TOTAL_INFLIGHT_BYTES, 50 * 1024 * 1024);
+    }
+    fn packet(frame: u16, shard: u16, total: u32, payload: &[u8]) -> Vec<u8> {
+        let mut data = Vec::new();
+        data.extend_from_slice(&frame.to_be_bytes());
+        data.extend_from_slice(&shard.to_be_bytes());
+        data.extend_from_slice(&total.to_be_bytes());
+        data.extend_from_slice(payload);
+        data
+    }
+
+    #[tokio::test]
+    async fn validates_packets_and_reassembles_out_of_order() {
+        let (tx, mut rx) = mpsc::channel(1);
+        let runtime = UdpVideoRuntime::new(tx);
+        let frames = &runtime.incomplete_frames;
+        let metrics = &runtime.metrics;
+        let tx = &runtime.frame_tx;
+        for malformed in [
+            packet(1, 0, 0, &[]),
+            packet(1, 2, 1400, &[1; 8]),
+            packet(1, 0, 1400, &[1; 1391]),
+            packet(1, 0, 1400, &[1; 1393]),
+        ] {
+            UdpVideoRuntime::handle_packet(&malformed, frames, metrics, tx).await;
+        }
+        UdpVideoRuntime::handle_packet(&packet(1, 1, 1400, &[2; 8]), frames, metrics, tx).await;
+        // Inconsistent total length must not be accepted into an existing frame.
+        UdpVideoRuntime::handle_packet(&packet(1, 0, 1392, &[1; 1392]), frames, metrics, tx).await;
+        UdpVideoRuntime::handle_packet(&packet(1, 0, 1400, &[1; 1392]), frames, metrics, tx).await;
+        let output = rx.try_recv().unwrap();
+        assert_eq!(output.data, [vec![1; 1392], vec![2; 8]].concat());
+        assert_eq!(runtime.get_metrics().await.packets_dropped, 5);
+    }
+
+    #[tokio::test]
+    async fn drops_completed_frames_when_consumer_is_slow() {
+        let (tx, mut rx) = mpsc::channel(1);
+        let runtime = UdpVideoRuntime::new(tx);
+        for number in 0..3 {
+            UdpVideoRuntime::handle_packet(
+                &packet(number, 0, 1, &[1]),
+                &runtime.incomplete_frames,
+                &runtime.metrics,
+                &runtime.frame_tx,
+            )
+            .await;
+        }
+        assert_eq!(rx.try_recv().unwrap().frame_number, 0);
+        assert!(rx.try_recv().is_err());
+        let metrics = runtime.get_metrics().await;
+        assert_eq!(metrics.frames_dropped_backpressure, 2);
+        assert_eq!(metrics.total_inflight_bytes, 0);
+    }
+
+    #[tokio::test]
+    async fn inflight_budget_also_applies_to_existing_frames() {
+        let (tx, _rx) = mpsc::channel(1);
+        let runtime = UdpVideoRuntime::new(tx);
+        let mut frame = IncompleteFrame::new(1, 2784, 0);
+        // Model a full global budget without allocating 50 MiB in the test.
+        frame.received_bytes = MAX_TOTAL_INFLIGHT_BYTES;
+        runtime.incomplete_frames.write().await.insert(1, frame);
+        UdpVideoRuntime::handle_packet(
+            &packet(1, 0, 2784, &[1; 1392]),
+            &runtime.incomplete_frames,
+            &runtime.metrics,
+            &runtime.frame_tx,
+        )
+        .await;
+        assert_eq!(runtime.get_metrics().await.packets_dropped, 1);
+        assert!(runtime.incomplete_frames.read().await[&1]
+            .fragments
+            .is_empty());
+    }
+
+    #[tokio::test]
+    async fn real_udp_stop_releases_port_and_allows_restart() {
+        let (tx, mut rx) = mpsc::channel(1);
+        let mut runtime = UdpVideoRuntime::new(tx);
+        runtime.start("127.0.0.1:0").await.unwrap();
+        let addr = runtime.socket.as_ref().unwrap().local_addr().unwrap();
+        assert!(runtime.start("127.0.0.1:0").await.is_err());
+        let sender = UdpSocket::bind("127.0.0.1:0").await.unwrap();
+        sender.send_to(&packet(1, 0, 1, &[42]), addr).await.unwrap();
+        let frame = tokio::time::timeout(Duration::from_secs(2), rx.recv())
+            .await
+            .unwrap()
+            .unwrap();
+        assert_eq!(frame.data, vec![42]);
+        runtime.stop().await;
+        let probe = UdpSocket::bind(addr).await.unwrap();
+        drop(probe);
+        runtime.start(&addr.to_string()).await.unwrap();
+        runtime.stop().await;
+        assert!(runtime.task_handle.read().await.is_none());
+        assert_eq!(runtime.get_metrics().await.incomplete_frames_count, 0);
     }
 }

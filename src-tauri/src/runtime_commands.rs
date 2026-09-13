@@ -8,11 +8,12 @@ use tauri::{AppHandle, Emitter, State};
 use tokio::sync::{mpsc, Mutex};
 
 const MQTT_INBOUND_CHANNEL_CAPACITY: usize = 500;
-const UDP_FRAME_CHANNEL_CAPACITY: usize = 100;
+const UDP_FRAME_CHANNEL_CAPACITY: usize = 4;
 
 pub struct RuntimeState {
     mqtt: Arc<Mutex<Option<MqttRuntime>>>,
     udp_video: Arc<Mutex<Option<UdpVideoRuntime>>>,
+    video_frames: Mutex<Option<mpsc::Receiver<CompletedFrame>>>,
 }
 
 impl RuntimeState {
@@ -20,6 +21,7 @@ impl RuntimeState {
         Self {
             mqtt: Arc::new(Mutex::new(None)),
             udp_video: Arc::new(Mutex::new(None)),
+            video_frames: Mutex::new(None),
         }
     }
 }
@@ -130,7 +132,6 @@ pub async fn mqtt_disconnect(state: State<'_, RuntimeState>) -> Result<(), Strin
 
 #[tauri::command]
 pub async fn udp_video_start(
-    app: AppHandle,
     state: State<'_, RuntimeState>,
     bind_addr: String,
 ) -> Result<(), String> {
@@ -156,22 +157,29 @@ pub async fn udp_video_start(
         }
     }
 
-    let (tx, mut rx) = mpsc::channel::<CompletedFrame>(UDP_FRAME_CHANNEL_CAPACITY);
+    let mut video = state.udp_video.lock().await;
+    if video.is_some() {
+        return Err("UDP video is already running".to_string());
+    }
+    let (tx, rx) = mpsc::channel::<CompletedFrame>(UDP_FRAME_CHANNEL_CAPACITY);
 
     let mut runtime = UdpVideoRuntime::new(tx);
     runtime.start(&bind_addr).await?;
 
-    *state.udp_video.lock().await = Some(runtime);
-
-    // Forward completed frames to frontend
-    let app_clone = app.clone();
-    tokio::spawn(async move {
-        while let Some(frame) = rx.recv().await {
-            let _ = app_clone.emit("video-frame", frame);
-        }
-    });
+    *state.video_frames.lock().await = Some(rx);
+    *video = Some(runtime);
 
     Ok(())
+}
+
+/// Pull one access unit at a time. Unlike global events, the bridge cannot build
+/// an unbounded queue when the WebView or decoder is slower than the source.
+#[tauri::command]
+pub async fn udp_video_next_frame(
+    state: State<'_, RuntimeState>,
+) -> Result<Option<CompletedFrame>, String> {
+    let mut frames = state.video_frames.lock().await;
+    Ok(frames.as_mut().and_then(|rx| rx.try_recv().ok()))
 }
 
 #[tauri::command]
@@ -190,6 +198,7 @@ pub async fn udp_video_stop(state: State<'_, RuntimeState>) -> Result<(), String
     if let Some(runtime) = guard.as_mut() {
         runtime.stop().await;
     }
+    *state.video_frames.lock().await = None;
     *guard = None;
     Ok(())
 }
