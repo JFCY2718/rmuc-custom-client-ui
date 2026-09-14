@@ -1,8 +1,9 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { deriveMockHudAlerts, summarizeActiveAlerts } from "./operatorHudAlerts";
 import { createDefaultMockMatchState } from "./operatorHudMockState";
 
 describe("deriveMockHudAlerts", () => {
+  afterEach(() => vi.restoreAllMocks());
   it("默认 Mock 状态下只有 no-real-network 安全告警", () => {
     const alerts = deriveMockHudAlerts(createDefaultMockMatchState());
 
@@ -27,7 +28,9 @@ describe("deriveMockHudAlerts", () => {
     state.ownRobots[0].online = false;
     state.ownRobots[1].hp = 1;
 
+    const clock = vi.spyOn(Date, "now").mockReturnValue(1000);
     const first = deriveMockHudAlerts(state).map((a) => a.id);
+    clock.mockReturnValue(2000);
     const second = deriveMockHudAlerts(state).map((a) => a.id);
 
     expect(second).toEqual(first);
@@ -88,8 +91,13 @@ describe("deriveMockHudAlerts", () => {
     state.ownRobots[1].online = false;
     state.radarWarning.active = true;
 
+    let tick = 1000;
+    const clock = vi.spyOn(Date, "now").mockImplementation(() => tick++);
     const alerts = deriveMockHudAlerts(state);
     const stamps = new Set(alerts.map((a) => a.timestamp));
+
+    expect(clock).toHaveBeenCalledTimes(1);
+    expect(alerts[0].timestamp).toBe(1000);
 
     expect(alerts.length).toBeGreaterThan(1);
     expect(stamps.size).toBe(1);

@@ -71,13 +71,13 @@ export function createRadarWarningAlert(
 /**
  * 创建无真实网络告警。
  */
-export function createNoRealNetworkAlert(): OperatorHudAlert {
+export function createNoRealNetworkAlert(timestamp = Date.now()): OperatorHudAlert {
   return {
-    id: `no-real-network-${Date.now()}`,
+    id: "no-real-network",
     level: "info",
     category: "safety",
     message: "No real network — mock data only",
-    timestamp: Date.now(),
+    timestamp,
     active: true,
   };
 }
@@ -106,7 +106,7 @@ export function summarizeActiveAlerts(alerts: OperatorHudAlert[]): string {
  */
 export function deriveMockHudAlerts(state: OperatorHudMockMatchState): OperatorHudAlert[] {
   const timestamp = Date.now();
-  const result: OperatorHudAlert[] = [createNoRealNetworkAlert()];
+  const result: OperatorHudAlert[] = [createNoRealNetworkAlert(timestamp)];
 
   for (const robot of state.ownRobots) {
     if (!robot.online) {
