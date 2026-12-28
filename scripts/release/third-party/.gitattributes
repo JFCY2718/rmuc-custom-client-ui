@@ -1,0 +1,2 @@
+# Preserve upstream bytes; hashes must survive Windows checkouts unchanged.
+texts/*.txt -text

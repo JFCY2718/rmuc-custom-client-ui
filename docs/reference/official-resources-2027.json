@@ -1,0 +1,45 @@
+{
+  "checkedAt": "2026-12-28",
+  "season": 2027,
+  "documents": [
+    {
+      "id": "protocol",
+      "filename": "RoboMaster 2027 机甲大师高校系列赛通信协议 V1.0.0（20261029）.pdf",
+      "url": "https://bbs-web-static.robomaster.com/3db568c5796b494190475a694f001e841793263540152/RoboMaster%202027%20%E6%9C%BA%E7%94%B2%E5%A4%A7%E5%B8%88%E9%AB%98%E6%A0%A1%E7%B3%BB%E5%88%97%E8%B5%9B%E9%80%9A%E4%BF%A1%E5%8D%8F%E8%AE%AE%20V1.0.0%EF%BC%8820261029%EF%BC%89.pdf",
+      "sha256": "109a5e2a82afd3f253a5ac15aef7bb5e0aa354c6b41e3a6ceca7fed889e619e1",
+      "bytes": 3435583
+    },
+    {
+      "id": "rules",
+      "filename": "RoboMaster 2027 机甲大师超级对抗赛比赛规则手册V1.0.0（20261015）.pdf",
+      "url": "https://bbs-web-static.robomaster.com/451e5737ba5d4463909a3013456a4e551792055647969/RoboMaster%202027%20%E6%9C%BA%E7%94%B2%E5%A4%A7%E5%B8%88%E8%B6%85%E7%BA%A7%E5%AF%B9%E6%8A%97%E8%B5%9B%E6%AF%94%E8%B5%9B%E8%A7%84%E5%88%99%E6%89%8B%E5%86%8CV1.0.0%EF%BC%8820261015%EF%BC%89.pdf",
+      "sha256": "9e2eed9295536c6fd547b62d634df1d5e70a2e1e2250e5dff3521d557e5d54be",
+      "bytes": 22455861
+    },
+    {
+      "id": "building",
+      "filename": "RoboMaster 2027 机甲大师高校系列赛机器人制作规范手册V1.0.0（20261015）.pdf",
+      "url": "https://bbs-web-static.robomaster.com/fe96f58dd62543caa97436a233ec3aab1792048283121/RoboMaster%202027%20%E6%9C%BA%E7%94%B2%E5%A4%A7%E5%B8%88%E9%AB%98%E6%A0%A1%E7%B3%BB%E5%88%97%E8%B5%9B%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%88%B6%E4%BD%9C%E8%A7%84%E8%8C%83%E6%89%8B%E5%86%8CV1.0.0%EF%BC%8820261015%EF%BC%89.pdf",
+      "sha256": "3287fe5f521f8801ce69632032ea17a9c8d8a099091558f58618cd7721154a3c",
+      "bytes": 18240763
+    },
+    {
+      "id": "participant",
+      "filename": "RoboMaster 2027 机甲大师超级对抗赛参赛手册V1.1.0（20261217）.pdf",
+      "url": "https://bbs-web-static.robomaster.com/7100a691a123420ba7cb9b5545f6da741797492337585/RoboMaster%202027%20%E6%9C%BA%E7%94%B2%E5%A4%A7%E5%B8%88%E8%B6%85%E7%BA%A7%E5%AF%B9%E6%8A%97%E8%B5%9B%E5%8F%82%E8%B5%9B%E6%89%8B%E5%86%8CV1.1.0%EF%BC%8820261217%EF%BC%89.pdf",
+      "sha256": "78968783f0413f0a92dd8566625254b568bc6af1fe25c03d6d017161a822c8bd",
+      "bytes": 1184303
+    },
+    {
+      "id": "protocol-en",
+      "filename": "RoboMaster 2027 University Series Communication Protocol V1.0.0（20261102）.pdf",
+      "url": "https://bbs-web-static.robomaster.com/60544ed6ffbc4334b19458a6c5a6ee421793586540916/RoboMaster%202027%20University%20Series%20Communication%20Protocol%20V1.0.0%EF%BC%8820261102%EF%BC%89.pdf",
+      "sha256": "321e51f715a05ee1e1abc05b9caedb5fa6c06b05280428f5ef9e77c2c291f319",
+      "bytes": 3412081
+    }
+  ],
+  "indexUrls": [
+    "https://bbs.robomaster.com/wiki/20204847/1969149",
+    "https://bbs.robomaster.com/wiki/20204847/1969151"
+  ]
+}

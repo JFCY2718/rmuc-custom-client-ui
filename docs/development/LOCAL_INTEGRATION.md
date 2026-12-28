@@ -1,6 +1,8 @@
 # 本机联调：当前事实与验收
 
-更新：2026-09-13。本文和根 README 描述当前实现；历史版本文档不作为当前连接能力的依据。
+> **2026 文档**　下文保留旧版软件与界面操作记录。新版请优先看 [2027 操作与验收指南](RMUC_2027.md)。选择 2026 赛季后才使用下文的 V2 协议配置。
+
+更新：2026-09-21。本文和根 README 描述当前实现；历史版本文档不作为当前连接能力的依据。
 
 ## 数据流
 
@@ -9,7 +11,9 @@ Tauri inbound event → V2 codec → liveTelemetry → OperatorStation。
 控制回路：操作台 → SentryCtrlCommand → 模拟器 → SentryCtrlResult。
 视频走已有独立 UDP → 有界帧队列 → WebCodecs 路径。
 
-本机模式不修改 Official / Lab 开关，地址固定 localhost。
+本机模式地址仍固定 localhost。操作台新增“裁判系统（只读）”模式，使用 Lab profile、固定 192.168.12.1:3333 和数字机器人 clientID；Rust 禁止该会话发布消息。视频独立选择来源，Lab 仅绑定 192.168.12.2:3334。旧工作台授权脚手架与 Official 模式仍锁定。
+
+新增入口已实现，真实设备尚未验收。具体操作见 [裁判系统连接指南](REFEREE_CONNECTION_GUIDE.md)。
 配置持久化，连接动作不持久化；进入开发工作台会断开连接。
 
 ## 关键修正

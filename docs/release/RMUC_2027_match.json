@@ -1,0 +1,86 @@
+{
+  "format": "rmuc-match-release/1",
+  "artifacts": {
+    "executable": {
+      "bytes": 17175040,
+      "sha256": "5b7dd923eab01c70103e23bc64db668923b711cc40181d56fe5ceb371b111ceb"
+    },
+    "archive": {
+      "bytes": 66238179,
+      "sha256": "14341340a1358840819767f5709bc59a00cf8c304f4613a2996eac1079e6f208"
+    },
+    "manifest": {
+      "bytes": 164646,
+      "sha256": "e7578255042753f7c7f8e9b2a38b67081ce9288174eb010a82226bffd630b44f"
+    },
+    "replay": {
+      "bytes": 150128108,
+      "sha256": "e921e4f8224d5b85463f24964ce1432e291e9bbd719abd81d1779b0fa8aa7b7c"
+    }
+  },
+  "lifecycle": {
+    "format": "rmuc-lifecycle/1",
+    "profile": "localhost-rehearsal",
+    "robot": 104,
+    "speed": 1,
+    "exeSha256": "5b7dd923eab01c70103e23bc64db668923b711cc40181d56fe5ceb371b111ceb",
+    "scriptSha256": "9e4964e36e4edf85e3f00ed8fc6b10a4a56cae03d8c8662cb2c7d93ddf9668ad",
+    "fixtureSha256": "c2f6e478d1472df6a7576c762282a0e6a7bcad739f43cac7ad625a38f10a84c4",
+    "stages": [
+      {
+        "stage": 0,
+        "elapsedMs": 185,
+        "remaining": 3,
+        "frames": 0
+      },
+      {
+        "stage": 1,
+        "elapsedMs": 3073,
+        "remaining": 180,
+        "frames": 0
+      },
+      {
+        "stage": 2,
+        "elapsedMs": 183103,
+        "remaining": 15,
+        "frames": 10948
+      },
+      {
+        "stage": 3,
+        "elapsedMs": 198064,
+        "remaining": 5,
+        "frames": 10948
+      },
+      {
+        "stage": 4,
+        "elapsedMs": 203136,
+        "remaining": 420,
+        "frames": 10948
+      },
+      {
+        "stage": 5,
+        "elapsedMs": 623102,
+        "remaining": 0,
+        "frames": 41813
+      }
+    ],
+    "startedAt": "2026-12-28T07:13:25.842Z",
+    "prep": {
+      "remaining": 30,
+      "frames": 10948
+    },
+    "matchMs": 419966,
+    "matchFrames": 30871,
+    "keyboard": {
+      "frames": 41819,
+      "invalid": 0,
+      "interruptions": 0,
+      "neutral": true,
+      "state": "stopped"
+    },
+    "endedAt": "2026-12-28T07:23:50.553Z",
+    "acknowledged": 41819,
+    "commands": 1,
+    "passed": true
+  }
+}

@@ -4,6 +4,10 @@ export function downloadJsonFile(filename: string, data: unknown) {
     type: "application/json;charset=utf-8",
   });
 
+  downloadBlob(filename, blob);
+}
+
+export function downloadBlob(filename: string, blob: Blob, lifetime = 1000) {
   const url = URL.createObjectURL(blob);
   const anchor = document.createElement("a");
 
@@ -15,7 +19,7 @@ export function downloadJsonFile(filename: string, data: unknown) {
 
   window.setTimeout(() => {
     URL.revokeObjectURL(url);
-  }, 1000);
+  }, lifetime);
 }
 
 export function readTextFile(file: File): Promise<string> {

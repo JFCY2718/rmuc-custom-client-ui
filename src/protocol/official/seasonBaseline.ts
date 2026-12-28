@@ -11,3 +11,13 @@ export const SEASON_BASELINE = {
   },
   hardwareValidated: false,
 } as const;
+
+export const BASELINE_2027 = {
+  season: 2027,
+  checkedAt: "2026-12-28",
+  rules: "1.0.0",
+  protocol: "1.0.0",
+  protocolDate: "2026-10-29",
+  map: { source: "Rule Manual V1.0.0, Figures 4-1 and 4-5", calibrated: false },
+  hardwareValidated: false,
+} as const;

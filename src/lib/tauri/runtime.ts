@@ -13,7 +13,8 @@ import type {
   MqttMessage,
 } from "../../protocol/mqtt/mqttTypes";
 
-export type ConnectionProfile = "Mock" | "Simulator" | "Lab" | "Official";
+export type ConnectionProfile =
+  "Mock" | "Simulator" | "Lab" | "Official" | "Competition" | "Rehearsal";
 
 export interface MqttConfig {
   profile: ConnectionProfile;
@@ -29,7 +30,10 @@ interface InboundMessage {
   topic: string;
   payload: number[];
   timestamp: number;
+  connection_id?: string;
 }
+export const MQTT_RECONNECT_BUFFER_MESSAGES = 64;
+export const MQTT_RECONNECT_BUFFER_BYTES = 256 * 1024;
 
 export interface ConnectionState {
   connected: boolean;
@@ -38,6 +42,12 @@ export interface ConnectionState {
   reconnect_count: number;
   dropped_inbound: number;
   profile: ConnectionProfile;
+  connection_id?: string | null;
+  retry_attempt?: number;
+  reconnect_exhausted?: boolean;
+  last_error?: string | null;
+  /** Frontend reconnection-buffer loss; included in dropped_inbound sent to observers. */
+  frontend_dropped_inbound?: number;
 }
 
 /**
@@ -50,6 +60,15 @@ export class TauriMqttClient implements MqttClientLike {
   private timer?: ReturnType<typeof setTimeout>;
   private generation = 0;
   private ownsRuntime = false;
+  private connectPending = false;
+  private nativeConnectionId?: string;
+  private lastState?: ConnectionState;
+  private pending: { payload: InboundMessage; serial: number }[] = [];
+  private pendingBytes = 0;
+  private packetSerial = 0;
+  private frontendDropped = 0;
+  private retiredIds = new Set<string>();
+  private stateRefresh?: Promise<ConnectionState>;
 
   private config: MqttConfig;
   private onState?: (state: ConnectionState) => void;
@@ -59,69 +78,232 @@ export class TauriMqttClient implements MqttClientLike {
   }
 
   async connect(): Promise<void> {
-    if (this.ownsRuntime || this.status === "connecting")
-      throw new Error("MQTT session already active");
+    if (this.config.profile === "Official" || this.config.profile === "Mock")
+      throw new Error("此配置未开放 MQTT 传输");
+    if (this.ownsRuntime || this.connectPending) throw new Error("MQTT session already active");
     const generation = ++this.generation;
     this.status = "connecting";
+    this.connectPending = true;
+    this.nativeConnectionId = undefined;
+    this.lastState = undefined;
+    this.clearPending();
+    this.frontendDropped = 0;
     try {
       this.unlisten = await listen<InboundMessage>("mqtt-inbound", ({ payload }) => {
-        if (generation !== this.generation) return;
-        const message = {
-          topic: payload.topic,
-          payload: new Uint8Array(payload.payload),
-          receivedAt: payload.timestamp,
-        };
-        for (const handler of this.handlers.get(payload.topic) ?? []) handler(message);
+        if (generation !== this.generation || !this.ownsRuntime) return;
+        // New runtimes always tag envelopes. Legacy runtimes remain usable only
+        // while both state and envelopes lack IDs; never accept an untagged new packet.
+        if (
+          payload.connection_id === this.nativeConnectionId &&
+          this.status === "connected" &&
+          !this.pending.length
+        ) {
+          this.deliver(payload);
+          return;
+        }
+        if (!payload.connection_id || this.retiredIds.has(payload.connection_id)) return;
+        this.buffer(payload);
+        void this.refreshState(generation).catch(() => {
+          /* Reported by refreshState. */
+        });
       });
+      if (generation !== this.generation) throw new Error("MQTT connection cancelled");
       await invoke("mqtt_connect", { config: this.config });
       this.ownsRuntime = true;
-      const deadline = Date.now() + 8000;
-      while (generation === this.generation && Date.now() < deadline) {
+      if (generation !== this.generation) throw new Error("MQTT connection cancelled");
+      const deadline = performance.now() + 8000;
+      while (generation === this.generation && performance.now() < deadline) {
         const state = await this.getConnectionState();
+        if (generation !== this.generation) throw new Error("MQTT connection cancelled");
+        if (state.reconnect_exhausted) throw new Error("MQTT 重连次数已耗尽，请断开后重新连接");
         if (state.connected) {
-          this.status = "connected";
-          this.onState?.(state);
+          if (!this.applyState(state)) throw new Error("MQTT 原生连接状态已过期");
+          if (generation !== this.generation) throw new Error("MQTT connection cancelled");
           this.pollState(generation);
           return;
         }
         await new Promise((resolve) => setTimeout(resolve, 100));
       }
-      throw new Error("MQTT 未收到连接确认，请检查本机 broker 地址和端口");
+      throw new Error(
+        "MQTT 未收到连接确认，请检查数据源地址、端口、网线和官方选手端或模拟器是否运行"
+      );
     } catch (error) {
-      this.status = "error";
+      if (generation === this.generation) this.status = "error";
       this.unlisten?.();
       this.unlisten = undefined;
+      this.clearPending();
       if (this.ownsRuntime) {
         await invoke("mqtt_disconnect");
         this.ownsRuntime = false;
       }
       throw error;
+    } finally {
+      this.connectPending = false;
     }
+  }
+
+  private clearPending() {
+    for (const item of this.pending)
+      if (item.payload.connection_id) this.retiredIds.add(item.payload.connection_id);
+    this.pending = [];
+    this.pendingBytes = 0;
+  }
+
+  private reportState(state: ConnectionState) {
+    this.onState?.(
+      this.frontendDropped
+        ? {
+            ...state,
+            dropped_inbound: state.dropped_inbound + this.frontendDropped,
+            frontend_dropped_inbound: this.frontendDropped,
+          }
+        : state
+    );
+  }
+
+  private deliver(payload: InboundMessage) {
+    const message = {
+      topic: payload.topic,
+      payload: new Uint8Array(payload.payload),
+      receivedAt: payload.timestamp,
+    };
+    for (const handler of this.handlers.get(payload.topic) ?? []) handler(message);
+  }
+
+  private buffer(payload: InboundMessage) {
+    if (payload.payload.length > MQTT_RECONNECT_BUFFER_BYTES) {
+      this.frontendDropped++;
+    } else {
+      while (
+        this.pending.length >= MQTT_RECONNECT_BUFFER_MESSAGES ||
+        this.pendingBytes + payload.payload.length > MQTT_RECONNECT_BUFFER_BYTES
+      ) {
+        this.pendingBytes -= this.pending.shift()!.payload.payload.length;
+        this.frontendDropped++;
+      }
+      // IPC arrays must not remain mutable while state confirmation is in flight.
+      this.pending.push({
+        payload: { ...payload, payload: payload.payload.slice() },
+        serial: ++this.packetSerial,
+      });
+      this.pendingBytes += payload.payload.length;
+    }
+    if (this.frontendDropped && this.lastState) this.reportState(this.lastState);
+  }
+
+  private flushPending(cutoff: number, generation: number) {
+    const waiting = this.pending;
+    // A poll begun before a new envelope may still describe the old connection.
+    // Do not release old-ID traffic queued behind that envelope from this snapshot.
+    const laterTransition = waiting.some(
+      (item) => item.serial > cutoff && item.payload.connection_id !== this.nativeConnectionId
+    );
+    this.pending = [];
+    this.pendingBytes = 0;
+    for (const item of waiting) {
+      if (generation !== this.generation) break;
+      const id = item.payload.connection_id;
+      if (item.serial > cutoff && laterTransition && !this.retiredIds.has(id!)) {
+        this.pending.push(item);
+        this.pendingBytes += item.payload.payload.length;
+      } else if (this.status === "connected" && id === this.nativeConnectionId) {
+        this.deliver(item.payload);
+      } else if (item.serial > cutoff && !this.retiredIds.has(id!)) {
+        this.pending.push(item);
+        this.pendingBytes += item.payload.payload.length;
+      } else {
+        if (id) this.retiredIds.add(id);
+        this.frontendDropped++;
+      }
+    }
+  }
+
+  /** Polling and first-packet confirmation share one request to serialize native snapshots. */
+  private refreshState(generation: number): Promise<ConnectionState> {
+    if (this.stateRefresh) return this.stateRefresh;
+    const cutoff = this.packetSerial;
+    const request = (async () => {
+      try {
+        const state = await this.getConnectionState();
+        if (generation !== this.generation) return state;
+        if (!this.applyState(state)) return state;
+        if (generation !== this.generation) return state;
+        const droppedBefore = this.frontendDropped;
+        this.flushPending(cutoff, generation);
+        if (this.frontendDropped !== droppedBefore && generation === this.generation)
+          this.reportState(state);
+        return state;
+      } catch (error) {
+        if (generation === this.generation) {
+          this.status = "error";
+          this.nativeConnectionId = undefined;
+          const state: ConnectionState = {
+            ...this.lastState,
+            connected: false,
+            profile: this.config.profile,
+            reconnect_count: this.lastState?.reconnect_count ?? 0,
+            dropped_inbound: this.lastState?.dropped_inbound ?? 0,
+            last_error: "无法读取原生 MQTT 连接状态",
+          };
+          this.lastState = state;
+          this.reportState(state);
+        }
+        throw error;
+      } finally {
+        if (generation === this.generation) this.stateRefresh = undefined;
+        if (generation === this.generation && this.pending.some((item) => item.serial > cutoff))
+          void this.refreshState(generation).catch(() => {
+            /* Reported above. */
+          });
+      }
+    })();
+    this.stateRefresh = request;
+    return request;
+  }
+
+  private applyState(state: ConnectionState) {
+    const generation = this.generation;
+    const nextId = state.connection_id ?? undefined;
+    if (state.connected && nextId && this.retiredIds.has(nextId)) return false;
+    // A disconnect/reconnect may complete between two polls. Still invalidate
+    // telemetry and uncertain command receipts before exposing the fresh connection.
+    if (state.connected && this.lastState?.connected && nextId !== this.nativeConnectionId)
+      this.reportState({ ...state, connected: false });
+    if (generation !== this.generation) return false;
+    const previousId = this.nativeConnectionId ?? this.lastState?.connection_id ?? undefined;
+    if (previousId && nextId !== previousId) this.retiredIds.add(previousId);
+    this.nativeConnectionId = nextId;
+    this.lastState = state;
+    this.status = state.connected
+      ? "connected"
+      : state.reconnect_exhausted
+        ? "error"
+        : "disconnected";
+    this.reportState(state);
+    return true;
   }
 
   private pollState(generation: number) {
     this.timer = setTimeout(async () => {
+      let exhausted = false;
       try {
-        const state = await this.getConnectionState();
+        const state = await this.refreshState(generation);
         if (generation !== this.generation) return;
-        this.status = state.connected ? "connected" : "disconnected";
-        this.onState?.(state);
+        exhausted = !!state.reconnect_exhausted;
       } catch {
-        this.status = "error";
-        if (generation === this.generation)
-          this.onState?.({
-            connected: false,
-            profile: this.config.profile,
-            reconnect_count: 0,
-            dropped_inbound: 0,
-          });
+        /* refreshState already reports errors without discarding cumulative counters. */
       }
-      if (generation === this.generation) this.pollState(generation);
+      if (generation === this.generation && !exhausted) this.pollState(generation);
     }, 500);
   }
 
   async disconnect(): Promise<void> {
     ++this.generation;
+    if (this.nativeConnectionId) this.retiredIds.add(this.nativeConnectionId);
+    this.clearPending();
+    this.stateRefresh = undefined;
+    this.status = "disconnected";
+    this.nativeConnectionId = undefined;
     clearTimeout(this.timer);
     if (this.ownsRuntime) await invoke("mqtt_disconnect");
     this.ownsRuntime = false;
@@ -132,6 +314,8 @@ export class TauriMqttClient implements MqttClientLike {
   }
 
   async publish(topic: string, payload: Uint8Array): Promise<void> {
+    if (this.config.profile !== "Simulator")
+      throw new Error("裁判系统当前为只读接入，不发送控制指令");
     if (this.status !== "connected") throw new Error("MQTT client not connected");
     await invoke("mqtt_publish", { topic, payload: Array.from(payload) });
   }
@@ -187,6 +371,20 @@ export const PRESET_CONFIGS: Record<ConnectionProfile, MqttConfig> = {
     broker_port: 3333,
     client_id: "rmuc-client-lab",
     keep_alive: 60,
+  },
+  Competition: {
+    profile: "Competition",
+    broker_host: "192.168.12.1",
+    broker_port: 3333,
+    client_id: "",
+    keep_alive: 10,
+  },
+  Rehearsal: {
+    profile: "Rehearsal",
+    broker_host: "127.0.0.1",
+    broker_port: 3333,
+    client_id: "",
+    keep_alive: 10,
   },
   Official: {
     profile: "Official",

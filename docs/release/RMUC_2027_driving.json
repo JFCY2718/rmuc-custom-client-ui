@@ -1,0 +1,3968 @@
+{
+  "format": "rmuc-driving-report/1",
+  "startedAt": "2026-12-28T06:29:09.541Z",
+  "endedAt": "2026-12-28T06:36:19.086Z",
+  "seconds": 420,
+  "releaseTargets": true,
+  "profile": "localhost-rehearsal",
+  "passed": true,
+  "exeSha256": "5b7dd923eab01c70103e23bc64db668923b711cc40181d56fe5ceb371b111ceb",
+  "trainingNode": "v24.19.0",
+  "runtimeSha256": "3602f2bb1a10f2cbab4c36886218a33c1ab3db87290e73b033c46c77147d0237",
+  "senderSha256": "a7568248484ab2d66c23753b25143081c85b771a8b3115336bbe7c1353cc5447",
+  "startupMs": 4.817,
+  "escapeToNeutralMs": 13.317,
+  "totalFrames": 30912,
+  "totalInputAcked": 30912,
+  "scriptSha256": {
+    "control-desktop.cjs": "a5908df04f12c7ac08e7afaa314861307245a71fcc81a6ce28bb807fa2fbbd64",
+    "control-probe.cjs": "d1116c16b0d951bea906e02626e6984aa9d140a71ecb3f6ee20e0b616344211a",
+    "soak-driving.cjs": "6d86b7a5b44b20bbede418543e8f7da858ef405367c4af713a70903d891abf50"
+  },
+  "fixture": {
+    "source": "arena27.hevc",
+    "bytes": 6800109,
+    "accessUnits": 600,
+    "sha256": "c2f6e478d1472df6a7576c762282a0e6a7bcad739f43cac7ad625a38f10a84c4"
+  },
+  "limits": {
+    "inputTimeoutMs": 120,
+    "maxHz": 75,
+    "staleVideoMs": 350
+  },
+  "recording": {
+    "elapsedMs": 421593.608,
+    "continuous": true
+  },
+  "summary": {
+    "frames": 30859,
+    "elapsedMs": 420056.817,
+    "hz": 73.461,
+    "gapMs": {
+      "count": 30858,
+      "mean": 13.613,
+      "min": 11.221,
+      "p05": 13.387,
+      "p50": 13.601,
+      "p95": 13.869,
+      "p99": 13.917,
+      "p999": 14.081,
+      "max": 15.937
+    },
+    "responseMs": {
+      "count": 4197,
+      "mean": 11.196,
+      "min": 1.065,
+      "p05": 2.588,
+      "p50": 11.416,
+      "p95": 21.901,
+      "p99": 24.437,
+      "p999": 31.24,
+      "max": 42.146
+    },
+    "responseByKindMs": {
+      "key": {
+        "count": 2512,
+        "mean": 8.987,
+        "min": 1.065,
+        "p05": 2.334,
+        "p50": 8.984,
+        "p95": 14.642,
+        "p99": 15.8,
+        "p999": 18.064,
+        "max": 19.407
+      },
+      "button": {
+        "count": 561,
+        "mean": 8.621,
+        "min": 1.452,
+        "p05": 2.282,
+        "p50": 8.438,
+        "p95": 14.603,
+        "p99": 15.38,
+        "p999": 19.692,
+        "max": 19.692
+      },
+      "move": {
+        "count": 562,
+        "mean": 16.835,
+        "min": 2.273,
+        "p05": 7.4,
+        "p50": 17.062,
+        "p95": 24.028,
+        "p99": 25.552,
+        "p999": 30.682,
+        "max": 30.682
+      },
+      "wheel": {
+        "count": 562,
+        "mean": 18.003,
+        "min": 9.095,
+        "p05": 13.237,
+        "p50": 17.715,
+        "p95": 24.079,
+        "p99": 31.186,
+        "p999": 42.146,
+        "max": 42.146
+      }
+    }
+  },
+  "diagnostic": {
+    "at": "2026-12-28T06:36:13.674Z",
+    "sha256": "ee18a76f9ebf980b84f882288208cfaac8030cee9f3985763646fa6639c180ff",
+    "source": "localhost-rehearsal",
+    "received": 32156,
+    "reconnects": 0,
+    "control": {
+      "real": false,
+      "robot": 3,
+      "stage": 4,
+      "subscriptions": 23,
+      "commands": 0,
+      "armed": true,
+      "driving": false,
+      "frames": 30859,
+      "inputAcked": 30859,
+      "pendingInputs": 0,
+      "longestGapMs": 14.468699,
+      "release": "归零帧已获代理确认"
+    }
+  },
+  "videoLoss": {
+    "startupMs": 3.426,
+    "killToNeutralMs": 346.463,
+    "frames": 53,
+    "resumedOnRecovery": false,
+    "diagnostic": {
+      "at": "2026-12-28T06:36:17.605Z",
+      "sha256": "d17293180bbd981daae339f0fdc67495520a32362c74e8cd43e962e643d81092",
+      "source": "localhost-rehearsal",
+      "received": 32455,
+      "reconnects": 0,
+      "control": {
+        "real": false,
+        "robot": 3,
+        "stage": 4,
+        "subscriptions": 23,
+        "commands": 0,
+        "armed": false,
+        "driving": false,
+        "frames": 30912,
+        "inputAcked": 30912,
+        "pendingInputs": 0,
+        "longestGapMs": 13.8764,
+        "release": "归零帧已获代理确认"
+      }
+    }
+  },
+  "video": {
+    "fps": {
+      "count": 420,
+      "mean": 59.981,
+      "min": 59,
+      "p05": 59,
+      "p50": 60,
+      "p95": 61,
+      "p99": 61,
+      "p999": 61,
+      "max": 61
+    },
+    "stats": {
+      "width": 1920,
+      "height": 1080,
+      "decoded": 25327,
+      "dropped": 0,
+      "drawGaps": 2,
+      "p95DrawFrameAgeMs": 4.1,
+      "p99DrawFrameAgeMs": 8.9,
+      "longestDrawGapMs": 199.20000000298023
+    },
+    "metrics": {
+      "frames_completed": 25324,
+      "frames_expired": 0,
+      "receive_errors": 0
+    }
+  },
+  "samples": [
+    {
+      "s": 1,
+      "elapsedMs": 1002.661,
+      "frames": 77,
+      "fps": 60,
+      "mqtt": 258,
+      "hz": 73.3,
+      "maxGapMs": 14.057
+    },
+    {
+      "s": 2,
+      "elapsedMs": 2001.003,
+      "frames": 150,
+      "fps": 61,
+      "mqtt": 334,
+      "hz": 73.2,
+      "maxGapMs": 13.955
+    },
+    {
+      "s": 3,
+      "elapsedMs": 3001.706,
+      "frames": 223,
+      "fps": 59,
+      "mqtt": 410,
+      "hz": 73.1,
+      "maxGapMs": 13.974
+    },
+    {
+      "s": 4,
+      "elapsedMs": 4002.572,
+      "frames": 296,
+      "fps": 60,
+      "mqtt": 486,
+      "hz": 73.3,
+      "maxGapMs": 13.957
+    },
+    {
+      "s": 5,
+      "elapsedMs": 5002.708,
+      "frames": 370,
+      "fps": 60,
+      "mqtt": 562,
+      "hz": 73.3,
+      "maxGapMs": 13.89
+    },
+    {
+      "s": 6,
+      "elapsedMs": 6000.192,
+      "frames": 443,
+      "fps": 60,
+      "mqtt": 638,
+      "hz": 73.4,
+      "maxGapMs": 13.958
+    },
+    {
+      "s": 7,
+      "elapsedMs": 7000.871,
+      "frames": 516,
+      "fps": 60,
+      "mqtt": 714,
+      "hz": 73.2,
+      "maxGapMs": 13.943
+    },
+    {
+      "s": 8,
+      "elapsedMs": 8001.184,
+      "frames": 590,
+      "fps": 61,
+      "mqtt": 790,
+      "hz": 73.3,
+      "maxGapMs": 13.938
+    },
+    {
+      "s": 9,
+      "elapsedMs": 9002.948,
+      "frames": 663,
+      "fps": 60,
+      "mqtt": 866,
+      "hz": 73.4,
+      "maxGapMs": 13.879
+    },
+    {
+      "s": 10,
+      "elapsedMs": 10002.304,
+      "frames": 736,
+      "fps": 59,
+      "mqtt": 942,
+      "hz": 73.4,
+      "maxGapMs": 14.161
+    },
+    {
+      "s": 11,
+      "elapsedMs": 11000.326,
+      "frames": 810,
+      "fps": 59,
+      "mqtt": 1018,
+      "hz": 73.3,
+      "maxGapMs": 13.932
+    },
+    {
+      "s": 12,
+      "elapsedMs": 12002.167,
+      "frames": 883,
+      "fps": 61,
+      "mqtt": 1094,
+      "hz": 73.3,
+      "maxGapMs": 13.913
+    },
+    {
+      "s": 13,
+      "elapsedMs": 13002.192,
+      "frames": 956,
+      "fps": 60,
+      "mqtt": 1170,
+      "hz": 73.4,
+      "maxGapMs": 14.208
+    },
+    {
+      "s": 14,
+      "elapsedMs": 14002.936,
+      "frames": 1030,
+      "fps": 59,
+      "mqtt": 1246,
+      "hz": 73.5,
+      "maxGapMs": 13.959
+    },
+    {
+      "s": 15,
+      "elapsedMs": 15002.449,
+      "frames": 1103,
+      "fps": 60,
+      "mqtt": 1322,
+      "hz": 73.5,
+      "maxGapMs": 13.984
+    },
+    {
+      "s": 16,
+      "elapsedMs": 16001.145,
+      "frames": 1177,
+      "fps": 60,
+      "mqtt": 1398,
+      "hz": 73.3,
+      "maxGapMs": 14.053
+    },
+    {
+      "s": 17,
+      "elapsedMs": 17003.167,
+      "frames": 1250,
+      "fps": 61,
+      "mqtt": 1474,
+      "hz": 73.2,
+      "maxGapMs": 14.176
+    },
+    {
+      "s": 18,
+      "elapsedMs": 18002.726,
+      "frames": 1323,
+      "fps": 60,
+      "mqtt": 1550,
+      "hz": 73.4,
+      "maxGapMs": 13.935
+    },
+    {
+      "s": 19,
+      "elapsedMs": 19000.247,
+      "frames": 1397,
+      "fps": 60,
+      "mqtt": 1626,
+      "hz": 73.4,
+      "maxGapMs": 13.985
+    },
+    {
+      "s": 20,
+      "elapsedMs": 20002.553,
+      "frames": 1470,
+      "fps": 60,
+      "mqtt": 1702,
+      "hz": 73.4,
+      "maxGapMs": 14.565
+    },
+    {
+      "s": 21,
+      "elapsedMs": 21002.155,
+      "frames": 1543,
+      "fps": 59,
+      "mqtt": 1778,
+      "hz": 73.2,
+      "maxGapMs": 14.018
+    },
+    {
+      "s": 22,
+      "elapsedMs": 22001.376,
+      "frames": 1617,
+      "fps": 61,
+      "mqtt": 1854,
+      "hz": 73.4,
+      "maxGapMs": 14.033
+    },
+    {
+      "s": 23,
+      "elapsedMs": 23003.34,
+      "frames": 1690,
+      "fps": 60,
+      "mqtt": 1930,
+      "hz": 73.3,
+      "maxGapMs": 13.991
+    },
+    {
+      "s": 24,
+      "elapsedMs": 24003.067,
+      "frames": 1763,
+      "fps": 59,
+      "mqtt": 2006,
+      "hz": 73.2,
+      "maxGapMs": 13.908
+    },
+    {
+      "s": 25,
+      "elapsedMs": 25002.932,
+      "frames": 1836,
+      "fps": 61,
+      "mqtt": 2082,
+      "hz": 73.3,
+      "maxGapMs": 14.118
+    },
+    {
+      "s": 26,
+      "elapsedMs": 26002.774,
+      "frames": 1910,
+      "fps": 60,
+      "mqtt": 2158,
+      "hz": 73.4,
+      "maxGapMs": 14.128
+    },
+    {
+      "s": 27,
+      "elapsedMs": 27002.278,
+      "frames": 1983,
+      "fps": 60,
+      "mqtt": 2234,
+      "hz": 73.3,
+      "maxGapMs": 14.043
+    },
+    {
+      "s": 28,
+      "elapsedMs": 28000.681,
+      "frames": 2056,
+      "fps": 60,
+      "mqtt": 2310,
+      "hz": 73.4,
+      "maxGapMs": 13.898
+    },
+    {
+      "s": 29,
+      "elapsedMs": 29002.122,
+      "frames": 2130,
+      "fps": 60,
+      "mqtt": 2386,
+      "hz": 73.4,
+      "maxGapMs": 13.942
+    },
+    {
+      "s": 30,
+      "elapsedMs": 30003.053,
+      "frames": 2203,
+      "fps": 59,
+      "mqtt": 2462,
+      "hz": 73.4,
+      "maxGapMs": 14.28
+    },
+    {
+      "s": 31,
+      "elapsedMs": 31001.151,
+      "frames": 2277,
+      "fps": 61,
+      "mqtt": 2538,
+      "hz": 73.4,
+      "maxGapMs": 14.016
+    },
+    {
+      "s": 32,
+      "elapsedMs": 32002.767,
+      "frames": 2350,
+      "fps": 60,
+      "mqtt": 2614,
+      "hz": 73.2,
+      "maxGapMs": 13.968
+    },
+    {
+      "s": 33,
+      "elapsedMs": 33003.325,
+      "frames": 2423,
+      "fps": 59,
+      "mqtt": 2690,
+      "hz": 73.3,
+      "maxGapMs": 13.938
+    },
+    {
+      "s": 34,
+      "elapsedMs": 34003.521,
+      "frames": 2497,
+      "fps": 61,
+      "mqtt": 2766,
+      "hz": 73.3,
+      "maxGapMs": 13.922
+    },
+    {
+      "s": 35,
+      "elapsedMs": 35002.754,
+      "frames": 2570,
+      "fps": 59,
+      "mqtt": 2842,
+      "hz": 73.4,
+      "maxGapMs": 13.978
+    },
+    {
+      "s": 36,
+      "elapsedMs": 36002.726,
+      "frames": 2643,
+      "fps": 60,
+      "mqtt": 2918,
+      "hz": 73.2,
+      "maxGapMs": 13.932
+    },
+    {
+      "s": 37,
+      "elapsedMs": 37002.978,
+      "frames": 2716,
+      "fps": 60,
+      "mqtt": 2994,
+      "hz": 73.3,
+      "maxGapMs": 14.073
+    },
+    {
+      "s": 38,
+      "elapsedMs": 38002.552,
+      "frames": 2790,
+      "fps": 60,
+      "mqtt": 3070,
+      "hz": 73.4,
+      "maxGapMs": 13.941
+    },
+    {
+      "s": 39,
+      "elapsedMs": 39000.276,
+      "frames": 2863,
+      "fps": 60,
+      "mqtt": 3146,
+      "hz": 73.1,
+      "maxGapMs": 14.003
+    },
+    {
+      "s": 40,
+      "elapsedMs": 40002.788,
+      "frames": 2936,
+      "fps": 61,
+      "mqtt": 3222,
+      "hz": 73.3,
+      "maxGapMs": 13.91
+    },
+    {
+      "s": 41,
+      "elapsedMs": 41000.848,
+      "frames": 3010,
+      "fps": 59,
+      "mqtt": 3298,
+      "hz": 73.4,
+      "maxGapMs": 13.922
+    },
+    {
+      "s": 42,
+      "elapsedMs": 42002.734,
+      "frames": 3083,
+      "fps": 61,
+      "mqtt": 3374,
+      "hz": 73.5,
+      "maxGapMs": 13.905
+    },
+    {
+      "s": 43,
+      "elapsedMs": 43003.594,
+      "frames": 3157,
+      "fps": 59,
+      "mqtt": 3450,
+      "hz": 73.4,
+      "maxGapMs": 13.932
+    },
+    {
+      "s": 44,
+      "elapsedMs": 44002.326,
+      "frames": 3230,
+      "fps": 61,
+      "mqtt": 3526,
+      "hz": 73.3,
+      "maxGapMs": 13.949
+    },
+    {
+      "s": 45,
+      "elapsedMs": 45002.121,
+      "frames": 3303,
+      "fps": 59,
+      "mqtt": 3602,
+      "hz": 73.2,
+      "maxGapMs": 14.07
+    },
+    {
+      "s": 46,
+      "elapsedMs": 46000.059,
+      "frames": 3376,
+      "fps": 59,
+      "mqtt": 3678,
+      "hz": 73.2,
+      "maxGapMs": 13.966
+    },
+    {
+      "s": 47,
+      "elapsedMs": 47001.36,
+      "frames": 3450,
+      "fps": 61,
+      "mqtt": 3754,
+      "hz": 73.4,
+      "maxGapMs": 13.921
+    },
+    {
+      "s": 48,
+      "elapsedMs": 48002.292,
+      "frames": 3523,
+      "fps": 59,
+      "mqtt": 3830,
+      "hz": 73.4,
+      "maxGapMs": 13.923
+    },
+    {
+      "s": 49,
+      "elapsedMs": 49000.424,
+      "frames": 3596,
+      "fps": 60,
+      "mqtt": 3906,
+      "hz": 73.4,
+      "maxGapMs": 14.015
+    },
+    {
+      "s": 50,
+      "elapsedMs": 50003.16,
+      "frames": 3670,
+      "fps": 61,
+      "mqtt": 3982,
+      "hz": 73.5,
+      "maxGapMs": 13.899
+    },
+    {
+      "s": 51,
+      "elapsedMs": 51002.459,
+      "frames": 3744,
+      "fps": 60,
+      "mqtt": 4058,
+      "hz": 73.5,
+      "maxGapMs": 13.866
+    },
+    {
+      "s": 52,
+      "elapsedMs": 52000.814,
+      "frames": 3817,
+      "fps": 60,
+      "mqtt": 4134,
+      "hz": 73.5,
+      "maxGapMs": 13.911
+    },
+    {
+      "s": 53,
+      "elapsedMs": 53002.486,
+      "frames": 3890,
+      "fps": 59,
+      "mqtt": 4210,
+      "hz": 73.3,
+      "maxGapMs": 14.104
+    },
+    {
+      "s": 54,
+      "elapsedMs": 54002.972,
+      "frames": 3964,
+      "fps": 59,
+      "mqtt": 4286,
+      "hz": 73.6,
+      "maxGapMs": 13.829
+    },
+    {
+      "s": 55,
+      "elapsedMs": 55002.056,
+      "frames": 4037,
+      "fps": 60,
+      "mqtt": 4362,
+      "hz": 73.4,
+      "maxGapMs": 14.134
+    },
+    {
+      "s": 56,
+      "elapsedMs": 56002.851,
+      "frames": 4111,
+      "fps": 60,
+      "mqtt": 4438,
+      "hz": 73.3,
+      "maxGapMs": 13.911
+    },
+    {
+      "s": 57,
+      "elapsedMs": 57002.524,
+      "frames": 4184,
+      "fps": 60,
+      "mqtt": 4514,
+      "hz": 73.6,
+      "maxGapMs": 13.909
+    },
+    {
+      "s": 58,
+      "elapsedMs": 58000.571,
+      "frames": 4258,
+      "fps": 60,
+      "mqtt": 4590,
+      "hz": 73.5,
+      "maxGapMs": 13.889
+    },
+    {
+      "s": 59,
+      "elapsedMs": 59001.755,
+      "frames": 4331,
+      "fps": 61,
+      "mqtt": 4666,
+      "hz": 73.5,
+      "maxGapMs": 13.886
+    },
+    {
+      "s": 60,
+      "elapsedMs": 60002.01,
+      "frames": 4404,
+      "fps": 60,
+      "mqtt": 4742,
+      "hz": 73.3,
+      "maxGapMs": 13.914
+    },
+    {
+      "s": 61,
+      "elapsedMs": 61002.026,
+      "frames": 4478,
+      "fps": 60,
+      "mqtt": 4818,
+      "hz": 73.6,
+      "maxGapMs": 14.132
+    },
+    {
+      "s": 62,
+      "elapsedMs": 62002.536,
+      "frames": 4551,
+      "fps": 59,
+      "mqtt": 4894,
+      "hz": 73.3,
+      "maxGapMs": 13.917
+    },
+    {
+      "s": 63,
+      "elapsedMs": 63002.817,
+      "frames": 4625,
+      "fps": 59,
+      "mqtt": 4970,
+      "hz": 73.6,
+      "maxGapMs": 13.93
+    },
+    {
+      "s": 64,
+      "elapsedMs": 64002.203,
+      "frames": 4698,
+      "fps": 60,
+      "mqtt": 5046,
+      "hz": 73.4,
+      "maxGapMs": 13.922
+    },
+    {
+      "s": 65,
+      "elapsedMs": 64999.417,
+      "frames": 4772,
+      "fps": 60,
+      "mqtt": 5122,
+      "hz": 73.5,
+      "maxGapMs": 13.942
+    },
+    {
+      "s": 66,
+      "elapsedMs": 66003.563,
+      "frames": 4845,
+      "fps": 60,
+      "mqtt": 5198,
+      "hz": 73.6,
+      "maxGapMs": 13.887
+    },
+    {
+      "s": 67,
+      "elapsedMs": 67002.535,
+      "frames": 4919,
+      "fps": 60,
+      "mqtt": 5274,
+      "hz": 73.3,
+      "maxGapMs": 14.007
+    },
+    {
+      "s": 68,
+      "elapsedMs": 68003.129,
+      "frames": 4992,
+      "fps": 59,
+      "mqtt": 5350,
+      "hz": 73.3,
+      "maxGapMs": 13.987
+    },
+    {
+      "s": 69,
+      "elapsedMs": 69002.464,
+      "frames": 5065,
+      "fps": 61,
+      "mqtt": 5426,
+      "hz": 73.5,
+      "maxGapMs": 14.319
+    },
+    {
+      "s": 70,
+      "elapsedMs": 70001.97,
+      "frames": 5139,
+      "fps": 59,
+      "mqtt": 5502,
+      "hz": 73.5,
+      "maxGapMs": 13.922
+    },
+    {
+      "s": 71,
+      "elapsedMs": 71002.798,
+      "frames": 5212,
+      "fps": 61,
+      "mqtt": 5578,
+      "hz": 73.5,
+      "maxGapMs": 13.888
+    },
+    {
+      "s": 72,
+      "elapsedMs": 72003.29,
+      "frames": 5286,
+      "fps": 60,
+      "mqtt": 5654,
+      "hz": 73.7,
+      "maxGapMs": 13.881
+    },
+    {
+      "s": 73,
+      "elapsedMs": 73001.256,
+      "frames": 5359,
+      "fps": 59,
+      "mqtt": 5730,
+      "hz": 73.4,
+      "maxGapMs": 13.916
+    },
+    {
+      "s": 74,
+      "elapsedMs": 74001.221,
+      "frames": 5433,
+      "fps": 61,
+      "mqtt": 5806,
+      "hz": 73.5,
+      "maxGapMs": 13.915
+    },
+    {
+      "s": 75,
+      "elapsedMs": 75001.182,
+      "frames": 5507,
+      "fps": 61,
+      "mqtt": 5882,
+      "hz": 73.6,
+      "maxGapMs": 13.913
+    },
+    {
+      "s": 76,
+      "elapsedMs": 76002.298,
+      "frames": 5580,
+      "fps": 59,
+      "mqtt": 5958,
+      "hz": 73.5,
+      "maxGapMs": 13.907
+    },
+    {
+      "s": 77,
+      "elapsedMs": 77001.292,
+      "frames": 5654,
+      "fps": 61,
+      "mqtt": 6034,
+      "hz": 73.4,
+      "maxGapMs": 13.898
+    },
+    {
+      "s": 78,
+      "elapsedMs": 78002.366,
+      "frames": 5727,
+      "fps": 59,
+      "mqtt": 6110,
+      "hz": 73.5,
+      "maxGapMs": 13.869
+    },
+    {
+      "s": 79,
+      "elapsedMs": 79001.962,
+      "frames": 5801,
+      "fps": 60,
+      "mqtt": 6186,
+      "hz": 73.4,
+      "maxGapMs": 13.974
+    },
+    {
+      "s": 80,
+      "elapsedMs": 80002.316,
+      "frames": 5874,
+      "fps": 60,
+      "mqtt": 6262,
+      "hz": 73.3,
+      "maxGapMs": 13.949
+    },
+    {
+      "s": 81,
+      "elapsedMs": 81002.332,
+      "frames": 5948,
+      "fps": 60,
+      "mqtt": 6338,
+      "hz": 73.7,
+      "maxGapMs": 14.462
+    },
+    {
+      "s": 82,
+      "elapsedMs": 82002.718,
+      "frames": 6021,
+      "fps": 60,
+      "mqtt": 6414,
+      "hz": 73.7,
+      "maxGapMs": 13.873
+    },
+    {
+      "s": 83,
+      "elapsedMs": 83002.731,
+      "frames": 6095,
+      "fps": 61,
+      "mqtt": 6490,
+      "hz": 73.6,
+      "maxGapMs": 14.121
+    },
+    {
+      "s": 84,
+      "elapsedMs": 84000.556,
+      "frames": 6168,
+      "fps": 61,
+      "mqtt": 6566,
+      "hz": 73.3,
+      "maxGapMs": 13.898
+    },
+    {
+      "s": 85,
+      "elapsedMs": 85002.851,
+      "frames": 6242,
+      "fps": 60,
+      "mqtt": 6642,
+      "hz": 73.6,
+      "maxGapMs": 13.89
+    },
+    {
+      "s": 86,
+      "elapsedMs": 86002.839,
+      "frames": 6315,
+      "fps": 60,
+      "mqtt": 6718,
+      "hz": 73.4,
+      "maxGapMs": 13.881
+    },
+    {
+      "s": 87,
+      "elapsedMs": 87000.037,
+      "frames": 6389,
+      "fps": 60,
+      "mqtt": 6794,
+      "hz": 73.6,
+      "maxGapMs": 13.956
+    },
+    {
+      "s": 88,
+      "elapsedMs": 88002.048,
+      "frames": 6462,
+      "fps": 59,
+      "mqtt": 6870,
+      "hz": 73.3,
+      "maxGapMs": 13.984
+    },
+    {
+      "s": 89,
+      "elapsedMs": 89001.236,
+      "frames": 6535,
+      "fps": 60,
+      "mqtt": 6946,
+      "hz": 73.5,
+      "maxGapMs": 13.974
+    },
+    {
+      "s": 90,
+      "elapsedMs": 90002.257,
+      "frames": 6609,
+      "fps": 61,
+      "mqtt": 7022,
+      "hz": 73.4,
+      "maxGapMs": 13.897
+    },
+    {
+      "s": 91,
+      "elapsedMs": 91002.148,
+      "frames": 6682,
+      "fps": 59,
+      "mqtt": 7098,
+      "hz": 73.6,
+      "maxGapMs": 13.905
+    },
+    {
+      "s": 92,
+      "elapsedMs": 92000.845,
+      "frames": 6756,
+      "fps": 60,
+      "mqtt": 7174,
+      "hz": 73.6,
+      "maxGapMs": 13.959
+    },
+    {
+      "s": 93,
+      "elapsedMs": 93002.245,
+      "frames": 6830,
+      "fps": 60,
+      "mqtt": 7250,
+      "hz": 73.6,
+      "maxGapMs": 13.897
+    },
+    {
+      "s": 94,
+      "elapsedMs": 94000.645,
+      "frames": 6903,
+      "fps": 60,
+      "mqtt": 7326,
+      "hz": 73.5,
+      "maxGapMs": 14.031
+    },
+    {
+      "s": 95,
+      "elapsedMs": 95002.46,
+      "frames": 6977,
+      "fps": 61,
+      "mqtt": 7402,
+      "hz": 73.6,
+      "maxGapMs": 13.911
+    },
+    {
+      "s": 96,
+      "elapsedMs": 96003.232,
+      "frames": 7050,
+      "fps": 60,
+      "mqtt": 7478,
+      "hz": 73.5,
+      "maxGapMs": 13.983
+    },
+    {
+      "s": 97,
+      "elapsedMs": 97000.485,
+      "frames": 7124,
+      "fps": 59,
+      "mqtt": 7554,
+      "hz": 73.5,
+      "maxGapMs": 13.866
+    },
+    {
+      "s": 98,
+      "elapsedMs": 98002.672,
+      "frames": 7197,
+      "fps": 61,
+      "mqtt": 7630,
+      "hz": 73.5,
+      "maxGapMs": 13.954
+    },
+    {
+      "s": 99,
+      "elapsedMs": 99002.096,
+      "frames": 7271,
+      "fps": 59,
+      "mqtt": 7706,
+      "hz": 73.5,
+      "maxGapMs": 13.947
+    },
+    {
+      "s": 100,
+      "elapsedMs": 100003.491,
+      "frames": 7344,
+      "fps": 61,
+      "mqtt": 7782,
+      "hz": 73.5,
+      "maxGapMs": 13.96
+    },
+    {
+      "s": 101,
+      "elapsedMs": 101001.869,
+      "frames": 7418,
+      "fps": 60,
+      "mqtt": 7858,
+      "hz": 73.6,
+      "maxGapMs": 13.938
+    },
+    {
+      "s": 102,
+      "elapsedMs": 102001.901,
+      "frames": 7491,
+      "fps": 60,
+      "mqtt": 7934,
+      "hz": 73.4,
+      "maxGapMs": 14.109
+    },
+    {
+      "s": 103,
+      "elapsedMs": 102999.542,
+      "frames": 7565,
+      "fps": 61,
+      "mqtt": 8010,
+      "hz": 73.5,
+      "maxGapMs": 13.895
+    },
+    {
+      "s": 104,
+      "elapsedMs": 104003.144,
+      "frames": 7639,
+      "fps": 59,
+      "mqtt": 8086,
+      "hz": 73.7,
+      "maxGapMs": 13.924
+    },
+    {
+      "s": 105,
+      "elapsedMs": 105002.852,
+      "frames": 7712,
+      "fps": 60,
+      "mqtt": 8162,
+      "hz": 73.4,
+      "maxGapMs": 13.922
+    },
+    {
+      "s": 106,
+      "elapsedMs": 105999.897,
+      "frames": 7785,
+      "fps": 60,
+      "mqtt": 8238,
+      "hz": 73.4,
+      "maxGapMs": 14.177
+    },
+    {
+      "s": 107,
+      "elapsedMs": 107002.842,
+      "frames": 7859,
+      "fps": 60,
+      "mqtt": 8314,
+      "hz": 73.5,
+      "maxGapMs": 13.892
+    },
+    {
+      "s": 108,
+      "elapsedMs": 108003.29,
+      "frames": 7932,
+      "fps": 60,
+      "mqtt": 8390,
+      "hz": 73.5,
+      "maxGapMs": 14.067
+    },
+    {
+      "s": 109,
+      "elapsedMs": 109000.234,
+      "frames": 8006,
+      "fps": 60,
+      "mqtt": 8466,
+      "hz": 73.4,
+      "maxGapMs": 14.507
+    },
+    {
+      "s": 110,
+      "elapsedMs": 110003.093,
+      "frames": 8079,
+      "fps": 60,
+      "mqtt": 8542,
+      "hz": 73.4,
+      "maxGapMs": 13.931
+    },
+    {
+      "s": 111,
+      "elapsedMs": 111002.482,
+      "frames": 8153,
+      "fps": 61,
+      "mqtt": 8618,
+      "hz": 73.4,
+      "maxGapMs": 13.908
+    },
+    {
+      "s": 112,
+      "elapsedMs": 112003.009,
+      "frames": 8226,
+      "fps": 60,
+      "mqtt": 8694,
+      "hz": 73.6,
+      "maxGapMs": 13.884
+    },
+    {
+      "s": 113,
+      "elapsedMs": 113000.178,
+      "frames": 8300,
+      "fps": 60,
+      "mqtt": 8770,
+      "hz": 73.5,
+      "maxGapMs": 13.944
+    },
+    {
+      "s": 114,
+      "elapsedMs": 114003.265,
+      "frames": 8373,
+      "fps": 59,
+      "mqtt": 8846,
+      "hz": 73.5,
+      "maxGapMs": 13.893
+    },
+    {
+      "s": 115,
+      "elapsedMs": 115000.746,
+      "frames": 8447,
+      "fps": 60,
+      "mqtt": 8922,
+      "hz": 73.5,
+      "maxGapMs": 13.927
+    },
+    {
+      "s": 116,
+      "elapsedMs": 116003.682,
+      "frames": 8520,
+      "fps": 61,
+      "mqtt": 8998,
+      "hz": 73.6,
+      "maxGapMs": 13.929
+    },
+    {
+      "s": 117,
+      "elapsedMs": 117000.502,
+      "frames": 8593,
+      "fps": 60,
+      "mqtt": 9074,
+      "hz": 73.3,
+      "maxGapMs": 13.904
+    },
+    {
+      "s": 118,
+      "elapsedMs": 118001.12,
+      "frames": 8667,
+      "fps": 59,
+      "mqtt": 9150,
+      "hz": 73.4,
+      "maxGapMs": 13.99
+    },
+    {
+      "s": 119,
+      "elapsedMs": 119000.868,
+      "frames": 8740,
+      "fps": 61,
+      "mqtt": 9226,
+      "hz": 73.5,
+      "maxGapMs": 13.904
+    },
+    {
+      "s": 120,
+      "elapsedMs": 120002.233,
+      "frames": 8814,
+      "fps": 61,
+      "mqtt": 9302,
+      "hz": 73.5,
+      "maxGapMs": 13.929
+    },
+    {
+      "s": 121,
+      "elapsedMs": 121000.843,
+      "frames": 8888,
+      "fps": 60,
+      "mqtt": 9378,
+      "hz": 73.6,
+      "maxGapMs": 13.89
+    },
+    {
+      "s": 122,
+      "elapsedMs": 122003.354,
+      "frames": 8961,
+      "fps": 60,
+      "mqtt": 9454,
+      "hz": 73.3,
+      "maxGapMs": 14.222
+    },
+    {
+      "s": 123,
+      "elapsedMs": 123000.551,
+      "frames": 9034,
+      "fps": 60,
+      "mqtt": 9530,
+      "hz": 73.2,
+      "maxGapMs": 13.958
+    },
+    {
+      "s": 124,
+      "elapsedMs": 124001.951,
+      "frames": 9107,
+      "fps": 60,
+      "mqtt": 9606,
+      "hz": 73.3,
+      "maxGapMs": 13.982
+    },
+    {
+      "s": 125,
+      "elapsedMs": 125002.318,
+      "frames": 9181,
+      "fps": 59,
+      "mqtt": 9682,
+      "hz": 73.5,
+      "maxGapMs": 14.023
+    },
+    {
+      "s": 126,
+      "elapsedMs": 126002.437,
+      "frames": 9255,
+      "fps": 61,
+      "mqtt": 9758,
+      "hz": 73.7,
+      "maxGapMs": 13.899
+    },
+    {
+      "s": 127,
+      "elapsedMs": 127001.825,
+      "frames": 9328,
+      "fps": 59,
+      "mqtt": 9834,
+      "hz": 73.5,
+      "maxGapMs": 13.92
+    },
+    {
+      "s": 128,
+      "elapsedMs": 128000.136,
+      "frames": 9401,
+      "fps": 59,
+      "mqtt": 9910,
+      "hz": 73.4,
+      "maxGapMs": 13.935
+    },
+    {
+      "s": 129,
+      "elapsedMs": 129002.127,
+      "frames": 9475,
+      "fps": 61,
+      "mqtt": 9986,
+      "hz": 73.4,
+      "maxGapMs": 13.887
+    },
+    {
+      "s": 130,
+      "elapsedMs": 130002.547,
+      "frames": 9548,
+      "fps": 59,
+      "mqtt": 10062,
+      "hz": 73.4,
+      "maxGapMs": 13.938
+    },
+    {
+      "s": 131,
+      "elapsedMs": 131002.148,
+      "frames": 9622,
+      "fps": 61,
+      "mqtt": 10138,
+      "hz": 73.5,
+      "maxGapMs": 13.868
+    },
+    {
+      "s": 132,
+      "elapsedMs": 132002.766,
+      "frames": 9695,
+      "fps": 60,
+      "mqtt": 10214,
+      "hz": 73.6,
+      "maxGapMs": 14.025
+    },
+    {
+      "s": 133,
+      "elapsedMs": 133003.331,
+      "frames": 9769,
+      "fps": 60,
+      "mqtt": 10290,
+      "hz": 73.5,
+      "maxGapMs": 13.913
+    },
+    {
+      "s": 134,
+      "elapsedMs": 134002.919,
+      "frames": 9843,
+      "fps": 60,
+      "mqtt": 10366,
+      "hz": 73.6,
+      "maxGapMs": 13.895
+    },
+    {
+      "s": 135,
+      "elapsedMs": 135003.093,
+      "frames": 9916,
+      "fps": 60,
+      "mqtt": 10442,
+      "hz": 73.6,
+      "maxGapMs": 13.963
+    },
+    {
+      "s": 136,
+      "elapsedMs": 136003.153,
+      "frames": 9989,
+      "fps": 60,
+      "mqtt": 10518,
+      "hz": 73.4,
+      "maxGapMs": 13.898
+    },
+    {
+      "s": 137,
+      "elapsedMs": 137000.535,
+      "frames": 10063,
+      "fps": 59,
+      "mqtt": 10594,
+      "hz": 73.5,
+      "maxGapMs": 13.911
+    },
+    {
+      "s": 138,
+      "elapsedMs": 138003.571,
+      "frames": 10137,
+      "fps": 60,
+      "mqtt": 10670,
+      "hz": 73.6,
+      "maxGapMs": 13.865
+    },
+    {
+      "s": 139,
+      "elapsedMs": 139002.359,
+      "frames": 10210,
+      "fps": 61,
+      "mqtt": 10746,
+      "hz": 73.4,
+      "maxGapMs": 13.918
+    },
+    {
+      "s": 140,
+      "elapsedMs": 140002.3,
+      "frames": 10283,
+      "fps": 59,
+      "mqtt": 10822,
+      "hz": 73.5,
+      "maxGapMs": 13.903
+    },
+    {
+      "s": 141,
+      "elapsedMs": 141002.865,
+      "frames": 10357,
+      "fps": 59,
+      "mqtt": 10898,
+      "hz": 73.7,
+      "maxGapMs": 13.873
+    },
+    {
+      "s": 142,
+      "elapsedMs": 142000.691,
+      "frames": 10431,
+      "fps": 60,
+      "mqtt": 10974,
+      "hz": 73.6,
+      "maxGapMs": 13.917
+    },
+    {
+      "s": 143,
+      "elapsedMs": 143000.648,
+      "frames": 10504,
+      "fps": 61,
+      "mqtt": 11050,
+      "hz": 73.6,
+      "maxGapMs": 13.926
+    },
+    {
+      "s": 144,
+      "elapsedMs": 144001.81,
+      "frames": 10578,
+      "fps": 60,
+      "mqtt": 11126,
+      "hz": 73.6,
+      "maxGapMs": 13.916
+    },
+    {
+      "s": 145,
+      "elapsedMs": 145001.324,
+      "frames": 10651,
+      "fps": 60,
+      "mqtt": 11202,
+      "hz": 73.6,
+      "maxGapMs": 13.857
+    },
+    {
+      "s": 146,
+      "elapsedMs": 146002.276,
+      "frames": 10725,
+      "fps": 59,
+      "mqtt": 11278,
+      "hz": 73.6,
+      "maxGapMs": 14.045
+    },
+    {
+      "s": 147,
+      "elapsedMs": 147004.008,
+      "frames": 10799,
+      "fps": 60,
+      "mqtt": 11354,
+      "hz": 73.5,
+      "maxGapMs": 13.933
+    },
+    {
+      "s": 148,
+      "elapsedMs": 148000.454,
+      "frames": 10872,
+      "fps": 60,
+      "mqtt": 11430,
+      "hz": 73.5,
+      "maxGapMs": 13.873
+    },
+    {
+      "s": 149,
+      "elapsedMs": 149001.28,
+      "frames": 10946,
+      "fps": 61,
+      "mqtt": 11506,
+      "hz": 73.6,
+      "maxGapMs": 13.883
+    },
+    {
+      "s": 150,
+      "elapsedMs": 150002.099,
+      "frames": 11019,
+      "fps": 59,
+      "mqtt": 11582,
+      "hz": 73.5,
+      "maxGapMs": 14.478
+    },
+    {
+      "s": 151,
+      "elapsedMs": 151000.668,
+      "frames": 11093,
+      "fps": 61,
+      "mqtt": 11658,
+      "hz": 73.5,
+      "maxGapMs": 13.908
+    },
+    {
+      "s": 152,
+      "elapsedMs": 152001.882,
+      "frames": 11166,
+      "fps": 60,
+      "mqtt": 11734,
+      "hz": 73.6,
+      "maxGapMs": 13.905
+    },
+    {
+      "s": 153,
+      "elapsedMs": 153001.327,
+      "frames": 11240,
+      "fps": 59,
+      "mqtt": 11810,
+      "hz": 73.4,
+      "maxGapMs": 13.888
+    },
+    {
+      "s": 154,
+      "elapsedMs": 154003.066,
+      "frames": 11313,
+      "fps": 61,
+      "mqtt": 11886,
+      "hz": 73.6,
+      "maxGapMs": 13.884
+    },
+    {
+      "s": 155,
+      "elapsedMs": 155000.612,
+      "frames": 11387,
+      "fps": 60,
+      "mqtt": 11962,
+      "hz": 73.5,
+      "maxGapMs": 13.974
+    },
+    {
+      "s": 156,
+      "elapsedMs": 156000.732,
+      "frames": 11460,
+      "fps": 60,
+      "mqtt": 12038,
+      "hz": 73.3,
+      "maxGapMs": 13.875
+    },
+    {
+      "s": 157,
+      "elapsedMs": 157000.074,
+      "frames": 11533,
+      "fps": 59,
+      "mqtt": 12114,
+      "hz": 73.5,
+      "maxGapMs": 13.948
+    },
+    {
+      "s": 158,
+      "elapsedMs": 158002.748,
+      "frames": 11607,
+      "fps": 61,
+      "mqtt": 12190,
+      "hz": 73.5,
+      "maxGapMs": 13.888
+    },
+    {
+      "s": 159,
+      "elapsedMs": 159002.131,
+      "frames": 11680,
+      "fps": 60,
+      "mqtt": 12266,
+      "hz": 73.3,
+      "maxGapMs": 13.994
+    },
+    {
+      "s": 160,
+      "elapsedMs": 160001.061,
+      "frames": 11754,
+      "fps": 59,
+      "mqtt": 12342,
+      "hz": 73.3,
+      "maxGapMs": 13.983
+    },
+    {
+      "s": 161,
+      "elapsedMs": 161002.24,
+      "frames": 11827,
+      "fps": 60,
+      "mqtt": 12418,
+      "hz": 73.4,
+      "maxGapMs": 13.938
+    },
+    {
+      "s": 162,
+      "elapsedMs": 162002.768,
+      "frames": 11900,
+      "fps": 61,
+      "mqtt": 12494,
+      "hz": 73.3,
+      "maxGapMs": 13.942
+    },
+    {
+      "s": 163,
+      "elapsedMs": 163000.113,
+      "frames": 11974,
+      "fps": 60,
+      "mqtt": 12570,
+      "hz": 73.6,
+      "maxGapMs": 13.875
+    },
+    {
+      "s": 164,
+      "elapsedMs": 164002.234,
+      "frames": 12047,
+      "fps": 59,
+      "mqtt": 12646,
+      "hz": 73.5,
+      "maxGapMs": 13.896
+    },
+    {
+      "s": 165,
+      "elapsedMs": 165002.317,
+      "frames": 12121,
+      "fps": 59,
+      "mqtt": 12722,
+      "hz": 73.4,
+      "maxGapMs": 14.002
+    },
+    {
+      "s": 166,
+      "elapsedMs": 166002.251,
+      "frames": 12194,
+      "fps": 60,
+      "mqtt": 12798,
+      "hz": 73.4,
+      "maxGapMs": 13.892
+    },
+    {
+      "s": 167,
+      "elapsedMs": 167001.839,
+      "frames": 12268,
+      "fps": 61,
+      "mqtt": 12874,
+      "hz": 73.4,
+      "maxGapMs": 13.985
+    },
+    {
+      "s": 168,
+      "elapsedMs": 168002.005,
+      "frames": 12341,
+      "fps": 60,
+      "mqtt": 12950,
+      "hz": 73.4,
+      "maxGapMs": 13.881
+    },
+    {
+      "s": 169,
+      "elapsedMs": 169000.878,
+      "frames": 12415,
+      "fps": 60,
+      "mqtt": 13026,
+      "hz": 73.7,
+      "maxGapMs": 13.906
+    },
+    {
+      "s": 170,
+      "elapsedMs": 170002.154,
+      "frames": 12488,
+      "fps": 60,
+      "mqtt": 13102,
+      "hz": 73.5,
+      "maxGapMs": 13.884
+    },
+    {
+      "s": 171,
+      "elapsedMs": 171002.961,
+      "frames": 12562,
+      "fps": 60,
+      "mqtt": 13178,
+      "hz": 73.4,
+      "maxGapMs": 14.147
+    },
+    {
+      "s": 172,
+      "elapsedMs": 171999.313,
+      "frames": 12635,
+      "fps": 60,
+      "mqtt": 13254,
+      "hz": 73.3,
+      "maxGapMs": 14.341
+    },
+    {
+      "s": 173,
+      "elapsedMs": 173001.83,
+      "frames": 12708,
+      "fps": 60,
+      "mqtt": 13330,
+      "hz": 73.5,
+      "maxGapMs": 13.94
+    },
+    {
+      "s": 174,
+      "elapsedMs": 174001.534,
+      "frames": 12782,
+      "fps": 59,
+      "mqtt": 13406,
+      "hz": 73.4,
+      "maxGapMs": 14.036
+    },
+    {
+      "s": 175,
+      "elapsedMs": 175003.228,
+      "frames": 12855,
+      "fps": 60,
+      "mqtt": 13482,
+      "hz": 73.4,
+      "maxGapMs": 13.899
+    },
+    {
+      "s": 176,
+      "elapsedMs": 176002.104,
+      "frames": 12928,
+      "fps": 60,
+      "mqtt": 13558,
+      "hz": 73.3,
+      "maxGapMs": 14.001
+    },
+    {
+      "s": 177,
+      "elapsedMs": 177002.537,
+      "frames": 13002,
+      "fps": 61,
+      "mqtt": 13634,
+      "hz": 73.6,
+      "maxGapMs": 14.091
+    },
+    {
+      "s": 178,
+      "elapsedMs": 178002.486,
+      "frames": 13076,
+      "fps": 59,
+      "mqtt": 13710,
+      "hz": 73.7,
+      "maxGapMs": 13.955
+    },
+    {
+      "s": 179,
+      "elapsedMs": 179002.921,
+      "frames": 13149,
+      "fps": 61,
+      "mqtt": 13786,
+      "hz": 73.6,
+      "maxGapMs": 13.927
+    },
+    {
+      "s": 180,
+      "elapsedMs": 180001.634,
+      "frames": 13222,
+      "fps": 60,
+      "mqtt": 13862,
+      "hz": 73.4,
+      "maxGapMs": 13.915
+    },
+    {
+      "s": 181,
+      "elapsedMs": 181003.051,
+      "frames": 13296,
+      "fps": 60,
+      "mqtt": 13938,
+      "hz": 73.6,
+      "maxGapMs": 13.891
+    },
+    {
+      "s": 182,
+      "elapsedMs": 182000.724,
+      "frames": 13369,
+      "fps": 60,
+      "mqtt": 14014,
+      "hz": 73.4,
+      "maxGapMs": 13.932
+    },
+    {
+      "s": 183,
+      "elapsedMs": 183002.437,
+      "frames": 13443,
+      "fps": 60,
+      "mqtt": 14090,
+      "hz": 73.4,
+      "maxGapMs": 13.926
+    },
+    {
+      "s": 184,
+      "elapsedMs": 184002.911,
+      "frames": 13516,
+      "fps": 60,
+      "mqtt": 14166,
+      "hz": 73.3,
+      "maxGapMs": 14.016
+    },
+    {
+      "s": 185,
+      "elapsedMs": 185002.806,
+      "frames": 13590,
+      "fps": 60,
+      "mqtt": 14242,
+      "hz": 73.3,
+      "maxGapMs": 13.941
+    },
+    {
+      "s": 186,
+      "elapsedMs": 186001.252,
+      "frames": 13663,
+      "fps": 60,
+      "mqtt": 14318,
+      "hz": 73.5,
+      "maxGapMs": 13.954
+    },
+    {
+      "s": 187,
+      "elapsedMs": 187001.822,
+      "frames": 13737,
+      "fps": 60,
+      "mqtt": 14394,
+      "hz": 73.5,
+      "maxGapMs": 13.923
+    },
+    {
+      "s": 188,
+      "elapsedMs": 187999.982,
+      "frames": 13810,
+      "fps": 60,
+      "mqtt": 14470,
+      "hz": 73.5,
+      "maxGapMs": 13.902
+    },
+    {
+      "s": 189,
+      "elapsedMs": 189002.877,
+      "frames": 13884,
+      "fps": 59,
+      "mqtt": 14546,
+      "hz": 73.4,
+      "maxGapMs": 13.898
+    },
+    {
+      "s": 190,
+      "elapsedMs": 190000.631,
+      "frames": 13957,
+      "fps": 59,
+      "mqtt": 14622,
+      "hz": 73.6,
+      "maxGapMs": 13.898
+    },
+    {
+      "s": 191,
+      "elapsedMs": 191000.05,
+      "frames": 14031,
+      "fps": 61,
+      "mqtt": 14698,
+      "hz": 73.7,
+      "maxGapMs": 13.884
+    },
+    {
+      "s": 192,
+      "elapsedMs": 192003.507,
+      "frames": 14104,
+      "fps": 60,
+      "mqtt": 14774,
+      "hz": 73.4,
+      "maxGapMs": 14.043
+    },
+    {
+      "s": 193,
+      "elapsedMs": 193002.826,
+      "frames": 14178,
+      "fps": 59,
+      "mqtt": 14850,
+      "hz": 73.6,
+      "maxGapMs": 13.892
+    },
+    {
+      "s": 194,
+      "elapsedMs": 194002.061,
+      "frames": 14251,
+      "fps": 60,
+      "mqtt": 14926,
+      "hz": 73.5,
+      "maxGapMs": 13.921
+    },
+    {
+      "s": 195,
+      "elapsedMs": 195000.632,
+      "frames": 14325,
+      "fps": 60,
+      "mqtt": 15002,
+      "hz": 73.4,
+      "maxGapMs": 13.927
+    },
+    {
+      "s": 196,
+      "elapsedMs": 196001.835,
+      "frames": 14398,
+      "fps": 60,
+      "mqtt": 15078,
+      "hz": 73.5,
+      "maxGapMs": 14.023
+    },
+    {
+      "s": 197,
+      "elapsedMs": 197002.376,
+      "frames": 14472,
+      "fps": 60,
+      "mqtt": 15154,
+      "hz": 73.6,
+      "maxGapMs": 13.923
+    },
+    {
+      "s": 198,
+      "elapsedMs": 198003.824,
+      "frames": 14545,
+      "fps": 61,
+      "mqtt": 15230,
+      "hz": 73.6,
+      "maxGapMs": 13.873
+    },
+    {
+      "s": 199,
+      "elapsedMs": 199000.601,
+      "frames": 14619,
+      "fps": 59,
+      "mqtt": 15306,
+      "hz": 73.6,
+      "maxGapMs": 13.982
+    },
+    {
+      "s": 200,
+      "elapsedMs": 200002.055,
+      "frames": 14692,
+      "fps": 61,
+      "mqtt": 15382,
+      "hz": 73.4,
+      "maxGapMs": 13.916
+    },
+    {
+      "s": 201,
+      "elapsedMs": 201003.756,
+      "frames": 14766,
+      "fps": 59,
+      "mqtt": 15458,
+      "hz": 73.6,
+      "maxGapMs": 13.865
+    },
+    {
+      "s": 202,
+      "elapsedMs": 202001.384,
+      "frames": 14840,
+      "fps": 60,
+      "mqtt": 15534,
+      "hz": 73.6,
+      "maxGapMs": 13.908
+    },
+    {
+      "s": 203,
+      "elapsedMs": 203002.423,
+      "frames": 14913,
+      "fps": 60,
+      "mqtt": 15610,
+      "hz": 73.5,
+      "maxGapMs": 13.888
+    },
+    {
+      "s": 204,
+      "elapsedMs": 204001.949,
+      "frames": 14986,
+      "fps": 60,
+      "mqtt": 15686,
+      "hz": 73.3,
+      "maxGapMs": 13.89
+    },
+    {
+      "s": 205,
+      "elapsedMs": 205000.387,
+      "frames": 15060,
+      "fps": 60,
+      "mqtt": 15762,
+      "hz": 73.5,
+      "maxGapMs": 14.021
+    },
+    {
+      "s": 206,
+      "elapsedMs": 206001.767,
+      "frames": 15133,
+      "fps": 60,
+      "mqtt": 15838,
+      "hz": 73.4,
+      "maxGapMs": 15.798
+    },
+    {
+      "s": 207,
+      "elapsedMs": 207001.927,
+      "frames": 15207,
+      "fps": 60,
+      "mqtt": 15914,
+      "hz": 73.6,
+      "maxGapMs": 13.966
+    },
+    {
+      "s": 208,
+      "elapsedMs": 208002.212,
+      "frames": 15280,
+      "fps": 60,
+      "mqtt": 15990,
+      "hz": 73.4,
+      "maxGapMs": 13.9
+    },
+    {
+      "s": 209,
+      "elapsedMs": 209002.773,
+      "frames": 15354,
+      "fps": 60,
+      "mqtt": 16066,
+      "hz": 73.6,
+      "maxGapMs": 13.911
+    },
+    {
+      "s": 210,
+      "elapsedMs": 210002.333,
+      "frames": 15428,
+      "fps": 59,
+      "mqtt": 16142,
+      "hz": 73.6,
+      "maxGapMs": 13.859
+    },
+    {
+      "s": 211,
+      "elapsedMs": 211002.817,
+      "frames": 15501,
+      "fps": 61,
+      "mqtt": 16218,
+      "hz": 73.5,
+      "maxGapMs": 13.898
+    },
+    {
+      "s": 212,
+      "elapsedMs": 212002.793,
+      "frames": 15575,
+      "fps": 60,
+      "mqtt": 16294,
+      "hz": 73.4,
+      "maxGapMs": 13.908
+    },
+    {
+      "s": 213,
+      "elapsedMs": 213002.419,
+      "frames": 15648,
+      "fps": 59,
+      "mqtt": 16370,
+      "hz": 73.5,
+      "maxGapMs": 13.94
+    },
+    {
+      "s": 214,
+      "elapsedMs": 214000.309,
+      "frames": 15721,
+      "fps": 61,
+      "mqtt": 16446,
+      "hz": 73.6,
+      "maxGapMs": 13.907
+    },
+    {
+      "s": 215,
+      "elapsedMs": 215003.693,
+      "frames": 15795,
+      "fps": 59,
+      "mqtt": 16522,
+      "hz": 73.5,
+      "maxGapMs": 13.913
+    },
+    {
+      "s": 216,
+      "elapsedMs": 216002.56,
+      "frames": 15869,
+      "fps": 61,
+      "mqtt": 16598,
+      "hz": 73.4,
+      "maxGapMs": 13.897
+    },
+    {
+      "s": 217,
+      "elapsedMs": 217001.843,
+      "frames": 15942,
+      "fps": 60,
+      "mqtt": 16674,
+      "hz": 73.6,
+      "maxGapMs": 13.879
+    },
+    {
+      "s": 218,
+      "elapsedMs": 218002.015,
+      "frames": 16016,
+      "fps": 60,
+      "mqtt": 16750,
+      "hz": 73.8,
+      "maxGapMs": 13.886
+    },
+    {
+      "s": 219,
+      "elapsedMs": 219001.917,
+      "frames": 16090,
+      "fps": 59,
+      "mqtt": 16826,
+      "hz": 73.6,
+      "maxGapMs": 13.88
+    },
+    {
+      "s": 220,
+      "elapsedMs": 220002.901,
+      "frames": 16163,
+      "fps": 60,
+      "mqtt": 16902,
+      "hz": 73.4,
+      "maxGapMs": 14.203
+    },
+    {
+      "s": 221,
+      "elapsedMs": 221002.335,
+      "frames": 16236,
+      "fps": 61,
+      "mqtt": 16978,
+      "hz": 73.5,
+      "maxGapMs": 13.935
+    },
+    {
+      "s": 222,
+      "elapsedMs": 222001.643,
+      "frames": 16310,
+      "fps": 59,
+      "mqtt": 17054,
+      "hz": 73.6,
+      "maxGapMs": 13.916
+    },
+    {
+      "s": 223,
+      "elapsedMs": 223002.052,
+      "frames": 16383,
+      "fps": 61,
+      "mqtt": 17130,
+      "hz": 73.4,
+      "maxGapMs": 13.915
+    },
+    {
+      "s": 224,
+      "elapsedMs": 224002.655,
+      "frames": 16457,
+      "fps": 61,
+      "mqtt": 17206,
+      "hz": 73.5,
+      "maxGapMs": 14.077
+    },
+    {
+      "s": 225,
+      "elapsedMs": 225002.127,
+      "frames": 16530,
+      "fps": 60,
+      "mqtt": 17282,
+      "hz": 73.5,
+      "maxGapMs": 13.92
+    },
+    {
+      "s": 226,
+      "elapsedMs": 226002.156,
+      "frames": 16604,
+      "fps": 60,
+      "mqtt": 17358,
+      "hz": 73.6,
+      "maxGapMs": 13.876
+    },
+    {
+      "s": 227,
+      "elapsedMs": 227000.808,
+      "frames": 16677,
+      "fps": 59,
+      "mqtt": 17434,
+      "hz": 73.5,
+      "maxGapMs": 13.893
+    },
+    {
+      "s": 228,
+      "elapsedMs": 228002.357,
+      "frames": 16751,
+      "fps": 61,
+      "mqtt": 17510,
+      "hz": 73.4,
+      "maxGapMs": 14.056
+    },
+    {
+      "s": 229,
+      "elapsedMs": 228999.945,
+      "frames": 16824,
+      "fps": 60,
+      "mqtt": 17586,
+      "hz": 73.3,
+      "maxGapMs": 13.935
+    },
+    {
+      "s": 230,
+      "elapsedMs": 229999.037,
+      "frames": 16898,
+      "fps": 60,
+      "mqtt": 17662,
+      "hz": 73.6,
+      "maxGapMs": 14.02
+    },
+    {
+      "s": 231,
+      "elapsedMs": 231003.609,
+      "frames": 16972,
+      "fps": 60,
+      "mqtt": 17738,
+      "hz": 73.6,
+      "maxGapMs": 13.875
+    },
+    {
+      "s": 232,
+      "elapsedMs": 232003.029,
+      "frames": 17045,
+      "fps": 59,
+      "mqtt": 17814,
+      "hz": 73.5,
+      "maxGapMs": 13.934
+    },
+    {
+      "s": 233,
+      "elapsedMs": 233002.24,
+      "frames": 17118,
+      "fps": 61,
+      "mqtt": 17890,
+      "hz": 73.2,
+      "maxGapMs": 13.913
+    },
+    {
+      "s": 234,
+      "elapsedMs": 234002.129,
+      "frames": 17192,
+      "fps": 59,
+      "mqtt": 17966,
+      "hz": 73.5,
+      "maxGapMs": 13.877
+    },
+    {
+      "s": 235,
+      "elapsedMs": 235002.597,
+      "frames": 17265,
+      "fps": 60,
+      "mqtt": 18042,
+      "hz": 73.5,
+      "maxGapMs": 13.997
+    },
+    {
+      "s": 236,
+      "elapsedMs": 236002.504,
+      "frames": 17339,
+      "fps": 61,
+      "mqtt": 18118,
+      "hz": 73.6,
+      "maxGapMs": 13.911
+    },
+    {
+      "s": 237,
+      "elapsedMs": 237002.702,
+      "frames": 17413,
+      "fps": 61,
+      "mqtt": 18194,
+      "hz": 73.7,
+      "maxGapMs": 13.881
+    },
+    {
+      "s": 238,
+      "elapsedMs": 238003.705,
+      "frames": 17486,
+      "fps": 59,
+      "mqtt": 18270,
+      "hz": 73.4,
+      "maxGapMs": 13.899
+    },
+    {
+      "s": 239,
+      "elapsedMs": 239001.492,
+      "frames": 17559,
+      "fps": 60,
+      "mqtt": 18346,
+      "hz": 73.6,
+      "maxGapMs": 13.894
+    },
+    {
+      "s": 240,
+      "elapsedMs": 240002.072,
+      "frames": 17633,
+      "fps": 61,
+      "mqtt": 18422,
+      "hz": 73.5,
+      "maxGapMs": 13.914
+    },
+    {
+      "s": 241,
+      "elapsedMs": 241002.431,
+      "frames": 17706,
+      "fps": 60,
+      "mqtt": 18498,
+      "hz": 73.4,
+      "maxGapMs": 13.887
+    },
+    {
+      "s": 242,
+      "elapsedMs": 242002.386,
+      "frames": 17780,
+      "fps": 60,
+      "mqtt": 18574,
+      "hz": 73.4,
+      "maxGapMs": 13.932
+    },
+    {
+      "s": 243,
+      "elapsedMs": 243003.022,
+      "frames": 17853,
+      "fps": 60,
+      "mqtt": 18650,
+      "hz": 73.3,
+      "maxGapMs": 13.944
+    },
+    {
+      "s": 244,
+      "elapsedMs": 244001.485,
+      "frames": 17927,
+      "fps": 60,
+      "mqtt": 18726,
+      "hz": 73.5,
+      "maxGapMs": 13.88
+    },
+    {
+      "s": 245,
+      "elapsedMs": 245002.126,
+      "frames": 18000,
+      "fps": 59,
+      "mqtt": 18802,
+      "hz": 73.6,
+      "maxGapMs": 13.882
+    },
+    {
+      "s": 246,
+      "elapsedMs": 246000.144,
+      "frames": 18074,
+      "fps": 61,
+      "mqtt": 18878,
+      "hz": 73.5,
+      "maxGapMs": 13.893
+    },
+    {
+      "s": 247,
+      "elapsedMs": 247003.227,
+      "frames": 18147,
+      "fps": 59,
+      "mqtt": 18954,
+      "hz": 73.6,
+      "maxGapMs": 13.913
+    },
+    {
+      "s": 248,
+      "elapsedMs": 248002.597,
+      "frames": 18221,
+      "fps": 60,
+      "mqtt": 19030,
+      "hz": 73.6,
+      "maxGapMs": 13.911
+    },
+    {
+      "s": 249,
+      "elapsedMs": 249000.748,
+      "frames": 18294,
+      "fps": 60,
+      "mqtt": 19106,
+      "hz": 73.4,
+      "maxGapMs": 13.986
+    },
+    {
+      "s": 250,
+      "elapsedMs": 250000.493,
+      "frames": 18368,
+      "fps": 61,
+      "mqtt": 19182,
+      "hz": 73.4,
+      "maxGapMs": 14.088
+    },
+    {
+      "s": 251,
+      "elapsedMs": 251002.305,
+      "frames": 18441,
+      "fps": 60,
+      "mqtt": 19258,
+      "hz": 73.4,
+      "maxGapMs": 13.917
+    },
+    {
+      "s": 252,
+      "elapsedMs": 252002.642,
+      "frames": 18515,
+      "fps": 59,
+      "mqtt": 19334,
+      "hz": 73.4,
+      "maxGapMs": 14.346
+    },
+    {
+      "s": 253,
+      "elapsedMs": 253002.405,
+      "frames": 18588,
+      "fps": 61,
+      "mqtt": 19410,
+      "hz": 73.5,
+      "maxGapMs": 13.953
+    },
+    {
+      "s": 254,
+      "elapsedMs": 254002.612,
+      "frames": 18662,
+      "fps": 59,
+      "mqtt": 19486,
+      "hz": 73.4,
+      "maxGapMs": 13.888
+    },
+    {
+      "s": 255,
+      "elapsedMs": 255002.632,
+      "frames": 18735,
+      "fps": 60,
+      "mqtt": 19562,
+      "hz": 73.4,
+      "maxGapMs": 13.931
+    },
+    {
+      "s": 256,
+      "elapsedMs": 256003.132,
+      "frames": 18809,
+      "fps": 61,
+      "mqtt": 19638,
+      "hz": 73.5,
+      "maxGapMs": 13.939
+    },
+    {
+      "s": 257,
+      "elapsedMs": 257002.391,
+      "frames": 18882,
+      "fps": 60,
+      "mqtt": 19714,
+      "hz": 73.6,
+      "maxGapMs": 13.925
+    },
+    {
+      "s": 258,
+      "elapsedMs": 258003.692,
+      "frames": 18956,
+      "fps": 60,
+      "mqtt": 19790,
+      "hz": 73.8,
+      "maxGapMs": 13.89
+    },
+    {
+      "s": 259,
+      "elapsedMs": 259002.337,
+      "frames": 19029,
+      "fps": 60,
+      "mqtt": 19866,
+      "hz": 73.5,
+      "maxGapMs": 13.908
+    },
+    {
+      "s": 260,
+      "elapsedMs": 260001.195,
+      "frames": 19103,
+      "fps": 61,
+      "mqtt": 19942,
+      "hz": 73.5,
+      "maxGapMs": 13.894
+    },
+    {
+      "s": 261,
+      "elapsedMs": 261002.143,
+      "frames": 19176,
+      "fps": 60,
+      "mqtt": 20018,
+      "hz": 73.4,
+      "maxGapMs": 13.893
+    },
+    {
+      "s": 262,
+      "elapsedMs": 262000.556,
+      "frames": 19250,
+      "fps": 60,
+      "mqtt": 20094,
+      "hz": 73.5,
+      "maxGapMs": 14.018
+    },
+    {
+      "s": 263,
+      "elapsedMs": 263001.203,
+      "frames": 19323,
+      "fps": 60,
+      "mqtt": 20170,
+      "hz": 73.6,
+      "maxGapMs": 13.886
+    },
+    {
+      "s": 264,
+      "elapsedMs": 264002.463,
+      "frames": 19397,
+      "fps": 60,
+      "mqtt": 20246,
+      "hz": 73.4,
+      "maxGapMs": 13.882
+    },
+    {
+      "s": 265,
+      "elapsedMs": 265003.506,
+      "frames": 19470,
+      "fps": 60,
+      "mqtt": 20322,
+      "hz": 73.5,
+      "maxGapMs": 13.89
+    },
+    {
+      "s": 266,
+      "elapsedMs": 266001.441,
+      "frames": 19544,
+      "fps": 60,
+      "mqtt": 20398,
+      "hz": 73.4,
+      "maxGapMs": 13.93
+    },
+    {
+      "s": 267,
+      "elapsedMs": 267000.323,
+      "frames": 19617,
+      "fps": 60,
+      "mqtt": 20474,
+      "hz": 73.5,
+      "maxGapMs": 13.93
+    },
+    {
+      "s": 268,
+      "elapsedMs": 268000.86,
+      "frames": 19691,
+      "fps": 60,
+      "mqtt": 20550,
+      "hz": 73.7,
+      "maxGapMs": 13.885
+    },
+    {
+      "s": 269,
+      "elapsedMs": 269004.001,
+      "frames": 19765,
+      "fps": 60,
+      "mqtt": 20626,
+      "hz": 73.5,
+      "maxGapMs": 13.894
+    },
+    {
+      "s": 270,
+      "elapsedMs": 270002.738,
+      "frames": 19838,
+      "fps": 59,
+      "mqtt": 20702,
+      "hz": 73.5,
+      "maxGapMs": 13.872
+    },
+    {
+      "s": 271,
+      "elapsedMs": 271001.994,
+      "frames": 19911,
+      "fps": 60,
+      "mqtt": 20778,
+      "hz": 73.5,
+      "maxGapMs": 13.905
+    },
+    {
+      "s": 272,
+      "elapsedMs": 272002.01,
+      "frames": 19985,
+      "fps": 60,
+      "mqtt": 20854,
+      "hz": 73.7,
+      "maxGapMs": 13.883
+    },
+    {
+      "s": 273,
+      "elapsedMs": 273003.029,
+      "frames": 20059,
+      "fps": 60,
+      "mqtt": 20930,
+      "hz": 73.5,
+      "maxGapMs": 13.906
+    },
+    {
+      "s": 274,
+      "elapsedMs": 274002.091,
+      "frames": 20132,
+      "fps": 61,
+      "mqtt": 21006,
+      "hz": 73.4,
+      "maxGapMs": 13.901
+    },
+    {
+      "s": 275,
+      "elapsedMs": 275002.446,
+      "frames": 20205,
+      "fps": 60,
+      "mqtt": 21082,
+      "hz": 73.5,
+      "maxGapMs": 13.88
+    },
+    {
+      "s": 276,
+      "elapsedMs": 276002.592,
+      "frames": 20279,
+      "fps": 60,
+      "mqtt": 21158,
+      "hz": 73.5,
+      "maxGapMs": 13.99
+    },
+    {
+      "s": 277,
+      "elapsedMs": 277002.469,
+      "frames": 20352,
+      "fps": 60,
+      "mqtt": 21234,
+      "hz": 73.6,
+      "maxGapMs": 13.866
+    },
+    {
+      "s": 278,
+      "elapsedMs": 278003.098,
+      "frames": 20426,
+      "fps": 59,
+      "mqtt": 21310,
+      "hz": 73.4,
+      "maxGapMs": 14.011
+    },
+    {
+      "s": 279,
+      "elapsedMs": 279002.371,
+      "frames": 20499,
+      "fps": 60,
+      "mqtt": 21386,
+      "hz": 73.4,
+      "maxGapMs": 13.875
+    },
+    {
+      "s": 280,
+      "elapsedMs": 280000.695,
+      "frames": 20573,
+      "fps": 60,
+      "mqtt": 21462,
+      "hz": 73.4,
+      "maxGapMs": 13.961
+    },
+    {
+      "s": 281,
+      "elapsedMs": 281001.66,
+      "frames": 20646,
+      "fps": 61,
+      "mqtt": 21538,
+      "hz": 73.4,
+      "maxGapMs": 13.966
+    },
+    {
+      "s": 282,
+      "elapsedMs": 282000.967,
+      "frames": 20719,
+      "fps": 59,
+      "mqtt": 21614,
+      "hz": 73.4,
+      "maxGapMs": 13.925
+    },
+    {
+      "s": 283,
+      "elapsedMs": 283003.126,
+      "frames": 20793,
+      "fps": 60,
+      "mqtt": 21690,
+      "hz": 73.7,
+      "maxGapMs": 13.889
+    },
+    {
+      "s": 284,
+      "elapsedMs": 284001.771,
+      "frames": 20867,
+      "fps": 60,
+      "mqtt": 21766,
+      "hz": 73.5,
+      "maxGapMs": 13.947
+    },
+    {
+      "s": 285,
+      "elapsedMs": 285000.461,
+      "frames": 20940,
+      "fps": 61,
+      "mqtt": 21842,
+      "hz": 73.4,
+      "maxGapMs": 13.886
+    },
+    {
+      "s": 286,
+      "elapsedMs": 286001.966,
+      "frames": 21013,
+      "fps": 60,
+      "mqtt": 21918,
+      "hz": 73.4,
+      "maxGapMs": 13.905
+    },
+    {
+      "s": 287,
+      "elapsedMs": 287002.272,
+      "frames": 21087,
+      "fps": 60,
+      "mqtt": 21994,
+      "hz": 73.2,
+      "maxGapMs": 14.01
+    },
+    {
+      "s": 288,
+      "elapsedMs": 288002.542,
+      "frames": 21160,
+      "fps": 60,
+      "mqtt": 22070,
+      "hz": 73.4,
+      "maxGapMs": 13.947
+    },
+    {
+      "s": 289,
+      "elapsedMs": 289001.673,
+      "frames": 21233,
+      "fps": 60,
+      "mqtt": 22146,
+      "hz": 73.5,
+      "maxGapMs": 13.891
+    },
+    {
+      "s": 290,
+      "elapsedMs": 290002.356,
+      "frames": 21307,
+      "fps": 59,
+      "mqtt": 22222,
+      "hz": 73.6,
+      "maxGapMs": 14.6
+    },
+    {
+      "s": 291,
+      "elapsedMs": 291002.674,
+      "frames": 21380,
+      "fps": 61,
+      "mqtt": 22298,
+      "hz": 73.3,
+      "maxGapMs": 13.921
+    },
+    {
+      "s": 292,
+      "elapsedMs": 291999.316,
+      "frames": 21454,
+      "fps": 61,
+      "mqtt": 22374,
+      "hz": 73.4,
+      "maxGapMs": 13.88
+    },
+    {
+      "s": 293,
+      "elapsedMs": 293003.404,
+      "frames": 21527,
+      "fps": 59,
+      "mqtt": 22450,
+      "hz": 73.4,
+      "maxGapMs": 13.932
+    },
+    {
+      "s": 294,
+      "elapsedMs": 294000.331,
+      "frames": 21601,
+      "fps": 61,
+      "mqtt": 22526,
+      "hz": 73.5,
+      "maxGapMs": 13.909
+    },
+    {
+      "s": 295,
+      "elapsedMs": 295002.656,
+      "frames": 21674,
+      "fps": 60,
+      "mqtt": 22602,
+      "hz": 73.4,
+      "maxGapMs": 13.91
+    },
+    {
+      "s": 296,
+      "elapsedMs": 296000.712,
+      "frames": 21747,
+      "fps": 59,
+      "mqtt": 22678,
+      "hz": 73.4,
+      "maxGapMs": 13.917
+    },
+    {
+      "s": 297,
+      "elapsedMs": 297000.809,
+      "frames": 21821,
+      "fps": 59,
+      "mqtt": 22754,
+      "hz": 73.5,
+      "maxGapMs": 13.885
+    },
+    {
+      "s": 298,
+      "elapsedMs": 298002.008,
+      "frames": 21894,
+      "fps": 61,
+      "mqtt": 22830,
+      "hz": 73.4,
+      "maxGapMs": 13.93
+    },
+    {
+      "s": 299,
+      "elapsedMs": 299002.767,
+      "frames": 21968,
+      "fps": 59,
+      "mqtt": 22906,
+      "hz": 73.4,
+      "maxGapMs": 13.949
+    },
+    {
+      "s": 300,
+      "elapsedMs": 300002.33,
+      "frames": 22041,
+      "fps": 59,
+      "mqtt": 22982,
+      "hz": 73.3,
+      "maxGapMs": 13.912
+    },
+    {
+      "s": 301,
+      "elapsedMs": 301000.857,
+      "frames": 22115,
+      "fps": 61,
+      "mqtt": 23058,
+      "hz": 73.6,
+      "maxGapMs": 13.878
+    },
+    {
+      "s": 302,
+      "elapsedMs": 302003.639,
+      "frames": 22188,
+      "fps": 59,
+      "mqtt": 23134,
+      "hz": 73.2,
+      "maxGapMs": 13.944
+    },
+    {
+      "s": 303,
+      "elapsedMs": 303002.155,
+      "frames": 22261,
+      "fps": 60,
+      "mqtt": 23210,
+      "hz": 73.4,
+      "maxGapMs": 14.025
+    },
+    {
+      "s": 304,
+      "elapsedMs": 304000.699,
+      "frames": 22335,
+      "fps": 61,
+      "mqtt": 23286,
+      "hz": 73.3,
+      "maxGapMs": 13.984
+    },
+    {
+      "s": 305,
+      "elapsedMs": 305000.725,
+      "frames": 22408,
+      "fps": 60,
+      "mqtt": 23362,
+      "hz": 73.4,
+      "maxGapMs": 13.89
+    },
+    {
+      "s": 306,
+      "elapsedMs": 306001.375,
+      "frames": 22482,
+      "fps": 59,
+      "mqtt": 23438,
+      "hz": 73.5,
+      "maxGapMs": 13.9
+    },
+    {
+      "s": 307,
+      "elapsedMs": 307002.192,
+      "frames": 22555,
+      "fps": 59,
+      "mqtt": 23514,
+      "hz": 73.6,
+      "maxGapMs": 13.935
+    },
+    {
+      "s": 308,
+      "elapsedMs": 307999.981,
+      "frames": 22629,
+      "fps": 61,
+      "mqtt": 23590,
+      "hz": 73.5,
+      "maxGapMs": 13.885
+    },
+    {
+      "s": 309,
+      "elapsedMs": 309002.562,
+      "frames": 22702,
+      "fps": 60,
+      "mqtt": 23666,
+      "hz": 73.6,
+      "maxGapMs": 13.941
+    },
+    {
+      "s": 310,
+      "elapsedMs": 310003.851,
+      "frames": 22776,
+      "fps": 59,
+      "mqtt": 23742,
+      "hz": 73.5,
+      "maxGapMs": 13.874
+    },
+    {
+      "s": 311,
+      "elapsedMs": 311000.219,
+      "frames": 22849,
+      "fps": 61,
+      "mqtt": 23818,
+      "hz": 73.5,
+      "maxGapMs": 14.014
+    },
+    {
+      "s": 312,
+      "elapsedMs": 312003.028,
+      "frames": 22923,
+      "fps": 59,
+      "mqtt": 23894,
+      "hz": 73.5,
+      "maxGapMs": 13.984
+    },
+    {
+      "s": 313,
+      "elapsedMs": 313000.812,
+      "frames": 22996,
+      "fps": 61,
+      "mqtt": 23970,
+      "hz": 73.5,
+      "maxGapMs": 13.94
+    },
+    {
+      "s": 314,
+      "elapsedMs": 314002.766,
+      "frames": 23070,
+      "fps": 59,
+      "mqtt": 24046,
+      "hz": 73.4,
+      "maxGapMs": 13.915
+    },
+    {
+      "s": 315,
+      "elapsedMs": 315001.734,
+      "frames": 23143,
+      "fps": 60,
+      "mqtt": 24122,
+      "hz": 73.6,
+      "maxGapMs": 13.873
+    },
+    {
+      "s": 316,
+      "elapsedMs": 316000.719,
+      "frames": 23217,
+      "fps": 60,
+      "mqtt": 24198,
+      "hz": 73.6,
+      "maxGapMs": 13.9
+    },
+    {
+      "s": 317,
+      "elapsedMs": 317002.122,
+      "frames": 23291,
+      "fps": 60,
+      "mqtt": 24274,
+      "hz": 73.6,
+      "maxGapMs": 13.898
+    },
+    {
+      "s": 318,
+      "elapsedMs": 318003.979,
+      "frames": 23364,
+      "fps": 60,
+      "mqtt": 24350,
+      "hz": 73.4,
+      "maxGapMs": 13.945
+    },
+    {
+      "s": 319,
+      "elapsedMs": 319000.373,
+      "frames": 23438,
+      "fps": 60,
+      "mqtt": 24426,
+      "hz": 73.7,
+      "maxGapMs": 13.873
+    },
+    {
+      "s": 320,
+      "elapsedMs": 320000.411,
+      "frames": 23511,
+      "fps": 60,
+      "mqtt": 24502,
+      "hz": 73.4,
+      "maxGapMs": 13.939
+    },
+    {
+      "s": 321,
+      "elapsedMs": 321001.041,
+      "frames": 23585,
+      "fps": 60,
+      "mqtt": 24578,
+      "hz": 73.6,
+      "maxGapMs": 13.911
+    },
+    {
+      "s": 322,
+      "elapsedMs": 321999.09,
+      "frames": 23658,
+      "fps": 60,
+      "mqtt": 24654,
+      "hz": 73.5,
+      "maxGapMs": 13.961
+    },
+    {
+      "s": 323,
+      "elapsedMs": 323001.06,
+      "frames": 23732,
+      "fps": 60,
+      "mqtt": 24730,
+      "hz": 73.4,
+      "maxGapMs": 13.896
+    },
+    {
+      "s": 324,
+      "elapsedMs": 324001.924,
+      "frames": 23805,
+      "fps": 60,
+      "mqtt": 24806,
+      "hz": 73.6,
+      "maxGapMs": 13.911
+    },
+    {
+      "s": 325,
+      "elapsedMs": 325002.593,
+      "frames": 23879,
+      "fps": 60,
+      "mqtt": 24882,
+      "hz": 73.3,
+      "maxGapMs": 13.916
+    },
+    {
+      "s": 326,
+      "elapsedMs": 326002.741,
+      "frames": 23952,
+      "fps": 60,
+      "mqtt": 24958,
+      "hz": 73.6,
+      "maxGapMs": 13.91
+    },
+    {
+      "s": 327,
+      "elapsedMs": 327002.467,
+      "frames": 24026,
+      "fps": 60,
+      "mqtt": 25034,
+      "hz": 73.7,
+      "maxGapMs": 13.862
+    },
+    {
+      "s": 328,
+      "elapsedMs": 328002.15,
+      "frames": 24099,
+      "fps": 59,
+      "mqtt": 25110,
+      "hz": 73.5,
+      "maxGapMs": 13.906
+    },
+    {
+      "s": 329,
+      "elapsedMs": 329003.556,
+      "frames": 24173,
+      "fps": 59,
+      "mqtt": 25186,
+      "hz": 73.6,
+      "maxGapMs": 13.881
+    },
+    {
+      "s": 330,
+      "elapsedMs": 330002.774,
+      "frames": 24246,
+      "fps": 61,
+      "mqtt": 25262,
+      "hz": 73.3,
+      "maxGapMs": 13.908
+    },
+    {
+      "s": 331,
+      "elapsedMs": 331003.159,
+      "frames": 24320,
+      "fps": 60,
+      "mqtt": 25338,
+      "hz": 73.6,
+      "maxGapMs": 13.911
+    },
+    {
+      "s": 332,
+      "elapsedMs": 332003.201,
+      "frames": 24393,
+      "fps": 59,
+      "mqtt": 25414,
+      "hz": 73.4,
+      "maxGapMs": 13.958
+    },
+    {
+      "s": 333,
+      "elapsedMs": 333002.564,
+      "frames": 24467,
+      "fps": 60,
+      "mqtt": 25490,
+      "hz": 73.6,
+      "maxGapMs": 13.908
+    },
+    {
+      "s": 334,
+      "elapsedMs": 334002.319,
+      "frames": 24540,
+      "fps": 61,
+      "mqtt": 25566,
+      "hz": 73.5,
+      "maxGapMs": 13.891
+    },
+    {
+      "s": 335,
+      "elapsedMs": 335002.514,
+      "frames": 24614,
+      "fps": 59,
+      "mqtt": 25642,
+      "hz": 73.4,
+      "maxGapMs": 13.905
+    },
+    {
+      "s": 336,
+      "elapsedMs": 336000.973,
+      "frames": 24687,
+      "fps": 61,
+      "mqtt": 25718,
+      "hz": 73.5,
+      "maxGapMs": 13.877
+    },
+    {
+      "s": 337,
+      "elapsedMs": 337001.482,
+      "frames": 24761,
+      "fps": 60,
+      "mqtt": 25794,
+      "hz": 73.6,
+      "maxGapMs": 13.928
+    },
+    {
+      "s": 338,
+      "elapsedMs": 338003.433,
+      "frames": 24835,
+      "fps": 60,
+      "mqtt": 25870,
+      "hz": 73.4,
+      "maxGapMs": 13.949
+    },
+    {
+      "s": 339,
+      "elapsedMs": 339003.255,
+      "frames": 24908,
+      "fps": 60,
+      "mqtt": 25946,
+      "hz": 73.6,
+      "maxGapMs": 13.917
+    },
+    {
+      "s": 340,
+      "elapsedMs": 340003.695,
+      "frames": 24981,
+      "fps": 59,
+      "mqtt": 26022,
+      "hz": 73.4,
+      "maxGapMs": 13.93
+    },
+    {
+      "s": 341,
+      "elapsedMs": 341000.329,
+      "frames": 25055,
+      "fps": 61,
+      "mqtt": 26098,
+      "hz": 73.3,
+      "maxGapMs": 14.063
+    },
+    {
+      "s": 342,
+      "elapsedMs": 342001.453,
+      "frames": 25128,
+      "fps": 60,
+      "mqtt": 26174,
+      "hz": 73.3,
+      "maxGapMs": 13.934
+    },
+    {
+      "s": 343,
+      "elapsedMs": 343002.638,
+      "frames": 25201,
+      "fps": 59,
+      "mqtt": 26250,
+      "hz": 73.3,
+      "maxGapMs": 13.915
+    },
+    {
+      "s": 344,
+      "elapsedMs": 344003.92,
+      "frames": 25275,
+      "fps": 60,
+      "mqtt": 26326,
+      "hz": 73.5,
+      "maxGapMs": 13.885
+    },
+    {
+      "s": 345,
+      "elapsedMs": 345001.375,
+      "frames": 25348,
+      "fps": 60,
+      "mqtt": 26402,
+      "hz": 73.4,
+      "maxGapMs": 13.93
+    },
+    {
+      "s": 346,
+      "elapsedMs": 346002.401,
+      "frames": 25422,
+      "fps": 61,
+      "mqtt": 26478,
+      "hz": 73.5,
+      "maxGapMs": 14.014
+    },
+    {
+      "s": 347,
+      "elapsedMs": 347002.243,
+      "frames": 25495,
+      "fps": 59,
+      "mqtt": 26554,
+      "hz": 73.5,
+      "maxGapMs": 13.885
+    },
+    {
+      "s": 348,
+      "elapsedMs": 348003.161,
+      "frames": 25569,
+      "fps": 61,
+      "mqtt": 26630,
+      "hz": 73.6,
+      "maxGapMs": 13.96
+    },
+    {
+      "s": 349,
+      "elapsedMs": 349002.764,
+      "frames": 25642,
+      "fps": 60,
+      "mqtt": 26706,
+      "hz": 73.4,
+      "maxGapMs": 13.896
+    },
+    {
+      "s": 350,
+      "elapsedMs": 350004.683,
+      "frames": 25716,
+      "fps": 60,
+      "mqtt": 26782,
+      "hz": 73.5,
+      "maxGapMs": 13.903
+    },
+    {
+      "s": 351,
+      "elapsedMs": 351002.791,
+      "frames": 25789,
+      "fps": 59,
+      "mqtt": 26858,
+      "hz": 73.4,
+      "maxGapMs": 15.937
+    },
+    {
+      "s": 352,
+      "elapsedMs": 352001.208,
+      "frames": 25863,
+      "fps": 60,
+      "mqtt": 26934,
+      "hz": 73.5,
+      "maxGapMs": 13.904
+    },
+    {
+      "s": 353,
+      "elapsedMs": 353003.146,
+      "frames": 25936,
+      "fps": 60,
+      "mqtt": 27010,
+      "hz": 73.3,
+      "maxGapMs": 13.93
+    },
+    {
+      "s": 354,
+      "elapsedMs": 354002.102,
+      "frames": 26009,
+      "fps": 60,
+      "mqtt": 27086,
+      "hz": 73.4,
+      "maxGapMs": 13.939
+    },
+    {
+      "s": 355,
+      "elapsedMs": 355000.587,
+      "frames": 26083,
+      "fps": 60,
+      "mqtt": 27162,
+      "hz": 73.5,
+      "maxGapMs": 13.925
+    },
+    {
+      "s": 356,
+      "elapsedMs": 356003.902,
+      "frames": 26156,
+      "fps": 59,
+      "mqtt": 27238,
+      "hz": 73.3,
+      "maxGapMs": 14.081
+    },
+    {
+      "s": 357,
+      "elapsedMs": 357000.497,
+      "frames": 26230,
+      "fps": 61,
+      "mqtt": 27314,
+      "hz": 73.5,
+      "maxGapMs": 13.904
+    },
+    {
+      "s": 358,
+      "elapsedMs": 358001.398,
+      "frames": 26303,
+      "fps": 59,
+      "mqtt": 27390,
+      "hz": 73.6,
+      "maxGapMs": 13.923
+    },
+    {
+      "s": 359,
+      "elapsedMs": 359000.478,
+      "frames": 26377,
+      "fps": 61,
+      "mqtt": 27466,
+      "hz": 73.5,
+      "maxGapMs": 13.972
+    },
+    {
+      "s": 360,
+      "elapsedMs": 360004.457,
+      "frames": 26450,
+      "fps": 59,
+      "mqtt": 27542,
+      "hz": 73.3,
+      "maxGapMs": 14.104
+    },
+    {
+      "s": 361,
+      "elapsedMs": 361002.759,
+      "frames": 26524,
+      "fps": 61,
+      "mqtt": 27618,
+      "hz": 73.4,
+      "maxGapMs": 13.89
+    },
+    {
+      "s": 362,
+      "elapsedMs": 362002.841,
+      "frames": 26597,
+      "fps": 61,
+      "mqtt": 27694,
+      "hz": 73.5,
+      "maxGapMs": 13.88
+    },
+    {
+      "s": 363,
+      "elapsedMs": 363003.404,
+      "frames": 26670,
+      "fps": 60,
+      "mqtt": 27770,
+      "hz": 73.3,
+      "maxGapMs": 13.954
+    },
+    {
+      "s": 364,
+      "elapsedMs": 364000.293,
+      "frames": 26744,
+      "fps": 60,
+      "mqtt": 27846,
+      "hz": 73.4,
+      "maxGapMs": 13.923
+    },
+    {
+      "s": 365,
+      "elapsedMs": 365002.932,
+      "frames": 26817,
+      "fps": 59,
+      "mqtt": 27922,
+      "hz": 73.5,
+      "maxGapMs": 13.91
+    },
+    {
+      "s": 366,
+      "elapsedMs": 366002.144,
+      "frames": 26891,
+      "fps": 61,
+      "mqtt": 27998,
+      "hz": 73.5,
+      "maxGapMs": 13.933
+    },
+    {
+      "s": 367,
+      "elapsedMs": 367002.16,
+      "frames": 26964,
+      "fps": 60,
+      "mqtt": 28074,
+      "hz": 73.5,
+      "maxGapMs": 13.908
+    },
+    {
+      "s": 368,
+      "elapsedMs": 368000.006,
+      "frames": 27038,
+      "fps": 59,
+      "mqtt": 28150,
+      "hz": 73.5,
+      "maxGapMs": 13.901
+    },
+    {
+      "s": 369,
+      "elapsedMs": 369002.136,
+      "frames": 27111,
+      "fps": 61,
+      "mqtt": 28226,
+      "hz": 73.4,
+      "maxGapMs": 14.037
+    },
+    {
+      "s": 370,
+      "elapsedMs": 370001.752,
+      "frames": 27185,
+      "fps": 60,
+      "mqtt": 28302,
+      "hz": 73.5,
+      "maxGapMs": 13.939
+    },
+    {
+      "s": 371,
+      "elapsedMs": 371002.471,
+      "frames": 27258,
+      "fps": 60,
+      "mqtt": 28378,
+      "hz": 73.6,
+      "maxGapMs": 13.944
+    },
+    {
+      "s": 372,
+      "elapsedMs": 372002.006,
+      "frames": 27332,
+      "fps": 60,
+      "mqtt": 28454,
+      "hz": 73.5,
+      "maxGapMs": 13.894
+    },
+    {
+      "s": 373,
+      "elapsedMs": 373002.478,
+      "frames": 27405,
+      "fps": 59,
+      "mqtt": 28530,
+      "hz": 73.5,
+      "maxGapMs": 14.057
+    },
+    {
+      "s": 374,
+      "elapsedMs": 374000.626,
+      "frames": 27479,
+      "fps": 61,
+      "mqtt": 28606,
+      "hz": 73.5,
+      "maxGapMs": 13.944
+    },
+    {
+      "s": 375,
+      "elapsedMs": 375002.041,
+      "frames": 27552,
+      "fps": 60,
+      "mqtt": 28682,
+      "hz": 73.5,
+      "maxGapMs": 13.902
+    },
+    {
+      "s": 376,
+      "elapsedMs": 376002.775,
+      "frames": 27626,
+      "fps": 60,
+      "mqtt": 28758,
+      "hz": 73.5,
+      "maxGapMs": 14.029
+    },
+    {
+      "s": 377,
+      "elapsedMs": 377003.223,
+      "frames": 27699,
+      "fps": 60,
+      "mqtt": 28834,
+      "hz": 73.5,
+      "maxGapMs": 13.903
+    },
+    {
+      "s": 378,
+      "elapsedMs": 378000.846,
+      "frames": 27773,
+      "fps": 59,
+      "mqtt": 28910,
+      "hz": 73.5,
+      "maxGapMs": 13.947
+    },
+    {
+      "s": 379,
+      "elapsedMs": 379002.098,
+      "frames": 27846,
+      "fps": 59,
+      "mqtt": 28986,
+      "hz": 73.4,
+      "maxGapMs": 13.917
+    },
+    {
+      "s": 380,
+      "elapsedMs": 380002.333,
+      "frames": 27919,
+      "fps": 61,
+      "mqtt": 29062,
+      "hz": 73.2,
+      "maxGapMs": 13.921
+    },
+    {
+      "s": 381,
+      "elapsedMs": 381000.403,
+      "frames": 27993,
+      "fps": 59,
+      "mqtt": 29138,
+      "hz": 73.5,
+      "maxGapMs": 13.908
+    },
+    {
+      "s": 382,
+      "elapsedMs": 382002.43,
+      "frames": 28066,
+      "fps": 61,
+      "mqtt": 29214,
+      "hz": 73.5,
+      "maxGapMs": 13.895
+    },
+    {
+      "s": 383,
+      "elapsedMs": 383002.727,
+      "frames": 28140,
+      "fps": 60,
+      "mqtt": 29290,
+      "hz": 73.3,
+      "maxGapMs": 13.938
+    },
+    {
+      "s": 384,
+      "elapsedMs": 384003.36,
+      "frames": 28213,
+      "fps": 60,
+      "mqtt": 29366,
+      "hz": 73.4,
+      "maxGapMs": 13.976
+    },
+    {
+      "s": 385,
+      "elapsedMs": 385003.01,
+      "frames": 28286,
+      "fps": 59,
+      "mqtt": 29442,
+      "hz": 73.5,
+      "maxGapMs": 13.92
+    },
+    {
+      "s": 386,
+      "elapsedMs": 386002.4,
+      "frames": 28360,
+      "fps": 60,
+      "mqtt": 29518,
+      "hz": 73.3,
+      "maxGapMs": 13.907
+    },
+    {
+      "s": 387,
+      "elapsedMs": 387001.971,
+      "frames": 28433,
+      "fps": 60,
+      "mqtt": 29594,
+      "hz": 73.5,
+      "maxGapMs": 13.875
+    },
+    {
+      "s": 388,
+      "elapsedMs": 388001.296,
+      "frames": 28507,
+      "fps": 60,
+      "mqtt": 29670,
+      "hz": 73.5,
+      "maxGapMs": 13.959
+    },
+    {
+      "s": 389,
+      "elapsedMs": 389002.677,
+      "frames": 28580,
+      "fps": 60,
+      "mqtt": 29746,
+      "hz": 73.3,
+      "maxGapMs": 13.887
+    },
+    {
+      "s": 390,
+      "elapsedMs": 390003.007,
+      "frames": 28653,
+      "fps": 60,
+      "mqtt": 29822,
+      "hz": 73.4,
+      "maxGapMs": 14.024
+    },
+    {
+      "s": 391,
+      "elapsedMs": 391002.109,
+      "frames": 28727,
+      "fps": 60,
+      "mqtt": 29898,
+      "hz": 73.3,
+      "maxGapMs": 14.033
+    },
+    {
+      "s": 392,
+      "elapsedMs": 392002.298,
+      "frames": 28800,
+      "fps": 61,
+      "mqtt": 29974,
+      "hz": 73.5,
+      "maxGapMs": 13.871
+    },
+    {
+      "s": 393,
+      "elapsedMs": 393001.468,
+      "frames": 28874,
+      "fps": 60,
+      "mqtt": 30050,
+      "hz": 73.4,
+      "maxGapMs": 13.895
+    },
+    {
+      "s": 394,
+      "elapsedMs": 394002.776,
+      "frames": 28947,
+      "fps": 60,
+      "mqtt": 30126,
+      "hz": 73.5,
+      "maxGapMs": 13.888
+    },
+    {
+      "s": 395,
+      "elapsedMs": 395002.464,
+      "frames": 29021,
+      "fps": 59,
+      "mqtt": 30202,
+      "hz": 73.5,
+      "maxGapMs": 13.906
+    },
+    {
+      "s": 396,
+      "elapsedMs": 396002.157,
+      "frames": 29094,
+      "fps": 61,
+      "mqtt": 30278,
+      "hz": 73.5,
+      "maxGapMs": 13.961
+    },
+    {
+      "s": 397,
+      "elapsedMs": 397001.296,
+      "frames": 29168,
+      "fps": 61,
+      "mqtt": 30354,
+      "hz": 73.5,
+      "maxGapMs": 13.926
+    },
+    {
+      "s": 398,
+      "elapsedMs": 398002.243,
+      "frames": 29241,
+      "fps": 60,
+      "mqtt": 30430,
+      "hz": 73.6,
+      "maxGapMs": 13.947
+    },
+    {
+      "s": 399,
+      "elapsedMs": 399000.282,
+      "frames": 29315,
+      "fps": 60,
+      "mqtt": 30506,
+      "hz": 73.6,
+      "maxGapMs": 13.96
+    },
+    {
+      "s": 400,
+      "elapsedMs": 400003.071,
+      "frames": 29388,
+      "fps": 60,
+      "mqtt": 30582,
+      "hz": 73.4,
+      "maxGapMs": 14.018
+    },
+    {
+      "s": 401,
+      "elapsedMs": 401000.675,
+      "frames": 29461,
+      "fps": 59,
+      "mqtt": 30658,
+      "hz": 73.4,
+      "maxGapMs": 13.97
+    },
+    {
+      "s": 402,
+      "elapsedMs": 402003.81,
+      "frames": 29535,
+      "fps": 61,
+      "mqtt": 30734,
+      "hz": 73.6,
+      "maxGapMs": 13.919
+    },
+    {
+      "s": 403,
+      "elapsedMs": 403002.065,
+      "frames": 29609,
+      "fps": 59,
+      "mqtt": 30810,
+      "hz": 73.4,
+      "maxGapMs": 13.978
+    },
+    {
+      "s": 404,
+      "elapsedMs": 404001.991,
+      "frames": 29682,
+      "fps": 61,
+      "mqtt": 30886,
+      "hz": 73.5,
+      "maxGapMs": 13.888
+    },
+    {
+      "s": 405,
+      "elapsedMs": 405002.623,
+      "frames": 29755,
+      "fps": 60,
+      "mqtt": 30962,
+      "hz": 73.3,
+      "maxGapMs": 13.913
+    },
+    {
+      "s": 406,
+      "elapsedMs": 405999.828,
+      "frames": 29829,
+      "fps": 60,
+      "mqtt": 31038,
+      "hz": 73.5,
+      "maxGapMs": 13.942
+    },
+    {
+      "s": 407,
+      "elapsedMs": 407000.906,
+      "frames": 29902,
+      "fps": 59,
+      "mqtt": 31114,
+      "hz": 73.5,
+      "maxGapMs": 14.053
+    },
+    {
+      "s": 408,
+      "elapsedMs": 408002.577,
+      "frames": 29976,
+      "fps": 59,
+      "mqtt": 31190,
+      "hz": 73.5,
+      "maxGapMs": 13.884
+    },
+    {
+      "s": 409,
+      "elapsedMs": 409002.532,
+      "frames": 30049,
+      "fps": 61,
+      "mqtt": 31266,
+      "hz": 73.4,
+      "maxGapMs": 14.771
+    },
+    {
+      "s": 410,
+      "elapsedMs": 410001.684,
+      "frames": 30123,
+      "fps": 59,
+      "mqtt": 31342,
+      "hz": 73.6,
+      "maxGapMs": 14.054
+    },
+    {
+      "s": 411,
+      "elapsedMs": 411002.216,
+      "frames": 30196,
+      "fps": 60,
+      "mqtt": 31418,
+      "hz": 73.5,
+      "maxGapMs": 13.874
+    },
+    {
+      "s": 412,
+      "elapsedMs": 412000.714,
+      "frames": 30270,
+      "fps": 61,
+      "mqtt": 31494,
+      "hz": 73.4,
+      "maxGapMs": 13.966
+    },
+    {
+      "s": 413,
+      "elapsedMs": 413002.998,
+      "frames": 30343,
+      "fps": 59,
+      "mqtt": 31570,
+      "hz": 73.5,
+      "maxGapMs": 13.953
+    },
+    {
+      "s": 414,
+      "elapsedMs": 414001.842,
+      "frames": 30417,
+      "fps": 61,
+      "mqtt": 31646,
+      "hz": 73.4,
+      "maxGapMs": 13.881
+    },
+    {
+      "s": 415,
+      "elapsedMs": 415002.719,
+      "frames": 30490,
+      "fps": 60,
+      "mqtt": 31722,
+      "hz": 73.4,
+      "maxGapMs": 13.988
+    },
+    {
+      "s": 416,
+      "elapsedMs": 416001.794,
+      "frames": 30563,
+      "fps": 59,
+      "mqtt": 31798,
+      "hz": 73.3,
+      "maxGapMs": 13.928
+    },
+    {
+      "s": 417,
+      "elapsedMs": 417001.853,
+      "frames": 30637,
+      "fps": 59,
+      "mqtt": 31874,
+      "hz": 73.2,
+      "maxGapMs": 13.943
+    },
+    {
+      "s": 418,
+      "elapsedMs": 418003.42,
+      "frames": 30710,
+      "fps": 61,
+      "mqtt": 31950,
+      "hz": 73.6,
+      "maxGapMs": 14.081
+    },
+    {
+      "s": 419,
+      "elapsedMs": 419001.175,
+      "frames": 30784,
+      "fps": 60,
+      "mqtt": 32026,
+      "hz": 73.4,
+      "maxGapMs": 13.937
+    },
+    {
+      "s": 420,
+      "elapsedMs": 420003.172,
+      "frames": 30857,
+      "fps": 60,
+      "mqtt": 32102,
+      "hz": 73.7,
+      "maxGapMs": 13.892
+    }
+  ]
+}

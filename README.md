@@ -1,268 +1,140 @@
-# RMUC Custom Client UI
+# RMUC 2027 自定义终端
 
-RoboMaster 2026 超级对抗赛桌面客户端，使用 React、TypeScript 和 Tauri。
+[![CI](https://github.com/JFCY2718/rmuc-custom-client-ui/actions/workflows/ci.yml/badge.svg?branch=2027)](https://github.com/JFCY2718/rmuc-custom-client-ui/actions/workflows/ci.yml?query=branch%3A2027)　**[v2.0.0-rc.1 · Windows x64 预发布](https://github.com/JFCY2718/rmuc-custom-client-ui/releases/tag/v2.0.0-rc.1)**
 
-[![CI](https://github.com/JFCY2718/rmuc-custom-client-ui/actions/workflows/ci.yml/badge.svg)](https://github.com/JFCY2718/rmuc-custom-client-ui/actions/workflows/ci.yml)
+**[下载完整便携包](https://github.com/JFCY2718/rmuc-custom-client-ui/releases/download/v2.0.0-rc.1/RMUC_CustomClient_2027-portable.zip)**　·　[独立 EXE](https://github.com/JFCY2718/rmuc-custom-client-ui/releases/download/v2.0.0-rc.1/RMUC_CustomClient_2027.exe)　·　[操作与验收资料](https://github.com/JFCY2718/rmuc-custom-client-ui/releases/download/v2.0.0-rc.1/RMUC_2027-Acceptance.zip)　·　[整局复盘](https://github.com/JFCY2718/rmuc-custom-client-ui/releases/download/v2.0.0-rc.1/RMUC_2027-Replay.zip)　·　[SHA-256 清单](https://github.com/JFCY2718/rmuc-custom-client-ui/releases/download/v2.0.0-rc.1/SHA256SUMS.txt)
 
-**当前是可在本机完整联调的开发版本，尚未通过比赛设备验收。** 操作台已接通真实本机 MQTT / V2 Protobuf，以及 UDP / HEVC 图传。正式比赛网络仍锁定。
+> **首次使用**　解压便携包，在目录内运行 `校验文件.cmd`，再双击 `一键比赛演练.cmd`。GitHub 自动生成的源码压缩包不含 Windows 程序。首次联机请先阅读[实机验收步骤](docs/development/RMUC_2027.md#实机接入与验收)。本版仍待官方设备与机体验收。
 
-![操作台](docs/images/operator-station.png)
+面向 RMUC 2027 的 Windows x64 操作台。支持官方选手端有线接入、键鼠驾驶、比赛指令、图传和整局复盘。默认离线启动，实机控制必须手动选择并确认。2026 V2 兼容模式与原开发工作台继续保留。
 
-## 能力与边界
+![比赛演练 · 终端图传与实时按键](docs/images/driving-2027.png)
 
-| 功能 | 当前状态 |
-|---|---|
-| 比赛状态、机器人选择、视频/地图双视图、全屏 | 可用 |
-| 本机 MQTT broker → Rust → V2 Protobuf → 操作台 | 已做桌面端到端验证 |
-| MQTT 连接确认、broker 重启后重新订阅 | 已验证 |
-| 哨兵指令 → 模拟器 → SentryCtrlResult 回执 | 成功、拒绝、超时路径已验证 |
-| 异常包计数、缺失/过期字段隐藏、诊断导出 | 可用 |
-| 本机 UDP HEVC 播放 | 320×180 合成样本实测约 60 FPS |
-| 真实裁判系统、正式控制输入、1080p60 实机性能 | 待设备联调 |
-| 雷达完整解析、地图实地标定、角色权限与全部比赛指令 | 尚未完成 |
+## 直接使用
 
-本文描述当前入口。docs 中带历史版本号的文档保留为开发记录，不代表当前运行状态。
+- **练习比赛操作**　完整解压便携包，双击 **`一键比赛演练.cmd`**。默认红方 03，切换身份请从 `自选机体比赛演练` 中启动。等待数据和图传就绪，点“控制接管 → 指令与键鼠 → 终端图传”，核对两项后确认。回到本机位作战画面按 **F8** 或点“启动键鼠”。**Esc** 归零并释放鼠标，**F10** 撤销全部授权。打开控制页可查看收帧、是否归零和断流次数。此模式只连本机，画面为独立视频样本。
+- **看界面或练习**　双击 `RMUC_CustomClient_2027.exe`。默认进入七分钟离线演练，右上角可切换开局、争夺前哨、步兵复活和最后 31 秒。图传未接入时，训练图仅为场景示意。
+- **在一台电脑上联调**　完整解压 `RMUC_CustomClient_2027-portable.zip`，可以先用 `校验文件.cmd` 检查复制结果。双击 **`一键联调.cmd`**。默认连接红方 3 号，自动启动本机 MQTT、1080p60 三维图传和桌面端。也可从 `自选机体联调` 双击任一阵营的 01、03、04、06、07 号。通过 `打开控制页.url` 调整数值或制造断流。关闭客户端自动停止本次训练，不改动原有的连接偏好。车辆画面为独立循环，运动与遥测没有对应关系。
+- **回放**　初次体验可用“赛事复盘 → 导入记录”打开包内的 `示例/示例复盘.zip`，不要解开内层 ZIP。设置 → 视频图传，停止录像后选择“导出复盘包”。进入赛事复盘并用“导入记录”打开 ZIP。支持单独导出遥测 JSON 或视频，按事件跳转、校准偏移。未导出的记录和录像会在退出程序后丢失。
+- **接实机**　先看[接线、上场和异常处置](docs/development/RMUC_2027.md#实机接入与验收)。在专用 RJ45 环境下先完成图传及只读核对，再切换到“2027 → 裁判系统（比赛控制）”。连接后仍只接收。键鼠来源须由操作手在官方选手端选定，使用“仅比赛指令”时可保留官方键鼠。**本机回环验证不等同于实机验收**，上场前还需用队伍的选手端、机体和图传完成核对单。旧版 `official_locked` 和只读入口均不发控制包。
 
-## 1. 环境准备
+日常使用需要 Windows x64、WebView2 Runtime。HEVC 播放和录像取决于系统解码及编码支持。启动终端无需 Node.js、Python、Rust 或联网。便携包自带运行训练对端所需的 Node。仓库中不存放构建出的 EXE 和 ZIP，开发者可按下文生成。
 
-推荐 Windows 10/11 x64，安装：
+### 从接管到复盘
 
-| 工具 | 用途 |
-|---|---|
-| Git | 获取源码 |
-| Node.js 22.12+ 或受支持的新版本，附带 npm | 前端、内置 MQTT 模拟器 |
-| Rust stable，MSVC 工具链 | 编译 Tauri 后端 |
-| Visual Studio Build Tools：Desktop development with C++、Windows SDK | Windows 编译与链接 |
-| Microsoft Edge WebView2 Runtime | 桌面界面与 WebCodecs |
-| Python 3.10+（视频模拟时需要） | 发送 HEVC 样本，无需额外 pip 包 |
+| 核对身份与键鼠来源 | 开启比赛指令前核对参数 |
+| --- | --- |
+| ![接管核对](docs/images/takeover-2027.png) | ![指令核对](docs/images/submission-2027.png) |
 
-安装依赖参见 [Tauri 官方前置条件](https://v2.tauri.app/start/prerequisites/)。
-浏览器预览只需要 Git 和 Node.js；实际 MQTT TCP / UDP 必须使用桌面版。
-HEVC 解码依赖当前 WebView2 和系统环境，客户端会报告不支持或配置失败。
+<details>
+<summary>展开查看图传、指挥机位和整局复盘截图</summary>
 
-PowerShell 检查：
+![本机图传演练](docs/images/loopback-2027.png)
 
-~~~powershell
-node --version
-npm --version
-rustc --version
-cargo --version
-py --version
-~~~
+![空中系统及指挥视图](docs/images/air-2027.png)
 
-## 2. 获取和安装
+![整局文件回放](docs/images/replay-whole-2027.png)
 
-~~~powershell
-git clone https://github.com/JFCY2718/rmuc-custom-client-ui.git
-cd rmuc-custom-client-ui
-npm ci
-~~~
+</details>
 
-已有仓库先保存自己的修改，再更新分支。使用 npm ci 安装锁文件规定的版本。
-内置模拟器已经包含 broker，不需要另装 Mosquitto、Docker 或 paho-mqtt。
+[截图与操作说明](docs/development/RMUC_2027.md)中的演练使用合成数据与视频。查看交互式 HTML 请使用完整便携包内的 `使用指南.html` 和 `链路报告.html`。
 
-可选：把 Rust 缓存放到空间充足的磁盘，仅对当前终端设置：
+[离线图解](docs/guide/terminal-2027.html) · [键鼠实测](docs/guide/link-report.html#drive) · [链路报告与诊断对比](docs/guide/link-report.html) · [现场核对单](docs/guide/link-report.html#check) · [A4 空白表](docs/guide/现场核对单.pdf) · [本机构建与验收报告](docs/release/RMUC_2027_validation.md) · [操作手册与现场核对表](docs/development/RMUC_2027.md)
 
-~~~powershell
-$env:CARGO_TARGET_DIR = "D:\rmuc-build-cache\target"
-~~~
+## 实战信息与复盘
 
-不设置时默认输出到 src-tauri/target。下面每个终端都要先进入项目根目录。
+| 用途 | 操作 |
+| --- | --- |
+| 键鼠驾驶 | 01、03、04、06 支持手动启动，07 只开放指令。键鼠发送中，常用界面键按协议传给机体。先按 Esc 再用 C 打开比赛指令。重新获得焦点或重连均不自动接管 |
+| 比赛指令 | 核对目标机位、参数及可能的花费后再确认。代理确认表示 MQTT 已收包。哨兵有执行结果回执，其余操作需对照实际状态 |
+| 图传观察 | `Z` 专注，`R` 显隐准星，`F` 全屏。按机体设置准星、预览位置、告警阈值和自定义数据布局，可以导出画面方案供队员复用 |
+| 地图与机体 | `V` 切换视图，数字键切换观察对象。翻转红蓝视角、标记坐标、查看机体及比赛详情。标定可导入导出，导入后重新拟合，验证后再启用 |
+| 联调 | `C` 打开指令面板。2027 终端覆盖 23 个下行、9 个上行主题。模拟器可注入中断、拒绝、丢回执及畸形消息 |
+| 诊断 | 预检本机地址、端口、HEVC 和录制支持。点击底部链路状态，查看各主题最后一包、实测频率、异常计数并导出摘要。`E` 查看、筛选和导出事件 |
+| 复盘 | 从本次或历史会话、外部 JSON 或 ZIP 载入，支持本地视频对照、0.25–4 倍速、事件定位、四项数据趋势和 CSV 导出。复盘前断开通信 |
 
-## 3. 启动操作台
+![战术地图 · 红方视角](docs/images/map-2027.png)
 
-~~~powershell
-npm run tauri:dev
-~~~
+![赛事复盘 · 内置演练](docs/images/review-2027.png)
 
-该命令自动启动 Vite 和桌面程序，首次 Rust 编译较慢，默认进入演示模式。
-不要同时运行多个桌面实例，避免 WebView2 数据目录和网络端口争用。
+## 构建和验证
 
-只看界面可运行 npm run dev，打开 http://localhost:5173；浏览器不能连接原生 MQTT 或图传。
+Windows 开发环境建议使用 Node.js 24、npm、Rust stable MSVC、Visual Studio C++ 桌面开发工具和 Windows SDK。详见 [Tauri 环境准备](https://v2.tauri.app/start/prerequisites/)。先在项目目录执行 `npm ci`。运行客户端前，关闭占用同一个数据目录或 UDP 端口的实例。
 
-- 顶部切换“视频作战 / 战术态势”，快捷键 V。
-- F 切换全屏，Esc 关闭面板或退出全屏；输入框和对话框中不触发视图快捷键。
-- 点击机器人列表或地图编号切换观察对象。
-- 地图“红方/蓝方视角”只改变显示方向，不改变连接的己方颜色。
-- “本地标记”只在本机显示；点击地图，或聚焦地图后用方向键和 Enter 放置，不发送比赛指令。
-- “设置 → 进入工作台”打开原协议诊断与布局工具；进入前会清理图传和 MQTT 会话。
+```powershell
+npm run dev                 # 浏览器预览，无原生收发
+npm run tauri:dev           # 桌面版
+npm run simulator:2027:panel
+npm run simulator:panel     # 旧版 2026，独立运行
+```
 
-## 4. MQTT 联调：从零跑通
+双击 `rebuild.cmd` 生成根目录新客户端。脚本优先使用指定的 `CARGO_TARGET_DIR`，旧版 2026 EXE 不会被覆盖。执行 `npm run package:terminal` 打包当前 EXE、离线训练工具和说明，默认使用[原生 1080p60 三维样本](scripts/video/arena/README.md)。可追加 `-- --video-fixture 路径` 指定带 AUD 的 HEVC Annex B 流。
 
-**终端 A：启动模拟器**
+```powershell
+npm run lint
+npm run format:check
+npm test
+npm run simulator:test
+npm run verify:all
+npm run build
+npm run test:operator
+cargo test --manifest-path src-tauri/Cargo.toml
+npm run test:licenses
+npm run test:launcher
+npm run test:training
+npm run package:terminal
+$env:RMUC_1080_FILE = (Resolve-Path simulator/fixtures/arena27.hevc).Path
+npm run test:desktop
+npm run test:panel
+npm run test:archive
+npm run test:guide
+npm run test:examples
+npm run test:control
+npm run test:cockpit
+npm run test:host-keys
+npm run test:lifecycle
+npm run test:reports
+$env:SOAK_RELEASE = '1'
+$env:SOAK_FULL_RECORDING = '1'
+npm run test:soak
+npm run test:driving
+```
 
-~~~powershell
-npm run simulator
-~~~
+桌面测试使用独立的 WebView2 测试目录，要求已构建的 Windows EXE、HEVC 支持和可用的回环端口，需按顺序执行。解压高清便携包后可分别运行 `npm run test:quick-start` 和 `npm run test:rehearsal`，默认查找根目录的 `RMUC_CustomClient_2027-portable`。长测使用 `.tmp/portable-training` 下的训练对端，默认 420 秒，分辨率由该目录中的样本决定。完整参数与复现实验见[验证说明](docs/development/RMUC_2027.md#复现实验)。
 
-出现 READY mqtt://127.0.0.1:1883 后，broker 和数据发送均已运行。
-它按 V2 Protobuf 发送比赛、基地/前哨站、后勤、当前机器人静态/动态/位置、哨兵和空中支援状态。
+`SOAK_RELEASE=1` 会校验 1080p60 的本机性能目标。`SOAK_FULL_RECORDING=1` 在整个采样期间录像，导出 ZIP 后再从磁盘载入，跳至末段并实际解码播放。整段录像模式支持 30 至 540 秒。建议在运行前留出至少 1 GiB 的本机临时空间。报告默认写入 `.tmp/soak-2027.json`，录像在 `.tmp/soak-video-*/` 中。取消整段录像变量可改测录制中间 20% 的标准流程。
 
-**终端 B：启动客户端**
+维护者更新随包实测图表时，用默认样本完成 420 秒的整段录像，确认导出、读回和解码，再执行 `node scripts/release/verify-soak-report.mjs --refresh .tmp/soak-2027.json`。该命令将核对样本、根目录 EXE 和性能指标，写入 `docs/release/RMUC_2027_soak.json` 及离线图表。重新运行 `npm run test:guide` 和 `npm run package:terminal`，另行记录新产物的摘要。普通演练无需刷新图表。如果改了电子核对单的打印布局，在源码根目录运行 `node scripts/ui/smoke-link-report.cjs --refresh-sheet`，检查生成的 A4 PDF 再打包。
 
-~~~powershell
-npm run tauri:dev
-~~~
+键鼠长测默认保存到 `.tmp/soak-driving.json`。发布包使用两次独立测量，同一 EXE 和视频均应通过 420 秒测试。用 `node scripts/release/verify-driving-report.mjs --refresh .tmp/soak-driving.json` 校验原始诊断并刷新键鼠页面。脚本拒绝短测、缺少整段录像、版本或计数不匹配的报告。
 
-进入 **设置 → 本机 MQTT 联调**，保持默认端口 1883、红方、英雄，点击 **连接本机 MQTT**。
-看到“MQTT 已连接”且收包数递增后关闭设置。
+## 复核交付版本
 
-默认数据应为：
+从预发布页下载的 `RMUC_2027-Replay.zip` 请先在本地命名为 `RMUC_2027_整局联调复盘.zip`。当前工作目录有 EXE、便携 ZIP、已解压目录及独立的整局复盘 ZIP 时，运行 `npm run verify:match`。它会将这些文件和图表与[版本记录](docs/release/RMUC_2027_match.json)逐项对照，校验失败时请先检查是否混用了不同构建。未下载二进制文件的源码副本可用 `npm run verify:all` 检查记录内部的一致性。校验只在本机读取文件，无需连接裁判系统。
 
-- 顶部“本机 MQTT”，比赛阶段“比赛进行中”。
-- 红方基地 1450、蓝方基地 1234、队伍经济 250。
-- 英雄 HP 480、弹量 97，热量和位置随时间变化。
-- 未收到的属性显示 —；其他机器人没有下发的热量、最大血量不会沿用演示值。
+重新发布时，两份 420 秒报告、整局复盘和原速阶段记录使用同一版 EXE 和同一训练样本。完成两次长测后先更新图表，运行 `npm run test:guide` 和 `npm run package:terminal`，在新的空目录解压核对。请保留旧版和个人文件。将已核对的便携目录和整局复盘放在根目录对应位置，使用 `npm run test:match-file` 验证整局复盘。用 `node scripts/ui/inspect-benchmark.cjs` 逐帧检查后，将输出的 JSON 保存为 UTF-8 编码的 `docs/release/RMUC_2027_inspection.json`。[复现实验](docs/development/RMUC_2027.md#复现实验)中有文件路径和 FFmpeg 的设置方法。
 
-动态消息不携带机器人 ID，由连接配置和 RobotStaticStatus 确定归属。
-点击其他观察对象不会把收到的数据改归别人。
+```powershell
+$env:RMUC_PORTABLE = (Resolve-Path .\RMUC_CustomClient_2027-portable).Path
+$env:RMUC_EXE = Join-Path $env:RMUC_PORTABLE 'RMUC_CustomClient_2027.exe'
+$env:RMUC_TRAINING = Join-Path $env:RMUC_PORTABLE 'training'
+$env:RMUC_LIFECYCLE_SPEED = '1'
+npm run test:lifecycle
+node scripts/release/verify-match-release.mjs --refresh .tmp/lifecycle-2027-1x.json
+npm run test:reports
+npm run verify:match
+```
 
-**更换端口、队色或机器人**
+默认的五倍速阶段演练仅供快速回归。刷新交付记录时会拒绝加速结果、缺少阶段、接管前发帧、异常中断、未归零、回执缺失或报告版本不一致的情况。本机记录不能代替[现场核对](docs/guide/link-report.html#check)。
 
-先“断开并返回演示”，停止模拟器（Ctrl+C），例如：
+## 赛季和设计依据
 
-~~~powershell
-npm run simulator -- --port 1884 --team blue --robot 7
-~~~
+2026-12-28 核对了[RMUC 2027 规则及参赛资料](https://bbs.robomaster.com/wiki/20204847/1969149)和[高校系列赛通信协议](https://bbs.robomaster.com/wiki/20204847/1969151)。依据通信协议 V1.0.0、比赛规则 V1.0.0、制作规范 V1.0.0 和参赛手册 V1.1.0。原件链接、日期、长度与 SHA-256 见[资料清单](docs/reference/official-resources-2027.json)。协议 2.2.19 的雷达声明缺少字段号，中英文位置表分别列出 8 和 10 组。默认按中文表，仅在对端明确使用另一顺序时手动切换。当前互操作假设和方向表详见 [2027 模拟器说明](simulator/README-2027.md)。地图按规则图重绘，必须用实测点校准。
 
-客户端设置端口 1884、蓝方、哨兵，再连接。模拟器编号为 1/2/3/4/5/6/7；
-蓝方发送时自动使用 101…107。己方/对方基地会投影到正确的红蓝两侧。
+参考 [复旦大学星云 EGA 的 RM26_Client](https://github.com/ClearWei/RM26_Client) 的图传与战术视图组织、[Dreamer-DataServer](https://github.com/ranqi66181/Dreamer-DataServer) 的独立数据对端，以及 [RM2027 自定义终端通信接口讨论](https://bbs.robomaster.com/article/1972652?source=1)。赛季字段以官方资料为准。图像与字体说明见[素材声明](src/assets/season27/NOTICE.md)。
 
-设置保存在本机，下次自动填入，**不会自动连接**。地址固定为 127.0.0.1。
-地图默认 28×15 米只是本地预览换算设置，不能代替实地标定。
+用 [Dreamer-DataServer 的 rm2027.proto](https://github.com/ranqi66181/Dreamer-DataServer/blob/main/proto/rm2027.proto) 做独立协议核对时，先把文件保存在项目外或 `.tmp`。在 PowerShell 中设置 `$env:RMUC_PEER_PROTO = (Resolve-Path .tmp/rm2027.proto).Path`，再运行 `npm run protocol:peer -- --reporter=verbose --silent=false`。命令会打印文件指纹，比较 33 个消息的字段定义，并对 32 个主题双向测试缺省、显式零值和边界值。未指定文件时只测试从本仓库定义派生的雷达整数数组变体。该检查不连接对方服务。
 
-## 5. 验证指令回环
+另有[七个社区协议的双向核对与实发包验证](docs/reference/RMUC_2027_community.md)。设置同一环境变量后运行 `npm run protocol:uplinks`，可单独检查九项上行的字段值和显式零值。仓库保留 35 份合成联调样本，支持用 Python Protobuf 独立复查。
 
-连接 MQTT 后，点击 **指令联调**：
-
-1. 选择哨兵指令，例如“防御姿态”。
-2. 点击“发送联调指令”，再确认发送到本机模拟器。
-3. 模拟器输出 COMMAND {"command_id":8}。
-4. 客户端显示“模拟器确认成功”。
-
-使用 V2 的 SentryCtrlCommand / SentryCtrlResult，一次只等待一条回执。
-5 秒没有回执则显示“执行结果未知”，不会自动重发。
-协议没有客户端事务 ID；结果未知的同编号指令需要重新连接后再联调，避免迟到回执误匹配。
-其他比赛指令、键鼠连续控制尚未接入该发送入口。
-
-## 6. UDP / HEVC 图传
-
-图传独立于 MQTT。桌面操作台点击 **连接本地图传**，另开终端：
-
-~~~powershell
-py -3 simulator/video_sender.py --loops 100
-~~~
-
-应出现仓库提供的彩条动态图像，尺寸 320×180，帧率接近 60 FPS。
-发送结束后显示“视频中断”；“断开图传”释放 UDP 3334。
-主视图切换不会重建解码会话。
-
-发送自己的 Annex B HEVC 文件前查看参数：
-
-~~~powershell
-py -3 simulator/video_sender.py --help
-~~~
-
-文件需每帧有 AUD，关键帧带 VPS/SPS/PPS；codec 可在设置中调整。
-当前没有捆绑 FFmpeg/原生解码回退。详见 [视频运行时](docs/development/VIDEO_RUNTIME.md)。
-
-## 7. 故障注入与诊断
-
-停止已有模拟器，再使用下面参数。每次更换场景前断开客户端，再重新连接。
-
-| 场景 | 命令 | 预期 |
-|---|---|---|
-| 拒绝指令 | npm run simulator -- --ack reject | 模拟器拒绝 |
-| 丢弃回执 | npm run simulator -- --ack drop | 5 秒后结果未知 |
-| 每 10 tick 插入异常包 | npm run simulator -- --malformed-every 10 | 异常计数增加，正常遥测继续 |
-| 3 秒后停止遥测但保留连接 | npm run simulator -- --pause-after 3 | 过期数值隐藏 |
-| broker 重启 | Ctrl+C 停止，再运行 npm run simulator | 断线后重连、恢复订阅 |
-
-设置面板显示收包、异常、重连和丢弃计数；**导出诊断**下载 JSON 报告。
-重连有退避等待，最多 10 次失败后停止；此时显式断开再连接。
-收包数证明传输活动，字段是否有效仍以各自更新时间为准。
-
-## 8. 常见问题
-
-| 现象 | 处理 |
-|---|---|
-| 连接按钮不可用 | 使用桌面版；连接期间和已连接时设置锁定 |
-| 8 秒内未收到 broker 确认 | 检查模拟器是否 READY、端口是否一致；不要填比赛设备地址 |
-| EADDRINUSE | 停止旧模拟器或更换端口，客户端同步修改 |
-| 属性显示 — | 检查机器人身份和对应消息；未下发属性本来就未知 |
-| HEVC 不支持 / 配置失败 | 检查 WebView2、系统 HEVC 能力和 codec；先用仓库样本排除码流问题 |
-| 视频中断 | 检查发送进程、UDP 3334、本地地址；MQTT 正常不代表图传正常 |
-| link.exe / SDK 缺失 | 安装 C++ 桌面开发及 Windows SDK，重开终端 |
-| cargo / py 找不到 | 安装对应工具并重开终端，或使用 Python 完整路径 |
-| 第二个窗口不出现 / exe 无法覆盖 | 关闭旧客户端后再启动或构建 |
-
-## 9. 构建 Windows 程序
-
-~~~powershell
-npm run tauri:build
-~~~
-
-当前生成 exe，不生成安装包：
-
-- 默认：src-tauri/target/release/rmuc-custom-client-ui.exe
-- 设置过 CARGO_TARGET_DIR：该目录下的 release/rmuc-custom-client-ui.exe
-
-运行 exe 不需要 Vite；接收机器仍需 WebView2 和可用的 HEVC 环境。
-复制前先退出旧版本。
-
-## 10. 开发与验证
-
-原工作台的 official_locked 模式保持禁用网络；本机联调从操作台设置进入。
-历史流程见 [团队交接指南](docs/team/TEAM_HANDOFF_GUIDE.md)，当前能力以本文为准。
-
-~~~powershell
-npx vitest run src/state/live/liveTelemetry.test.ts src/lib/tauri/runtime.test.ts src/protocol/official/__tests__/officialV2MessageNormalizer.test.ts
-cargo test --manifest-path src-tauri/Cargo.toml mqtt_runtime
-~~~
-
-GitHub CI 执行前端格式/lint/类型/单测/构建、Rust fmt/clippy/check/test、Python 图传测试及仓库协议验证。
-
-可复现的桌面 MQTT 冒烟：
-
-~~~powershell
-$env:WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS = "--remote-debugging-port=9223"
-npm run tauri:dev
-# 在另一个项目终端，确保 Node 能找到 Playwright：
-node scripts/ui/smoke-mqtt.cjs
-~~~
-
-脚本自带测试 broker（仅本机 18884），测试后停止。需要独立安装的 Playwright，
-可通过 NODE_PATH 指向已有安装。测试后关闭客户端和终端；普通启动不主动开启调试端口。
-界面/视频脚本分别为 scripts/ui/smoke-operator.cjs 和 scripts/video/smoke-hevc.cjs。
-
-## 11. 距离比赛可用还缺什么
-
-2026-09-13 已核对官网最新列出的 2026 文档；五份 PDF 与用户现有资料哈希一致。
-默认底图已更新为规则 V2.2.0 图 4-1，坐标仍未标定。
-详见 [官方版本、设备/接口清单与验收路线](docs/development/COMPETITION_READINESS.md)。
-
-当前无真实裁判系统硬件证据，不能宣称比赛可用。设备到位后需要：
-
-1. 校验真实 V2 抓包、阵营/机器人身份及全部所需 topic。
-2. 明确雷达线格式，完成地图标定与角色权限。
-3. 实现并验收所需比赛控制输入、指令与回执。
-4. 验收实际 UDP 码流、1920×1080@60 解码、延迟及长时间稳定性。
-5. 在明确设备配置下开放实验室网络入口，完成比赛环境验收。
-
-官方协议参数：对端 broker 192.168.12.1:3333、客户端 IP 192.168.12.2、图传 UDP 3334。
-实验室官方选手端需双有线网卡，双方登录同一机器人 ID；官方选手端先显示视频，才会转发图传。
-**这不表示当前版本已经开放该连接。** 证据与剩余工作见 [本机联调说明](docs/development/LOCAL_INTEGRATION.md)。
-
-## 12. RM26_Client 复用与许可
-
-参考 [ClearWei/RM26_Client](https://github.com/ClearWei/RM26_Client)
-（社区项目，复旦大学星云 EGA，并非官方客户端）。
-快照：e291f2f65f5a5924509e4e2fe1b148ff9d4b24af。
-
-- 继续复用 hero/engineer/infantry/sentry/drone 图标；早期社区底图已由官方规则 V2.2.0 图 4-1 替换。
-- 借鉴视频/战术双视图和地图镜像处理。
-- 协议对照其 MQTT 定义与模拟器发布顺序，再以所提供的 V2.0.0 PDF 为准。
-- 保留本项目 React/Tauri、MQTT runtime、视频会话和验证工具，没有迁入整套 Qt 工程。
-
-素材来源见 [NOTICE](src/assets/rm26/NOTICE.md) 和 [参考许可证](src/assets/rm26/LICENSE.txt)。
-官方底图来源与独立版权见 [官方素材说明](src/assets/official-2026/NOTICE.md)。本项目代码采用 [MIT](LICENSE)。
+[2026 版说明存档](docs/development/README_2026.md) · [原裁判系统连接记录](docs/development/REFEREE_CONNECTION_GUIDE.md) · [单机软件准备记录](docs/development/SINGLE_PC_SETUP.md) · [原团队交接指南](docs/team/TEAM_HANDOFF_GUIDE.md)

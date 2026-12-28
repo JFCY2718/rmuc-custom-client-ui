@@ -1,0 +1,969 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>RMUC 本机联调控制台</title>
+    <style>
+      :root {
+        --base: #090b0e;
+        --surface: #12161b;
+        --line: #2a3038;
+        --muted: #9faaba;
+        --ink: #edf1f6;
+        --lime: #c1fa54;
+        --amber: #ffbd52;
+        --blue: #49a1ff;
+        --red: #ff596b;
+        font:
+          14px/1.55 "Segoe UI",
+          "Microsoft Yahei UI",
+          "Microsoft Yahei",
+          system-ui,
+          sans-serif;
+        color: var(--ink);
+        background: var(--base);
+        font-variant-numeric: tabular-nums;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body,
+      h1,
+      h2,
+      p,
+      ul {
+        margin: 0;
+      }
+      main,
+      header > div {
+        width: min(1096px, 94%);
+        margin-inline: auto;
+      }
+      header {
+        background: #0f1216;
+        border-bottom: 1px solid var(--line);
+      }
+      header > div,
+      .row,
+      .actions,
+      #identity,
+      .panel-head,
+      footer {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+      header > div {
+        min-height: 68px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font:
+          bold italic 23px/1 Arial,
+          sans-serif;
+        letter-spacing: -0.9px;
+      }
+      .brand svg {
+        width: 39px;
+        color: var(--lime);
+      }
+      #season {
+        font-size: 14px;
+        border: 1px solid #485b32;
+        border-radius: 5px;
+        padding: 4px 7px;
+        background: #bcfa5410;
+        letter-spacing: 0;
+        color: var(--lime);
+      }
+      h1 {
+        font-size: 16px;
+        padding-left: 18px;
+        border-left: 1px solid var(--line);
+        font-weight: 600;
+      }
+      #local,
+      #status {
+        margin-left: auto;
+        color: var(--lime);
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        font-size: 13px;
+      }
+      #local::before,
+      #status::before {
+        content: "";
+        width: 8px;
+        height: 8px;
+        background: currentColor;
+        border-radius: 50%;
+        box-shadow: 0 0 10px #c1fa5444;
+      }
+      #local[data-bad="true"],
+      #status[data-paused="true"] {
+        color: var(--amber);
+      }
+      main {
+        padding: 26px 0;
+      }
+      h2 {
+        font-weight: 650;
+        font-size: 16px;
+        display: flex;
+        align-items: center;
+        gap: 9px;
+      }
+      h2::before {
+        content: "";
+        width: 3px;
+        height: 15px;
+        background: var(--lime);
+        border-radius: 3px;
+      }
+      #identity {
+        font-weight: 650;
+        font-size: 18px;
+      }
+      #identity::before {
+        content: "";
+        width: 10px;
+        height: 10px;
+        background: var(--team);
+        transform: rotate(45deg);
+        flex: none;
+      }
+      .hint,
+      small,
+      footer,
+      .panel-head > span {
+        font-size: 12px;
+        color: var(--muted);
+        line-height: 1.75;
+      }
+      .hint {
+        margin-top: 7px;
+      }
+      .row {
+        flex-wrap: wrap;
+        gap: 8px 18px;
+      }
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 14px;
+        margin: 20px 0;
+      }
+      .card,
+      .panel {
+        border-radius: 10px;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        min-width: 0;
+      }
+      .card {
+        padding: 15px 18px;
+        color: var(--muted);
+        font-size: 13px;
+        overflow-wrap: anywhere;
+      }
+      .card b {
+        display: block;
+        font:
+          bold clamp(24px, 3.1vw, 38px)/1.35 "Bahnschrift",
+          "Arial",
+          sans-serif;
+        letter-spacing: -0.8px;
+        color: var(--ink);
+      }
+      .card small {
+        display: block;
+        font-size: 12px;
+      }
+      .card b[data-low="true"] {
+        color: var(--red);
+      }
+      .card[data-color="lime"] b {
+        color: var(--lime);
+      }
+      .card[data-color="amber"] b {
+        color: var(--amber);
+      }
+      .layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1.85fr) minmax(276px, 1fr);
+        gap: 16px;
+      }
+      .panel {
+        padding: 21px;
+      }
+      #keyboard {
+        --signal: var(--muted);
+        margin: -4px 0 16px;
+        padding: 13px 18px;
+      }
+      #keyboard[data-state="receiving"] {
+        --signal: var(--lime);
+      }
+      #keyboard[data-state="stopped"] {
+        --signal: #88c5ff;
+      }
+      #keyboard[data-state="offline"],
+      #keyboard-neutral[data-active="true"],
+      #keyboard-alert {
+        --signal: var(--amber);
+      }
+      #keyboard[data-state="interrupted"] {
+        --signal: #ff8795;
+        border-color: #773947;
+        background: #21161c;
+      }
+      #keyboard h2::before {
+        background: var(--signal);
+      }
+      .receiver {
+        display: grid;
+        grid-template-columns: 1.5fr 1fr 1fr 1.2fr 1fr;
+        gap: 10px;
+        align-items: center;
+      }
+      .receiver > div + div {
+        border-left: 1px solid var(--line);
+        padding-left: clamp(9px, 2vw, 25px);
+      }
+      .receiver b {
+        display: block;
+        font-size: 16px;
+        overflow-wrap: anywhere;
+      }
+      #keyboard-state,
+      #keyboard-neutral[data-active="true"],
+      #keyboard-alert {
+        color: var(--signal);
+      }
+      #keyboard-state {
+        display: block;
+        font-size: 13px;
+        margin-top: 3px;
+      }
+      #keyboard-alert:not(:empty) {
+        margin-right: 10px;
+      }
+      .panel-head,
+      footer {
+        justify-content: space-between;
+      }
+      label {
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+        font-size: 13px;
+        color: #c1cbda;
+        min-width: 0;
+      }
+      input,
+      select,
+      button {
+        font: inherit;
+        min-width: 0;
+        border: 1px solid #343c47;
+        border-radius: 6px;
+        padding: 10px 13px;
+        color: var(--ink);
+        background: #0b0e12;
+      }
+      input,
+      select {
+        width: 100%;
+        font-size: 14px;
+      }
+      input:focus-visible,
+      select:focus-visible,
+      button:focus-visible {
+        outline: 2px solid var(--lime);
+        outline-offset: 2px;
+      }
+      input.dirty,
+      select.dirty {
+        border-color: #8cb849;
+      }
+      button {
+        background: #202730;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      button:hover:enabled {
+        border-color: #8593a4;
+        background: #2d3642;
+      }
+      button.primary {
+        background: var(--lime);
+        color: #182007;
+        border-color: var(--lime);
+      }
+      button.primary:hover:enabled {
+        background: #d4ff83;
+      }
+      button:disabled,
+      input:disabled,
+      select:disabled {
+        opacity: 0.47;
+        cursor: default;
+      }
+      button.flat {
+        background: transparent;
+        border-color: transparent;
+        color: #b5bfca;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+        margin: 17px 0 22px;
+      }
+      #stage-label {
+        grid-column: 1/-1;
+      }
+      .actions {
+        border-top: 1px solid var(--line);
+        padding-top: 18px;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      #reset {
+        margin-left: auto;
+      }
+      #dirty {
+        color: var(--lime);
+      }
+      #feedback,
+      #error {
+        margin-top: 12px;
+        font-size: 13px;
+        color: var(--lime);
+      }
+      #error {
+        color: #ffa099;
+      }
+      #feedback:empty,
+      #error:empty {
+        display: none;
+      }
+      .aside {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+      .presets {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        margin: 14px 0;
+      }
+      .presets button {
+        font-size: 13px;
+        padding: 8px;
+      }
+      #commands {
+        flex: 1;
+      }
+      #traffic {
+        list-style: none;
+        padding: 0;
+        margin-top: 12px;
+        font-size: 12px;
+        line-height: 1.45;
+      }
+      #traffic li {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 0;
+        border-top: 1px solid var(--line);
+      }
+      #traffic time {
+        color: var(--muted);
+      }
+      #traffic strong {
+        margin-left: auto;
+        color: var(--lime);
+        font-weight: 550;
+      }
+      #traffic span {
+        overflow-wrap: anywhere;
+      }
+      #traffic:empty::after {
+        content: "等待本机指令";
+        display: block;
+        padding: 24px 0;
+        color: var(--muted);
+        text-align: center;
+      }
+      #guide {
+        line-height: 1.8;
+        color: #a8b5c6;
+        font-size: 13px;
+      }
+      #guide p {
+        margin-top: 11px;
+      }
+      footer {
+        margin-top: 20px;
+        align-items: flex-start;
+      }
+      footer span:last-child {
+        white-space: nowrap;
+        color: #85909e;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      @media (max-width: 840px) {
+        .receiver {
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+        .receiver > div:first-child {
+          display: flex;
+          align-items: center;
+          gap: 12px;
+          grid-column: 1/-1;
+        }
+        .receiver > div + div {
+          padding-left: 0;
+          border-left: 0;
+        }
+        .layout {
+          grid-template-columns: 1fr;
+        }
+        .cards {
+          gap: 8px;
+        }
+        .card {
+          padding: 12px;
+        }
+        .aside {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .panel {
+          padding: 17px;
+        }
+        #identity {
+          font-size: 15px;
+        }
+        #status {
+          margin-left: 0;
+        }
+      }
+      @media (max-width: 580px) {
+        main,
+        header > div {
+          width: 92%;
+        }
+        main {
+          padding: 18px 0;
+        }
+        header > div {
+          min-height: 54px;
+          gap: 8px;
+        }
+        .brand {
+          font-size: 18px;
+          gap: 6px;
+        }
+        .brand svg {
+          width: 27px;
+        }
+        h1 {
+          font-size: 14px;
+          padding-left: 10px;
+        }
+        #season {
+          font-size: 11px;
+        }
+        #local {
+          font-size: 0;
+          gap: 0;
+        }
+        .cards {
+          grid-template-columns: 1fr 1fr;
+          margin: 14px 0;
+        }
+        .receiver {
+          grid-template-columns: 1fr 1fr;
+        }
+        .aside {
+          display: flex;
+        }
+        .grid {
+          gap: 12px;
+        }
+        .row {
+          gap: 10px;
+        }
+        #identity {
+          font-size: 14px;
+          gap: 9px;
+        }
+        #status {
+          font-size: 12px;
+        }
+        #reset {
+          margin-left: 0;
+        }
+        footer {
+          display: block;
+        }
+        .actions button {
+          flex: auto;
+          font-size: 13px;
+          padding: 10px 8px;
+        }
+      }
+      @media (max-width: 390px) {
+        .grid {
+          grid-template-columns: 1fr;
+        }
+        .panel {
+          padding: 13px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div>
+        <div class="brand">
+          <svg viewBox="0 0 51 36" fill="currentColor" aria-hidden="true">
+            <path
+              d="M0 32 13 4h24l-3.4 7.3h-15L9 32zm12.5 0 8.3-17.6h12l5-10.4H49L39 24h-6l7 8H27l-6-8-3.6 8z"
+            /></svg
+          >RMUC <span id="season">—</span>
+        </div>
+        <h1>本机联调控制台</h1>
+        <span id="local">正在连接</span>
+      </div>
+    </header>
+    <main>
+      <div class="row">
+        <div id="identity">正在读取本机模拟器…</div>
+        <div id="status" role="status" aria-live="polite"></div>
+      </div>
+      <p class="hint" id="connection">
+        请让桌面端的数据来源、阵营、编号和 MQTT 端口与这里一致。身份通过模拟器启动参数设置。
+      </p>
+      <div class="cards" aria-label="当前模拟器状态">
+        <div class="card" data-color="lime">
+          机体血量<b id="current-health">—</b><small id="health-cap">HP</small>
+        </div>
+        <div class="card">剩余弹量<b id="current-ammo">—</b><small>发</small></div>
+        <div class="card" data-color="amber">
+          队伍经济<b id="current-economy">—</b><small>金币</small>
+        </div>
+        <div class="card">比赛阶段<b id="clock">—</b><small id="phase">等待数据</small></div>
+      </div>
+      <section id="keyboard" class="panel" aria-label="键鼠接收" hidden>
+        <div class="receiver">
+          <div>
+            <h2>键鼠接收</h2>
+            <strong id="keyboard-state" role="status">等待首帧</strong>
+          </div>
+          <div><small>近 1 秒</small><b id="keyboard-rate">—</b></div>
+          <div><small>累计有效帧</small><b id="keyboard-frames">—</b></div>
+          <div><small>距上次接收</small><b id="keyboard-age">—</b></div>
+          <div><small>末帧</small><b id="keyboard-neutral">—</b></div>
+        </div>
+        <p class="hint">
+          <span id="keyboard-alert"></span>本机 MQTT 对端实收，120 ms
+          未更新即过期。数据仅供联调，不代表机体执行。
+        </p>
+      </section>
+      <div class="layout">
+        <form id="form" class="panel">
+          <div class="panel-head">
+            <h2>遥测与故障设置</h2>
+            <span id="dirty"></span>
+          </div>
+          <div class="grid">
+            <label
+              ><span id="health-label">血量（0–500）</span
+              ><input name="health" type="number" min="0" max="500" required
+            /></label>
+            <label
+              >热量（留空自动变化）<input name="heat" type="number" min="0" max="1000"
+            /></label>
+            <label
+              >弹量（0–10000）<input name="ammo" type="number" min="0" max="10000" required
+            /></label>
+            <label
+              >经济（0–1000000）<input name="economy" type="number" min="0" max="1000000" required
+            /></label>
+            <label id="stage-label"
+              >比赛阶段<select name="stage">
+                <option value="0">未开始</option>
+                <option value="1">准备</option>
+                <option value="2">裁判自检</option>
+                <option value="3">倒计时</option>
+                <option value="4">比赛中</option>
+                <option value="5">结算</option>
+              </select></label
+            >
+            <label
+              >哨兵指令回执<select name="ack">
+                <option value="success">成功</option>
+                <option value="reject">拒绝</option>
+                <option value="drop">丢弃（模拟超时）</option>
+              </select></label
+            >
+            <label
+              >坏包频率（每 N 次；0 关闭）<input
+                name="malformedEvery"
+                type="number"
+                min="0"
+                max="1000000"
+                required
+            /></label>
+          </div>
+          <div class="actions">
+            <button class="primary" type="submit">应用数据与故障设置</button>
+            <button id="pause" type="button">暂停遥测</button>
+            <button id="reset" class="flat" type="button">恢复默认</button>
+          </div>
+          <p id="feedback" aria-live="polite"></p>
+          <p id="error" role="alert"></p>
+          <p class="hint">
+            只提交本次修改的字段。暂停后 MQTT
+            连接保持，便于检查客户端的过期提示；恢复默认会清空手动设置并重启演练时钟。
+          </p>
+        </form>
+        <div class="aside">
+          <section class="panel">
+            <div class="panel-head">
+              <h2>快速场景</h2>
+              <span>点击立即应用</span>
+            </div>
+            <div class="presets">
+              <button data-preset="critical">低血量</button
+              ><button data-preset="hot">高热量</button>
+              <button data-preset="empty">弹量不足</button
+              ><button data-preset="down">机体阵亡</button>
+              <button data-preset="drop">回执超时</button
+              ><button data-preset="normal">恢复回执</button>
+            </div>
+            <small id="scenario">仅影响本机模拟器。</small>
+          </section>
+          <section id="commands" class="panel" hidden>
+            <div class="panel-head">
+              <h2>收到的指令</h2>
+              <span id="uplinks"></span>
+            </div>
+            <ul id="traffic"></ul>
+            <small>仅显示最近的主题和收到次数。是否生效请核对回执或遥测。</small>
+          </section>
+          <section id="guide" class="panel">
+            <h2>联调提示</h2>
+            <p>图传单独启动。在终端连接本地图传，再运行 video.cmd 或 simulator/video_sender.py。</p>
+            <p>模拟器停发后，可在终端查看链路诊断和导出本机记录。模拟数据仅供测试。</p>
+          </section>
+        </div>
+      </div>
+      <footer>
+        <span>控制台仅连接本机模拟器，不连接真实机器人。坏包在正常数据之外附加发送。</span
+        ><span>127.0.0.1 · LOCAL</span>
+      </footer>
+    </main>
+    <script>
+      "use strict";
+      const $ = (id) => document.getElementById(id);
+      const form = $("form"),
+        statusLine = $("status"),
+        error = $("error"),
+        draft = new Set();
+      const names = ["health", "heat", "ammo", "economy", "stage", "ack", "malformedEvery"];
+      const topicNames = {
+        KeyboardMouseControl: "键鼠输入",
+        CustomControl: "自定义数据",
+        MapClickCmd: "地图标记",
+        AssemblyCommand: "重装装配",
+        RobotPerformanceSelectionCommand: "性能配置",
+        CommonCommand: "补给与复活",
+        RuneActivateCommand: "能量机关",
+        DartCommand: "飞镖控制",
+        SentryCtrlCommand: "哨兵控制",
+      };
+      let state = null,
+        online = false,
+        busy = false,
+        revision = 0,
+        polling = false,
+        receiverTimeout;
+      function showReceiver(stats) {
+        clearTimeout(receiverTimeout);
+        const panel = $("keyboard");
+        const available = state?.season === "2027" && !!state.overview?.keyboard;
+        panel.hidden = !available;
+        if (!available) return;
+        const mode = stats?.state ?? "offline";
+        panel.dataset.state = mode;
+        const label = {
+          waiting: "等待首帧",
+          receiving: "接收中",
+          stopped: "归零后停流",
+          interrupted: stats?.neutral === false ? "异常中断 · 未归零" : "异常帧 · 归零未知",
+          offline: "控制页数据过期",
+        }[mode];
+        const current = $("keyboard-state");
+        if (current.textContent !== label) current.textContent = label;
+        $("keyboard-rate").textContent = stats ? stats.hz + " Hz" : "—";
+        $("keyboard-frames").textContent = stats?.frames ?? "—";
+        const age = stats?.ageMs;
+        $("keyboard-age").textContent =
+          age == null
+            ? "—"
+            : (age < 1000 ? age + " ms" : (age / 1000).toFixed(1) + " s") +
+              (stats.stale ? " · 过期" : "");
+        $("keyboard-neutral").textContent =
+          stats?.neutral == null ? "—" : stats.neutral ? "已归零" : "非零";
+        $("keyboard-neutral").dataset.active = String(stats?.neutral === false);
+        const alerts = [];
+        if (stats?.interruptions) alerts.push("非零中断 " + stats.interruptions + " 次");
+        if (stats?.invalid) alerts.push("异常帧 " + stats.invalid + " 条");
+        if (!stats) alerts.push("无法核实键鼠接收状态");
+        $("keyboard-alert").textContent = alerts.join(" · ");
+        // A slow or lost HTTP request cannot leave a green receiving indicator.
+        if (stats) receiverTimeout = setTimeout(() => showReceiver(null), 1000);
+      }
+      function controls() {
+        for (const button of document.querySelectorAll("button")) button.disabled = busy || !online;
+        const air = state?.season === "2027" && state.robotId % 100 === 6;
+        for (const name of names)
+          form.elements[name].disabled =
+            !online ||
+            busy ||
+            (air && ["health", "heat", "ammo"].includes(name)) ||
+            (name === "stage" && state?.overview?.scenario === "lifecycle");
+        for (const button of document.querySelectorAll("[data-preset]")) {
+          if (air && !["drop", "normal"].includes(button.dataset.preset)) button.disabled = true;
+          if (button.dataset.preset === "hot" && state?.overview?.maxHeat === 0)
+            button.disabled = true;
+        }
+        $("local").textContent = online ? "本机模拟器" : "未连接";
+        $("local").dataset.bad = String(!online);
+      }
+      function mark() {
+        $("dirty").textContent = draft.size ? draft.size + " 项待应用" : "已同步";
+        for (const key of names) form.elements[key].classList.toggle("dirty", draft.has(key));
+      }
+      function render(next, clear) {
+        const switched =
+          state &&
+          (next.team !== state.team ||
+            next.robotId !== state.robotId ||
+            next.season !== state.season ||
+            next.mqttPort !== state.mqttPort);
+        if (switched || clear === true) draft.clear();
+        else if (clear) for (const key of clear) draft.delete(key);
+        state = next;
+        online = true;
+        const meta = state.overview,
+          air = next.season === "2027" && next.robotId % 100 === 6;
+        const max = meta?.maxHealth ?? 500;
+        $("season").textContent = next.season || "2026";
+        $("identity").style.setProperty(
+          "--team",
+          next.team === "red" ? "var(--red)" : "var(--blue)"
+        );
+        $("identity").textContent =
+          (next.team === "red" ? "红方" : "蓝方") +
+          " · 机器人 " +
+          next.robotId +
+          " · MQTT 127.0.0.1:" +
+          next.mqttPort;
+        const text =
+          "遥测：" +
+          (next.paused ? "已暂停" : "发送中") +
+          "　回执：" +
+          next.ack +
+          "　热量：" +
+          (air ? "—" : next.heat === null ? "自动变化" : next.heat) +
+          "　坏包：" +
+          (next.malformedEvery ? "每 " + next.malformedEvery + " 次" : "关闭");
+        if (statusLine.textContent !== text) statusLine.textContent = text;
+        statusLine.dataset.paused = String(next.paused);
+        $("pause").textContent = next.paused ? "恢复遥测" : "暂停遥测";
+        $("health-label").textContent = air ? "血量（空中系统不适用）" : "血量（0–" + max + "）";
+        form.elements.health.max = max;
+        $("current-health").textContent = air ? "—" : next.health;
+        $("health-cap").textContent = air ? "空中系统" : "上限 " + max + " HP";
+        $("current-ammo").textContent = air ? "—" : next.ammo;
+        $("current-ammo").dataset.low = String(!air && next.ammo <= 10);
+        $("current-economy").textContent = next.economy;
+        const stage = meta?.stage ?? next.stage;
+        const phase = form.elements.stage.options[stage]?.textContent || "—";
+        const clock = meta?.remaining;
+        $("clock").textContent = Number.isFinite(clock)
+          ? String(Math.floor(clock / 60)).padStart(2, "0") +
+            ":" +
+            String(clock % 60).padStart(2, "0")
+          : phase;
+        $("phase").textContent = meta
+          ? phase +
+            (meta.scenario === "lifecycle" ? " · 自动赛程 " + meta.speed + "×" : " · 训练时钟")
+          : "V2.0.0";
+        $("scenario").textContent = air
+          ? "空中系统没有地面机体血量、热量和弹量。"
+          : meta
+            ? "科技等级 " +
+              meta.tech +
+              " · 哨兵" +
+              ["", "进攻", "防御", "移动"][meta.sentryPosture] +
+              "姿态" +
+              (meta.sentryPowered ? " · 强化" : "")
+            : "仅影响本机模拟器。";
+        $("commands").hidden = !meta;
+        $("guide").hidden = !!meta;
+        showReceiver(meta?.keyboard);
+        if (meta) {
+          $("uplinks").textContent = "TCP " + meta.clients + " · 共 " + meta.uplinks + " 条";
+          const items = meta.commands.map((item) => {
+            const li = document.createElement("li"),
+              when = document.createElement("time"),
+              title = document.createElement("span"),
+              n = document.createElement("strong");
+            when.textContent = new Date(item.at).toLocaleTimeString("zh-CN", { hour12: false });
+            title.textContent = topicNames[item.topic] || item.topic;
+            title.title = item.topic;
+            n.textContent = "× " + item.count;
+            li.append(when, title, n);
+            return li;
+          });
+          $("traffic").replaceChildren(...items);
+        }
+        for (const key of names) {
+          const control = form.elements[key];
+          if (
+            !draft.has(key) &&
+            (!online || !!clear || document.activeElement !== control || switched)
+          ) {
+            control.value =
+              key === "stage"
+                ? stage
+                : air && ["health", "heat", "ammo"].includes(key)
+                  ? ""
+                  : (next[key] ?? "");
+          }
+        }
+        mark();
+        controls();
+      }
+      async function request(path, patch) {
+        const response = await fetch(path, {
+          signal: AbortSignal.timeout(4000),
+          ...(patch === undefined
+            ? {}
+            : {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(patch),
+              }),
+        });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error || "请求失败");
+        return result;
+      }
+      async function change(path, patch, label) {
+        if (busy || !online) return;
+        busy = true;
+        revision++;
+        controls();
+        try {
+          render(await request(path, patch), path === "/api/reset" ? true : Object.keys(patch));
+          $("feedback").textContent =
+            label + " · " + new Date().toLocaleTimeString("zh-CN", { hour12: false });
+          error.textContent = "";
+        } catch (e) {
+          error.textContent = "应用失败 · " + e.message;
+        } finally {
+          busy = false;
+          controls();
+        }
+      }
+      for (const name of names)
+        form.elements[name].addEventListener("input", () => {
+          draft.add(name);
+          $("feedback").textContent = "";
+          mark();
+        });
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const patch = {};
+        for (const key of draft) {
+          const el = form.elements[key];
+          if (el.disabled) continue;
+          patch[key] =
+            key === "ack" ? el.value : key === "heat" && !el.value ? null : Number(el.value);
+        }
+        change("/api/state", patch, "设置已应用");
+      });
+      $("pause").onclick = () =>
+        change("/api/state", { paused: !state.paused }, state.paused ? "已恢复遥测" : "已暂停遥测");
+      $("reset").onclick = () => change("/api/reset", {}, "已恢复启动设置");
+      for (const button of document.querySelectorAll("[data-preset]"))
+        button.onclick = () => {
+          const key = button.dataset.preset;
+          const patches = {
+            critical: {
+              health: Math.max(1, Math.floor((state.overview?.maxHealth || 500) * 0.15)),
+            },
+            hot: { heat: Math.ceil((state.overview?.maxHeat || 200) * 0.94) },
+            empty: { ammo: 5 },
+            down: { health: 0 },
+            drop: { ack: "drop" },
+            normal: { ack: "success" },
+          };
+          change("/api/state", patches[key], "已应用" + button.textContent);
+        };
+      async function poll() {
+        if (busy || polling) return;
+        polling = true;
+        const version = revision;
+        try {
+          const next = await request("/api/state");
+          if (busy || version !== revision) return;
+          if (!online) error.textContent = "";
+          render(next, false);
+        } catch {
+          if (busy || version !== revision) return;
+          online = false;
+          controls();
+          showReceiver(null);
+          statusLine.textContent = "正在重连";
+          statusLine.dataset.paused = "true";
+          for (const name of [
+            "current-health",
+            "current-ammo",
+            "current-economy",
+            "clock",
+            "phase",
+            "health-cap",
+          ])
+            $(name).textContent = "—";
+          $("feedback").textContent = "";
+          error.textContent = "模拟器连接已断开。请检查终端，重启后本页会自动重连。";
+        } finally {
+          polling = false;
+        }
+      }
+      controls();
+      async function refresh() {
+        await poll();
+        setTimeout(refresh, online && state?.overview?.keyboard ? 250 : 1000);
+      }
+      refresh();
+    </script>
+  </body>
+</html>

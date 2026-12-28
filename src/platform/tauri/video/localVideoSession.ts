@@ -1,5 +1,6 @@
 import { invoke } from "@tauri-apps/api/core";
-import { HevcDecoder, type CompressedVideoFrame } from "./hevcDecoder";
+import { HevcDecoder } from "./hevcDecoder";
+import { parseBinaryVideoFrame } from "./binaryVideoFrame";
 
 /** A session owns one receiver, one pull request and one decoder. */
 export class LocalVideoSession {
@@ -11,19 +12,33 @@ export class LocalVideoSession {
   private stopTask?: Promise<void>;
   private timer?: ReturnType<typeof setTimeout>;
 
-  start(canvas: HTMLCanvasElement, codec: string): Promise<void> {
-    this.startTask = this.open(canvas, codec);
+  start(
+    canvas: HTMLCanvasElement,
+    codec: string,
+    source: "simulator" | "referee" = "simulator"
+  ): Promise<void> {
+    if (this.stopped) return Promise.reject(new Error("Video session is stopped"));
+    this.startTask ??= this.open(canvas, codec, source);
     return this.startTask;
   }
 
-  private async open(canvas: HTMLCanvasElement, codec: string): Promise<void> {
+  private async open(
+    canvas: HTMLCanvasElement,
+    codec: string,
+    source: "simulator" | "referee"
+  ): Promise<void> {
     try {
       this.decoder = await HevcDecoder.create(canvas, codec);
       if (this.stopped) {
         this.decoder.close();
         return;
       }
-      await invoke("udp_video_start", { bindAddr: "127.0.0.1:3334" });
+      await invoke(
+        "udp_video_start",
+        source === "referee"
+          ? { bindAddr: "192.168.12.2:3334", profile: "Lab" }
+          : { bindAddr: "127.0.0.1:3334" }
+      );
       this.ownsReceiver = true;
       if (!this.stopped) void this.poll();
     } catch (error) {
@@ -36,11 +51,17 @@ export class LocalVideoSession {
   private async poll(): Promise<void> {
     if (this.stopped) return;
     try {
-      const frame = await invoke<CompressedVideoFrame | null>("udp_video_next_frame");
+      const bytes = await invoke<ArrayBuffer>("udp_video_next_frame_binary");
       if (this.stopped) return;
-      if (frame) this.decoder?.push(frame);
+      const frame = parseBinaryVideoFrame(bytes);
+      if (frame) await this.decoder?.pushWhenReady(frame);
+      if (this.stopped) return;
+      this.decoder?.checkStale();
       if (this.decoder?.error) throw new Error(this.decoder.error);
-      this.timer = setTimeout(() => void this.poll(), frame ? 0 : 5);
+      // Native IPC waits up to 40 ms for the next AU. Request it immediately
+      // after a successful delivery so a timer clamp cannot amplify jitter.
+      if (frame) void this.poll();
+      else this.timer = setTimeout(() => void this.poll(), 5);
     } catch (error) {
       this.error = String(error);
       await this.stop().catch((stopError: unknown) => {

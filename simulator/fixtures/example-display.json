@@ -1,0 +1,17 @@
+{
+  "format": "rmuc-display/1",
+  "display": {
+    "reticle": true,
+    "compass": true,
+    "vitals": true,
+    "opponents": true,
+    "sight": "cross",
+    "sightColor": "#44edf1",
+    "offsetX": 0,
+    "offsetY": 0,
+    "size": 20,
+    "lowHp": 30,
+    "highHeat": 85,
+    "lowAmmo": 15
+  }
+}

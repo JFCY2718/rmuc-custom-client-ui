@@ -5,8 +5,14 @@ import {
   officialV2NormalizeMessage,
 } from "../../protocol/official/officialV2MessageNormalizer";
 import type { ProtoMessageName } from "../../protocol/protobuf/protoCodec";
+import type { FieldData } from "./season27Telemetry";
 
 export type SimulatorConfig = {
+  /** Previously saved configurations without a season belong to the 2026 V2 client. */
+  season?: 2026 | 2027;
+  source?: "simulator" | "referee";
+  /** 2027 §2.2.19. CN lists eight entries. EN adds #6 on each side. */
+  radarSlots?: 8 | 10;
   port: number;
   team: "red" | "blue";
   robot: RobotId;
@@ -14,11 +20,18 @@ export type SimulatorConfig = {
   mapHeight: number;
 };
 export const DEFAULT_SIMULATOR: SimulatorConfig = {
+  source: "simulator",
   port: 1883,
   team: "red",
   robot: "hero",
   mapWidth: 28,
   mapHeight: 15,
+};
+export const TERMINAL_2027: SimulatorConfig = {
+  ...DEFAULT_SIMULATOR,
+  season: 2027,
+  robot: "infantry1",
+  port: 3333,
 };
 const IDS: Record<number, RobotId> = {
   1: "hero",
@@ -29,6 +42,23 @@ const IDS: Record<number, RobotId> = {
   6: "aerial",
   7: "sentry",
 };
+export function refereeClientId(config: SimulatorConfig): string {
+  const id = Object.entries(IDS).find(([, role]) => role === config.robot)?.[0];
+  return id ? String(Number(id) + (config.team === "blue" ? 100 : 0)) : "";
+}
+/** Only the built-in loopback profile can be selected by a launch request. */
+export function localTrainingConfig(id: unknown): SimulatorConfig | undefined {
+  if (typeof id !== "number" || !Number.isInteger(id) || id <= 0 || id >= 200) return;
+  const number = id % 100;
+  if (![1, 3, 4, 6, 7].includes(number)) return;
+  return {
+    ...TERMINAL_2027,
+    source: "simulator",
+    port: 3333,
+    team: id >= 100 ? "blue" : "red",
+    robot: IDS[number],
+  };
+}
 // PDF GlobalUnitStatus explicitly orders five allied ground robots, then five enemies.
 const GLOBAL_ORDER: RobotId[] = ["hero", "engineer", "infantry1", "infantry2", "sentry"];
 export const LIVE_TOPICS = [
@@ -48,6 +78,7 @@ export type LiveTelemetry = {
   game: GameState;
   seen: Record<string, number>;
   currentRobot: RobotId;
+  field?: FieldData;
 };
 export function emptyTelemetry(config: SimulatorConfig): LiveTelemetry {
   const game = structuredClone(defaultGameState);
@@ -56,6 +87,12 @@ export function emptyTelemetry(config: SimulatorConfig): LiveTelemetry {
 }
 export function validSimulatorConfig(value: SimulatorConfig): boolean {
   return (
+    (value.season === undefined || value.season === 2026 || value.season === 2027) &&
+    (value.radarSlots === undefined ||
+      (value.season === 2027 && (value.radarSlots === 8 || value.radarSlots === 10))) &&
+    (value.season !== 2027 || (value.robot !== "engineer" && value.robot !== "infantry3")) &&
+    (value.source === undefined || value.source === "simulator" || value.source === "referee") &&
+    (value.source !== "referee" || value.port === 3333) &&
     Number.isInteger(value.port) &&
     value.port > 0 &&
     value.port <= 65535 &&
@@ -196,7 +233,10 @@ export function applyLiveMessage(
         game.robots[id].y = Math.max(0, Math.min(100, (1 - y / config.mapHeight) * 100));
         touch(`${id}.position`);
       }
-      if (yaw !== undefined) game.robots[id].yaw = yaw;
+      if (yaw !== undefined) {
+        game.robots[id].yaw = yaw;
+        touch(id + ".yaw");
+      }
       break;
     }
     default: {

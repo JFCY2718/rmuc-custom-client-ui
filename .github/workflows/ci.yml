@@ -2,10 +2,13 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, '2027']
   pull_request:
     branches: [main]
   workflow_dispatch:
+
+permissions:
+  contents: read
 
 concurrency:
   group: ci-${{ github.ref }}
@@ -57,6 +60,15 @@ jobs:
 
       - name: Simulator video tests
         run: python3 -B -m unittest discover -s simulator -p test_video_packets.py
+
+      - name: Simulator control panel tests
+        run: npm run simulator:test
+
+      - name: Training launcher lifecycle tests
+        run: npm run test:launcher
+
+      - name: Check match reports and invalid release cases
+        run: npm run test:reports
 
       - name: Run all verify-*.mjs
         run: npm run verify:all

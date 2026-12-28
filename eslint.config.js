@@ -6,7 +6,7 @@ import tseslint from 'typescript-eslint'
 import { defineConfig, globalIgnores } from 'eslint/config'
 
 export default defineConfig([
-  globalIgnores(['dist']),
+  globalIgnores(['dist', 'legacy-qt/build/**', '.tmp/**', '**/RMUC_CustomClient_2027-portable*/**', 'src-tauri/target/**']),
   {
     files: ['**/*.{ts,tsx}'],
     extends: [

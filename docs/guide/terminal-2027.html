@@ -1,0 +1,984 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none';img-src 'self' file:;style-src 'unsafe-inline';base-uri 'none';form-action 'none'"
+    />
+    <title>RMUC 2027 · 自定义终端使用指南</title>
+    <style>
+      :root {
+        --bg: #0b0e12;
+        --panel: #13181f;
+        --edge: #2a333e;
+        --muted: #acb9c9;
+        --fg: #eff3f7;
+        --lime: #bffc55;
+        --gold: #ffc259;
+        --gap: clamp(18px, 3vw, 42px);
+        font:
+          16px/1.82 "Segoe UI",
+          "Microsoft YaHei UI",
+          "PingFang SC",
+          sans-serif;
+        background: var(--bg);
+        color: var(--fg);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-padding-top: 5.4rem;
+      }
+      body {
+        margin: 0;
+      }
+      a {
+        color: var(--lime);
+        text-underline-offset: 0.25em;
+        text-decoration-thickness: 1px;
+      }
+      a:hover {
+        text-decoration: underline;
+      }
+      a:focus-visible,
+      summary:focus-visible {
+        outline: 2px solid var(--lime);
+        outline-offset: 5px;
+      }
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 2;
+        background: #0c1014fa;
+        border-bottom: 1px solid var(--edge);
+      }
+      .top,
+      .layout {
+        max-width: 1500px;
+        margin: auto;
+        padding: 0 var(--gap);
+      }
+      .top,
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+      }
+      .top {
+        height: 4.5rem;
+        justify-content: space-between;
+      }
+      .brand {
+        color: var(--fg);
+        text-decoration: none;
+        letter-spacing: 0.04em;
+        font:
+          italic 850 1.53rem/1 "Segoe UI",
+          sans-serif;
+      }
+      .brand svg {
+        width: 2.4rem;
+        fill: var(--lime);
+      }
+      .brand b,
+      .small {
+        font-size: 0.82rem;
+        color: var(--lime);
+        letter-spacing: 0.08em;
+      }
+      .brand b {
+        border: 1px solid #435727;
+        border-radius: 0.3rem;
+        padding: 0.25rem 0.42rem;
+      }
+      .top span {
+        color: var(--muted);
+        font-size: 0.92rem;
+      }
+      .layout {
+        display: grid;
+        grid-template-columns: 226px minmax(0, 1fr);
+        gap: clamp(36px, 6vw, 106px);
+      }
+      nav {
+        position: sticky;
+        top: 6.4rem;
+        align-self: start;
+        display: grid;
+        gap: 0.45rem;
+        padding: 1.75rem 0;
+        max-height: calc(100vh - 7.2rem);
+        overflow-y: auto;
+      }
+      nav a {
+        display: flex;
+        align-items: center;
+        gap: 1.1rem;
+        color: var(--muted);
+        font-size: 0.98rem;
+        text-decoration: none;
+        border-radius: 0.42rem;
+        padding: 0.58rem 0.9rem;
+      }
+      nav a:hover,
+      nav a:focus-visible {
+        color: var(--lime);
+        background: #172018;
+        text-decoration: none;
+      }
+      nav a b {
+        font:
+          600 0.8rem/1 Consolas,
+          monospace;
+        letter-spacing: 0.06em;
+        color: #8491a1;
+      }
+      nav .tag {
+        padding-left: 0.9rem;
+        margin: 0.7rem 0 0.2rem;
+        color: #9daaba;
+        font-size: 0.79rem;
+        letter-spacing: 0.14em;
+      }
+      nav .lab {
+        border: 1px solid var(--edge);
+        margin-top: 0.8rem;
+        color: var(--lime);
+        justify-content: space-between;
+      }
+      main {
+        padding: clamp(26px, 4vw, 65px) 0 5rem;
+        min-width: 0;
+        max-width: 1140px;
+      }
+      h1,
+      h2,
+      h3,
+      p,
+      figure {
+        margin: 0;
+      }
+      h1 {
+        font-size: clamp(2.2rem, 4.4vw, 4.5rem);
+        letter-spacing: -0.045em;
+        line-height: 1.17;
+        margin: 0.45rem 0 1rem;
+      }
+      h2 {
+        display: flex;
+        align-items: baseline;
+        gap: 1rem;
+        font-size: clamp(1.5rem, 2.8vw, 2.05rem);
+        line-height: 1.4;
+        margin-bottom: 1.25rem;
+      }
+      h2 i {
+        font:
+          italic 700 1.24rem/1 Consolas,
+          monospace;
+        color: var(--lime);
+      }
+      h3 {
+        font-size: 1.12rem;
+        line-height: 1.55;
+        margin-bottom: 0.55rem;
+      }
+      p,
+      li,
+      dd {
+        color: var(--muted);
+      }
+      strong {
+        color: var(--fg);
+        font-weight: 650;
+      }
+      .intro {
+        font-size: 1.08rem;
+        max-width: 51em;
+      }
+      .small {
+        font-weight: 650;
+      }
+      .section {
+        margin-top: 3.2rem;
+        padding-top: 2.75rem;
+        border-top: 1px solid var(--edge);
+      }
+      .section:target h2 i {
+        border-bottom: 3px solid var(--lime);
+        padding-bottom: 0.38rem;
+      }
+      figure {
+        margin: 1.4rem 0 1.7rem;
+      }
+      figure a {
+        display: block;
+        cursor: zoom-in;
+      }
+      img {
+        display: block;
+        width: 100%;
+        height: auto;
+        border: 1px solid #39414a;
+        border-radius: 10px;
+      }
+      figcaption {
+        color: var(--muted);
+        font-size: 0.88rem;
+        padding-top: 0.55rem;
+      }
+      kbd {
+        display: inline-block;
+        color: var(--fg);
+        font:
+          600 0.9em/1.3 Consolas,
+          monospace;
+        background: #1d242b;
+        border: 1px solid #495463;
+        border-bottom-width: 2px;
+        border-radius: 4px;
+        padding: 0.08em 0.44em;
+        margin: 0 0.18em 0 0.04em;
+        white-space: nowrap;
+      }
+      code {
+        font:
+          500 0.94em/1.55 Consolas,
+          "Microsoft YaHei UI",
+          monospace;
+        color: #d8ebbb;
+        overflow-wrap: anywhere;
+      }
+      ul,
+      ol {
+        padding-left: 1.4rem;
+        margin: 0.45rem 0 1rem;
+      }
+      li {
+        padding-left: 0.3rem;
+        margin: 0.4rem 0;
+      }
+      li::marker {
+        color: var(--lime);
+        font-weight: bold;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.9rem;
+        margin-top: 1.2rem;
+      }
+      article {
+        background: var(--panel);
+        border: 1px solid var(--edge);
+        padding: 1.26rem 1.4rem;
+        border-radius: 10px;
+      }
+      article p {
+        font-size: 0.96rem;
+      }
+      .info {
+        border-left: 3px solid var(--lime);
+        background: #161e15;
+        padding: 0.95rem 1.27rem;
+        margin: 1.15rem 0;
+        color: #dce9ce;
+        border-radius: 0 8px 8px 0;
+      }
+      .warn {
+        border-color: var(--gold);
+        background: #231e16;
+        color: #f3d3a4;
+      }
+      dl {
+        margin: 1.1rem 0;
+      }
+      dl > div {
+        display: grid;
+        grid-template-columns: minmax(100px, 22%) minmax(0, 1fr);
+        gap: 1.2rem;
+        padding: 0.85rem 0.25rem;
+        border-bottom: 1px solid var(--edge);
+      }
+      dt {
+        font-weight: 600;
+      }
+      dd {
+        margin: 0;
+      }
+      details {
+        padding: 1.05rem 0.4rem;
+        border-bottom: 1px solid var(--edge);
+      }
+      summary {
+        font-weight: 650;
+        cursor: pointer;
+      }
+      summary::marker {
+        color: var(--lime);
+      }
+      details p {
+        margin: 0.7rem 1rem 0;
+      }
+      footer {
+        color: var(--muted);
+        border-top: 1px solid var(--edge);
+        padding-top: 1.4rem;
+        margin-top: 3rem;
+        font-size: 0.88rem;
+      }
+      @media (max-width: 1020px) {
+        .layout {
+          display: block;
+        }
+        .top {
+          height: 3.9rem;
+        }
+        nav {
+          position: static;
+          display: flex;
+          flex-wrap: wrap;
+          gap: 0 0.5rem;
+          padding: 0.85rem 0;
+          border-bottom: 1px solid var(--edge);
+          max-height: none;
+        }
+        nav a {
+          padding: 0.32rem 0.5rem;
+          font-size: 0.9rem;
+          gap: 0.4rem;
+        }
+        nav .tag,
+        nav .lab {
+          display: none;
+        }
+        .section {
+          margin-top: 2.2rem;
+          padding-top: 2rem;
+        }
+      }
+      @media (max-width: 640px) {
+        :root {
+          font-size: 15px;
+        }
+        .grid {
+          grid-template-columns: 1fr;
+        }
+        .top span {
+          font-size: 0.79rem;
+        }
+        .brand {
+          gap: 0.58rem;
+          font-size: 1.28rem;
+        }
+        nav a b {
+          display: none;
+        }
+        dl > div {
+          grid-template-columns: 1fr;
+          gap: 0.25rem;
+        }
+        .intro {
+          font-size: 1rem;
+        }
+        .section {
+          margin-top: 1.9rem;
+          padding-top: 1.9rem;
+        }
+        h2 {
+          gap: 0.7rem;
+        }
+        .top span em {
+          display: none;
+        }
+        figcaption {
+          font-size: 0.84rem;
+        }
+      }
+      @media print {
+        header,
+        nav {
+          display: none;
+        }
+        :root {
+          --bg: white;
+          --fg: #121512;
+          --muted: #343b40;
+          --lime: #365203;
+          --panel: #f5f6f2;
+          --edge: #ccd0ca;
+          font-size: 10.5pt;
+        }
+        .layout {
+          display: block;
+        }
+        main {
+          padding: 0;
+        }
+        .section {
+          break-before: page;
+          border: 0;
+          padding-top: 0;
+          margin-top: 0;
+        }
+        figure,
+        article,
+        details,
+        dl > div {
+          break-inside: avoid;
+        }
+        .info,
+        .warn,
+        kbd,
+        code {
+          background: transparent;
+          color: #243211;
+        }
+        img {
+          max-height: 12cm;
+          object-fit: contain;
+        }
+        details:not([open]) > p {
+          display: block;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="top">
+        <a href="#home" class="brand"
+          ><svg aria-hidden="true" viewBox="0 0 51 36">
+            <path
+              d="M0 32 13 4h24l-3.4 7.3h-15L9 32zm12.5 0 8.3-17.6h12l5-10.4H49L39 24h-6l7 8H27l-6-8-3.6 8z"
+            /></svg
+          >RMUC<b>2027</b></a
+        ><span>使用指南 <em> · Windows x64</em></span>
+      </div>
+    </header>
+    <div class="layout">
+      <nav aria-label="章节">
+        <span class="tag">操作指南 · 1.0</span>
+        <a href="#home"><b>01</b>启动与模式</a>
+        <a href="#live"><b>02</b>单机联调</a>
+        <a href="#controls"><b>03</b>比赛与键鼠</a>
+        <a href="#map"><b>04</b>地图与标定</a>
+        <a href="#profile"><b>05</b>画面与数据</a>
+        <a href="#replay"><b>06</b>录像与复盘</a>
+        <a href="#field"><b>07</b>实机接入</a>
+        <a href="#help"><b>08</b>快速排查</a>
+        <a class="lab" href="http://127.0.0.1:18080/" target="_blank" rel="noopener noreferrer"
+          >本机控制页 <span>↗</span></a
+        >
+      </nav>
+      <main id="home">
+        <p class="small">RMUC 2027 / 操作指南</p>
+        <h1>自定义终端</h1>
+        <p class="intro">
+          第一次使用，先完整解压便携包。双击
+          <code>一键比赛演练.cmd</code>
+          进入<a href="#controls">比赛接管与键鼠练习</a
+          >。只想熟悉布局、练习切换机体或看录像，直接打开 <code>RMUC_CustomClient_2027.exe</code>。
+        </p>
+        <figure>
+          <a href="../images/operator-2027.png" target="_blank" rel="noopener"
+            ><img
+              alt="离线作战视图中，顶部是比分与比赛计时，中央为准星，右侧是地图和机体栏。"
+              src="../images/operator-2027.png"
+              width="1600"
+              height="900"
+          /></a>
+          <figcaption>
+            离线演练 · 右上角切换开局、前哨争夺、步兵复活和最后 31
+            秒。画面为静态示意。点击本指南中的截图可看大图。
+          </figcaption>
+        </figure>
+        <div class="grid">
+          <article>
+            <h3>训练电脑</h3>
+            <p>
+              需 Windows x64 和 WebView2。运行便携包无需安装 Node、Python 或开发工具。首次复制后双击
+              <code>校验文件.cmd</code> 检查完整性。
+            </p>
+          </article>
+          <article>
+            <h3>实验室电脑</h3>
+            <p>
+              先运行链路预检，完成专用接口和只读接收核对。实机控制需单独选择并授权。<a href="#field"
+                >查看现场核对表</a
+              >。
+            </p>
+          </article>
+        </div>
+        <section class="section" id="live">
+          <h2><i>02</i>一台电脑跑通图传和遥测</h2>
+          <ol>
+            <li>
+              退出之前的训练实例。双击 <code>一键联调.cmd</code> 启动红方 03 步兵
+              1，保留命令窗口。要换身份，可从 <code>自选机体联调</code> 选择红蓝双方共十个入口。
+            </li>
+            <li>
+              确认右上显示<strong>本机 MQTT</strong>，底部接收包数增加，画面显示 1920 ×
+              1080。打开包内 <code>打开控制页.url</code> 或访问<a
+                href="http://127.0.0.1:18080/"
+                target="_blank"
+                rel="noopener noreferrer"
+                >本机控制页</a
+              >。
+            </li>
+            <li>
+              步兵联调时改变血量、弹量和热量，观察仪表、提醒和队员列表。暂停遥测，等待旧数值隐藏，再恢复。按
+              <kbd>C</kbd> 练习指令，核对数量、对象和再次确认提示。
+            </li>
+            <li>
+              关闭客户端后，该次训练启动的服务会自动结束。手动启动的对端使用
+              <code>training/off.cmd</code> 停止，单独启动的视频在其窗口按 <kbd>Ctrl</kbd> +
+              <kbd>C</kbd>。
+            </li>
+          </ol>
+          <figure>
+            <a href="../images/loopback-2027.png" target="_blank" rel="noopener"
+              ><img
+                loading="lazy"
+                alt="桌面端接收本机 1080p60 合成图传与 MQTT 遥测"
+                src="../images/loopback-2027.png"
+            /></a>
+            <figcaption>
+              本机联调 · 画面来自独立渲染的 10
+              秒三维循环，车辆动作与模拟器遥测无对应关系。系统需要支持 HEVC 解码。
+            </figcaption>
+          </figure>
+          <p class="info">
+            自动启动仅读取本次联调身份。下次直接启动主程序仍从离线演练开始，保留原有连接设置。
+          </p>
+        </section>
+        <section class="section" id="controls">
+          <h2><i>03</i>比赛接管与键鼠</h2>
+          <p>
+            双击 <code>一键比赛演练.cmd</code> 练习红方 03，也可在
+            <code>自选机体比赛演练</code> 中切换红蓝双方机位。
+            这条入口只连本机，使用与实机相同的比赛指令校验和键鼠发送流程。先核对右上角“演练 ·
+            仅接收”和实时画面。
+          </p>
+          <ol>
+            <li>
+              点“控制接管”，核对颜色、机体、数据来源、比赛阶段和身份回传。要保留官方键鼠时选“仅比赛指令”。
+            </li>
+            <li>
+              要从本终端驾驶，选“指令与键鼠”“终端图传”，核对身份和唯一键鼠来源后点“确认接管演练”。只在另有可靠实时画面时选“独立画面”，这时本终端无法检查外屏是否黑屏。
+            </li>
+            <li>
+              松开按键，回到本机位作战视图。确认能看到实时图传，点击“启动键鼠”或按
+              <kbd>F8</kbd>。右上方显示机位和发包频率，鼠标被锁定。07 哨兵只接受指令。
+            </li>
+          </ol>
+          <figure>
+            <a href="../images/takeover-2027.png" target="_blank" rel="noopener"
+              ><img
+                alt="红方 06 的控制接管面板，已选择指令与键鼠、终端图传和原始位移"
+                src="../images/takeover-2027.png"
+                width="1920"
+                height="1080"
+            /></a>
+            <figcaption>
+              接管前 · 图中为本机回环测试的红方 06。测试端口随会话分配。一键比赛演练默认使用 3333。
+            </figcaption>
+          </figure>
+          <dl>
+            <div>
+              <dt><kbd>F8</kbd></dt>
+              <dd>
+                打开接管核对，或在已授权的本机位启动。连接、授权、图传恢复和重连都不会自动发出驾驶指令。
+              </dd>
+            </div>
+            <div>
+              <dt><kbd>Esc</kbd></dt>
+              <dd>
+                停止当前键鼠发送，尝试发出归零帧并释放鼠标。接管有效时仍可操作比赛指令。需要切回键鼠时手动按
+                F8。
+              </dd>
+            </div>
+            <div>
+              <dt><kbd>F10</kbd></dt>
+              <dd>
+                解除全部接管。失焦、换局、身份错误、状态过期或绑定图传中断后，排除故障并重新核对。
+              </dd>
+            </div>
+          </dl>
+          <figure>
+            <a href="../images/driving-2027.png" target="_blank" rel="noopener"
+              ><img
+                alt="比赛演练中的图传、键鼠发送频率、代理确认、已按下的 W A Shift 和鼠标左键"
+                src="../images/driving-2027.png"
+                width="1920"
+                height="1080"
+            /></a>
+            <figcaption>
+              键鼠发送中 · 按住 W、A、Shift
+              和鼠标左键。底栏显示代理累计确认。用本机控制页核对实际收帧，视频中的车辆沿样本轨迹循环。
+            </figcaption>
+          </figure>
+          <p>
+            发送时，W S A D、Shift、Ctrl、Q E R F G、Z X C V B 是 16
+            个协议键。鼠标左、中、右键及三轴一起发送，向左、向下、向后滚为负。速率上限 75
+            Hz，短于采样间隔的点按可能不被观察到。原始位移无法锁定时，解除后选择系统位移，重新校核灵敏度。
+          </p>
+          <h3>先释放鼠标，再核对指令</h3>
+          <p>
+            按 <kbd>Esc</kbd> 后按 <kbd>C</kbd>。核对目标、参数与金币，再点确认。核对 8
+            秒内有效。自动复用旧确认和自动重发都已禁用。哨兵指令另有执行回执，其他指令看实际状态变化。代理确认只证明
+            MQTT 已收包。
+          </p>
+          <figure>
+            <a href="../images/submission-2027.png" target="_blank" rel="noopener"
+              ><img
+                alt="本机比赛演练中红方 03 核对兑换十发弹量、花费和目标机位"
+                src="../images/submission-2027.png"
+                width="1920"
+                height="1080"
+            /></a>
+            <figcaption>
+              发送前核对 ·
+              截图中的按钮只向本机演练对端发送。实机按钮写着“确认发送至实机”。飞镖的选靶、开门、确认发射和关门各自核对。
+            </figcaption>
+          </figure>
+          <p class="info">
+            在<a href="link-report.html#drive" target="_blank" rel="noopener">键鼠实测</a
+            >中查看本机持续发送、输入耗时、归零和断流保护结果。测试不含物理鼠标、比赛网络和机体动作。
+          </p>
+          <h3>未锁定键鼠时的界面快捷键</h3>
+          <dl>
+            <div>
+              <dt><kbd>V</kbd> <kbd>Z</kbd> <kbd>F</kbd></dt>
+              <dd>切换地图，切换专注视图，切换全屏。按 <kbd>Esc</kbd> 关闭当前面板或退出专注。</dd>
+            </div>
+            <div>
+              <dt><kbd>1</kbd> <kbd>3</kbd> <kbd>4</kbd> <kbd>6</kbd> <kbd>7</kbd></dt>
+              <dd>
+                观察重装、步兵 1、步兵 2、空中系统或哨兵。6
+                号需已接入空中系统或启用十组雷达表。点击当前机体查看详情。观察队友不会切换实际相机或连接身份。
+              </dd>
+            </div>
+            <div>
+              <dt><kbd>R</kbd> <kbd>,</kbd></dt>
+              <dd>
+                显隐参考准星，打开设置。选中画面预览后用方向键微调，按住 Shift 粗调，Home 回到中心。
+              </dd>
+            </div>
+            <div>
+              <dt><kbd>E</kbd> <kbd>C</kbd></dt>
+              <dd>
+                查看事件或打开指令面板。哨兵指令有结果回执。结果未知时先检查状态，避免重复执行。键鼠采集需手动启动，失焦后停止。
+              </dd>
+            </div>
+            <div>
+              <dt><kbd>Space</kbd></dt>
+              <dd>播放或暂停复盘。输入框、选择框和按钮获得焦点时优先执行控件自身操作。</dd>
+            </div>
+          </dl>
+          <figure>
+            <a href="../images/air-2027.png" target="_blank" rel="noopener"
+              ><img
+                loading="lazy"
+                src="../images/air-2027.png"
+                alt="空中系统显示双方地面机体存活、哨兵血量和姿态"
+            /></a>
+            <figcaption>
+              空中系统 · 地面存活按双方 01、03、04、07
+              号最新血量判断。缺少槽位时不推算总数。重装对应科技核心和 42 mm
+              模块权限，哨兵对应姿态与强化状态。
+            </figcaption>
+          </figure>
+        </section>
+        <section class="section" id="map">
+          <h2><i>04</i>地图与标定</h2>
+          <p>
+            按 <kbd>V</kbd> 切到大地图，用“标记”选择落点，也可以用方向键移动、Enter
+            放置。翻转地图只改变观察方向。地图标记先留在本地，发送前到指令面板核对范围和目标。换局、重连或更改标定后请重新选点。
+          </p>
+          <figure>
+            <a href="../images/map-2027.png" target="_blank" rel="noopener"
+              ><img
+                loading="lazy"
+                src="../images/map-2027.png"
+                alt="红方视角的战术地图、己方方向和对方位置"
+            /></a>
+            <figcaption>
+              地图为重绘示意。己方使用圆点，对方使用菱形，当前机体使用荧光色。地图轮廓不能代替实测。
+            </figcaption>
+          </figure>
+          <h3>把实测坐标投到地图上</h3>
+          <ol>
+            <li>
+              设置 → 数据连接，核对地图范围。默认 28 m × 15 m，以红方视图左下为原点，X 向右，Y
+              向上。
+            </li>
+            <li>
+              在“地图标定”录入 4–32
+              个分散、不共线的控制点。尽量覆盖边缘、中部。始终在原始红方视角上选点。
+            </li>
+            <li>
+              核对均方根、最大和留一检验误差。误差按图面百分比表示。使用未参与拟合的实测点，分别检查红蓝视角和标记反算。
+            </li>
+            <li>确认后手动启用并导出备份。以后导入会根据控制点重新计算，核对后再启用。</li>
+          </ol>
+        </section>
+        <section class="section" id="profile">
+          <h2><i>05</i>保存自己的画面方案</h2>
+          <p>
+            设置 →
+            画面与准星。按“此机体单独设置”为当前赛季、阵营和机体保存独立参数。点按或拖动画面预览定位准星。方向键每次移动
+            0.1%，Shift 加方向键每次移动 1%。准星仅作视觉参考。
+          </p>
+          <figure>
+            <a href="../images/display-2027.png" target="_blank" rel="noopener"
+              ><img
+                loading="lazy"
+                src="../images/display-2027.png"
+                alt="画面与准星设置中的预览、样式、偏移和告警阈值"
+            /></a>
+            <figcaption>
+              导入画面方案时先核对目标范围、隐藏的项目和阈值。声音开关始终由本机决定。
+            </figcaption>
+          </figure>
+          <div class="grid">
+            <article>
+              <h3>共享准星和告警</h3>
+              <p>
+                顶部“导出”保存通用或本机体设置。队友可在同页导入，文件上限 8 KiB。也可试用包内
+                <code>示例/青色十字.json</code>，确认后才替换。切回通用设置会保留原机体方案。
+              </p>
+            </article>
+            <article>
+              <h3>读取队伍自定义数据</h3>
+              <p>
+                在“自定义数据”页使用“导入 JSON”选择
+                <code>示例/模拟字节布局.json</code>。模拟器的序号应从 0 到 255
+                循环。配置最多四项，请按自己的协议核对偏移、大小端、位标记、倍率和阈值。
+              </p>
+            </article>
+          </div>
+        </section>
+        <section class="section" id="replay">
+          <h2><i>06</i>录像与复盘</h2>
+          <p class="info">
+            <strong>直接体验</strong>　打开主程序 → 赛事复盘 → 导入记录，选择
+            <code>示例/示例复盘.zip</code>，保留 ZIP
+            原样。按空格播放，点事件或进入“趋势”定位低血量时刻。样本由本机训练对端和桌面录像生成，比赛时钟加速
+            3 倍，画面与车辆遥测彼此独立。
+          </p>
+          <figure>
+            <a href="../images/review-2027.png" target="_blank" rel="noopener"
+              ><img
+                loading="lazy"
+                src="../images/review-2027.png"
+                alt="赛事复盘中的事件时间线与趋势图"
+            /></a>
+            <figcaption>
+              内置七分钟演练 · 按事件跳转或拖动时间轴，支持 0.25 至 4 倍速。趋势按秒取样，可导出
+              CSV，断连或数据过期会留出缺口。
+            </figcaption>
+          </figure>
+          <ol>
+            <li>
+              图传工作时，打开设置 → 视频图传 → 开始录像。以 30 FPS
+              采样原始画面，录像不含叠加图形和声音。底部 REC 可停止。
+            </li>
+            <li>
+              停止录像后用<strong>导出复盘包</strong>存为一个
+              ZIP。仅能配对同次连接、相同来源且时间重叠的遥测。也可单独导出录像和遥测
+              JSON。确认文件已保存后再关窗。
+            </li>
+            <li>
+              进入复盘会断开实时链路。载入独立视频时保留原文件名，外部录像需手动核对视频起点。如果来源、机体或时间不匹配，先核对身份，再决定是否手动对齐。
+            </li>
+          </ol>
+          <p class="info warn">
+            记录仅在本次运行中保留。遥测滚动保存最多 10 分钟、60,000 条或 12 MiB 的 Base64
+            载荷。另保留最多三段历史，共享历史容量。录像最多一段，达到 10 分钟、约 256 MiB
+            或断流后会停止。
+          </p>
+        </section>
+        <section class="section" id="field">
+          <h2><i>07</i>实机接入与验收</h2>
+          <p>
+            打开
+            <a href="link-report.html#check" target="_blank" rel="noopener">现场核对单</a>，或使用
+            <a href="现场核对单.pdf" target="_blank" rel="noopener">A4 空白表格</a
+            >。电子版可先载入诊断
+            JSON，再填写队伍、设备和十二项实测结果。点“保存记录”下载可继续填写的 JSON，打印时选择 A4
+            纵向。记录人需对照选手端逐项核实。
+          </p>
+          <p class="info warn">
+            <strong>实机控制会发送真实指令，设备验收仍待完成。</strong>
+            先关闭训练服务，在获准的测试环境使用专用有线接口。按制作规范测试接口，不得使用无线收发装置。
+          </p>
+          <dl>
+            <div>
+              <dt>接线</dt>
+              <dd>
+                依照 2027 制作规范使用专用 RJ45 链路。设置 → 链路诊断 →
+                运行预检，确认专用网卡地址、图传端口、HEVC 与录制能力。预检不会向设备发包。
+              </dd>
+            </div>
+            <div>
+              <dt>图传</dt>
+              <dd>
+                在视频图传页单独选裁判系统，确认本机 <code>192.168.12.2:3334</code> 的 UDP
+                监听可用。核对 1920 × 1080、60 FPS、HEVC 和关键帧恢复。
+              </dd>
+            </div>
+            <div>
+              <dt>遥测</dt>
+              <dd>
+                数据连接选择 2027、裁判系统（只读）、相同阵营与编号，连接
+                <code>192.168.12.1:3333</code>。蓝方实际编号加 100。不要同时运行使用相同 clientID
+                的另一个终端。
+              </dd>
+            </div>
+            <div>
+              <dt>一致性</dt>
+              <dd>
+                对照官方选手端检查比赛时间、红蓝基地、前哨站、机体血量、姿态、资源、事件和定位。身份不符会隔离数据显示。检查收到的主题、过期状态和断线恢复。
+              </dd>
+            </div>
+            <div>
+              <dt>雷达位置</dt>
+              <dd>
+                中文协议位置表每方 1、3、4、7 号，共 8 组。英文版另列 6 号，共 10
+                组。默认采用中文顺序。确认真实报文后，在数据连接 →
+                地图范围与坐标中选择。原始声明缺字段号，嵌套编码仍需实测。
+              </dd>
+            </div>
+            <div>
+              <dt>接管</dt>
+              <dd>
+                断开只读连接，选择 2027 →
+                裁判系统（比赛控制）。核对颜色和编号，点“连接比赛终端”。默认仅接收。先在官方选手端指定唯一键鼠来源，再点“前往控制接管”。仅在实际需要时选择“指令与键鼠”，核实后点“确认接管实机”。
+              </dd>
+            </div>
+            <div>
+              <dt>阶段</dt>
+              <dd>
+                准备阶段先配置性能或哨兵模式，地面机位仅在剩余超过 30
+                秒时允许键鼠调试。自检和赛前倒计时不发送驾驶输入。正式开赛后手动按 F8。
+              </dd>
+            </div>
+            <div>
+              <dt>停机验证</dt>
+              <dd>
+                在动作受限、有人负责停机时验证机体端独立超时保护。按住按键测试 Esc 和
+                F10，验证失焦、图传断流、通信中断和重连。断电或物理断线时归零帧可能无法送达，必须验证机体能独立停下。
+              </dd>
+            </div>
+          </dl>
+          <figure>
+            <a href="../images/connection-2027.png" target="_blank" rel="noopener"
+              ><img
+                alt="蓝方 04 在数据连接中选择裁判系统比赛控制，尚未连接"
+                src="../images/connection-2027.png"
+                width="1920"
+                height="1080"
+            /></a>
+            <figcaption>
+              实机入口 · 尚未连接。蓝方 04 对应数字 ID 104。地址由客户端固定，请先在专用接口核对本机
+              192.168.12.2/24。
+            </figcaption>
+          </figure>
+          <p>
+            版本依据为<a
+              href="https://bbs.robomaster.com/wiki/20204847/1969149"
+              target="_blank"
+              rel="noopener noreferrer"
+              >规则与制作规范</a
+            >及<a
+              href="https://bbs.robomaster.com/wiki/20204847/1969151"
+              target="_blank"
+              rel="noopener noreferrer"
+              >通信协议</a
+            >，2026 年 12 月 28 日核对。完整小节、指纹和复现命令见随包
+            <code>操作与验收.md</code>、<code>official-resources-2027.json</code>。
+          </p>
+        </section>
+        <section class="section" id="help">
+          <h2><i>08</i>快速排查</h2>
+          <p>
+            在设置 → 链路诊断中导出诊断 JSON，打开
+            <a href="link-report.html#compare" target="_blank" rel="noopener">诊断对比</a>
+            就能并排核对两次的预检结果、消息频率和图传表现。文件只在本机读取。也可查看
+            <a href="link-report.html#match" target="_blank" rel="noopener">七分钟录像实测</a>
+            中每秒的帧率和消息增量。
+          </p>
+          <details open>
+            <summary>已经有画面，为什么 F8 没有开始发送</summary>
+            <p>
+              核对是否选了本机比赛演练或裁判系统（比赛控制）。检查本机位、授权种类、比赛阶段、是否存活和在线、是否等待上一帧归零确认。点“控制接管”查看具体原因。准备阶段剩余
+              30 秒以内、自检、倒计时和结算都会禁止键鼠。
+            </p>
+          </details>
+          <details>
+            <summary>画面停了或机体不响应</summary>
+            <p>
+              先按
+              F10，按队内流程确认机体安全。核对唯一键鼠来源、图传、订阅、代理确认和机器人接收日志。终端图传超过
+              350 ms 未绘制新帧即撤销授权，独立画面模式无法检测外部断流。恢复后须重新接管。
+            </p>
+          </details>
+          <details>
+            <summary>客户端启动后是静态场景</summary>
+            <p>
+              单独打开 EXE 会进入演练。请先退出，再使用一键联调，或者分别连接本机 MQTT
+              和本地图传。收到图传后会切换到实时画面。
+            </p>
+          </details>
+          <details>
+            <summary>控制页无法打开或提示端口冲突</summary>
+            <p>
+              先启动联调并保留命令窗口。默认 TCP 3333、18080 和 UDP 3334
+              需要可用。若已启动独立训练，先正常退出它。请勿强制关闭无法识别的进程。
+            </p>
+          </details>
+          <details>
+            <summary>收到分片但没有图像</summary>
+            <p>
+              在视频图传页检查重组数量、参数集、关键帧和编解码能力。先停止其他视频发送器，保留接收端，用
+              <code>training/color-bars.cmd</code> 单独发送 320 × 180 诊断彩条。HEVC
+              解码能力取决于本机系统和驱动。
+            </p>
+          </details>
+          <details>
+            <summary>数据源变黄或显示横线</summary>
+            <p>
+              点右上角的数据源，选择查看链路告警。检查主题拒订、身份、过期、断开、雷达排列或解码异常。横线代表未收到可信数值。0
+              可能是有效的血量或库存。
+            </p>
+          </details>
+          <details>
+            <summary>帧率正常，操作仍感到延迟</summary>
+            <p>
+              核对视频图传页的 P95、P99 耗时、慢帧与超过 50 ms
+              的绘制间隔。耗时只覆盖本机一帧收齐至画布完成绘制。相机、编码、无线传输、显示器仍需单独实测。
+            </p>
+          </details>
+          <details>
+            <summary>无法导出复盘包</summary>
+            <p>
+              先停止录像。若录像期间没有同来源且时间重叠的遥测，请单独导出录像和 JSON。不要直接修改
+              ZIP 里的文件。意外关机、强制结束进程会丢失未保存的数据。
+            </p>
+          </details>
+        </section>
+        <footer>
+          RMUC 2027 自定义终端 · Windows x64 ·
+          本指南可离线阅读。外部官方链接需联网。项目与赛事主办方无隶属关系。　<a href="#home"
+            >返回顶部 ↑</a
+          >
+        </footer>
+      </main>
+    </div>
+  </body>
+</html>

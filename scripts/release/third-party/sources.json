@@ -1,0 +1,523 @@
+{
+  "format": 1,
+  "description": "Pinned original upstream authorization files. Crate versions/commits are matched to the published Cargo metadata and .cargo_vcs_info.json; upstream Cargo.toml snapshots and selectors exact source reference are retained. Mozilla MPL 2.0 is the official text explicitly referenced by selectors source at the recorded commit.",
+  "packages": [
+    {
+      "ecosystem": "cargo",
+      "name": "alloc-stdlib",
+      "version": "0.2.2",
+      "declaredLicense": "BSD-3-Clause",
+      "repository": "https://github.com/dropbox/rust-alloc-no-stdlib",
+      "commit": "6032b6a9b20e03737135c55a0270ccffcc1438ef",
+      "cratePath": "alloc-stdlib",
+      "evidence": [
+        {
+          "kind": "crate-published-vcs",
+          "file": "texts/1b22f7f5b3d8bec180e807bacb215462c6a8437ff5fb49b270b8000fc2c61d3d.txt",
+          "sha256": "1b22f7f5b3d8bec180e807bacb215462c6a8437ff5fb49b270b8000fc2c61d3d",
+          "bytes": 106
+        },
+        {
+          "kind": "upstream-crate-manifest",
+          "url": "https://raw.githubusercontent.com/dropbox/rust-alloc-no-stdlib/6032b6a9b20e03737135c55a0270ccffcc1438ef/alloc-stdlib/Cargo.toml",
+          "file": "texts/6f9e548b53d4a84c8c6a9c4c671ce5598df1847c074a784f932369150a85da63.txt",
+          "sha256": "6f9e548b53d4a84c8c6a9c4c671ce5598df1847c074a784f932369150a85da63",
+          "bytes": 663
+        }
+      ],
+      "documents": [
+        {
+          "originalPath": "LICENSE",
+          "url": "https://raw.githubusercontent.com/dropbox/rust-alloc-no-stdlib/6032b6a9b20e03737135c55a0270ccffcc1438ef/LICENSE",
+          "resolvedUrl": "https://raw.githubusercontent.com/dropbox/rust-alloc-no-stdlib/6032b6a9b20e03737135c55a0270ccffcc1438ef/LICENSE",
+          "file": "texts/c0c56f26d9c051cac4d200c34c84e7ae9aaa853e01a982a1df08b09931e518ae.txt",
+          "sha256": "c0c56f26d9c051cac4d200c34c84e7ae9aaa853e01a982a1df08b09931e518ae",
+          "bytes": 1483
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "rumqttc",
+      "version": "0.24.0",
+      "declaredLicense": "Apache-2.0",
+      "repository": "https://github.com/bytebeamio/rumqtt",
+      "commit": "b8766e109edf5caaa579a89aa71199638690fa11",
+      "cratePath": "rumqttc",
+      "evidence": [
+        {
+          "kind": "crate-published-vcs",
+          "file": "texts/a0cbc04bcab47624edd938d9d95eec40d89a827284f948494fd0ae0a17ff53af.txt",
+          "sha256": "a0cbc04bcab47624edd938d9d95eec40d89a827284f948494fd0ae0a17ff53af",
+          "bytes": 101
+        },
+        {
+          "kind": "upstream-crate-manifest",
+          "url": "https://raw.githubusercontent.com/bytebeamio/rumqtt/b8766e109edf5caaa579a89aa71199638690fa11/rumqttc/Cargo.toml",
+          "file": "texts/4a82193e5cee8f0d82824cfd8ad30c1549211ebe764578a5704ab984fc825c9a.txt",
+          "sha256": "4a82193e5cee8f0d82824cfd8ad30c1549211ebe764578a5704ab984fc825c9a",
+          "bytes": 2467
+        }
+      ],
+      "documents": [
+        {
+          "originalPath": "LICENSE",
+          "url": "https://raw.githubusercontent.com/bytebeamio/rumqtt/b8766e109edf5caaa579a89aa71199638690fa11/LICENSE",
+          "resolvedUrl": "https://raw.githubusercontent.com/bytebeamio/rumqtt/b8766e109edf5caaa579a89aa71199638690fa11/LICENSE",
+          "file": "texts/cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30.txt",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+          "bytes": 11358
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "selectors",
+      "version": "0.36.1",
+      "declaredLicense": "MPL-2.0",
+      "repository": "https://github.com/servo/stylo",
+      "commit": "635e1a19d02960588a00e189bd4bd5bdb150ec3d",
+      "cratePath": "selectors",
+      "evidence": [
+        {
+          "kind": "crate-published-vcs",
+          "file": "texts/b9b619f8e31f591cd1326578b87ccb14b4f3687af65b505674522513ed4d276d.txt",
+          "sha256": "b9b619f8e31f591cd1326578b87ccb14b4f3687af65b505674522513ed4d276d",
+          "bytes": 103
+        },
+        {
+          "kind": "upstream-crate-manifest",
+          "url": "https://raw.githubusercontent.com/servo/stylo/635e1a19d02960588a00e189bd4bd5bdb150ec3d/selectors/Cargo.toml",
+          "file": "texts/be6ed6441d04b710178c3b50052672755e15e5cf3780060ca9fdd2c8aba1d392.txt",
+          "sha256": "be6ed6441d04b710178c3b50052672755e15e5cf3780060ca9fdd2c8aba1d392",
+          "bytes": 868
+        },
+        {
+          "kind": "exact-source-license-reference",
+          "url": "https://raw.githubusercontent.com/servo/stylo/635e1a19d02960588a00e189bd4bd5bdb150ec3d/selectors/lib.rs",
+          "file": "texts/d54c6e13e9e952dac17d209171df8657e3cae93beaddace4906150cdec8d02e9.txt",
+          "sha256": "d54c6e13e9e952dac17d209171df8657e3cae93beaddace4906150cdec8d02e9",
+          "bytes": 643
+        }
+      ],
+      "documents": [
+        {
+          "originalPath": "MPL-2.0.txt",
+          "url": "https://www.mozilla.org/media/MPL/2.0/index.txt",
+          "resolvedUrl": "https://www.mozilla.org/media/MPL/2.0/index.txt",
+          "file": "texts/3f3d9e0024b1921b067d6f7f88deb4a60cbe7a78e76c64e3f1d7fc3b779b9d04.txt",
+          "sha256": "3f3d9e0024b1921b067d6f7f88deb4a60cbe7a78e76c64e3f1d7fc3b779b9d04",
+          "bytes": 16726
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "tauri-plugin",
+      "version": "2.6.2",
+      "declaredLicense": "Apache-2.0 OR MIT",
+      "repository": "https://github.com/tauri-apps/tauri",
+      "commit": "499df79be65ef8c0670abc0207cd9e37b55d8491",
+      "cratePath": "crates/tauri-plugin",
+      "evidence": [
+        {
+          "kind": "crate-published-vcs",
+          "file": "texts/a3c03e51ba9fecc3ebd1ffbe2850611d1c9fa705f32e8b4b1c3fc497aefbcb15.txt",
+          "sha256": "a3c03e51ba9fecc3ebd1ffbe2850611d1c9fa705f32e8b4b1c3fc497aefbcb15",
+          "bytes": 113
+        },
+        {
+          "kind": "upstream-crate-manifest",
+          "url": "https://raw.githubusercontent.com/tauri-apps/tauri/499df79be65ef8c0670abc0207cd9e37b55d8491/crates/tauri-plugin/Cargo.toml",
+          "file": "texts/681386d74a0bec4633979b27a197ac69cdfc79f0d281fe87704ec9322e8a8121.txt",
+          "sha256": "681386d74a0bec4633979b27a197ac69cdfc79f0d281fe87704ec9322e8a8121",
+          "bytes": 1079
+        }
+      ],
+      "documents": [
+        {
+          "originalPath": "LICENSE_APACHE-2.0",
+          "url": "https://raw.githubusercontent.com/tauri-apps/tauri/499df79be65ef8c0670abc0207cd9e37b55d8491/LICENSE_APACHE-2.0",
+          "resolvedUrl": "https://raw.githubusercontent.com/tauri-apps/tauri/499df79be65ef8c0670abc0207cd9e37b55d8491/LICENSE_APACHE-2.0",
+          "file": "texts/0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594.txt",
+          "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+          "bytes": 10174
+        },
+        {
+          "originalPath": "LICENSE_MIT",
+          "url": "https://raw.githubusercontent.com/tauri-apps/tauri/499df79be65ef8c0670abc0207cd9e37b55d8491/LICENSE_MIT",
+          "resolvedUrl": "https://raw.githubusercontent.com/tauri-apps/tauri/499df79be65ef8c0670abc0207cd9e37b55d8491/LICENSE_MIT",
+          "file": "texts/9dd42ea92cff2ede5cd477cbfcce051b2d0115c0ac7f368ee88cb545055dff1d.txt",
+          "sha256": "9dd42ea92cff2ede5cd477cbfcce051b2d0115c0ac7f368ee88cb545055dff1d",
+          "bytes": 1090
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "unic-char-property",
+      "version": "0.9.0",
+      "declaredLicense": "MIT/Apache-2.0",
+      "repository": "https://github.com/open-i18n/rust-unic",
+      "commit": "5878605364af97a3358368a6eaef02104af2e016",
+      "cratePath": "unic/char/property",
+      "evidence": [
+        {
+          "kind": "crate-published-vcs",
+          "file": "texts/72a0e361aab8e7af18af799a6046b290a930d94b76c551bf0667e0726f9d42d1.txt",
+          "sha256": "72a0e361aab8e7af18af799a6046b290a930d94b76c551bf0667e0726f9d42d1",
+          "bytes": 74
+        },
+        {
+          "kind": "upstream-crate-manifest",
+          "url": "https://raw.githubusercontent.com/open-i18n/rust-unic/5878605364af97a3358368a6eaef02104af2e016/unic/char/property/Cargo.toml",
+          "file": "texts/132a2ace33bbc5f54a2c4a4b522f96b7260c9e0fdb7756a753b4017e101e86d0.txt",
+          "sha256": "132a2ace33bbc5f54a2c4a4b522f96b7260c9e0fdb7756a753b4017e101e86d0",
+          "bytes": 921
+        }
+      ],
+      "documents": [
+        {
+          "originalPath": "LICENSE-APACHE",
+          "url": "https://raw.githubusercontent.com/open-i18n/rust-unic/5878605364af97a3358368a6eaef02104af2e016/LICENSE-APACHE",
+          "resolvedUrl": "https://raw.githubusercontent.com/open-i18n/rust-unic/5878605364af97a3358368a6eaef02104af2e016/LICENSE-APACHE",
+          "file": "texts/a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2.txt",
+          "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2",
+          "bytes": 10847
+        },
+        {
+          "originalPath": "LICENSE-MIT",
+          "url": "https://raw.githubusercontent.com/open-i18n/rust-unic/5878605364af97a3358368a6eaef02104af2e016/LICENSE-MIT",
+          "resolvedUrl": "https://raw.githubusercontent.com/open-i18n/rust-unic/5878605364af97a3358368a6eaef02104af2e016/LICENSE-MIT",
+          "file": "texts/23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3.txt",
+          "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3",
+          "bytes": 1023
+        },
+        {
+          "originalPath": "COPYRIGHT.md",
+          "url": "https://raw.githubusercontent.com/open-i18n/rust-unic/5878605364af97a3358368a6eaef02104af2e016/COPYRIGHT.md",
+          "resolvedUrl": "https://raw.githubusercontent.com/open-i18n/rust-unic/5878605364af97a3358368a6eaef02104af2e016/COPYRIGHT.md",
+          "file": "texts/f5c342c49f3ac804f3e8e7bb62a8040a44c50d47bb36902b1abd13f66a1adf8b.txt",
+          "sha256": "f5c342c49f3ac804f3e8e7bb62a8040a44c50d47bb36902b1abd13f66a1adf8b",
+          "bytes": 608
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "unic-char-range",
+      "version": "0.9.0",
+      "declaredLicense": "MIT/Apache-2.0",
+      "repository": "https://github.com/open-i18n/rust-unic",
+      "commit": "5878605364af97a3358368a6eaef02104af2e016",
+      "cratePath": "unic/char/range",
+      "evidence": [
+        {
+          "kind": "crate-published-vcs",
+          "file": "texts/72a0e361aab8e7af18af799a6046b290a930d94b76c551bf0667e0726f9d42d1.txt",
+          "sha256": "72a0e361aab8e7af18af799a6046b290a930d94b76c551bf0667e0726f9d42d1",
+          "bytes": 74
+        },
+        {
+          "kind": "upstream-crate-manifest",
+          "url": "https://raw.githubusercontent.com/open-i18n/rust-unic/5878605364af97a3358368a6eaef02104af2e016/unic/char/range/Cargo.toml",
+          "file": "texts/d176bfd5d70a75b4b8b27ee24e9a8bdd3138aaa3bf0903a7f58497b4e4490f59.txt",
+          "sha256": "d176bfd5d70a75b4b8b27ee24e9a8bdd3138aaa3bf0903a7f58497b4e4490f59",
+          "bytes": 1037
+        }
+      ],
+      "documents": [
+        {
+          "originalPath": "LICENSE-APACHE",
+          "url": "https://raw.githubusercontent.com/open-i18n/rust-unic/5878605364af97a3358368a6eaef02104af2e016/LICENSE-APACHE",
+          "resolvedUrl": "https://raw.githubusercontent.com/open-i18n/rust-unic/5878605364af97a3358368a6eaef02104af2e016/LICENSE-APACHE",
+          "file": "texts/a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2.txt",
+          "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2",
+          "bytes": 10847
+        },
+        {
+          "originalPath": "LICENSE-MIT",
+          "url": "https://raw.githubusercontent.com/open-i18n/rust-unic/5878605364af97a3358368a6eaef02104af2e016/LICENSE-MIT",
+          "resolvedUrl": "https://raw.githubusercontent.com/open-i18n/rust-unic/5878605364af97a3358368a6eaef02104af2e016/LICENSE-MIT",
+          "file": "texts/23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3.txt",
+          "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3",
+          "bytes": 1023
+        },
+        {
+          "originalPath": "COPYRIGHT.md",
+          "url": "https://raw.githubusercontent.com/open-i18n/rust-unic/5878605364af97a3358368a6eaef02104af2e016/COPYRIGHT.md",
+          "resolvedUrl": "https://raw.githubusercontent.com/open-i18n/rust-unic/5878605364af97a3358368a6eaef02104af2e016/COPYRIGHT.md",
+          "file": "texts/f5c342c49f3ac804f3e8e7bb62a8040a44c50d47bb36902b1abd13f66a1adf8b.txt",
+          "sha256": "f5c342c49f3ac804f3e8e7bb62a8040a44c50d47bb36902b1abd13f66a1adf8b",
+          "bytes": 608
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "unic-common",
+      "version": "0.9.0",
+      "declaredLicense": "MIT/Apache-2.0",
+      "repository": "https://github.com/open-i18n/rust-unic",
+      "commit": "5878605364af97a3358368a6eaef02104af2e016",
+      "cratePath": "unic/common",
+      "evidence": [
+        {
+          "kind": "crate-published-vcs",
+          "file": "texts/72a0e361aab8e7af18af799a6046b290a930d94b76c551bf0667e0726f9d42d1.txt",
+          "sha256": "72a0e361aab8e7af18af799a6046b290a930d94b76c551bf0667e0726f9d42d1",
+          "bytes": 74
+        },
+        {
+          "kind": "upstream-crate-manifest",
+          "url": "https://raw.githubusercontent.com/open-i18n/rust-unic/5878605364af97a3358368a6eaef02104af2e016/unic/common/Cargo.toml",
+          "file": "texts/5c74ebf8b8eede95170fbef14b6050735ce8993ce265978f41562386cb0c2bb9.txt",
+          "sha256": "5c74ebf8b8eede95170fbef14b6050735ce8993ce265978f41562386cb0c2bb9",
+          "bytes": 805
+        }
+      ],
+      "documents": [
+        {
+          "originalPath": "LICENSE-APACHE",
+          "url": "https://raw.githubusercontent.com/open-i18n/rust-unic/5878605364af97a3358368a6eaef02104af2e016/LICENSE-APACHE",
+          "resolvedUrl": "https://raw.githubusercontent.com/open-i18n/rust-unic/5878605364af97a3358368a6eaef02104af2e016/LICENSE-APACHE",
+          "file": "texts/a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2.txt",
+          "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2",
+          "bytes": 10847
+        },
+        {
+          "originalPath": "LICENSE-MIT",
+          "url": "https://raw.githubusercontent.com/open-i18n/rust-unic/5878605364af97a3358368a6eaef02104af2e016/LICENSE-MIT",
+          "resolvedUrl": "https://raw.githubusercontent.com/open-i18n/rust-unic/5878605364af97a3358368a6eaef02104af2e016/LICENSE-MIT",
+          "file": "texts/23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3.txt",
+          "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3",
+          "bytes": 1023
+        },
+        {
+          "originalPath": "COPYRIGHT.md",
+          "url": "https://raw.githubusercontent.com/open-i18n/rust-unic/5878605364af97a3358368a6eaef02104af2e016/COPYRIGHT.md",
+          "resolvedUrl": "https://raw.githubusercontent.com/open-i18n/rust-unic/5878605364af97a3358368a6eaef02104af2e016/COPYRIGHT.md",
+          "file": "texts/f5c342c49f3ac804f3e8e7bb62a8040a44c50d47bb36902b1abd13f66a1adf8b.txt",
+          "sha256": "f5c342c49f3ac804f3e8e7bb62a8040a44c50d47bb36902b1abd13f66a1adf8b",
+          "bytes": 608
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "unic-ucd-ident",
+      "version": "0.9.0",
+      "declaredLicense": "MIT/Apache-2.0",
+      "repository": "https://github.com/open-i18n/rust-unic",
+      "commit": "8a6ce83063d90b91ae2ce59eddb803edd393fca9",
+      "cratePath": "unic/ucd/ident",
+      "evidence": [
+        {
+          "kind": "crate-published-vcs",
+          "file": "texts/64e154b113a16828624a2baedc6e70e8e6ea8f5c8cf8455d2c255762c0f43a8a.txt",
+          "sha256": "64e154b113a16828624a2baedc6e70e8e6ea8f5c8cf8455d2c255762c0f43a8a",
+          "bytes": 74
+        },
+        {
+          "kind": "upstream-crate-manifest",
+          "url": "https://raw.githubusercontent.com/open-i18n/rust-unic/8a6ce83063d90b91ae2ce59eddb803edd393fca9/unic/ucd/ident/Cargo.toml",
+          "file": "texts/9c1c7cfc028e70f52a6a5bdc126c9348837783e5e3e059429c05fadb9af8ec8d.txt",
+          "sha256": "9c1c7cfc028e70f52a6a5bdc126c9348837783e5e3e059429c05fadb9af8ec8d",
+          "bytes": 1175
+        }
+      ],
+      "documents": [
+        {
+          "originalPath": "LICENSE-APACHE",
+          "url": "https://raw.githubusercontent.com/open-i18n/rust-unic/8a6ce83063d90b91ae2ce59eddb803edd393fca9/LICENSE-APACHE",
+          "resolvedUrl": "https://raw.githubusercontent.com/open-i18n/rust-unic/8a6ce83063d90b91ae2ce59eddb803edd393fca9/LICENSE-APACHE",
+          "file": "texts/a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2.txt",
+          "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2",
+          "bytes": 10847
+        },
+        {
+          "originalPath": "LICENSE-MIT",
+          "url": "https://raw.githubusercontent.com/open-i18n/rust-unic/8a6ce83063d90b91ae2ce59eddb803edd393fca9/LICENSE-MIT",
+          "resolvedUrl": "https://raw.githubusercontent.com/open-i18n/rust-unic/8a6ce83063d90b91ae2ce59eddb803edd393fca9/LICENSE-MIT",
+          "file": "texts/23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3.txt",
+          "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3",
+          "bytes": 1023
+        },
+        {
+          "originalPath": "COPYRIGHT.md",
+          "url": "https://raw.githubusercontent.com/open-i18n/rust-unic/8a6ce83063d90b91ae2ce59eddb803edd393fca9/COPYRIGHT.md",
+          "resolvedUrl": "https://raw.githubusercontent.com/open-i18n/rust-unic/8a6ce83063d90b91ae2ce59eddb803edd393fca9/COPYRIGHT.md",
+          "file": "texts/f5c342c49f3ac804f3e8e7bb62a8040a44c50d47bb36902b1abd13f66a1adf8b.txt",
+          "sha256": "f5c342c49f3ac804f3e8e7bb62a8040a44c50d47bb36902b1abd13f66a1adf8b",
+          "bytes": 608
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "unic-ucd-version",
+      "version": "0.9.0",
+      "declaredLicense": "MIT/Apache-2.0",
+      "repository": "https://github.com/open-i18n/rust-unic",
+      "commit": "5878605364af97a3358368a6eaef02104af2e016",
+      "cratePath": "unic/ucd/version",
+      "evidence": [
+        {
+          "kind": "crate-published-vcs",
+          "file": "texts/72a0e361aab8e7af18af799a6046b290a930d94b76c551bf0667e0726f9d42d1.txt",
+          "sha256": "72a0e361aab8e7af18af799a6046b290a930d94b76c551bf0667e0726f9d42d1",
+          "bytes": 74
+        },
+        {
+          "kind": "upstream-crate-manifest",
+          "url": "https://raw.githubusercontent.com/open-i18n/rust-unic/5878605364af97a3358368a6eaef02104af2e016/unic/ucd/version/Cargo.toml",
+          "file": "texts/6411d1d10e5bf720a19366db6ab5f4c84cf1156c7033fafbd941f64729bd027c.txt",
+          "sha256": "6411d1d10e5bf720a19366db6ab5f4c84cf1156c7033fafbd941f64729bd027c",
+          "bytes": 876
+        }
+      ],
+      "documents": [
+        {
+          "originalPath": "LICENSE-APACHE",
+          "url": "https://raw.githubusercontent.com/open-i18n/rust-unic/5878605364af97a3358368a6eaef02104af2e016/LICENSE-APACHE",
+          "resolvedUrl": "https://raw.githubusercontent.com/open-i18n/rust-unic/5878605364af97a3358368a6eaef02104af2e016/LICENSE-APACHE",
+          "file": "texts/a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2.txt",
+          "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2",
+          "bytes": 10847
+        },
+        {
+          "originalPath": "LICENSE-MIT",
+          "url": "https://raw.githubusercontent.com/open-i18n/rust-unic/5878605364af97a3358368a6eaef02104af2e016/LICENSE-MIT",
+          "resolvedUrl": "https://raw.githubusercontent.com/open-i18n/rust-unic/5878605364af97a3358368a6eaef02104af2e016/LICENSE-MIT",
+          "file": "texts/23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3.txt",
+          "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3",
+          "bytes": 1023
+        },
+        {
+          "originalPath": "COPYRIGHT.md",
+          "url": "https://raw.githubusercontent.com/open-i18n/rust-unic/5878605364af97a3358368a6eaef02104af2e016/COPYRIGHT.md",
+          "resolvedUrl": "https://raw.githubusercontent.com/open-i18n/rust-unic/5878605364af97a3358368a6eaef02104af2e016/COPYRIGHT.md",
+          "file": "texts/f5c342c49f3ac804f3e8e7bb62a8040a44c50d47bb36902b1abd13f66a1adf8b.txt",
+          "sha256": "f5c342c49f3ac804f3e8e7bb62a8040a44c50d47bb36902b1abd13f66a1adf8b",
+          "bytes": 608
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "webview2-com",
+      "version": "0.38.2",
+      "declaredLicense": "MIT",
+      "repository": "https://github.com/wravery/webview2-rs",
+      "commit": "b74dc5e2b394044bea5191052868ce7a106c202c",
+      "cratePath": "crates/webview2-com",
+      "evidence": [
+        {
+          "kind": "crate-published-vcs",
+          "file": "texts/cd98f3865caa97f47155b4238ea574245680de51fc689ab117b29ccac7566221.txt",
+          "sha256": "cd98f3865caa97f47155b4238ea574245680de51fc689ab117b29ccac7566221",
+          "bytes": 113
+        },
+        {
+          "kind": "upstream-crate-manifest",
+          "url": "https://raw.githubusercontent.com/wravery/webview2-rs/b74dc5e2b394044bea5191052868ce7a106c202c/crates/webview2-com/Cargo.toml",
+          "file": "texts/104bce84b453f732f4bd571e7c604d271380b02890d70f1c753af9d58063c7a4.txt",
+          "sha256": "104bce84b453f732f4bd571e7c604d271380b02890d70f1c753af9d58063c7a4",
+          "bytes": 993
+        },
+        {
+          "kind": "upstream-workspace-manifest",
+          "url": "https://raw.githubusercontent.com/wravery/webview2-rs/b74dc5e2b394044bea5191052868ce7a106c202c/Cargo.toml",
+          "file": "texts/59514a465aa57f375ed32a077e9d5e47bc7d28df53e117ba12614541b3b15fe9.txt",
+          "sha256": "59514a465aa57f375ed32a077e9d5e47bc7d28df53e117ba12614541b3b15fe9",
+          "bytes": 977
+        }
+      ],
+      "documents": [
+        {
+          "originalPath": "LICENSE",
+          "url": "https://raw.githubusercontent.com/wravery/webview2-rs/b74dc5e2b394044bea5191052868ce7a106c202c/LICENSE",
+          "resolvedUrl": "https://raw.githubusercontent.com/wravery/webview2-rs/b74dc5e2b394044bea5191052868ce7a106c202c/LICENSE",
+          "file": "texts/0dcf41516e608bbcb6cdc5229feb7b86fe4a643b85e7df251133c93408fdac73.txt",
+          "sha256": "0dcf41516e608bbcb6cdc5229feb7b86fe4a643b85e7df251133c93408fdac73",
+          "bytes": 1067
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "webview2-com-macros",
+      "version": "0.8.1",
+      "declaredLicense": "MIT",
+      "repository": "https://github.com/wravery/webview2-rs",
+      "commit": "dffa41a8a46d3f5565eefbff2de57d38d399f158",
+      "cratePath": "crates/callback-macros",
+      "evidence": [
+        {
+          "kind": "crate-published-vcs",
+          "file": "texts/c24c2646f52e6cb4c1f382afc69fa99c0dc78d6d8e4316ade7e51707b4f9af8e.txt",
+          "sha256": "c24c2646f52e6cb4c1f382afc69fa99c0dc78d6d8e4316ade7e51707b4f9af8e",
+          "bytes": 116
+        },
+        {
+          "kind": "upstream-crate-manifest",
+          "url": "https://raw.githubusercontent.com/wravery/webview2-rs/dffa41a8a46d3f5565eefbff2de57d38d399f158/crates/callback-macros/Cargo.toml",
+          "file": "texts/a615e325d5acebc64f6553724028cd5e3639397e534cef107f172540cb78d0fd.txt",
+          "sha256": "a615e325d5acebc64f6553724028cd5e3639397e534cef107f172540cb78d0fd",
+          "bytes": 419
+        }
+      ],
+      "documents": [
+        {
+          "originalPath": "LICENSE",
+          "url": "https://raw.githubusercontent.com/wravery/webview2-rs/dffa41a8a46d3f5565eefbff2de57d38d399f158/LICENSE",
+          "resolvedUrl": "https://raw.githubusercontent.com/wravery/webview2-rs/dffa41a8a46d3f5565eefbff2de57d38d399f158/LICENSE",
+          "file": "texts/0dcf41516e608bbcb6cdc5229feb7b86fe4a643b85e7df251133c93408fdac73.txt",
+          "sha256": "0dcf41516e608bbcb6cdc5229feb7b86fe4a643b85e7df251133c93408fdac73",
+          "bytes": 1067
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "webview2-com-sys",
+      "version": "0.38.2",
+      "declaredLicense": "MIT",
+      "repository": "https://github.com/wravery/webview2-rs",
+      "commit": "b74dc5e2b394044bea5191052868ce7a106c202c",
+      "cratePath": "crates/bindings",
+      "evidence": [
+        {
+          "kind": "crate-published-vcs",
+          "file": "texts/8af502bd8832383dc1dd8bbd7fb00eb76a72b111688bc492e110bbac44cb005f.txt",
+          "sha256": "8af502bd8832383dc1dd8bbd7fb00eb76a72b111688bc492e110bbac44cb005f",
+          "bytes": 109
+        },
+        {
+          "kind": "upstream-crate-manifest",
+          "url": "https://raw.githubusercontent.com/wravery/webview2-rs/b74dc5e2b394044bea5191052868ce7a106c202c/crates/bindings/Cargo.toml",
+          "file": "texts/00229c125c597e4f0ddb9e598738ee5b38a9086fd59eea6d2577cdda5f8e5875.txt",
+          "sha256": "00229c125c597e4f0ddb9e598738ee5b38a9086fd59eea6d2577cdda5f8e5875",
+          "bytes": 627
+        },
+        {
+          "kind": "upstream-workspace-manifest",
+          "url": "https://raw.githubusercontent.com/wravery/webview2-rs/b74dc5e2b394044bea5191052868ce7a106c202c/Cargo.toml",
+          "file": "texts/59514a465aa57f375ed32a077e9d5e47bc7d28df53e117ba12614541b3b15fe9.txt",
+          "sha256": "59514a465aa57f375ed32a077e9d5e47bc7d28df53e117ba12614541b3b15fe9",
+          "bytes": 977
+        }
+      ],
+      "documents": [
+        {
+          "originalPath": "LICENSE",
+          "url": "https://raw.githubusercontent.com/wravery/webview2-rs/b74dc5e2b394044bea5191052868ce7a106c202c/LICENSE",
+          "resolvedUrl": "https://raw.githubusercontent.com/wravery/webview2-rs/b74dc5e2b394044bea5191052868ce7a106c202c/LICENSE",
+          "file": "texts/0dcf41516e608bbcb6cdc5229feb7b86fe4a643b85e7df251133c93408fdac73.txt",
+          "sha256": "0dcf41516e608bbcb6cdc5229feb7b86fe4a643b85e7df251133c93408fdac73",
+          "bytes": 1067
+        }
+      ]
+    }
+  ]
+}

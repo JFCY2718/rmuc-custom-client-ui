@@ -1,1 +1,1 @@
-{"default":{"identifier":"default","description":"Default capability for RMUC Custom Client UI - dry-run only","local":true,"windows":["main"],"permissions":["core:default"]}}
+{"default":{"identifier":"default","description":"Main window events and confirmed exit after recording","local":true,"windows":["main"],"permissions":["core:default","core:window:allow-destroy"]}}

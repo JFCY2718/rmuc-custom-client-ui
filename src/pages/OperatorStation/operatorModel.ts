@@ -31,6 +31,13 @@ export function mapPoint(x: number, y: number, mirrored: boolean) {
   const bound = (value: number) => (Number.isFinite(value) ? Math.max(0, Math.min(100, value)) : 0);
   return { x: mirrored ? 100 - bound(x) : bound(x), y: mirrored ? 100 - bound(y) : bound(y) };
 }
+/** Keep fixed objectives anchored. Only move their text if moving units
+ * occupy the caption area on the expanded map. Inputs are screen percentages. */
+export function objectiveCaption(x: number, points: { x: number; y: number }[]) {
+  const near = points.filter((p) => Math.abs(p.x - x) <= 6);
+  if (!near.some((p) => p.y >= 51 && p.y <= 64)) return "below";
+  return near.some((p) => p.y >= 36 && p.y <= 49) ? "hidden" : "above";
+}
 export function isEditing(target: EventTarget | null): boolean {
   return (
     target instanceof HTMLElement &&

@@ -1,7 +1,38 @@
 import { describe, it, expect } from "vitest";
 import { createOfficialV2Codec } from "../../protocol/protobuf/official-v2/createOfficialV2Codec";
-import { applyLiveMessage, emptyTelemetry, DEFAULT_SIMULATOR } from "./liveTelemetry";
+import {
+  applyLiveMessage,
+  emptyTelemetry,
+  DEFAULT_SIMULATOR,
+  refereeClientId,
+  localTrainingConfig,
+  validSimulatorConfig,
+} from "./liveTelemetry";
 const config = { ...DEFAULT_SIMULATOR };
+it("accepts the ten numeric 2027 launcher identities without inheriting ports or a referee source", () => {
+  for (const id of [1, 3, 4, 6, 7, 101, 103, 104, 106, 107]) {
+    const launch = localTrainingConfig(id)!;
+    expect(launch).toMatchObject({
+      season: 2027,
+      source: "simulator",
+      port: 3333,
+      team: id > 100 ? "blue" : "red",
+    });
+    expect(refereeClientId(launch)).toBe(String(id));
+    expect(validSimulatorConfig(launch)).toBe(true);
+  }
+  for (const id of [true, "3", null, 0, -1, 2, 5, 103.2, 203, NaN, { source: "referee" }])
+    expect(localTrainingConfig(id)).toBeUndefined();
+});
+it("uses the connected robot identity for referee client IDs and rejects unsupported sources/ports", () => {
+  expect(refereeClientId({ ...config, team: "red", robot: "hero" })).toBe("1");
+  expect(refereeClientId({ ...config, team: "blue", robot: "sentry" })).toBe("107");
+  expect(refereeClientId({ ...config, team: "blue", robot: "infantry3" })).toBe("105");
+  expect(validSimulatorConfig({ ...config, source: "referee", port: 3333 })).toBe(true);
+  expect(validSimulatorConfig({ ...config, source: "referee", port: 1883 })).toBe(false);
+  expect(validSimulatorConfig({ ...config, source: "other" as "referee" })).toBe(false);
+  expect(validSimulatorConfig({ ...config, source: undefined })).toBe(true);
+});
 describe("V2 wire codec and live projection", () => {
   const codec = createOfficialV2Codec();
   it("decodes independently written wire bytes including explicit zero presence", () => {

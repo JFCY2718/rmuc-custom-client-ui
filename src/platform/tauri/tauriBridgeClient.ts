@@ -9,6 +9,7 @@
  * 这是 bridge scaffold，不是真实 Tauri backend。
  */
 
+import { invoke } from "@tauri-apps/api/core";
 import type { NetworkBridgeStatus, NetworkBridgePlan } from "./networkBridgeTypes";
 import type {
   NetworkLabGuardState,
@@ -320,7 +321,7 @@ export class BrowserFallbackTauriBridgeClient implements TauriBridgeClient {
 /**
  * TauriApiBridgeClient — 使用 Tauri API 的实现。
  *
- * 通过安全检测和动态 import 调用 Tauri invoke。
+ * 在确认运行于 Tauri 环境后使用 invoke。
  * 如果 Tauri API 不可用，fallback 到 BrowserFallbackTauriBridgeClient。
  */
 export class TauriApiBridgeClient implements TauriBridgeClient {
@@ -333,7 +334,6 @@ export class TauriApiBridgeClient implements TauriBridgeClient {
     try {
       // 安全检测：检查是否在 Tauri 环境
       if (typeof window !== "undefined" && "__TAURI_INTERNALS__" in window) {
-        const { invoke } = await import("@tauri-apps/api/core");
         this.invoke = invoke;
       }
     } catch {

@@ -1,0 +1,156 @@
+.command-layout[data-competition] {
+  --review-accent: var(--lime);
+  --review-panel: #1b241a;
+  --review-border: #45553a;
+}
+
+.command-layout[data-competition="real"] {
+  --review-accent: #ffc271;
+  --review-panel: #292116;
+  --review-border: #675033;
+}
+
+.command-layout[data-competition] .mini-flag,
+.command-layout[data-competition] .command-context {
+  background: var(--review-panel);
+  color: var(--review-accent);
+}
+
+.command-layout[data-competition] .command-context {
+  border-left: 3px solid var(--review-accent);
+  padding-block: 0.72em;
+}
+
+.command-layout[data-competition] .command-context svg.lucide {
+  color: inherit;
+}
+
+.command-layout[data-competition] .command-context div {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.command-layout[data-competition] .command-context p {
+  margin: 0.22em 0 0;
+  font-size: 1em;
+}
+
+.competition-recipients {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55em;
+}
+
+.competition-recipients button[aria-pressed="true"] {
+  color: var(--review-accent);
+  border-color: var(--review-accent);
+  background: var(--review-panel);
+}
+
+.competition-review {
+  border: 1px solid var(--review-border);
+  background: var(--review-panel);
+  border-radius: 8px;
+  padding: 1em 1.15em;
+}
+
+.competition-review .review-title {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.6em;
+  line-height: 1.55;
+  color: var(--review-accent);
+}
+
+.competition-review .review-title b {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-weight: 600;
+  font-size: 0.95em;
+}
+
+.competition-review .review-title span {
+  margin-left: auto;
+  font-size: 0.88em;
+  white-space: nowrap;
+}
+
+.competition-review dl {
+  margin: 0.7em 0;
+  padding: 0.52em 0;
+  border-block: 1px solid var(--review-border);
+}
+
+.competition-review dl div {
+  display: grid;
+  grid-template-columns: 6.2em minmax(0, 1fr);
+  gap: 0.44em;
+  line-height: 1.65;
+  padding: 0.12em 0;
+  align-items: baseline;
+}
+
+.competition-review dt {
+  color: #b9c0ca;
+  font-size: 0.93em;
+}
+
+.competition-review dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+  font-family: Consolas, "Microsoft YaHei UI", monospace;
+}
+
+.competition-review .inline-actions {
+  justify-content: flex-end;
+  margin: 0.72em 0 0;
+}
+
+.station-dialog .competition-review .review-consent {
+  flex-direction: row;
+  align-items: center;
+  margin: 1em 0;
+  color: #f3e6db;
+  cursor: pointer;
+}
+
+.station-dialog .review-consent input[type="checkbox"] {
+  accent-color: var(--review-accent);
+  min-height: 0;
+  width: 1.18em;
+  height: 1.18em;
+  flex: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+.operator-station .competition-review .primary-action {
+  background: var(--review-accent);
+  color: #11140c;
+}
+
+.operator-station .competition-review .primary-action:hover:not(:disabled) {
+  filter: brightness(1.09);
+}
+.action-log .match-receipt {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 0.9em;
+  font-variant-numeric: tabular-nums;
+}
+.match-receipt time {
+  color: var(--muted);
+}
+.match-receipt b {
+  font-weight: 600;
+  color: var(--pilot);
+}
+.match-receipt[data-result="unknown"] b {
+  color: #ffac8e;
+}
+.match-receipt[data-result="pending"] b {
+  color: #ffdb93;
+}

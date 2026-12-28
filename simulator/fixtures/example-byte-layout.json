@@ -1,0 +1,37 @@
+{
+  "format": "rmuc-byte-layout/1",
+  "fields": [
+    {
+      "label": "帧序号",
+      "unit": "",
+      "offset": 1,
+      "type": "u8",
+      "endian": "le",
+      "scale": 1,
+      "precision": 0
+    },
+    {
+      "label": "协议标记",
+      "unit": "",
+      "offset": 0,
+      "type": "u8",
+      "endian": "le",
+      "scale": 1,
+      "precision": 0,
+      "alarm": {
+        "min": 39,
+        "max": 39
+      }
+    },
+    {
+      "label": "位标记示例",
+      "unit": "",
+      "offset": 3,
+      "type": "u8",
+      "endian": "le",
+      "bit": 0,
+      "scale": 1,
+      "precision": 0
+    }
+  ]
+}

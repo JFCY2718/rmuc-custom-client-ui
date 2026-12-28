@@ -1,0 +1,2492 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';base-uri 'none';form-action 'none';object-src 'none'"
+    />
+    <title>链路报告 · RMUC 2027</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --page: #0b0e11;
+        --panel: #13171c;
+        --dim: #9baabb;
+        --line: #2a333e;
+        --ink: #f3f7fa;
+        --accent: #bef65a;
+        --cyan: #62d7ff;
+        --warn: #ffb550;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      body {
+        margin: 0;
+        background: var(--page);
+        color: var(--ink);
+        font:
+          15px/1.65 "Segoe UI",
+          "Microsoft YaHei",
+          system-ui,
+          sans-serif;
+        font-variant-numeric: tabular-nums;
+      }
+      h1,
+      h2,
+      h3,
+      p,
+      dl,
+      dt,
+      dd,
+      figure {
+        margin: 0;
+      }
+      h1 {
+        font-size: clamp(27px, 4vw, 40px);
+        line-height: 1.2;
+        letter-spacing: 0.02em;
+      }
+      h2 {
+        font-size: 18px;
+      }
+      h3 {
+        font-size: 16px;
+      }
+      p,
+      dt {
+        color: var(--dim);
+      }
+      button,
+      input {
+        font: inherit;
+        color: inherit;
+      }
+      button {
+        cursor: pointer;
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        padding: 8px 16px;
+        font-weight: 600;
+      }
+      button:hover:not(:disabled) {
+        border-color: var(--accent);
+      }
+      button:disabled {
+        opacity: 0.38;
+        cursor: default;
+      }
+      button:focus-visible,
+      input:focus-visible,
+      summary:focus-visible,
+      a:focus-visible {
+        outline: 3px solid var(--cyan);
+        outline-offset: 3px;
+      }
+      main,
+      .bar {
+        width: min(1180px, 93%);
+        margin: auto;
+      }
+      main {
+        padding: 36px 0 45px;
+      }
+      header {
+        border-bottom: 1px solid var(--line);
+        background: #0e1216;
+      }
+      .bar,
+      .row,
+      nav {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        flex-wrap: wrap;
+        justify-content: space-between;
+      }
+      .bar {
+        min-height: 76px;
+      }
+      .brand {
+        font-weight: 900;
+        font-size: 22px;
+        letter-spacing: 1px;
+        font-style: italic;
+        display: flex;
+        gap: 9px;
+        align-items: center;
+      }
+      .brand:before {
+        content: "";
+        width: 29px;
+        height: 22px;
+        display: inline-block;
+        background: var(--accent);
+        transform: skew(-25deg);
+        clip-path: polygon(
+          0 0,
+          67% 0,
+          67% 23%,
+          21% 23%,
+          21% 100%,
+          0 100%,
+          0 0,
+          75% 0,
+          100% 0,
+          100% 60%,
+          68% 60%,
+          100% 100%,
+          69% 100%,
+          37% 60%,
+          37% 100%,
+          27% 100%,
+          27% 36%,
+          75% 36%
+        );
+      }
+      .brand b {
+        font-size: 12px;
+        color: var(--accent);
+        border: 1px solid #48612b;
+        border-radius: 4px;
+        padding: 1px 6px;
+      }
+      nav {
+        gap: 20px;
+      }
+      nav a {
+        font-weight: 600;
+        text-decoration: none;
+        color: var(--dim);
+        padding: 22px 6px;
+        border-bottom: 3px solid transparent;
+      }
+      nav a[aria-current] {
+        color: var(--accent);
+        border-color: var(--accent);
+      }
+      code {
+        font:
+          13px/1.7 Consolas,
+          monospace;
+        overflow-wrap: anywhere;
+      }
+      .eyebrow {
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        color: var(--accent);
+        margin-bottom: 7px;
+      }
+      .intro {
+        margin: 10px 0 0;
+      }
+      .muted,
+      .foot,
+      small {
+        color: var(--dim);
+        font-size: 13px;
+      }
+      .foot {
+        margin-top: 26px;
+        padding-top: 16px;
+        border-top: 1px solid var(--line);
+      }
+      .actions {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .primary {
+        background: var(--accent);
+        color: #111809;
+        border-color: var(--accent);
+      }
+      .actions .primary:hover {
+        filter: brightness(1.09);
+      }
+      #error {
+        margin-top: 14px;
+        color: var(--warn);
+      }
+      .metrics,
+      .twins,
+      .readout {
+        display: grid;
+        gap: 12px;
+        margin-top: 24px;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+      .panel,
+      .metrics > div {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 20px 23px;
+        min-width: 0;
+      }
+      .metrics > div {
+        padding: 17px 20px;
+      }
+      .metrics dt {
+        font-size: 13px;
+        font-weight: 600;
+      }
+      .metrics dd {
+        margin-top: 2px;
+        font-weight: 750;
+        font-size: clamp(24px, 3.2vw, 36px);
+        line-height: 1.25;
+      }
+      .metrics dd small {
+        margin-left: 5px;
+        font-weight: 500;
+      }
+      .lime {
+        color: var(--accent);
+      }
+      .cyan {
+        color: var(--cyan);
+      }
+      .warn {
+        color: var(--warn);
+      }
+      .panel {
+        margin-top: 14px;
+      }
+      .twins {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        margin-top: 14px;
+      }
+      .twins > .panel {
+        margin: 0;
+      }
+      .chart {
+        margin-top: 10px;
+        width: 100%;
+        height: 216px;
+        display: block;
+        touch-action: pan-y;
+        cursor: crosshair;
+        overflow: visible;
+      }
+      .range {
+        width: 100%;
+        margin: 4px 0 0;
+        accent-color: var(--accent);
+        cursor: pointer;
+      }
+      .readout {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        margin-top: 14px;
+        border-top: 1px solid var(--line);
+        padding-top: 12px;
+      }
+      .readout dd {
+        font-size: 20px;
+        line-height: 1.3;
+        font-weight: 700;
+      }
+      .readout dt {
+        font-size: 13px;
+      }
+      #driveDetail {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+      }
+      #drivePlot {
+        height: 166px;
+      }
+      #driveSource dd {
+        font:
+          12px/1.6 Consolas,
+          monospace;
+      }
+      .stop-test {
+        margin: 12px 0;
+      }
+      .stop-test .row {
+        font-size: 14px;
+        gap: 6px;
+      }
+      .stop-test .track {
+        display: block;
+        background: var(--line);
+        margin-top: 5px;
+        height: 6px;
+        border-radius: 4px;
+      }
+      .stop-test i {
+        display: block;
+        height: 100%;
+        background: currentColor;
+        border-radius: inherit;
+      }
+      #driveReleases {
+        border-bottom: 1px solid var(--line);
+        padding-bottom: 10px;
+      }
+      #driveLatency td {
+        color: var(--ink);
+      }
+      #driveLatency td:nth-child(4) {
+        color: var(--cyan);
+      }
+      @media (max-width: 940px) {
+        #driveDetail {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+      }
+      @media (max-width: 520px) {
+        #driveDetail {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+      .pairs {
+        margin: 10px 0 0;
+      }
+      .pairs > div {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 8px 0;
+        border-top: 1px solid var(--line);
+        font-size: 14px;
+      }
+      .pairs dd {
+        font-weight: 600;
+        text-align: right;
+        overflow-wrap: anywhere;
+        max-width: 70%;
+      }
+      .pairs dt {
+        flex-shrink: 0;
+      }
+      .hint {
+        margin-top: 13px;
+        font-size: 13px;
+      }
+      details {
+        margin-top: 14px;
+      }
+      summary {
+        cursor: pointer;
+        color: var(--dim);
+      }
+      summary:hover {
+        color: var(--ink);
+      }
+      .slot .row {
+        margin-bottom: 12px;
+      }
+      .slot h2 {
+        display: flex;
+        gap: 9px;
+        align-items: center;
+      }
+      .slot h2 b {
+        font-size: 15px;
+        border-radius: 5px;
+        background: var(--accent);
+        color: #151a13;
+        padding: 0 7px;
+      }
+      #slotB h2 b {
+        background: var(--cyan);
+      }
+      .empty {
+        padding: 36px 0;
+        color: var(--dim);
+        text-align: center;
+        border: 1px dashed var(--line);
+        border-radius: 6px;
+      }
+      .slot.over {
+        border-color: var(--accent);
+      }
+      .slot .label {
+        font-size: 16px;
+        font-weight: 700;
+        color: var(--ink);
+      }
+      .slot .label,
+      .slot p {
+        overflow-wrap: anywhere;
+      }
+      .table {
+        width: 100%;
+        overflow-x: auto;
+        margin-top: 10px;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 14px;
+        white-space: nowrap;
+      }
+      th,
+      td {
+        text-align: right;
+        padding: 9px 10px 9px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      th {
+        color: var(--dim);
+        font-weight: 500;
+      }
+      th:first-child,
+      td:first-child {
+        text-align: left;
+      }
+      td:nth-child(2),
+      td:nth-child(3),
+      td:nth-child(4) {
+        color: var(--accent);
+      }
+      td:nth-child(n + 5) {
+        color: var(--cyan);
+      }
+      tr:hover {
+        background: #1c232b;
+      }
+      .filter {
+        max-width: 100%;
+        font-size: 14px;
+        padding: 7px 10px;
+        border: 1px solid var(--line);
+        background: var(--page);
+        border-radius: 5px;
+      }
+      footer {
+        overflow-wrap: anywhere;
+      }
+      @media (max-width: 780px) {
+        .metrics,
+        .readout {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .twins {
+          grid-template-columns: 1fr;
+        }
+        .brand {
+          font-size: 18px;
+        }
+        .bar {
+          min-height: 58px;
+        }
+        nav a {
+          padding: 16px 0;
+          font-size: 14px;
+        }
+        nav {
+          gap: 13px;
+        }
+        .panel {
+          padding: 14px;
+        }
+        main {
+          padding-top: 23px;
+        }
+        .metrics {
+          gap: 8px;
+        }
+        .metrics > div {
+          padding: 12px;
+        }
+        .chart {
+          height: 194px;
+        }
+        .slot .actions button {
+          padding: 6px 11px;
+        }
+        .row {
+          gap: 10px;
+        }
+        .readout dd {
+          font-size: 18px;
+        }
+        .readout dt {
+          font-size: 12px;
+        }
+        h2 {
+          font-size: 16px;
+        }
+      }
+      @media (max-width: 470px) {
+        .bar {
+          display: block;
+          padding-top: 10px;
+        }
+        .bar > button {
+          display: none;
+        }
+        nav {
+          justify-content: space-between;
+          gap: 10px;
+        }
+        nav a {
+          padding: 8px 0;
+        }
+        body {
+          font-size: 14px;
+        }
+        .metrics dd {
+          font-size: 21px;
+        }
+        .metrics dd small {
+          font-size: 11px;
+        }
+        .chart {
+          height: 172px;
+        }
+        .pairs > div {
+          font-size: 13px;
+        }
+        .actions button {
+          font-size: 13px;
+        }
+        .slot .actions {
+          gap: 6px;
+        }
+        .slot h2 {
+          font-size: 15px;
+        }
+        .slot .actions button {
+          padding: 6px 9px;
+        }
+        .readout {
+          gap: 9px;
+        }
+        .intro {
+          font-size: 14px;
+        }
+        .hint {
+          font-size: 12px;
+        }
+      }
+      @media print {
+        :root {
+          color-scheme: light;
+          --page: white;
+          --ink: black;
+          --line: #acb5bf;
+          --panel: white;
+          --dim: #425367;
+          --accent: #266407;
+          --cyan: #064daa;
+          --warn: #983100;
+        }
+        header,
+        nav,
+        button,
+        .actions,
+        .filter,
+        input,
+        .empty {
+          display: none !important;
+        }
+        main {
+          width: 100%;
+          padding: 0;
+        }
+        .panel,
+        .metrics > div,
+        tr {
+          break-inside: avoid;
+        }
+        .table {
+          overflow: visible;
+        }
+        table {
+          font-size: 10px;
+        }
+        .twins {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .metrics,
+        .readout {
+          grid-template-columns: repeat(4, 1fr);
+        }
+        .panel,
+        .metrics > div {
+          padding: 10px;
+        }
+        .metrics dd {
+          font-size: 21px;
+        }
+        .pairs > div {
+          font-size: 11px;
+          padding: 4px 0;
+        }
+        .chart {
+          height: 150px;
+        }
+        #driveDetail {
+          grid-template-columns: repeat(6, minmax(0, 1fr));
+          gap: 8px;
+        }
+        #driveDetail dd {
+          font-size: 15px;
+        }
+        #driveDetail dt,
+        #drive .hint,
+        #drive .muted {
+          font-size: 11px;
+        }
+        #driveProof:not([open]) {
+          display: none;
+        }
+        h1 {
+          font-size: 24px;
+        }
+        h2 {
+          font-size: 16px;
+        }
+        body {
+          font-size: 12px;
+        }
+      }
+      .missing {
+        color: var(--dim);
+        font-weight: 400 !important;
+      }
+      @supports (grid-template-rows: subgrid) {
+        @media screen and (min-width: 781px), print {
+          #slots.parallel {
+            row-gap: 0;
+          }
+          #slots.parallel > .slot,
+          #slots.parallel .slot > div:nth-child(2),
+          #slots.parallel dl {
+            display: grid;
+            grid-template-rows: subgrid;
+            min-width: 0;
+          }
+          #slots.parallel > .slot {
+            grid-row: 1 / span var(--lines);
+          }
+          #slots.parallel .slot > div:nth-child(2) {
+            grid-row: 2 / -1;
+          }
+          #slots.parallel dl {
+            grid-row: 3 / -1;
+          }
+        }
+      }
+      @media screen and (max-width: 780px) {
+        #slots .pairs > div:has(.missing) {
+          display: none;
+        }
+      }
+      #checkMeta,
+      #checkReadings {
+        display: grid;
+        gap: 12px;
+        margin-top: 18px;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+      #check label,
+      .checkTitle span {
+        color: var(--dim);
+        font-size: 13px;
+      }
+      #check input,
+      #check select {
+        display: block;
+        width: 100%;
+        min-width: 0;
+        padding: 9px 10px;
+        font: inherit;
+        font-size: 14px;
+        line-height: 1.5;
+        color: var(--ink);
+        background: var(--page);
+        border: 1px solid var(--line);
+        border-radius: 5px;
+      }
+      #check select {
+        cursor: pointer;
+        padding: 9px 6px;
+      }
+      #checkMeta input {
+        margin-top: 4px;
+      }
+      #check select:focus-visible {
+        outline: 3px solid var(--cyan);
+        outline-offset: 2px;
+      }
+      #check select[data-kind="符合"] {
+        color: var(--accent);
+      }
+      #check select[data-kind="异常"] {
+        color: var(--warn);
+        border-color: var(--warn);
+      }
+      #checkReadings {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px 22px;
+      }
+      #checkReadings div {
+        border-top: 1px solid var(--line);
+        padding-top: 9px;
+      }
+      #checkReadings dd {
+        font-weight: 650;
+        font-size: 16px;
+        overflow-wrap: anywhere;
+      }
+      #checkReadings dt {
+        font-size: 13px;
+      }
+      #checkTime {
+        margin-left: 10px;
+        font-weight: normal;
+      }
+      #checkSnapshot.over {
+        border-color: var(--cyan);
+      }
+      #checkItems {
+        margin-top: 14px;
+      }
+      .checkItem {
+        display: grid;
+        grid-template-columns: 24px minmax(0, 1.3fr) 116px minmax(0, 1fr);
+        gap: 16px;
+        align-items: center;
+        padding: 14px 0;
+        border-top: 1px solid var(--line);
+      }
+      .checkItem:last-child {
+        padding-bottom: 0;
+      }
+      .checkItem > b {
+        color: var(--accent);
+        font:
+          bold 15px Consolas,
+          monospace;
+      }
+      .checkTitle > * {
+        display: block;
+      }
+      .checkFoot {
+        color: var(--dim);
+        margin-top: 18px;
+        font-size: 13px;
+      }
+      #checkNote {
+        color: var(--cyan);
+        margin-top: 8px;
+      }
+      .checkSummary {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 14px;
+      }
+      #checkProgress {
+        display: flex;
+        gap: 3px;
+      }
+      #checkProgress i {
+        background: var(--line);
+        width: 12px;
+        height: 6px;
+      }
+      #checkProgress i[data-kind="符合"] {
+        background: var(--accent);
+      }
+      #checkProgress i[data-kind="异常"] {
+        background: var(--warn);
+      }
+      #checkProgress i[data-kind="不适用"] {
+        background: var(--dim);
+      }
+      .checkPaper {
+        display: none;
+      }
+      @media screen and (max-width: 880px) {
+        #checkMeta,
+        #checkReadings {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .checkItem {
+          grid-template-columns: 23px minmax(0, 1fr) 100px;
+          gap: 8px;
+        }
+        .checkItem input {
+          grid-column: 2/-1;
+        }
+        #checkProgress {
+          display: none;
+        }
+      }
+      @media screen and (max-width: 600px) {
+        .bar {
+          display: flex;
+          flex-wrap: wrap;
+          padding-top: 10px;
+          gap: 3px;
+        }
+        .bar nav {
+          width: 100%;
+          order: 3;
+        }
+        .bar > button {
+          display: block;
+          font-size: 13px;
+          padding: 4px 12px;
+        }
+        #check .actions {
+          gap: 5px;
+        }
+        #check .actions button {
+          padding: 7px 9px;
+        }
+        #checkReadings dd {
+          font-size: 14px;
+        }
+        #checkReadings {
+          gap: 10px;
+        }
+        #checkKind {
+          font-size: 13px;
+        }
+        .checkItem {
+          grid-template-columns: 20px minmax(0, 1fr) 86px;
+        }
+      }
+      @media screen and (max-width: 440px) {
+        .checkItem {
+          grid-template-columns: 20px 1fr;
+          gap: 7px;
+        }
+        .checkItem > b {
+          grid-row: 1;
+          align-self: start;
+          margin-top: 3px;
+        }
+        .checkTitle {
+          grid-column: 2;
+        }
+        #check .checkItem select {
+          grid-column: 1/-1;
+        }
+        .checkItem input {
+          grid-column: 1/-1;
+        }
+        #checkMeta {
+          gap: 8px;
+        }
+      }
+      @media print {
+        @page {
+          size: A4 portrait;
+          margin: 10mm 12mm;
+        }
+        #check .intro,
+        #checkNote,
+        #checkProgress,
+        #check select,
+        #check:not([hidden]) ~ footer {
+          display: none;
+        }
+        #check {
+          font-size: 11px;
+          line-height: 1.4;
+        }
+        #checkKind[data-blank="true"],
+        #checkTime[data-blank="true"] {
+          display: none;
+        }
+        #checkReadings dd {
+          min-height: 21px;
+        }
+        #checkSnapshot.blank dd {
+          color: transparent;
+          visibility: hidden;
+        }
+        #checkFootSign {
+          display: flex;
+          justify-content: space-between;
+          margin: 17px 0 0;
+          border: none;
+          font-size: 11px;
+        }
+        #check h1 {
+          font-size: 23px;
+        }
+        #check h2 {
+          font-size: 15px;
+        }
+        #check .panel {
+          padding: 9px 13px;
+          margin-top: 10px;
+        }
+        #checkReadings {
+          margin-top: 6px;
+          gap: 4px 14px;
+        }
+        #checkReadings div {
+          padding-top: 3px;
+        }
+        #checkReadings dd,
+        #checkKind {
+          font-size: 12px;
+        }
+        #checkReadings dt,
+        #checkMeta label,
+        #checkTime,
+        .checkTitle span,
+        .checkFoot {
+          font-size: 11px;
+        }
+        #checkMeta {
+          margin-top: 10px;
+        }
+        #checkItems {
+          margin-top: 0;
+        }
+        .checkSummary {
+          font-size: 11px;
+        }
+        .checkPaper {
+          display: block;
+          min-height: 23px;
+          border-bottom: 1px solid var(--line);
+          color: var(--ink);
+          font-size: 11px;
+          overflow-wrap: anywhere;
+          padding: 4px 0;
+        }
+        .checkSummary[data-empty="true"] span {
+          display: none;
+        }
+        .checkSummary[data-empty="true"]::after {
+          content: "逐项填写符合、异常或不适用";
+          color: var(--dim);
+        }
+        .checkItem,
+        #checkColumns {
+          display: grid;
+          grid-template-columns: 18px minmax(0, 1.28fr) 55px minmax(0, 1fr);
+          gap: 9px;
+        }
+        #checkColumns {
+          border: 0;
+          padding: 9px 0 5px;
+          color: var(--dim);
+        }
+        .checkItem {
+          min-height: 49px;
+          padding: 4px 0;
+          break-inside: avoid;
+        }
+        .checkTitle strong {
+          font-size: 13px;
+          margin-bottom: 1px;
+        }
+        .checkItem > b {
+          font-size: 12px;
+        }
+        .checkFoot {
+          margin-top: 9px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">RMUC <b>2027</b></div>
+        <nav aria-label="报告视图">
+          <a href="#match">整局实测</a><a href="#drive">键鼠实测</a> <a href="#compare">诊断对比</a
+          ><a href="#check">现场核对</a>
+        </nav>
+        <button id="print" type="button">打印报告</button>
+      </div>
+    </header>
+    <main>
+      <p role="alert" style="margin-bottom: 1rem" id="error" hidden></p>
+      <section id="match">
+        <div class="row">
+          <div>
+            <p class="eyebrow">本机回环 / 运行记录</p>
+            <h1>图传与遥测实测</h1>
+          </div>
+          <div class="actions">
+            <button id="reset" hidden>还原随附报告</button
+            ><button class="primary" id="openReport">打开长测记录</button
+            ><input hidden type="file" id="reportFile" accept=".json" />
+          </div>
+        </div>
+        <p class="intro" id="info"></p>
+        <dl class="metrics" id="metrics"></dl>
+        <section class="panel">
+          <div class="row">
+            <h2>逐秒表现</h2>
+            <div><b class="lime">━ 绘制帧率</b>　<b class="cyan">━ MQTT 消息增量</b></div>
+          </div>
+          <svg
+            class="chart"
+            id="plot"
+            role="img"
+            aria-label="每秒绘制帧率和 MQTT 消息增量随时间变化的折线图"
+          ></svg>
+          <input
+            type="range"
+            id="cursor"
+            class="range"
+            min="1"
+            value="1"
+            aria-label="查看采样秒数"
+          />
+          <dl class="readout" id="detail"></dl>
+          <p class="hint">
+            移动指针或按左右方向键查看具体秒数。消息增量按相邻两次采样之差计算，第一秒没有前值。图中包含启动阶段，汇总帧率略去头三秒。
+          </p>
+        </section>
+        <div class="twins">
+          <section class="panel">
+            <h2>接收与绘制</h2>
+            <dl class="pairs" id="video"></dl>
+          </section>
+          <section class="panel">
+            <h2>录像与复盘</h2>
+            <dl class="pairs" id="archive"></dl>
+          </section>
+        </div>
+        <details class="panel">
+          <summary>测试环境、统计口径与文件识别</summary>
+          <dl id="source" class="pairs"></dl>
+          <p class="hint">
+            本机耗时从 UDP
+            帧重组完成算到画布绘制完成。统计不含相机、编码、无线传输和显示器。帧耗时百分位按 0.1 ms
+            向上取整，包含启动阶段。采样结束和打开图传面板之间仍可能收包。末段暂停时偏差取跳转后播放再暂停的一次读数，不能代表整局同步误差。录制使用合成画面及独立模拟遥测，无法代替赛场验收。
+          </p>
+          <p class="hint">
+            比赛计时取首末两条 GameStatus
+            的整秒读数之差，实际跨度取对应消息的接收时间差。时钟最大偏差逐条与首包比较，含整秒取整和投递抖动，仅适用于本机常速演练。
+          </p>
+          <p class="hint">
+            “打开长测记录”读取源码项目 <code>npm run test:soak</code> 成功生成的
+            JSON。客户端导出的文件请用 <a class="lime" href="#compare">诊断对比</a>。
+          </p>
+        </details>
+      </section>
+      <section id="drive" hidden>
+        <div class="row">
+          <div>
+            <p class="eyebrow">本机比赛演练　/　独立 MQTT 对端</p>
+            <h1>键鼠收发与停发</h1>
+          </div>
+          <button class="primary" id="saveDrive" hidden>保存实测数据</button>
+        </div>
+        <p class="intro" id="driveInfo">
+          尚未载入本版整局结果。此页仅展示通过发布核验的 420 秒测试。
+        </p>
+        <div id="driveReport" hidden>
+          <dl class="metrics" id="driveMetrics"></dl>
+          <section class="panel">
+            <div class="row">
+              <h2>键鼠与图传逐秒表现</h2>
+              <div><b class="cyan">━ 键鼠实收 Hz</b>　<b class="lime">━ 绘制 FPS</b></div>
+            </div>
+            <svg
+              class="chart"
+              id="drivePlot"
+              role="img"
+              aria-label="独立对端实收键鼠帧率与终端绘制帧率随时间变化的折线图"
+            ></svg>
+            <input
+              type="range"
+              class="range"
+              id="driveCursor"
+              min="1"
+              max="420"
+              value="420"
+              aria-label="查看键鼠采样秒数"
+            />
+            <dl class="readout" id="driveDetail"></dl>
+            <p class="hint">
+              移动指针或按左右方向键逐秒查看。实收频率取相邻采样之间的收包增量除以实际时长，首秒无前值。
+              终端发送频率取界面读数。最后一次采样在按下 Esc 之前，整局汇总还包括停发时的归零帧。
+            </p>
+          </section>
+          <div class="twins">
+            <section class="panel">
+              <h2>整局输入与画面</h2>
+              <dl class="pairs" id="driveTiming"></dl>
+            </section>
+            <section class="panel">
+              <h2>停发与图传中断</h2>
+              <div id="driveReleases">
+                <div class="stop-test">
+                  <div class="row">
+                    <span>整局结束 · Esc 到归零</span
+                    ><strong id="driveEscape" class="cyan"></strong>
+                  </div>
+                  <span class="track" aria-hidden="true"
+                    ><i class="cyan" id="driveEscapeBar"></i
+                  ></span>
+                </div>
+                <div class="stop-test">
+                  <div class="row">
+                    <span>重新接管 · 切断视频到归零</span
+                    ><strong id="driveLoss" class="lime"></strong>
+                  </div>
+                  <span class="track" aria-hidden="true"
+                    ><i class="lime" id="driveLossBar"></i
+                  ></span>
+                </div>
+                <p class="muted" id="driveRecovery"></p>
+              </div>
+              <p class="hint">
+                两次都保持按键和鼠标按下，计时到对端收到归零帧。图传保护从上一帧绘制后计时 350 ms，
+                与停止视频进程的时点略有差异。PUBACK 只确认代理收包，机体动作需现场核验。
+              </p>
+            </section>
+          </div>
+          <details class="panel" id="driveProof">
+            <summary>分类延迟、测试口径与文件校验值</summary>
+            <div class="table" tabindex="0" aria-label="分输入类型收包延迟，单位毫秒">
+              <table>
+                <thead>
+                  <tr>
+                    <th>操作</th>
+                    <th>次数</th>
+                    <th>均值 ms</th>
+                    <th>P95 ms</th>
+                    <th>P99 ms</th>
+                    <th>最大 ms</th>
+                  </tr>
+                </thead>
+                <tbody id="driveLatency"></tbody>
+              </table>
+            </div>
+            <p class="hint">
+              测试脚本在前台桌面客户端通过界面授权，以自动化键鼠事件覆盖 16
+              键、左右修饰键、鼠标三键、位移与滚轮。
+              从发起输入计到本机对端首次收到对应状态或增量，包含自动化调度、客户端处理和本机传输。
+              本轮全程开启合成图传和录像，未测无线链路、相机或机械响应。录像复盘与比赛倒计时另见
+              <a href="#match" class="lime">整局实测</a>。
+            </p>
+            <dl class="pairs" id="driveSource"></dl>
+          </details>
+        </div>
+      </section>
+      <section id="compare" hidden>
+        <p class="eyebrow">本地文件 / 链路诊断</p>
+        <h1>对比两次诊断</h1>
+        <p class="intro">
+          在客户端进入设置 → 链路诊断，运行预检后点“导出诊断”。把一份或两份
+          <code>rmuc-diagnostics-*.json</code> 分别放入下方。只在本机读取，刷新页面即清空。
+        </p>
+        <p class="hint" id="controlHint" hidden>
+          接管与键鼠显示导出时的状态。键鼠帧和指令分开计数，断链前未获确认的数量单独列出。 PUBACK
+          仅表示 MQTT 代理已收包。即使归零帧已获确认，仍需实测停发和机体动作停止。
+        </p>
+        <div class="twins" id="slots"></div>
+        <section class="panel" id="frequencies" hidden>
+          <div class="row">
+            <h2>下行主题</h2>
+            <input
+              type="search"
+              class="filter"
+              id="query"
+              placeholder="筛选主题名称"
+              aria-label="筛选主题名称"
+            />
+          </div>
+          <p class="hint">
+            接收量从各次连接开始累计。Hz
+            是最近五个完整秒的接收频率，末包距导出时刻的间隔以毫秒计。事件类和特定角色的主题可能没有数据。横向滚动可查看更多列。
+          </p>
+          <div class="table" tabindex="0" aria-label="各主题收包及频率">
+            <table>
+              <thead>
+                <tr>
+                  <th>消息</th>
+                  <th>A 收包</th>
+                  <th>Hz</th>
+                  <th>末包 ms</th>
+                  <th>B 收包</th>
+                  <th>Hz</th>
+                  <th>末包 ms</th>
+                </tr>
+              </thead>
+              <tbody id="topicRows"></tbody>
+            </table>
+          </div>
+          <p class="hint" id="rowCount"></p>
+        </section>
+      </section>
+
+      <section id="check" hidden>
+        <div class="row">
+          <div>
+            <p class="eyebrow">RMUC 2027　/　现场记录</p>
+            <h1>收发与控制核对单</h1>
+          </div>
+          <div class="actions">
+            <button id="newCheck">新建</button>
+            <button id="loadCheck">打开诊断或记录</button>
+            <button class="primary" id="saveCheck">保存记录</button>
+            <input hidden type="file" id="checkFile" accept=".json" />
+          </div>
+        </div>
+        <p class="intro">
+          可导入客户端诊断 JSON 或直接填写。请将本机演练、只读和比赛控制分开记录，逐项人工核验。
+          保存的 JSON 仅包含可见摘录与手填内容，可重新打开。刷新页面会清空当前记录。
+        </p>
+        <div id="checkMeta"></div>
+        <section class="panel" id="checkSnapshot">
+          <div class="row">
+            <h2>诊断摘录 <span id="checkTime" class="muted"></span></h2>
+            <strong class="warn" id="checkKind"></strong>
+          </div>
+          <dl id="checkReadings"></dl>
+        </section>
+        <section class="panel" id="manualCheck">
+          <div class="row">
+            <h2>人工核对</h2>
+            <div class="checkSummary" role="status">
+              <span id="checkCount"></span>
+              <span class="warn" id="checkFailed"></span>
+              <span id="checkProgress" aria-hidden="true"></span>
+            </div>
+          </div>
+          <div class="checkPaper" id="checkColumns" aria-hidden="true">
+            <span></span><span>检查项目</span><span>结果</span><span>实测值或问题</span>
+          </div>
+          <div id="checkItems"></div>
+        </section>
+        <div class="row checkFoot">
+          <p>
+            本机演练不能替代实机核验。代理确认仅表示收包，归零后须实测停发和停机。本机绘制耗时从重组完成计起。
+          </p>
+          <button id="printCheck">打印核对单</button>
+        </div>
+        <div id="checkFootSign" class="checkPaper">
+          <span>记录人签字　__________________</span><span>复核　__________________</span
+          ><span>日期　________________</span>
+        </div>
+        <p class="muted" id="checkNote" role="status"></p>
+      </section>
+      <footer class="foot">
+        RMUC 2027 自定义终端　/　离线链路报告　·　无网络请求　·　实际设备状态以现场核对为准。
+      </footer>
+    </main>
+    <!-- prettier-ignore -->
+    <script type="application/json" id="drivingData">{"format":"rmuc-driving-report/1","startedAt":"2026-12-28T06:29:09.541Z","endedAt":"2026-12-28T06:36:19.086Z","seconds":420,"releaseTargets":true,"profile":"localhost-rehearsal","passed":true,"exeSha256":"5b7dd923eab01c70103e23bc64db668923b711cc40181d56fe5ceb371b111ceb","trainingNode":"v24.19.0","runtimeSha256":"3602f2bb1a10f2cbab4c36886218a33c1ab3db87290e73b033c46c77147d0237","senderSha256":"a7568248484ab2d66c23753b25143081c85b771a8b3115336bbe7c1353cc5447","startupMs":4.817,"escapeToNeutralMs":13.317,"totalFrames":30912,"totalInputAcked":30912,"scriptSha256":{"control-desktop.cjs":"a5908df04f12c7ac08e7afaa314861307245a71fcc81a6ce28bb807fa2fbbd64","control-probe.cjs":"d1116c16b0d951bea906e02626e6984aa9d140a71ecb3f6ee20e0b616344211a","soak-driving.cjs":"6d86b7a5b44b20bbede418543e8f7da858ef405367c4af713a70903d891abf50"},"fixture":{"source":"arena27.hevc","bytes":6800109,"accessUnits":600,"sha256":"c2f6e478d1472df6a7576c762282a0e6a7bcad739f43cac7ad625a38f10a84c4"},"limits":{"inputTimeoutMs":120,"maxHz":75,"staleVideoMs":350},"recording":{"elapsedMs":421593.608,"continuous":true},"summary":{"frames":30859,"elapsedMs":420056.817,"hz":73.461,"gapMs":{"count":30858,"mean":13.613,"min":11.221,"p05":13.387,"p50":13.601,"p95":13.869,"p99":13.917,"p999":14.081,"max":15.937},"responseMs":{"count":4197,"mean":11.196,"min":1.065,"p05":2.588,"p50":11.416,"p95":21.901,"p99":24.437,"p999":31.24,"max":42.146},"responseByKindMs":{"key":{"count":2512,"mean":8.987,"min":1.065,"p05":2.334,"p50":8.984,"p95":14.642,"p99":15.8,"p999":18.064,"max":19.407},"button":{"count":561,"mean":8.621,"min":1.452,"p05":2.282,"p50":8.438,"p95":14.603,"p99":15.38,"p999":19.692,"max":19.692},"move":{"count":562,"mean":16.835,"min":2.273,"p05":7.4,"p50":17.062,"p95":24.028,"p99":25.552,"p999":30.682,"max":30.682},"wheel":{"count":562,"mean":18.003,"min":9.095,"p05":13.237,"p50":17.715,"p95":24.079,"p99":31.186,"p999":42.146,"max":42.146}}},"diagnostic":{"at":"2026-12-28T06:36:13.674Z","sha256":"ee18a76f9ebf980b84f882288208cfaac8030cee9f3985763646fa6639c180ff","source":"localhost-rehearsal","received":32156,"reconnects":0,"control":{"real":false,"robot":3,"stage":4,"subscriptions":23,"commands":0,"armed":true,"driving":false,"frames":30859,"inputAcked":30859,"pendingInputs":0,"longestGapMs":14.468699,"release":"归零帧已获代理确认"}},"videoLoss":{"startupMs":3.426,"killToNeutralMs":346.463,"frames":53,"resumedOnRecovery":false,"diagnostic":{"at":"2026-12-28T06:36:17.605Z","sha256":"d17293180bbd981daae339f0fdc67495520a32362c74e8cd43e962e643d81092","source":"localhost-rehearsal","received":32455,"reconnects":0,"control":{"real":false,"robot":3,"stage":4,"subscriptions":23,"commands":0,"armed":false,"driving":false,"frames":30912,"inputAcked":30912,"pendingInputs":0,"longestGapMs":13.8764,"release":"归零帧已获代理确认"}}},"video":{"fps":{"count":420,"mean":59.981,"min":59,"p05":59,"p50":60,"p95":61,"p99":61,"p999":61,"max":61},"stats":{"width":1920,"height":1080,"decoded":25327,"dropped":0,"drawGaps":2,"p95DrawFrameAgeMs":4.1,"p99DrawFrameAgeMs":8.9,"longestDrawGapMs":199.20000000298023},"metrics":{"frames_completed":25324,"frames_expired":0,"receive_errors":0}},"samples":[{"s":1,"elapsedMs":1002.661,"frames":77,"fps":60,"mqtt":258,"hz":73.3,"maxGapMs":14.057},{"s":2,"elapsedMs":2001.003,"frames":150,"fps":61,"mqtt":334,"hz":73.2,"maxGapMs":13.955},{"s":3,"elapsedMs":3001.706,"frames":223,"fps":59,"mqtt":410,"hz":73.1,"maxGapMs":13.974},{"s":4,"elapsedMs":4002.572,"frames":296,"fps":60,"mqtt":486,"hz":73.3,"maxGapMs":13.957},{"s":5,"elapsedMs":5002.708,"frames":370,"fps":60,"mqtt":562,"hz":73.3,"maxGapMs":13.89},{"s":6,"elapsedMs":6000.192,"frames":443,"fps":60,"mqtt":638,"hz":73.4,"maxGapMs":13.958},{"s":7,"elapsedMs":7000.871,"frames":516,"fps":60,"mqtt":714,"hz":73.2,"maxGapMs":13.943},{"s":8,"elapsedMs":8001.184,"frames":590,"fps":61,"mqtt":790,"hz":73.3,"maxGapMs":13.938},{"s":9,"elapsedMs":9002.948,"frames":663,"fps":60,"mqtt":866,"hz":73.4,"maxGapMs":13.879},{"s":10,"elapsedMs":10002.304,"frames":736,"fps":59,"mqtt":942,"hz":73.4,"maxGapMs":14.161},{"s":11,"elapsedMs":11000.326,"frames":810,"fps":59,"mqtt":1018,"hz":73.3,"maxGapMs":13.932},{"s":12,"elapsedMs":12002.167,"frames":883,"fps":61,"mqtt":1094,"hz":73.3,"maxGapMs":13.913},{"s":13,"elapsedMs":13002.192,"frames":956,"fps":60,"mqtt":1170,"hz":73.4,"maxGapMs":14.208},{"s":14,"elapsedMs":14002.936,"frames":1030,"fps":59,"mqtt":1246,"hz":73.5,"maxGapMs":13.959},{"s":15,"elapsedMs":15002.449,"frames":1103,"fps":60,"mqtt":1322,"hz":73.5,"maxGapMs":13.984},{"s":16,"elapsedMs":16001.145,"frames":1177,"fps":60,"mqtt":1398,"hz":73.3,"maxGapMs":14.053},{"s":17,"elapsedMs":17003.167,"frames":1250,"fps":61,"mqtt":1474,"hz":73.2,"maxGapMs":14.176},{"s":18,"elapsedMs":18002.726,"frames":1323,"fps":60,"mqtt":1550,"hz":73.4,"maxGapMs":13.935},{"s":19,"elapsedMs":19000.247,"frames":1397,"fps":60,"mqtt":1626,"hz":73.4,"maxGapMs":13.985},{"s":20,"elapsedMs":20002.553,"frames":1470,"fps":60,"mqtt":1702,"hz":73.4,"maxGapMs":14.565},{"s":21,"elapsedMs":21002.155,"frames":1543,"fps":59,"mqtt":1778,"hz":73.2,"maxGapMs":14.018},{"s":22,"elapsedMs":22001.376,"frames":1617,"fps":61,"mqtt":1854,"hz":73.4,"maxGapMs":14.033},{"s":23,"elapsedMs":23003.34,"frames":1690,"fps":60,"mqtt":1930,"hz":73.3,"maxGapMs":13.991},{"s":24,"elapsedMs":24003.067,"frames":1763,"fps":59,"mqtt":2006,"hz":73.2,"maxGapMs":13.908},{"s":25,"elapsedMs":25002.932,"frames":1836,"fps":61,"mqtt":2082,"hz":73.3,"maxGapMs":14.118},{"s":26,"elapsedMs":26002.774,"frames":1910,"fps":60,"mqtt":2158,"hz":73.4,"maxGapMs":14.128},{"s":27,"elapsedMs":27002.278,"frames":1983,"fps":60,"mqtt":2234,"hz":73.3,"maxGapMs":14.043},{"s":28,"elapsedMs":28000.681,"frames":2056,"fps":60,"mqtt":2310,"hz":73.4,"maxGapMs":13.898},{"s":29,"elapsedMs":29002.122,"frames":2130,"fps":60,"mqtt":2386,"hz":73.4,"maxGapMs":13.942},{"s":30,"elapsedMs":30003.053,"frames":2203,"fps":59,"mqtt":2462,"hz":73.4,"maxGapMs":14.28},{"s":31,"elapsedMs":31001.151,"frames":2277,"fps":61,"mqtt":2538,"hz":73.4,"maxGapMs":14.016},{"s":32,"elapsedMs":32002.767,"frames":2350,"fps":60,"mqtt":2614,"hz":73.2,"maxGapMs":13.968},{"s":33,"elapsedMs":33003.325,"frames":2423,"fps":59,"mqtt":2690,"hz":73.3,"maxGapMs":13.938},{"s":34,"elapsedMs":34003.521,"frames":2497,"fps":61,"mqtt":2766,"hz":73.3,"maxGapMs":13.922},{"s":35,"elapsedMs":35002.754,"frames":2570,"fps":59,"mqtt":2842,"hz":73.4,"maxGapMs":13.978},{"s":36,"elapsedMs":36002.726,"frames":2643,"fps":60,"mqtt":2918,"hz":73.2,"maxGapMs":13.932},{"s":37,"elapsedMs":37002.978,"frames":2716,"fps":60,"mqtt":2994,"hz":73.3,"maxGapMs":14.073},{"s":38,"elapsedMs":38002.552,"frames":2790,"fps":60,"mqtt":3070,"hz":73.4,"maxGapMs":13.941},{"s":39,"elapsedMs":39000.276,"frames":2863,"fps":60,"mqtt":3146,"hz":73.1,"maxGapMs":14.003},{"s":40,"elapsedMs":40002.788,"frames":2936,"fps":61,"mqtt":3222,"hz":73.3,"maxGapMs":13.91},{"s":41,"elapsedMs":41000.848,"frames":3010,"fps":59,"mqtt":3298,"hz":73.4,"maxGapMs":13.922},{"s":42,"elapsedMs":42002.734,"frames":3083,"fps":61,"mqtt":3374,"hz":73.5,"maxGapMs":13.905},{"s":43,"elapsedMs":43003.594,"frames":3157,"fps":59,"mqtt":3450,"hz":73.4,"maxGapMs":13.932},{"s":44,"elapsedMs":44002.326,"frames":3230,"fps":61,"mqtt":3526,"hz":73.3,"maxGapMs":13.949},{"s":45,"elapsedMs":45002.121,"frames":3303,"fps":59,"mqtt":3602,"hz":73.2,"maxGapMs":14.07},{"s":46,"elapsedMs":46000.059,"frames":3376,"fps":59,"mqtt":3678,"hz":73.2,"maxGapMs":13.966},{"s":47,"elapsedMs":47001.36,"frames":3450,"fps":61,"mqtt":3754,"hz":73.4,"maxGapMs":13.921},{"s":48,"elapsedMs":48002.292,"frames":3523,"fps":59,"mqtt":3830,"hz":73.4,"maxGapMs":13.923},{"s":49,"elapsedMs":49000.424,"frames":3596,"fps":60,"mqtt":3906,"hz":73.4,"maxGapMs":14.015},{"s":50,"elapsedMs":50003.16,"frames":3670,"fps":61,"mqtt":3982,"hz":73.5,"maxGapMs":13.899},{"s":51,"elapsedMs":51002.459,"frames":3744,"fps":60,"mqtt":4058,"hz":73.5,"maxGapMs":13.866},{"s":52,"elapsedMs":52000.814,"frames":3817,"fps":60,"mqtt":4134,"hz":73.5,"maxGapMs":13.911},{"s":53,"elapsedMs":53002.486,"frames":3890,"fps":59,"mqtt":4210,"hz":73.3,"maxGapMs":14.104},{"s":54,"elapsedMs":54002.972,"frames":3964,"fps":59,"mqtt":4286,"hz":73.6,"maxGapMs":13.829},{"s":55,"elapsedMs":55002.056,"frames":4037,"fps":60,"mqtt":4362,"hz":73.4,"maxGapMs":14.134},{"s":56,"elapsedMs":56002.851,"frames":4111,"fps":60,"mqtt":4438,"hz":73.3,"maxGapMs":13.911},{"s":57,"elapsedMs":57002.524,"frames":4184,"fps":60,"mqtt":4514,"hz":73.6,"maxGapMs":13.909},{"s":58,"elapsedMs":58000.571,"frames":4258,"fps":60,"mqtt":4590,"hz":73.5,"maxGapMs":13.889},{"s":59,"elapsedMs":59001.755,"frames":4331,"fps":61,"mqtt":4666,"hz":73.5,"maxGapMs":13.886},{"s":60,"elapsedMs":60002.01,"frames":4404,"fps":60,"mqtt":4742,"hz":73.3,"maxGapMs":13.914},{"s":61,"elapsedMs":61002.026,"frames":4478,"fps":60,"mqtt":4818,"hz":73.6,"maxGapMs":14.132},{"s":62,"elapsedMs":62002.536,"frames":4551,"fps":59,"mqtt":4894,"hz":73.3,"maxGapMs":13.917},{"s":63,"elapsedMs":63002.817,"frames":4625,"fps":59,"mqtt":4970,"hz":73.6,"maxGapMs":13.93},{"s":64,"elapsedMs":64002.203,"frames":4698,"fps":60,"mqtt":5046,"hz":73.4,"maxGapMs":13.922},{"s":65,"elapsedMs":64999.417,"frames":4772,"fps":60,"mqtt":5122,"hz":73.5,"maxGapMs":13.942},{"s":66,"elapsedMs":66003.563,"frames":4845,"fps":60,"mqtt":5198,"hz":73.6,"maxGapMs":13.887},{"s":67,"elapsedMs":67002.535,"frames":4919,"fps":60,"mqtt":5274,"hz":73.3,"maxGapMs":14.007},{"s":68,"elapsedMs":68003.129,"frames":4992,"fps":59,"mqtt":5350,"hz":73.3,"maxGapMs":13.987},{"s":69,"elapsedMs":69002.464,"frames":5065,"fps":61,"mqtt":5426,"hz":73.5,"maxGapMs":14.319},{"s":70,"elapsedMs":70001.97,"frames":5139,"fps":59,"mqtt":5502,"hz":73.5,"maxGapMs":13.922},{"s":71,"elapsedMs":71002.798,"frames":5212,"fps":61,"mqtt":5578,"hz":73.5,"maxGapMs":13.888},{"s":72,"elapsedMs":72003.29,"frames":5286,"fps":60,"mqtt":5654,"hz":73.7,"maxGapMs":13.881},{"s":73,"elapsedMs":73001.256,"frames":5359,"fps":59,"mqtt":5730,"hz":73.4,"maxGapMs":13.916},{"s":74,"elapsedMs":74001.221,"frames":5433,"fps":61,"mqtt":5806,"hz":73.5,"maxGapMs":13.915},{"s":75,"elapsedMs":75001.182,"frames":5507,"fps":61,"mqtt":5882,"hz":73.6,"maxGapMs":13.913},{"s":76,"elapsedMs":76002.298,"frames":5580,"fps":59,"mqtt":5958,"hz":73.5,"maxGapMs":13.907},{"s":77,"elapsedMs":77001.292,"frames":5654,"fps":61,"mqtt":6034,"hz":73.4,"maxGapMs":13.898},{"s":78,"elapsedMs":78002.366,"frames":5727,"fps":59,"mqtt":6110,"hz":73.5,"maxGapMs":13.869},{"s":79,"elapsedMs":79001.962,"frames":5801,"fps":60,"mqtt":6186,"hz":73.4,"maxGapMs":13.974},{"s":80,"elapsedMs":80002.316,"frames":5874,"fps":60,"mqtt":6262,"hz":73.3,"maxGapMs":13.949},{"s":81,"elapsedMs":81002.332,"frames":5948,"fps":60,"mqtt":6338,"hz":73.7,"maxGapMs":14.462},{"s":82,"elapsedMs":82002.718,"frames":6021,"fps":60,"mqtt":6414,"hz":73.7,"maxGapMs":13.873},{"s":83,"elapsedMs":83002.731,"frames":6095,"fps":61,"mqtt":6490,"hz":73.6,"maxGapMs":14.121},{"s":84,"elapsedMs":84000.556,"frames":6168,"fps":61,"mqtt":6566,"hz":73.3,"maxGapMs":13.898},{"s":85,"elapsedMs":85002.851,"frames":6242,"fps":60,"mqtt":6642,"hz":73.6,"maxGapMs":13.89},{"s":86,"elapsedMs":86002.839,"frames":6315,"fps":60,"mqtt":6718,"hz":73.4,"maxGapMs":13.881},{"s":87,"elapsedMs":87000.037,"frames":6389,"fps":60,"mqtt":6794,"hz":73.6,"maxGapMs":13.956},{"s":88,"elapsedMs":88002.048,"frames":6462,"fps":59,"mqtt":6870,"hz":73.3,"maxGapMs":13.984},{"s":89,"elapsedMs":89001.236,"frames":6535,"fps":60,"mqtt":6946,"hz":73.5,"maxGapMs":13.974},{"s":90,"elapsedMs":90002.257,"frames":6609,"fps":61,"mqtt":7022,"hz":73.4,"maxGapMs":13.897},{"s":91,"elapsedMs":91002.148,"frames":6682,"fps":59,"mqtt":7098,"hz":73.6,"maxGapMs":13.905},{"s":92,"elapsedMs":92000.845,"frames":6756,"fps":60,"mqtt":7174,"hz":73.6,"maxGapMs":13.959},{"s":93,"elapsedMs":93002.245,"frames":6830,"fps":60,"mqtt":7250,"hz":73.6,"maxGapMs":13.897},{"s":94,"elapsedMs":94000.645,"frames":6903,"fps":60,"mqtt":7326,"hz":73.5,"maxGapMs":14.031},{"s":95,"elapsedMs":95002.46,"frames":6977,"fps":61,"mqtt":7402,"hz":73.6,"maxGapMs":13.911},{"s":96,"elapsedMs":96003.232,"frames":7050,"fps":60,"mqtt":7478,"hz":73.5,"maxGapMs":13.983},{"s":97,"elapsedMs":97000.485,"frames":7124,"fps":59,"mqtt":7554,"hz":73.5,"maxGapMs":13.866},{"s":98,"elapsedMs":98002.672,"frames":7197,"fps":61,"mqtt":7630,"hz":73.5,"maxGapMs":13.954},{"s":99,"elapsedMs":99002.096,"frames":7271,"fps":59,"mqtt":7706,"hz":73.5,"maxGapMs":13.947},{"s":100,"elapsedMs":100003.491,"frames":7344,"fps":61,"mqtt":7782,"hz":73.5,"maxGapMs":13.96},{"s":101,"elapsedMs":101001.869,"frames":7418,"fps":60,"mqtt":7858,"hz":73.6,"maxGapMs":13.938},{"s":102,"elapsedMs":102001.901,"frames":7491,"fps":60,"mqtt":7934,"hz":73.4,"maxGapMs":14.109},{"s":103,"elapsedMs":102999.542,"frames":7565,"fps":61,"mqtt":8010,"hz":73.5,"maxGapMs":13.895},{"s":104,"elapsedMs":104003.144,"frames":7639,"fps":59,"mqtt":8086,"hz":73.7,"maxGapMs":13.924},{"s":105,"elapsedMs":105002.852,"frames":7712,"fps":60,"mqtt":8162,"hz":73.4,"maxGapMs":13.922},{"s":106,"elapsedMs":105999.897,"frames":7785,"fps":60,"mqtt":8238,"hz":73.4,"maxGapMs":14.177},{"s":107,"elapsedMs":107002.842,"frames":7859,"fps":60,"mqtt":8314,"hz":73.5,"maxGapMs":13.892},{"s":108,"elapsedMs":108003.29,"frames":7932,"fps":60,"mqtt":8390,"hz":73.5,"maxGapMs":14.067},{"s":109,"elapsedMs":109000.234,"frames":8006,"fps":60,"mqtt":8466,"hz":73.4,"maxGapMs":14.507},{"s":110,"elapsedMs":110003.093,"frames":8079,"fps":60,"mqtt":8542,"hz":73.4,"maxGapMs":13.931},{"s":111,"elapsedMs":111002.482,"frames":8153,"fps":61,"mqtt":8618,"hz":73.4,"maxGapMs":13.908},{"s":112,"elapsedMs":112003.009,"frames":8226,"fps":60,"mqtt":8694,"hz":73.6,"maxGapMs":13.884},{"s":113,"elapsedMs":113000.178,"frames":8300,"fps":60,"mqtt":8770,"hz":73.5,"maxGapMs":13.944},{"s":114,"elapsedMs":114003.265,"frames":8373,"fps":59,"mqtt":8846,"hz":73.5,"maxGapMs":13.893},{"s":115,"elapsedMs":115000.746,"frames":8447,"fps":60,"mqtt":8922,"hz":73.5,"maxGapMs":13.927},{"s":116,"elapsedMs":116003.682,"frames":8520,"fps":61,"mqtt":8998,"hz":73.6,"maxGapMs":13.929},{"s":117,"elapsedMs":117000.502,"frames":8593,"fps":60,"mqtt":9074,"hz":73.3,"maxGapMs":13.904},{"s":118,"elapsedMs":118001.12,"frames":8667,"fps":59,"mqtt":9150,"hz":73.4,"maxGapMs":13.99},{"s":119,"elapsedMs":119000.868,"frames":8740,"fps":61,"mqtt":9226,"hz":73.5,"maxGapMs":13.904},{"s":120,"elapsedMs":120002.233,"frames":8814,"fps":61,"mqtt":9302,"hz":73.5,"maxGapMs":13.929},{"s":121,"elapsedMs":121000.843,"frames":8888,"fps":60,"mqtt":9378,"hz":73.6,"maxGapMs":13.89},{"s":122,"elapsedMs":122003.354,"frames":8961,"fps":60,"mqtt":9454,"hz":73.3,"maxGapMs":14.222},{"s":123,"elapsedMs":123000.551,"frames":9034,"fps":60,"mqtt":9530,"hz":73.2,"maxGapMs":13.958},{"s":124,"elapsedMs":124001.951,"frames":9107,"fps":60,"mqtt":9606,"hz":73.3,"maxGapMs":13.982},{"s":125,"elapsedMs":125002.318,"frames":9181,"fps":59,"mqtt":9682,"hz":73.5,"maxGapMs":14.023},{"s":126,"elapsedMs":126002.437,"frames":9255,"fps":61,"mqtt":9758,"hz":73.7,"maxGapMs":13.899},{"s":127,"elapsedMs":127001.825,"frames":9328,"fps":59,"mqtt":9834,"hz":73.5,"maxGapMs":13.92},{"s":128,"elapsedMs":128000.136,"frames":9401,"fps":59,"mqtt":9910,"hz":73.4,"maxGapMs":13.935},{"s":129,"elapsedMs":129002.127,"frames":9475,"fps":61,"mqtt":9986,"hz":73.4,"maxGapMs":13.887},{"s":130,"elapsedMs":130002.547,"frames":9548,"fps":59,"mqtt":10062,"hz":73.4,"maxGapMs":13.938},{"s":131,"elapsedMs":131002.148,"frames":9622,"fps":61,"mqtt":10138,"hz":73.5,"maxGapMs":13.868},{"s":132,"elapsedMs":132002.766,"frames":9695,"fps":60,"mqtt":10214,"hz":73.6,"maxGapMs":14.025},{"s":133,"elapsedMs":133003.331,"frames":9769,"fps":60,"mqtt":10290,"hz":73.5,"maxGapMs":13.913},{"s":134,"elapsedMs":134002.919,"frames":9843,"fps":60,"mqtt":10366,"hz":73.6,"maxGapMs":13.895},{"s":135,"elapsedMs":135003.093,"frames":9916,"fps":60,"mqtt":10442,"hz":73.6,"maxGapMs":13.963},{"s":136,"elapsedMs":136003.153,"frames":9989,"fps":60,"mqtt":10518,"hz":73.4,"maxGapMs":13.898},{"s":137,"elapsedMs":137000.535,"frames":10063,"fps":59,"mqtt":10594,"hz":73.5,"maxGapMs":13.911},{"s":138,"elapsedMs":138003.571,"frames":10137,"fps":60,"mqtt":10670,"hz":73.6,"maxGapMs":13.865},{"s":139,"elapsedMs":139002.359,"frames":10210,"fps":61,"mqtt":10746,"hz":73.4,"maxGapMs":13.918},{"s":140,"elapsedMs":140002.3,"frames":10283,"fps":59,"mqtt":10822,"hz":73.5,"maxGapMs":13.903},{"s":141,"elapsedMs":141002.865,"frames":10357,"fps":59,"mqtt":10898,"hz":73.7,"maxGapMs":13.873},{"s":142,"elapsedMs":142000.691,"frames":10431,"fps":60,"mqtt":10974,"hz":73.6,"maxGapMs":13.917},{"s":143,"elapsedMs":143000.648,"frames":10504,"fps":61,"mqtt":11050,"hz":73.6,"maxGapMs":13.926},{"s":144,"elapsedMs":144001.81,"frames":10578,"fps":60,"mqtt":11126,"hz":73.6,"maxGapMs":13.916},{"s":145,"elapsedMs":145001.324,"frames":10651,"fps":60,"mqtt":11202,"hz":73.6,"maxGapMs":13.857},{"s":146,"elapsedMs":146002.276,"frames":10725,"fps":59,"mqtt":11278,"hz":73.6,"maxGapMs":14.045},{"s":147,"elapsedMs":147004.008,"frames":10799,"fps":60,"mqtt":11354,"hz":73.5,"maxGapMs":13.933},{"s":148,"elapsedMs":148000.454,"frames":10872,"fps":60,"mqtt":11430,"hz":73.5,"maxGapMs":13.873},{"s":149,"elapsedMs":149001.28,"frames":10946,"fps":61,"mqtt":11506,"hz":73.6,"maxGapMs":13.883},{"s":150,"elapsedMs":150002.099,"frames":11019,"fps":59,"mqtt":11582,"hz":73.5,"maxGapMs":14.478},{"s":151,"elapsedMs":151000.668,"frames":11093,"fps":61,"mqtt":11658,"hz":73.5,"maxGapMs":13.908},{"s":152,"elapsedMs":152001.882,"frames":11166,"fps":60,"mqtt":11734,"hz":73.6,"maxGapMs":13.905},{"s":153,"elapsedMs":153001.327,"frames":11240,"fps":59,"mqtt":11810,"hz":73.4,"maxGapMs":13.888},{"s":154,"elapsedMs":154003.066,"frames":11313,"fps":61,"mqtt":11886,"hz":73.6,"maxGapMs":13.884},{"s":155,"elapsedMs":155000.612,"frames":11387,"fps":60,"mqtt":11962,"hz":73.5,"maxGapMs":13.974},{"s":156,"elapsedMs":156000.732,"frames":11460,"fps":60,"mqtt":12038,"hz":73.3,"maxGapMs":13.875},{"s":157,"elapsedMs":157000.074,"frames":11533,"fps":59,"mqtt":12114,"hz":73.5,"maxGapMs":13.948},{"s":158,"elapsedMs":158002.748,"frames":11607,"fps":61,"mqtt":12190,"hz":73.5,"maxGapMs":13.888},{"s":159,"elapsedMs":159002.131,"frames":11680,"fps":60,"mqtt":12266,"hz":73.3,"maxGapMs":13.994},{"s":160,"elapsedMs":160001.061,"frames":11754,"fps":59,"mqtt":12342,"hz":73.3,"maxGapMs":13.983},{"s":161,"elapsedMs":161002.24,"frames":11827,"fps":60,"mqtt":12418,"hz":73.4,"maxGapMs":13.938},{"s":162,"elapsedMs":162002.768,"frames":11900,"fps":61,"mqtt":12494,"hz":73.3,"maxGapMs":13.942},{"s":163,"elapsedMs":163000.113,"frames":11974,"fps":60,"mqtt":12570,"hz":73.6,"maxGapMs":13.875},{"s":164,"elapsedMs":164002.234,"frames":12047,"fps":59,"mqtt":12646,"hz":73.5,"maxGapMs":13.896},{"s":165,"elapsedMs":165002.317,"frames":12121,"fps":59,"mqtt":12722,"hz":73.4,"maxGapMs":14.002},{"s":166,"elapsedMs":166002.251,"frames":12194,"fps":60,"mqtt":12798,"hz":73.4,"maxGapMs":13.892},{"s":167,"elapsedMs":167001.839,"frames":12268,"fps":61,"mqtt":12874,"hz":73.4,"maxGapMs":13.985},{"s":168,"elapsedMs":168002.005,"frames":12341,"fps":60,"mqtt":12950,"hz":73.4,"maxGapMs":13.881},{"s":169,"elapsedMs":169000.878,"frames":12415,"fps":60,"mqtt":13026,"hz":73.7,"maxGapMs":13.906},{"s":170,"elapsedMs":170002.154,"frames":12488,"fps":60,"mqtt":13102,"hz":73.5,"maxGapMs":13.884},{"s":171,"elapsedMs":171002.961,"frames":12562,"fps":60,"mqtt":13178,"hz":73.4,"maxGapMs":14.147},{"s":172,"elapsedMs":171999.313,"frames":12635,"fps":60,"mqtt":13254,"hz":73.3,"maxGapMs":14.341},{"s":173,"elapsedMs":173001.83,"frames":12708,"fps":60,"mqtt":13330,"hz":73.5,"maxGapMs":13.94},{"s":174,"elapsedMs":174001.534,"frames":12782,"fps":59,"mqtt":13406,"hz":73.4,"maxGapMs":14.036},{"s":175,"elapsedMs":175003.228,"frames":12855,"fps":60,"mqtt":13482,"hz":73.4,"maxGapMs":13.899},{"s":176,"elapsedMs":176002.104,"frames":12928,"fps":60,"mqtt":13558,"hz":73.3,"maxGapMs":14.001},{"s":177,"elapsedMs":177002.537,"frames":13002,"fps":61,"mqtt":13634,"hz":73.6,"maxGapMs":14.091},{"s":178,"elapsedMs":178002.486,"frames":13076,"fps":59,"mqtt":13710,"hz":73.7,"maxGapMs":13.955},{"s":179,"elapsedMs":179002.921,"frames":13149,"fps":61,"mqtt":13786,"hz":73.6,"maxGapMs":13.927},{"s":180,"elapsedMs":180001.634,"frames":13222,"fps":60,"mqtt":13862,"hz":73.4,"maxGapMs":13.915},{"s":181,"elapsedMs":181003.051,"frames":13296,"fps":60,"mqtt":13938,"hz":73.6,"maxGapMs":13.891},{"s":182,"elapsedMs":182000.724,"frames":13369,"fps":60,"mqtt":14014,"hz":73.4,"maxGapMs":13.932},{"s":183,"elapsedMs":183002.437,"frames":13443,"fps":60,"mqtt":14090,"hz":73.4,"maxGapMs":13.926},{"s":184,"elapsedMs":184002.911,"frames":13516,"fps":60,"mqtt":14166,"hz":73.3,"maxGapMs":14.016},{"s":185,"elapsedMs":185002.806,"frames":13590,"fps":60,"mqtt":14242,"hz":73.3,"maxGapMs":13.941},{"s":186,"elapsedMs":186001.252,"frames":13663,"fps":60,"mqtt":14318,"hz":73.5,"maxGapMs":13.954},{"s":187,"elapsedMs":187001.822,"frames":13737,"fps":60,"mqtt":14394,"hz":73.5,"maxGapMs":13.923},{"s":188,"elapsedMs":187999.982,"frames":13810,"fps":60,"mqtt":14470,"hz":73.5,"maxGapMs":13.902},{"s":189,"elapsedMs":189002.877,"frames":13884,"fps":59,"mqtt":14546,"hz":73.4,"maxGapMs":13.898},{"s":190,"elapsedMs":190000.631,"frames":13957,"fps":59,"mqtt":14622,"hz":73.6,"maxGapMs":13.898},{"s":191,"elapsedMs":191000.05,"frames":14031,"fps":61,"mqtt":14698,"hz":73.7,"maxGapMs":13.884},{"s":192,"elapsedMs":192003.507,"frames":14104,"fps":60,"mqtt":14774,"hz":73.4,"maxGapMs":14.043},{"s":193,"elapsedMs":193002.826,"frames":14178,"fps":59,"mqtt":14850,"hz":73.6,"maxGapMs":13.892},{"s":194,"elapsedMs":194002.061,"frames":14251,"fps":60,"mqtt":14926,"hz":73.5,"maxGapMs":13.921},{"s":195,"elapsedMs":195000.632,"frames":14325,"fps":60,"mqtt":15002,"hz":73.4,"maxGapMs":13.927},{"s":196,"elapsedMs":196001.835,"frames":14398,"fps":60,"mqtt":15078,"hz":73.5,"maxGapMs":14.023},{"s":197,"elapsedMs":197002.376,"frames":14472,"fps":60,"mqtt":15154,"hz":73.6,"maxGapMs":13.923},{"s":198,"elapsedMs":198003.824,"frames":14545,"fps":61,"mqtt":15230,"hz":73.6,"maxGapMs":13.873},{"s":199,"elapsedMs":199000.601,"frames":14619,"fps":59,"mqtt":15306,"hz":73.6,"maxGapMs":13.982},{"s":200,"elapsedMs":200002.055,"frames":14692,"fps":61,"mqtt":15382,"hz":73.4,"maxGapMs":13.916},{"s":201,"elapsedMs":201003.756,"frames":14766,"fps":59,"mqtt":15458,"hz":73.6,"maxGapMs":13.865},{"s":202,"elapsedMs":202001.384,"frames":14840,"fps":60,"mqtt":15534,"hz":73.6,"maxGapMs":13.908},{"s":203,"elapsedMs":203002.423,"frames":14913,"fps":60,"mqtt":15610,"hz":73.5,"maxGapMs":13.888},{"s":204,"elapsedMs":204001.949,"frames":14986,"fps":60,"mqtt":15686,"hz":73.3,"maxGapMs":13.89},{"s":205,"elapsedMs":205000.387,"frames":15060,"fps":60,"mqtt":15762,"hz":73.5,"maxGapMs":14.021},{"s":206,"elapsedMs":206001.767,"frames":15133,"fps":60,"mqtt":15838,"hz":73.4,"maxGapMs":15.798},{"s":207,"elapsedMs":207001.927,"frames":15207,"fps":60,"mqtt":15914,"hz":73.6,"maxGapMs":13.966},{"s":208,"elapsedMs":208002.212,"frames":15280,"fps":60,"mqtt":15990,"hz":73.4,"maxGapMs":13.9},{"s":209,"elapsedMs":209002.773,"frames":15354,"fps":60,"mqtt":16066,"hz":73.6,"maxGapMs":13.911},{"s":210,"elapsedMs":210002.333,"frames":15428,"fps":59,"mqtt":16142,"hz":73.6,"maxGapMs":13.859},{"s":211,"elapsedMs":211002.817,"frames":15501,"fps":61,"mqtt":16218,"hz":73.5,"maxGapMs":13.898},{"s":212,"elapsedMs":212002.793,"frames":15575,"fps":60,"mqtt":16294,"hz":73.4,"maxGapMs":13.908},{"s":213,"elapsedMs":213002.419,"frames":15648,"fps":59,"mqtt":16370,"hz":73.5,"maxGapMs":13.94},{"s":214,"elapsedMs":214000.309,"frames":15721,"fps":61,"mqtt":16446,"hz":73.6,"maxGapMs":13.907},{"s":215,"elapsedMs":215003.693,"frames":15795,"fps":59,"mqtt":16522,"hz":73.5,"maxGapMs":13.913},{"s":216,"elapsedMs":216002.56,"frames":15869,"fps":61,"mqtt":16598,"hz":73.4,"maxGapMs":13.897},{"s":217,"elapsedMs":217001.843,"frames":15942,"fps":60,"mqtt":16674,"hz":73.6,"maxGapMs":13.879},{"s":218,"elapsedMs":218002.015,"frames":16016,"fps":60,"mqtt":16750,"hz":73.8,"maxGapMs":13.886},{"s":219,"elapsedMs":219001.917,"frames":16090,"fps":59,"mqtt":16826,"hz":73.6,"maxGapMs":13.88},{"s":220,"elapsedMs":220002.901,"frames":16163,"fps":60,"mqtt":16902,"hz":73.4,"maxGapMs":14.203},{"s":221,"elapsedMs":221002.335,"frames":16236,"fps":61,"mqtt":16978,"hz":73.5,"maxGapMs":13.935},{"s":222,"elapsedMs":222001.643,"frames":16310,"fps":59,"mqtt":17054,"hz":73.6,"maxGapMs":13.916},{"s":223,"elapsedMs":223002.052,"frames":16383,"fps":61,"mqtt":17130,"hz":73.4,"maxGapMs":13.915},{"s":224,"elapsedMs":224002.655,"frames":16457,"fps":61,"mqtt":17206,"hz":73.5,"maxGapMs":14.077},{"s":225,"elapsedMs":225002.127,"frames":16530,"fps":60,"mqtt":17282,"hz":73.5,"maxGapMs":13.92},{"s":226,"elapsedMs":226002.156,"frames":16604,"fps":60,"mqtt":17358,"hz":73.6,"maxGapMs":13.876},{"s":227,"elapsedMs":227000.808,"frames":16677,"fps":59,"mqtt":17434,"hz":73.5,"maxGapMs":13.893},{"s":228,"elapsedMs":228002.357,"frames":16751,"fps":61,"mqtt":17510,"hz":73.4,"maxGapMs":14.056},{"s":229,"elapsedMs":228999.945,"frames":16824,"fps":60,"mqtt":17586,"hz":73.3,"maxGapMs":13.935},{"s":230,"elapsedMs":229999.037,"frames":16898,"fps":60,"mqtt":17662,"hz":73.6,"maxGapMs":14.02},{"s":231,"elapsedMs":231003.609,"frames":16972,"fps":60,"mqtt":17738,"hz":73.6,"maxGapMs":13.875},{"s":232,"elapsedMs":232003.029,"frames":17045,"fps":59,"mqtt":17814,"hz":73.5,"maxGapMs":13.934},{"s":233,"elapsedMs":233002.24,"frames":17118,"fps":61,"mqtt":17890,"hz":73.2,"maxGapMs":13.913},{"s":234,"elapsedMs":234002.129,"frames":17192,"fps":59,"mqtt":17966,"hz":73.5,"maxGapMs":13.877},{"s":235,"elapsedMs":235002.597,"frames":17265,"fps":60,"mqtt":18042,"hz":73.5,"maxGapMs":13.997},{"s":236,"elapsedMs":236002.504,"frames":17339,"fps":61,"mqtt":18118,"hz":73.6,"maxGapMs":13.911},{"s":237,"elapsedMs":237002.702,"frames":17413,"fps":61,"mqtt":18194,"hz":73.7,"maxGapMs":13.881},{"s":238,"elapsedMs":238003.705,"frames":17486,"fps":59,"mqtt":18270,"hz":73.4,"maxGapMs":13.899},{"s":239,"elapsedMs":239001.492,"frames":17559,"fps":60,"mqtt":18346,"hz":73.6,"maxGapMs":13.894},{"s":240,"elapsedMs":240002.072,"frames":17633,"fps":61,"mqtt":18422,"hz":73.5,"maxGapMs":13.914},{"s":241,"elapsedMs":241002.431,"frames":17706,"fps":60,"mqtt":18498,"hz":73.4,"maxGapMs":13.887},{"s":242,"elapsedMs":242002.386,"frames":17780,"fps":60,"mqtt":18574,"hz":73.4,"maxGapMs":13.932},{"s":243,"elapsedMs":243003.022,"frames":17853,"fps":60,"mqtt":18650,"hz":73.3,"maxGapMs":13.944},{"s":244,"elapsedMs":244001.485,"frames":17927,"fps":60,"mqtt":18726,"hz":73.5,"maxGapMs":13.88},{"s":245,"elapsedMs":245002.126,"frames":18000,"fps":59,"mqtt":18802,"hz":73.6,"maxGapMs":13.882},{"s":246,"elapsedMs":246000.144,"frames":18074,"fps":61,"mqtt":18878,"hz":73.5,"maxGapMs":13.893},{"s":247,"elapsedMs":247003.227,"frames":18147,"fps":59,"mqtt":18954,"hz":73.6,"maxGapMs":13.913},{"s":248,"elapsedMs":248002.597,"frames":18221,"fps":60,"mqtt":19030,"hz":73.6,"maxGapMs":13.911},{"s":249,"elapsedMs":249000.748,"frames":18294,"fps":60,"mqtt":19106,"hz":73.4,"maxGapMs":13.986},{"s":250,"elapsedMs":250000.493,"frames":18368,"fps":61,"mqtt":19182,"hz":73.4,"maxGapMs":14.088},{"s":251,"elapsedMs":251002.305,"frames":18441,"fps":60,"mqtt":19258,"hz":73.4,"maxGapMs":13.917},{"s":252,"elapsedMs":252002.642,"frames":18515,"fps":59,"mqtt":19334,"hz":73.4,"maxGapMs":14.346},{"s":253,"elapsedMs":253002.405,"frames":18588,"fps":61,"mqtt":19410,"hz":73.5,"maxGapMs":13.953},{"s":254,"elapsedMs":254002.612,"frames":18662,"fps":59,"mqtt":19486,"hz":73.4,"maxGapMs":13.888},{"s":255,"elapsedMs":255002.632,"frames":18735,"fps":60,"mqtt":19562,"hz":73.4,"maxGapMs":13.931},{"s":256,"elapsedMs":256003.132,"frames":18809,"fps":61,"mqtt":19638,"hz":73.5,"maxGapMs":13.939},{"s":257,"elapsedMs":257002.391,"frames":18882,"fps":60,"mqtt":19714,"hz":73.6,"maxGapMs":13.925},{"s":258,"elapsedMs":258003.692,"frames":18956,"fps":60,"mqtt":19790,"hz":73.8,"maxGapMs":13.89},{"s":259,"elapsedMs":259002.337,"frames":19029,"fps":60,"mqtt":19866,"hz":73.5,"maxGapMs":13.908},{"s":260,"elapsedMs":260001.195,"frames":19103,"fps":61,"mqtt":19942,"hz":73.5,"maxGapMs":13.894},{"s":261,"elapsedMs":261002.143,"frames":19176,"fps":60,"mqtt":20018,"hz":73.4,"maxGapMs":13.893},{"s":262,"elapsedMs":262000.556,"frames":19250,"fps":60,"mqtt":20094,"hz":73.5,"maxGapMs":14.018},{"s":263,"elapsedMs":263001.203,"frames":19323,"fps":60,"mqtt":20170,"hz":73.6,"maxGapMs":13.886},{"s":264,"elapsedMs":264002.463,"frames":19397,"fps":60,"mqtt":20246,"hz":73.4,"maxGapMs":13.882},{"s":265,"elapsedMs":265003.506,"frames":19470,"fps":60,"mqtt":20322,"hz":73.5,"maxGapMs":13.89},{"s":266,"elapsedMs":266001.441,"frames":19544,"fps":60,"mqtt":20398,"hz":73.4,"maxGapMs":13.93},{"s":267,"elapsedMs":267000.323,"frames":19617,"fps":60,"mqtt":20474,"hz":73.5,"maxGapMs":13.93},{"s":268,"elapsedMs":268000.86,"frames":19691,"fps":60,"mqtt":20550,"hz":73.7,"maxGapMs":13.885},{"s":269,"elapsedMs":269004.001,"frames":19765,"fps":60,"mqtt":20626,"hz":73.5,"maxGapMs":13.894},{"s":270,"elapsedMs":270002.738,"frames":19838,"fps":59,"mqtt":20702,"hz":73.5,"maxGapMs":13.872},{"s":271,"elapsedMs":271001.994,"frames":19911,"fps":60,"mqtt":20778,"hz":73.5,"maxGapMs":13.905},{"s":272,"elapsedMs":272002.01,"frames":19985,"fps":60,"mqtt":20854,"hz":73.7,"maxGapMs":13.883},{"s":273,"elapsedMs":273003.029,"frames":20059,"fps":60,"mqtt":20930,"hz":73.5,"maxGapMs":13.906},{"s":274,"elapsedMs":274002.091,"frames":20132,"fps":61,"mqtt":21006,"hz":73.4,"maxGapMs":13.901},{"s":275,"elapsedMs":275002.446,"frames":20205,"fps":60,"mqtt":21082,"hz":73.5,"maxGapMs":13.88},{"s":276,"elapsedMs":276002.592,"frames":20279,"fps":60,"mqtt":21158,"hz":73.5,"maxGapMs":13.99},{"s":277,"elapsedMs":277002.469,"frames":20352,"fps":60,"mqtt":21234,"hz":73.6,"maxGapMs":13.866},{"s":278,"elapsedMs":278003.098,"frames":20426,"fps":59,"mqtt":21310,"hz":73.4,"maxGapMs":14.011},{"s":279,"elapsedMs":279002.371,"frames":20499,"fps":60,"mqtt":21386,"hz":73.4,"maxGapMs":13.875},{"s":280,"elapsedMs":280000.695,"frames":20573,"fps":60,"mqtt":21462,"hz":73.4,"maxGapMs":13.961},{"s":281,"elapsedMs":281001.66,"frames":20646,"fps":61,"mqtt":21538,"hz":73.4,"maxGapMs":13.966},{"s":282,"elapsedMs":282000.967,"frames":20719,"fps":59,"mqtt":21614,"hz":73.4,"maxGapMs":13.925},{"s":283,"elapsedMs":283003.126,"frames":20793,"fps":60,"mqtt":21690,"hz":73.7,"maxGapMs":13.889},{"s":284,"elapsedMs":284001.771,"frames":20867,"fps":60,"mqtt":21766,"hz":73.5,"maxGapMs":13.947},{"s":285,"elapsedMs":285000.461,"frames":20940,"fps":61,"mqtt":21842,"hz":73.4,"maxGapMs":13.886},{"s":286,"elapsedMs":286001.966,"frames":21013,"fps":60,"mqtt":21918,"hz":73.4,"maxGapMs":13.905},{"s":287,"elapsedMs":287002.272,"frames":21087,"fps":60,"mqtt":21994,"hz":73.2,"maxGapMs":14.01},{"s":288,"elapsedMs":288002.542,"frames":21160,"fps":60,"mqtt":22070,"hz":73.4,"maxGapMs":13.947},{"s":289,"elapsedMs":289001.673,"frames":21233,"fps":60,"mqtt":22146,"hz":73.5,"maxGapMs":13.891},{"s":290,"elapsedMs":290002.356,"frames":21307,"fps":59,"mqtt":22222,"hz":73.6,"maxGapMs":14.6},{"s":291,"elapsedMs":291002.674,"frames":21380,"fps":61,"mqtt":22298,"hz":73.3,"maxGapMs":13.921},{"s":292,"elapsedMs":291999.316,"frames":21454,"fps":61,"mqtt":22374,"hz":73.4,"maxGapMs":13.88},{"s":293,"elapsedMs":293003.404,"frames":21527,"fps":59,"mqtt":22450,"hz":73.4,"maxGapMs":13.932},{"s":294,"elapsedMs":294000.331,"frames":21601,"fps":61,"mqtt":22526,"hz":73.5,"maxGapMs":13.909},{"s":295,"elapsedMs":295002.656,"frames":21674,"fps":60,"mqtt":22602,"hz":73.4,"maxGapMs":13.91},{"s":296,"elapsedMs":296000.712,"frames":21747,"fps":59,"mqtt":22678,"hz":73.4,"maxGapMs":13.917},{"s":297,"elapsedMs":297000.809,"frames":21821,"fps":59,"mqtt":22754,"hz":73.5,"maxGapMs":13.885},{"s":298,"elapsedMs":298002.008,"frames":21894,"fps":61,"mqtt":22830,"hz":73.4,"maxGapMs":13.93},{"s":299,"elapsedMs":299002.767,"frames":21968,"fps":59,"mqtt":22906,"hz":73.4,"maxGapMs":13.949},{"s":300,"elapsedMs":300002.33,"frames":22041,"fps":59,"mqtt":22982,"hz":73.3,"maxGapMs":13.912},{"s":301,"elapsedMs":301000.857,"frames":22115,"fps":61,"mqtt":23058,"hz":73.6,"maxGapMs":13.878},{"s":302,"elapsedMs":302003.639,"frames":22188,"fps":59,"mqtt":23134,"hz":73.2,"maxGapMs":13.944},{"s":303,"elapsedMs":303002.155,"frames":22261,"fps":60,"mqtt":23210,"hz":73.4,"maxGapMs":14.025},{"s":304,"elapsedMs":304000.699,"frames":22335,"fps":61,"mqtt":23286,"hz":73.3,"maxGapMs":13.984},{"s":305,"elapsedMs":305000.725,"frames":22408,"fps":60,"mqtt":23362,"hz":73.4,"maxGapMs":13.89},{"s":306,"elapsedMs":306001.375,"frames":22482,"fps":59,"mqtt":23438,"hz":73.5,"maxGapMs":13.9},{"s":307,"elapsedMs":307002.192,"frames":22555,"fps":59,"mqtt":23514,"hz":73.6,"maxGapMs":13.935},{"s":308,"elapsedMs":307999.981,"frames":22629,"fps":61,"mqtt":23590,"hz":73.5,"maxGapMs":13.885},{"s":309,"elapsedMs":309002.562,"frames":22702,"fps":60,"mqtt":23666,"hz":73.6,"maxGapMs":13.941},{"s":310,"elapsedMs":310003.851,"frames":22776,"fps":59,"mqtt":23742,"hz":73.5,"maxGapMs":13.874},{"s":311,"elapsedMs":311000.219,"frames":22849,"fps":61,"mqtt":23818,"hz":73.5,"maxGapMs":14.014},{"s":312,"elapsedMs":312003.028,"frames":22923,"fps":59,"mqtt":23894,"hz":73.5,"maxGapMs":13.984},{"s":313,"elapsedMs":313000.812,"frames":22996,"fps":61,"mqtt":23970,"hz":73.5,"maxGapMs":13.94},{"s":314,"elapsedMs":314002.766,"frames":23070,"fps":59,"mqtt":24046,"hz":73.4,"maxGapMs":13.915},{"s":315,"elapsedMs":315001.734,"frames":23143,"fps":60,"mqtt":24122,"hz":73.6,"maxGapMs":13.873},{"s":316,"elapsedMs":316000.719,"frames":23217,"fps":60,"mqtt":24198,"hz":73.6,"maxGapMs":13.9},{"s":317,"elapsedMs":317002.122,"frames":23291,"fps":60,"mqtt":24274,"hz":73.6,"maxGapMs":13.898},{"s":318,"elapsedMs":318003.979,"frames":23364,"fps":60,"mqtt":24350,"hz":73.4,"maxGapMs":13.945},{"s":319,"elapsedMs":319000.373,"frames":23438,"fps":60,"mqtt":24426,"hz":73.7,"maxGapMs":13.873},{"s":320,"elapsedMs":320000.411,"frames":23511,"fps":60,"mqtt":24502,"hz":73.4,"maxGapMs":13.939},{"s":321,"elapsedMs":321001.041,"frames":23585,"fps":60,"mqtt":24578,"hz":73.6,"maxGapMs":13.911},{"s":322,"elapsedMs":321999.09,"frames":23658,"fps":60,"mqtt":24654,"hz":73.5,"maxGapMs":13.961},{"s":323,"elapsedMs":323001.06,"frames":23732,"fps":60,"mqtt":24730,"hz":73.4,"maxGapMs":13.896},{"s":324,"elapsedMs":324001.924,"frames":23805,"fps":60,"mqtt":24806,"hz":73.6,"maxGapMs":13.911},{"s":325,"elapsedMs":325002.593,"frames":23879,"fps":60,"mqtt":24882,"hz":73.3,"maxGapMs":13.916},{"s":326,"elapsedMs":326002.741,"frames":23952,"fps":60,"mqtt":24958,"hz":73.6,"maxGapMs":13.91},{"s":327,"elapsedMs":327002.467,"frames":24026,"fps":60,"mqtt":25034,"hz":73.7,"maxGapMs":13.862},{"s":328,"elapsedMs":328002.15,"frames":24099,"fps":59,"mqtt":25110,"hz":73.5,"maxGapMs":13.906},{"s":329,"elapsedMs":329003.556,"frames":24173,"fps":59,"mqtt":25186,"hz":73.6,"maxGapMs":13.881},{"s":330,"elapsedMs":330002.774,"frames":24246,"fps":61,"mqtt":25262,"hz":73.3,"maxGapMs":13.908},{"s":331,"elapsedMs":331003.159,"frames":24320,"fps":60,"mqtt":25338,"hz":73.6,"maxGapMs":13.911},{"s":332,"elapsedMs":332003.201,"frames":24393,"fps":59,"mqtt":25414,"hz":73.4,"maxGapMs":13.958},{"s":333,"elapsedMs":333002.564,"frames":24467,"fps":60,"mqtt":25490,"hz":73.6,"maxGapMs":13.908},{"s":334,"elapsedMs":334002.319,"frames":24540,"fps":61,"mqtt":25566,"hz":73.5,"maxGapMs":13.891},{"s":335,"elapsedMs":335002.514,"frames":24614,"fps":59,"mqtt":25642,"hz":73.4,"maxGapMs":13.905},{"s":336,"elapsedMs":336000.973,"frames":24687,"fps":61,"mqtt":25718,"hz":73.5,"maxGapMs":13.877},{"s":337,"elapsedMs":337001.482,"frames":24761,"fps":60,"mqtt":25794,"hz":73.6,"maxGapMs":13.928},{"s":338,"elapsedMs":338003.433,"frames":24835,"fps":60,"mqtt":25870,"hz":73.4,"maxGapMs":13.949},{"s":339,"elapsedMs":339003.255,"frames":24908,"fps":60,"mqtt":25946,"hz":73.6,"maxGapMs":13.917},{"s":340,"elapsedMs":340003.695,"frames":24981,"fps":59,"mqtt":26022,"hz":73.4,"maxGapMs":13.93},{"s":341,"elapsedMs":341000.329,"frames":25055,"fps":61,"mqtt":26098,"hz":73.3,"maxGapMs":14.063},{"s":342,"elapsedMs":342001.453,"frames":25128,"fps":60,"mqtt":26174,"hz":73.3,"maxGapMs":13.934},{"s":343,"elapsedMs":343002.638,"frames":25201,"fps":59,"mqtt":26250,"hz":73.3,"maxGapMs":13.915},{"s":344,"elapsedMs":344003.92,"frames":25275,"fps":60,"mqtt":26326,"hz":73.5,"maxGapMs":13.885},{"s":345,"elapsedMs":345001.375,"frames":25348,"fps":60,"mqtt":26402,"hz":73.4,"maxGapMs":13.93},{"s":346,"elapsedMs":346002.401,"frames":25422,"fps":61,"mqtt":26478,"hz":73.5,"maxGapMs":14.014},{"s":347,"elapsedMs":347002.243,"frames":25495,"fps":59,"mqtt":26554,"hz":73.5,"maxGapMs":13.885},{"s":348,"elapsedMs":348003.161,"frames":25569,"fps":61,"mqtt":26630,"hz":73.6,"maxGapMs":13.96},{"s":349,"elapsedMs":349002.764,"frames":25642,"fps":60,"mqtt":26706,"hz":73.4,"maxGapMs":13.896},{"s":350,"elapsedMs":350004.683,"frames":25716,"fps":60,"mqtt":26782,"hz":73.5,"maxGapMs":13.903},{"s":351,"elapsedMs":351002.791,"frames":25789,"fps":59,"mqtt":26858,"hz":73.4,"maxGapMs":15.937},{"s":352,"elapsedMs":352001.208,"frames":25863,"fps":60,"mqtt":26934,"hz":73.5,"maxGapMs":13.904},{"s":353,"elapsedMs":353003.146,"frames":25936,"fps":60,"mqtt":27010,"hz":73.3,"maxGapMs":13.93},{"s":354,"elapsedMs":354002.102,"frames":26009,"fps":60,"mqtt":27086,"hz":73.4,"maxGapMs":13.939},{"s":355,"elapsedMs":355000.587,"frames":26083,"fps":60,"mqtt":27162,"hz":73.5,"maxGapMs":13.925},{"s":356,"elapsedMs":356003.902,"frames":26156,"fps":59,"mqtt":27238,"hz":73.3,"maxGapMs":14.081},{"s":357,"elapsedMs":357000.497,"frames":26230,"fps":61,"mqtt":27314,"hz":73.5,"maxGapMs":13.904},{"s":358,"elapsedMs":358001.398,"frames":26303,"fps":59,"mqtt":27390,"hz":73.6,"maxGapMs":13.923},{"s":359,"elapsedMs":359000.478,"frames":26377,"fps":61,"mqtt":27466,"hz":73.5,"maxGapMs":13.972},{"s":360,"elapsedMs":360004.457,"frames":26450,"fps":59,"mqtt":27542,"hz":73.3,"maxGapMs":14.104},{"s":361,"elapsedMs":361002.759,"frames":26524,"fps":61,"mqtt":27618,"hz":73.4,"maxGapMs":13.89},{"s":362,"elapsedMs":362002.841,"frames":26597,"fps":61,"mqtt":27694,"hz":73.5,"maxGapMs":13.88},{"s":363,"elapsedMs":363003.404,"frames":26670,"fps":60,"mqtt":27770,"hz":73.3,"maxGapMs":13.954},{"s":364,"elapsedMs":364000.293,"frames":26744,"fps":60,"mqtt":27846,"hz":73.4,"maxGapMs":13.923},{"s":365,"elapsedMs":365002.932,"frames":26817,"fps":59,"mqtt":27922,"hz":73.5,"maxGapMs":13.91},{"s":366,"elapsedMs":366002.144,"frames":26891,"fps":61,"mqtt":27998,"hz":73.5,"maxGapMs":13.933},{"s":367,"elapsedMs":367002.16,"frames":26964,"fps":60,"mqtt":28074,"hz":73.5,"maxGapMs":13.908},{"s":368,"elapsedMs":368000.006,"frames":27038,"fps":59,"mqtt":28150,"hz":73.5,"maxGapMs":13.901},{"s":369,"elapsedMs":369002.136,"frames":27111,"fps":61,"mqtt":28226,"hz":73.4,"maxGapMs":14.037},{"s":370,"elapsedMs":370001.752,"frames":27185,"fps":60,"mqtt":28302,"hz":73.5,"maxGapMs":13.939},{"s":371,"elapsedMs":371002.471,"frames":27258,"fps":60,"mqtt":28378,"hz":73.6,"maxGapMs":13.944},{"s":372,"elapsedMs":372002.006,"frames":27332,"fps":60,"mqtt":28454,"hz":73.5,"maxGapMs":13.894},{"s":373,"elapsedMs":373002.478,"frames":27405,"fps":59,"mqtt":28530,"hz":73.5,"maxGapMs":14.057},{"s":374,"elapsedMs":374000.626,"frames":27479,"fps":61,"mqtt":28606,"hz":73.5,"maxGapMs":13.944},{"s":375,"elapsedMs":375002.041,"frames":27552,"fps":60,"mqtt":28682,"hz":73.5,"maxGapMs":13.902},{"s":376,"elapsedMs":376002.775,"frames":27626,"fps":60,"mqtt":28758,"hz":73.5,"maxGapMs":14.029},{"s":377,"elapsedMs":377003.223,"frames":27699,"fps":60,"mqtt":28834,"hz":73.5,"maxGapMs":13.903},{"s":378,"elapsedMs":378000.846,"frames":27773,"fps":59,"mqtt":28910,"hz":73.5,"maxGapMs":13.947},{"s":379,"elapsedMs":379002.098,"frames":27846,"fps":59,"mqtt":28986,"hz":73.4,"maxGapMs":13.917},{"s":380,"elapsedMs":380002.333,"frames":27919,"fps":61,"mqtt":29062,"hz":73.2,"maxGapMs":13.921},{"s":381,"elapsedMs":381000.403,"frames":27993,"fps":59,"mqtt":29138,"hz":73.5,"maxGapMs":13.908},{"s":382,"elapsedMs":382002.43,"frames":28066,"fps":61,"mqtt":29214,"hz":73.5,"maxGapMs":13.895},{"s":383,"elapsedMs":383002.727,"frames":28140,"fps":60,"mqtt":29290,"hz":73.3,"maxGapMs":13.938},{"s":384,"elapsedMs":384003.36,"frames":28213,"fps":60,"mqtt":29366,"hz":73.4,"maxGapMs":13.976},{"s":385,"elapsedMs":385003.01,"frames":28286,"fps":59,"mqtt":29442,"hz":73.5,"maxGapMs":13.92},{"s":386,"elapsedMs":386002.4,"frames":28360,"fps":60,"mqtt":29518,"hz":73.3,"maxGapMs":13.907},{"s":387,"elapsedMs":387001.971,"frames":28433,"fps":60,"mqtt":29594,"hz":73.5,"maxGapMs":13.875},{"s":388,"elapsedMs":388001.296,"frames":28507,"fps":60,"mqtt":29670,"hz":73.5,"maxGapMs":13.959},{"s":389,"elapsedMs":389002.677,"frames":28580,"fps":60,"mqtt":29746,"hz":73.3,"maxGapMs":13.887},{"s":390,"elapsedMs":390003.007,"frames":28653,"fps":60,"mqtt":29822,"hz":73.4,"maxGapMs":14.024},{"s":391,"elapsedMs":391002.109,"frames":28727,"fps":60,"mqtt":29898,"hz":73.3,"maxGapMs":14.033},{"s":392,"elapsedMs":392002.298,"frames":28800,"fps":61,"mqtt":29974,"hz":73.5,"maxGapMs":13.871},{"s":393,"elapsedMs":393001.468,"frames":28874,"fps":60,"mqtt":30050,"hz":73.4,"maxGapMs":13.895},{"s":394,"elapsedMs":394002.776,"frames":28947,"fps":60,"mqtt":30126,"hz":73.5,"maxGapMs":13.888},{"s":395,"elapsedMs":395002.464,"frames":29021,"fps":59,"mqtt":30202,"hz":73.5,"maxGapMs":13.906},{"s":396,"elapsedMs":396002.157,"frames":29094,"fps":61,"mqtt":30278,"hz":73.5,"maxGapMs":13.961},{"s":397,"elapsedMs":397001.296,"frames":29168,"fps":61,"mqtt":30354,"hz":73.5,"maxGapMs":13.926},{"s":398,"elapsedMs":398002.243,"frames":29241,"fps":60,"mqtt":30430,"hz":73.6,"maxGapMs":13.947},{"s":399,"elapsedMs":399000.282,"frames":29315,"fps":60,"mqtt":30506,"hz":73.6,"maxGapMs":13.96},{"s":400,"elapsedMs":400003.071,"frames":29388,"fps":60,"mqtt":30582,"hz":73.4,"maxGapMs":14.018},{"s":401,"elapsedMs":401000.675,"frames":29461,"fps":59,"mqtt":30658,"hz":73.4,"maxGapMs":13.97},{"s":402,"elapsedMs":402003.81,"frames":29535,"fps":61,"mqtt":30734,"hz":73.6,"maxGapMs":13.919},{"s":403,"elapsedMs":403002.065,"frames":29609,"fps":59,"mqtt":30810,"hz":73.4,"maxGapMs":13.978},{"s":404,"elapsedMs":404001.991,"frames":29682,"fps":61,"mqtt":30886,"hz":73.5,"maxGapMs":13.888},{"s":405,"elapsedMs":405002.623,"frames":29755,"fps":60,"mqtt":30962,"hz":73.3,"maxGapMs":13.913},{"s":406,"elapsedMs":405999.828,"frames":29829,"fps":60,"mqtt":31038,"hz":73.5,"maxGapMs":13.942},{"s":407,"elapsedMs":407000.906,"frames":29902,"fps":59,"mqtt":31114,"hz":73.5,"maxGapMs":14.053},{"s":408,"elapsedMs":408002.577,"frames":29976,"fps":59,"mqtt":31190,"hz":73.5,"maxGapMs":13.884},{"s":409,"elapsedMs":409002.532,"frames":30049,"fps":61,"mqtt":31266,"hz":73.4,"maxGapMs":14.771},{"s":410,"elapsedMs":410001.684,"frames":30123,"fps":59,"mqtt":31342,"hz":73.6,"maxGapMs":14.054},{"s":411,"elapsedMs":411002.216,"frames":30196,"fps":60,"mqtt":31418,"hz":73.5,"maxGapMs":13.874},{"s":412,"elapsedMs":412000.714,"frames":30270,"fps":61,"mqtt":31494,"hz":73.4,"maxGapMs":13.966},{"s":413,"elapsedMs":413002.998,"frames":30343,"fps":59,"mqtt":31570,"hz":73.5,"maxGapMs":13.953},{"s":414,"elapsedMs":414001.842,"frames":30417,"fps":61,"mqtt":31646,"hz":73.4,"maxGapMs":13.881},{"s":415,"elapsedMs":415002.719,"frames":30490,"fps":60,"mqtt":31722,"hz":73.4,"maxGapMs":13.988},{"s":416,"elapsedMs":416001.794,"frames":30563,"fps":59,"mqtt":31798,"hz":73.3,"maxGapMs":13.928},{"s":417,"elapsedMs":417001.853,"frames":30637,"fps":59,"mqtt":31874,"hz":73.2,"maxGapMs":13.943},{"s":418,"elapsedMs":418003.42,"frames":30710,"fps":61,"mqtt":31950,"hz":73.6,"maxGapMs":14.081},{"s":419,"elapsedMs":419001.175,"frames":30784,"fps":60,"mqtt":32026,"hz":73.4,"maxGapMs":13.937},{"s":420,"elapsedMs":420003.172,"frames":30857,"fps":60,"mqtt":32102,"hz":73.7,"maxGapMs":13.892}]}</script>
+    <!-- prettier-ignore -->
+    <script type="application/json" id="baseline">{"startedAt":"2026-12-28T06:36:34.542Z","exeSha256":"5b7dd923eab01c70103e23bc64db668923b711cc40181d56fe5ceb371b111ceb","trainingNode":"v24.19.0","simulationSha256":{"mqtt-2027.mjs":"ea3448feb9192d1f830f5d1149c06d731ecf68d6ce5aba973ae374a2943c1414","season27-state.mjs":"4ea3c47438a0d273b8f8ff6ba57132a7f75f1d9fcfd005bc6d282c23a35bf9e0","simulation-clock.mjs":"1c08637c6587730f2675c7ca1e53cbb2562a0596a2fa80bf4b51a2a7bc0601a0"},"fixture":{"source":"arena27.hevc","bytes":6800109,"accessUnits":600,"sha256":"c2f6e478d1472df6a7576c762282a0e6a7bcad739f43cac7ad625a38f10a84c4"},"byteHz":50,"fullRecording":true,"seconds":420,"video":{"视频尺寸":"1920 × 1080","绘制帧率":"60 FPS","距上帧":"20 ms","解码帧":"25239","解码丢弃":"0","解码队列":"0","收到分片":"218050","重组完成":"25233","过期帧":"0","迟到分片":"0","参数集":"已收到","解码恢复":"0","后端排队":"0.0 ms","重组到前端":"1.0 ms","重组到绘制":"1.5 ms","平均绘制耗时¹":"3.0 ms","P95 耗时¹":"5.7 ms","P99 耗时¹":"14.0 ms","最大绘制耗时¹":"166.8 ms","超两帧周期¹":"30","绘制间隔 > 50 ms":"4","最长绘制间隔":"181.1 ms","后端积压丢帧":"0","后端超时丢帧":"0","后端队列峰值":"2","后端待取帧":"0","队列峰值":"4","待输出帧":"0","最早待输出帧":"—","队列等待次数":"2","最长队列等待":"31.7 ms","重置时未输出":"0"},"errors":[],"samples":[{"s":1,"fps":35,"mqtt":161},{"s":2,"fps":67,"mqtt":240,"elapsed":2005,"heapMiB":14,"packets":1252,"complete":156,"drop":0,"expired":0,"stale":0,"queuePeak":2,"malformed":0,"late":0,"receiveErrors":0,"unfinished":0},{"s":3,"fps":59,"mqtt":320},{"s":4,"fps":60,"mqtt":398},{"s":5,"fps":61,"mqtt":478},{"s":6,"fps":59,"mqtt":556},{"s":7,"fps":61,"mqtt":636},{"s":8,"fps":60,"mqtt":714},{"s":9,"fps":60,"mqtt":796},{"s":10,"fps":59,"mqtt":876},{"s":11,"fps":61,"mqtt":956},{"s":12,"fps":59,"mqtt":1036},{"s":13,"fps":61,"mqtt":1116},{"s":14,"fps":60,"mqtt":1197},{"s":15,"fps":59,"mqtt":1277,"elapsed":15011,"heapMiB":13,"packets":8051,"complete":937,"drop":0,"expired":0,"stale":0,"queuePeak":2,"malformed":0,"late":0,"receiveErrors":0,"unfinished":0},{"s":16,"fps":60,"mqtt":1357},{"s":17,"fps":61,"mqtt":1436},{"s":18,"fps":60,"mqtt":1517},{"s":19,"fps":60,"mqtt":1597},{"s":20,"fps":59,"mqtt":1678},{"s":21,"fps":60,"mqtt":1758},{"s":22,"fps":61,"mqtt":1838},{"s":23,"fps":59,"mqtt":1917},{"s":24,"fps":61,"mqtt":1997},{"s":25,"fps":59,"mqtt":2077},{"s":26,"fps":61,"mqtt":2157},{"s":27,"fps":61,"mqtt":2238},{"s":28,"fps":59,"mqtt":2318},{"s":29,"fps":60,"mqtt":2398},{"s":30,"fps":60,"mqtt":2477,"elapsed":30015,"heapMiB":24,"packets":15821,"complete":1837,"drop":0,"expired":0,"stale":0,"queuePeak":2,"malformed":0,"late":0,"receiveErrors":0,"unfinished":0},{"s":31,"fps":60,"mqtt":2556},{"s":32,"fps":61,"mqtt":2635},{"s":33,"fps":59,"mqtt":2713},{"s":34,"fps":61,"mqtt":2793},{"s":35,"fps":61,"mqtt":2872},{"s":36,"fps":59,"mqtt":2950},{"s":37,"fps":60,"mqtt":3030},{"s":38,"fps":60,"mqtt":3108},{"s":39,"fps":60,"mqtt":3189},{"s":40,"fps":61,"mqtt":3268},{"s":41,"fps":60,"mqtt":3346},{"s":42,"fps":60,"mqtt":3426},{"s":43,"fps":59,"mqtt":3504},{"s":44,"fps":60,"mqtt":3584},{"s":45,"fps":61,"mqtt":3663,"elapsed":45015,"heapMiB":34,"packets":23609,"complete":2737,"drop":0,"expired":0,"stale":0,"queuePeak":2,"malformed":0,"late":0,"receiveErrors":0,"unfinished":0},{"s":46,"fps":59,"mqtt":3742},{"s":47,"fps":59,"mqtt":3821},{"s":48,"fps":60,"mqtt":3899},{"s":49,"fps":60,"mqtt":3980},{"s":50,"fps":60,"mqtt":4058},{"s":51,"fps":60,"mqtt":4137},{"s":52,"fps":60,"mqtt":4216},{"s":53,"fps":61,"mqtt":4295},{"s":54,"fps":61,"mqtt":4375},{"s":55,"fps":59,"mqtt":4454},{"s":56,"fps":60,"mqtt":4532},{"s":57,"fps":60,"mqtt":4612},{"s":58,"fps":60,"mqtt":4690},{"s":59,"fps":60,"mqtt":4770},{"s":60,"fps":60,"mqtt":4849,"elapsed":60014,"heapMiB":22,"packets":31372,"complete":3636,"drop":0,"expired":0,"stale":0,"queuePeak":2,"malformed":0,"late":0,"receiveErrors":0,"unfinished":0},{"s":61,"fps":60,"mqtt":4928},{"s":62,"fps":60,"mqtt":5006},{"s":63,"fps":60,"mqtt":5085},{"s":64,"fps":60,"mqtt":5164},{"s":65,"fps":60,"mqtt":5244},{"s":66,"fps":60,"mqtt":5322},{"s":67,"fps":60,"mqtt":5402},{"s":68,"fps":60,"mqtt":5480},{"s":69,"fps":60,"mqtt":5560},{"s":70,"fps":60,"mqtt":5639},{"s":71,"fps":60,"mqtt":5718},{"s":72,"fps":60,"mqtt":5796},{"s":73,"fps":60,"mqtt":5876},{"s":74,"fps":60,"mqtt":5955},{"s":75,"fps":60,"mqtt":6034,"elapsed":75007,"heapMiB":28,"packets":39159,"complete":4536,"drop":0,"expired":0,"stale":0,"queuePeak":2,"malformed":0,"late":0,"receiveErrors":0,"unfinished":0},{"s":76,"fps":60,"mqtt":6113},{"s":77,"fps":60,"mqtt":6191},{"s":78,"fps":60,"mqtt":6270},{"s":79,"fps":60,"mqtt":6350},{"s":80,"fps":60,"mqtt":6428},{"s":81,"fps":60,"mqtt":6508},{"s":82,"fps":60,"mqtt":6587},{"s":83,"fps":60,"mqtt":6666},{"s":84,"fps":60,"mqtt":6745},{"s":85,"fps":60,"mqtt":6824},{"s":86,"fps":60,"mqtt":6902},{"s":87,"fps":60,"mqtt":6981},{"s":88,"fps":60,"mqtt":7060},{"s":89,"fps":60,"mqtt":7140},{"s":90,"fps":60,"mqtt":7218,"elapsed":90004,"heapMiB":27,"packets":46930,"complete":5436,"drop":0,"expired":0,"stale":0,"queuePeak":2,"malformed":0,"late":0,"receiveErrors":0,"unfinished":0},{"s":91,"fps":60,"mqtt":7298},{"s":92,"fps":60,"mqtt":7376},{"s":93,"fps":60,"mqtt":7456},{"s":94,"fps":60,"mqtt":7535},{"s":95,"fps":60,"mqtt":7614},{"s":96,"fps":60,"mqtt":7693},{"s":97,"fps":60,"mqtt":7771},{"s":98,"fps":60,"mqtt":7851},{"s":99,"fps":60,"mqtt":7929},{"s":100,"fps":60,"mqtt":8008},{"s":101,"fps":60,"mqtt":8088},{"s":102,"fps":60,"mqtt":8167},{"s":103,"fps":60,"mqtt":8246},{"s":104,"fps":60,"mqtt":8324},{"s":105,"fps":60,"mqtt":8404,"elapsed":105016,"heapMiB":37,"packets":54717,"complete":6336,"drop":0,"expired":0,"stale":0,"queuePeak":2,"malformed":0,"late":0,"receiveErrors":0,"unfinished":0},{"s":106,"fps":60,"mqtt":8482},{"s":107,"fps":60,"mqtt":8561},{"s":108,"fps":60,"mqtt":8641},{"s":109,"fps":60,"mqtt":8719},{"s":110,"fps":60,"mqtt":8798},{"s":111,"fps":60,"mqtt":8878},{"s":112,"fps":60,"mqtt":8956},{"s":113,"fps":60,"mqtt":9036},{"s":114,"fps":60,"mqtt":9114},{"s":115,"fps":60,"mqtt":9194},{"s":116,"fps":60,"mqtt":9273},{"s":117,"fps":60,"mqtt":9351},{"s":118,"fps":60,"mqtt":9431},{"s":119,"fps":60,"mqtt":9509},{"s":120,"fps":59,"mqtt":9589,"elapsed":120012,"heapMiB":43,"packets":62488,"complete":7236,"drop":0,"expired":0,"stale":0,"queuePeak":2,"malformed":0,"late":0,"receiveErrors":0,"unfinished":0},{"s":121,"fps":61,"mqtt":9667},{"s":122,"fps":60,"mqtt":9747},{"s":123,"fps":60,"mqtt":9826},{"s":124,"fps":60,"mqtt":9905},{"s":125,"fps":60,"mqtt":9984},{"s":126,"fps":60,"mqtt":10063},{"s":127,"fps":60,"mqtt":10142},{"s":128,"fps":60,"mqtt":10221},{"s":129,"fps":60,"mqtt":10300},{"s":130,"fps":60,"mqtt":10379},{"s":131,"fps":60,"mqtt":10458},{"s":132,"fps":60,"mqtt":10536},{"s":133,"fps":60,"mqtt":10616},{"s":134,"fps":60,"mqtt":10694},{"s":135,"fps":60,"mqtt":10773,"elapsed":135004,"heapMiB":23,"packets":70275,"complete":8136,"drop":0,"expired":0,"stale":0,"queuePeak":2,"malformed":0,"late":0,"receiveErrors":0,"unfinished":0},{"s":136,"fps":60,"mqtt":10853},{"s":137,"fps":60,"mqtt":10932},{"s":138,"fps":60,"mqtt":11011},{"s":139,"fps":60,"mqtt":11090},{"s":140,"fps":60,"mqtt":11169},{"s":141,"fps":55,"mqtt":11247},{"s":142,"fps":65,"mqtt":11326},{"s":143,"fps":60,"mqtt":11406},{"s":144,"fps":60,"mqtt":11485},{"s":145,"fps":60,"mqtt":11563},{"s":146,"fps":60,"mqtt":11643},{"s":147,"fps":60,"mqtt":11722},{"s":148,"fps":60,"mqtt":11801},{"s":149,"fps":60,"mqtt":11879},{"s":150,"fps":60,"mqtt":11958,"elapsed":150005,"heapMiB":27,"packets":78046,"complete":9036,"drop":0,"expired":0,"stale":0,"queuePeak":2,"malformed":0,"late":0,"receiveErrors":0,"unfinished":0},{"s":151,"fps":60,"mqtt":12037},{"s":152,"fps":60,"mqtt":12117},{"s":153,"fps":60,"mqtt":12196},{"s":154,"fps":60,"mqtt":12275},{"s":155,"fps":60,"mqtt":12354},{"s":156,"fps":60,"mqtt":12432},{"s":157,"fps":59,"mqtt":12511},{"s":158,"fps":61,"mqtt":12591},{"s":159,"fps":60,"mqtt":12670},{"s":160,"fps":60,"mqtt":12748},{"s":161,"fps":60,"mqtt":12828},{"s":162,"fps":60,"mqtt":12907},{"s":163,"fps":60,"mqtt":12985},{"s":164,"fps":59,"mqtt":13065},{"s":165,"fps":61,"mqtt":13144,"elapsed":165021,"heapMiB":47,"packets":85833,"complete":9936,"drop":0,"expired":0,"stale":0,"queuePeak":2,"malformed":0,"late":0,"receiveErrors":0,"unfinished":0},{"s":166,"fps":60,"mqtt":13222},{"s":167,"fps":60,"mqtt":13301},{"s":168,"fps":59,"mqtt":13381},{"s":169,"fps":59,"mqtt":13459},{"s":170,"fps":60,"mqtt":13538},{"s":171,"fps":61,"mqtt":13618},{"s":172,"fps":59,"mqtt":13697},{"s":173,"fps":60,"mqtt":13775},{"s":174,"fps":60,"mqtt":13855},{"s":175,"fps":60,"mqtt":13933},{"s":176,"fps":60,"mqtt":14013},{"s":177,"fps":60,"mqtt":14092},{"s":178,"fps":60,"mqtt":14170},{"s":179,"fps":60,"mqtt":14250},{"s":180,"fps":60,"mqtt":14328,"elapsed":180004,"heapMiB":27,"packets":93598,"complete":10835,"drop":0,"expired":0,"stale":0,"queuePeak":2,"malformed":0,"late":0,"receiveErrors":0,"unfinished":0},{"s":181,"fps":60,"mqtt":14407},{"s":182,"fps":60,"mqtt":14487},{"s":183,"fps":60,"mqtt":14566},{"s":184,"fps":60,"mqtt":14645},{"s":185,"fps":60,"mqtt":14724},{"s":186,"fps":60,"mqtt":14802},{"s":187,"fps":60,"mqtt":14881},{"s":188,"fps":60,"mqtt":14960},{"s":189,"fps":60,"mqtt":15038},{"s":190,"fps":60,"mqtt":15118},{"s":191,"fps":60,"mqtt":15196},{"s":192,"fps":60,"mqtt":15276},{"s":193,"fps":60,"mqtt":15354},{"s":194,"fps":60,"mqtt":15433},{"s":195,"fps":60,"mqtt":15513,"elapsed":195016,"heapMiB":38,"packets":101383,"complete":11735,"drop":0,"expired":0,"stale":0,"queuePeak":2,"malformed":0,"late":0,"receiveErrors":0,"unfinished":0},{"s":196,"fps":60,"mqtt":15592},{"s":197,"fps":60,"mqtt":15670},{"s":198,"fps":60,"mqtt":15750},{"s":199,"fps":60,"mqtt":15829},{"s":200,"fps":60,"mqtt":15908},{"s":201,"fps":60,"mqtt":15987},{"s":202,"fps":60,"mqtt":16066},{"s":203,"fps":60,"mqtt":16144},{"s":204,"fps":60,"mqtt":16224},{"s":205,"fps":60,"mqtt":16303},{"s":206,"fps":60,"mqtt":16381},{"s":207,"fps":60,"mqtt":16461},{"s":208,"fps":60,"mqtt":16539},{"s":209,"fps":59,"mqtt":16619},{"s":210,"fps":61,"mqtt":16697,"elapsed":210003,"heapMiB":50,"packets":109150,"complete":12634,"drop":0,"expired":0,"stale":0,"queuePeak":2,"malformed":0,"late":0,"receiveErrors":0,"unfinished":0},{"s":211,"fps":59,"mqtt":16775},{"s":212,"fps":60,"mqtt":16855},{"s":213,"fps":60,"mqtt":16933},{"s":214,"fps":61,"mqtt":17012},{"s":215,"fps":60,"mqtt":17092},{"s":216,"fps":60,"mqtt":17170},{"s":217,"fps":59,"mqtt":17250},{"s":218,"fps":61,"mqtt":17328},{"s":219,"fps":59,"mqtt":17407},{"s":220,"fps":60,"mqtt":17487},{"s":221,"fps":60,"mqtt":17565},{"s":222,"fps":60,"mqtt":17644},{"s":223,"fps":60,"mqtt":17724},{"s":224,"fps":60,"mqtt":17803},{"s":225,"fps":60,"mqtt":17882,"elapsed":225010,"heapMiB":52,"packets":116933,"complete":13534,"drop":0,"expired":0,"stale":0,"queuePeak":2,"malformed":0,"late":0,"receiveErrors":0,"unfinished":0},{"s":226,"fps":60,"mqtt":17961},{"s":227,"fps":61,"mqtt":18039},{"s":228,"fps":59,"mqtt":18118},{"s":229,"fps":60,"mqtt":18196},{"s":230,"fps":60,"mqtt":18275},{"s":231,"fps":59,"mqtt":18354},{"s":232,"fps":60,"mqtt":18433},{"s":233,"fps":60,"mqtt":18512},{"s":234,"fps":61,"mqtt":18591},{"s":235,"fps":60,"mqtt":18671},{"s":236,"fps":60,"mqtt":18749},{"s":237,"fps":60,"mqtt":18828},{"s":238,"fps":60,"mqtt":18907},{"s":239,"fps":60,"mqtt":18986},{"s":240,"fps":60,"mqtt":19065,"elapsed":240007,"heapMiB":49,"packets":124708,"complete":14434,"drop":0,"expired":0,"stale":0,"queuePeak":2,"malformed":0,"late":0,"receiveErrors":0,"unfinished":0},{"s":241,"fps":60,"mqtt":19144},{"s":242,"fps":59,"mqtt":19224},{"s":243,"fps":60,"mqtt":19302},{"s":244,"fps":60,"mqtt":19381},{"s":245,"fps":60,"mqtt":19461},{"s":246,"fps":61,"mqtt":19540},{"s":247,"fps":60,"mqtt":19618},{"s":248,"fps":60,"mqtt":19698},{"s":249,"fps":59,"mqtt":19776},{"s":250,"fps":61,"mqtt":19855},{"s":251,"fps":60,"mqtt":19935},{"s":252,"fps":59,"mqtt":20013},{"s":253,"fps":59,"mqtt":20092},{"s":254,"fps":61,"mqtt":20171},{"s":255,"fps":60,"mqtt":20250,"elapsed":255004,"heapMiB":29,"packets":132483,"complete":15333,"drop":0,"expired":0,"stale":0,"queuePeak":2,"malformed":0,"late":0,"receiveErrors":0,"unfinished":0},{"s":256,"fps":60,"mqtt":20329},{"s":257,"fps":60,"mqtt":20408},{"s":258,"fps":60,"mqtt":20487},{"s":259,"fps":60,"mqtt":20566},{"s":260,"fps":59,"mqtt":20645},{"s":261,"fps":60,"mqtt":20723},{"s":262,"fps":61,"mqtt":20803},{"s":263,"fps":60,"mqtt":20882},{"s":264,"fps":59,"mqtt":20962},{"s":265,"fps":60,"mqtt":21041},{"s":266,"fps":60,"mqtt":21119},{"s":267,"fps":60,"mqtt":21199},{"s":268,"fps":60,"mqtt":21278},{"s":269,"fps":60,"mqtt":21356},{"s":270,"fps":60,"mqtt":21435,"elapsed":270007,"heapMiB":50,"packets":140260,"complete":16233,"drop":0,"expired":0,"stale":0,"queuePeak":2,"malformed":0,"late":0,"receiveErrors":0,"unfinished":0},{"s":271,"fps":61,"mqtt":21514},{"s":272,"fps":59,"mqtt":21593},{"s":273,"fps":60,"mqtt":21672},{"s":274,"fps":60,"mqtt":21752},{"s":275,"fps":60,"mqtt":21830},{"s":276,"fps":61,"mqtt":21909},{"s":277,"fps":59,"mqtt":21988},{"s":278,"fps":60,"mqtt":22066},{"s":279,"fps":60,"mqtt":22146},{"s":280,"fps":60,"mqtt":22224},{"s":281,"fps":60,"mqtt":22303},{"s":282,"fps":61,"mqtt":22382},{"s":283,"fps":59,"mqtt":22461},{"s":284,"fps":60,"mqtt":22541},{"s":285,"fps":60,"mqtt":22619,"elapsed":285010,"heapMiB":31,"packets":148041,"complete":17133,"drop":0,"expired":0,"stale":0,"queuePeak":2,"malformed":0,"late":0,"receiveErrors":0,"unfinished":0},{"s":286,"fps":60,"mqtt":22699},{"s":287,"fps":60,"mqtt":22777},{"s":288,"fps":60,"mqtt":22857},{"s":289,"fps":60,"mqtt":22935},{"s":290,"fps":60,"mqtt":23015},{"s":291,"fps":61,"mqtt":23093},{"s":292,"fps":59,"mqtt":23172},{"s":293,"fps":59,"mqtt":23251},{"s":294,"fps":60,"mqtt":23331},{"s":295,"fps":60,"mqtt":23409},{"s":296,"fps":60,"mqtt":23488},{"s":297,"fps":60,"mqtt":23567},{"s":298,"fps":60,"mqtt":23646},{"s":299,"fps":60,"mqtt":23725},{"s":300,"fps":60,"mqtt":23804,"elapsed":300009,"heapMiB":45,"packets":155818,"complete":18033,"drop":0,"expired":0,"stale":0,"queuePeak":2,"malformed":0,"late":0,"receiveErrors":0,"unfinished":0},{"s":301,"fps":60,"mqtt":23883},{"s":302,"fps":60,"mqtt":23962},{"s":303,"fps":60,"mqtt":24041},{"s":304,"fps":60,"mqtt":24120},{"s":305,"fps":60,"mqtt":24199},{"s":306,"fps":60,"mqtt":24279},{"s":307,"fps":60,"mqtt":24356},{"s":308,"fps":60,"mqtt":24436},{"s":309,"fps":60,"mqtt":24514},{"s":310,"fps":60,"mqtt":24593},{"s":311,"fps":61,"mqtt":24672},{"s":312,"fps":59,"mqtt":24751},{"s":313,"fps":61,"mqtt":24830},{"s":314,"fps":59,"mqtt":24910},{"s":315,"fps":60,"mqtt":24989,"elapsed":315016,"heapMiB":26,"packets":163607,"complete":18934,"drop":0,"expired":0,"stale":0,"queuePeak":2,"malformed":0,"late":0,"receiveErrors":0,"unfinished":0},{"s":316,"fps":60,"mqtt":25068},{"s":317,"fps":60,"mqtt":25146},{"s":318,"fps":60,"mqtt":25225},{"s":319,"fps":60,"mqtt":25304},{"s":320,"fps":60,"mqtt":25383},{"s":321,"fps":60,"mqtt":25462},{"s":322,"fps":60,"mqtt":25541},{"s":323,"fps":60,"mqtt":25620},{"s":324,"fps":60,"mqtt":25699},{"s":325,"fps":60,"mqtt":25778},{"s":326,"fps":60,"mqtt":25856},{"s":327,"fps":61,"mqtt":25935},{"s":328,"fps":59,"mqtt":26014},{"s":329,"fps":60,"mqtt":26093},{"s":330,"fps":60,"mqtt":26172,"elapsed":330010,"heapMiB":43,"packets":171376,"complete":19833,"drop":0,"expired":0,"stale":0,"queuePeak":2,"malformed":0,"late":0,"receiveErrors":0,"unfinished":0},{"s":331,"fps":60,"mqtt":26251},{"s":332,"fps":60,"mqtt":26330},{"s":333,"fps":60,"mqtt":26409},{"s":334,"fps":59,"mqtt":26489},{"s":335,"fps":61,"mqtt":26567},{"s":336,"fps":59,"mqtt":26646},{"s":337,"fps":61,"mqtt":26725},{"s":338,"fps":59,"mqtt":26804},{"s":339,"fps":59,"mqtt":26883},{"s":340,"fps":60,"mqtt":26962},{"s":341,"fps":60,"mqtt":27041},{"s":342,"fps":61,"mqtt":27120},{"s":343,"fps":59,"mqtt":27199},{"s":344,"fps":61,"mqtt":27278},{"s":345,"fps":60,"mqtt":27357,"elapsed":345012,"heapMiB":42,"packets":179157,"complete":20733,"drop":0,"expired":0,"stale":0,"queuePeak":2,"malformed":0,"late":0,"receiveErrors":0,"unfinished":0},{"s":346,"fps":59,"mqtt":27436},{"s":347,"fps":60,"mqtt":27515},{"s":348,"fps":60,"mqtt":27594},{"s":349,"fps":60,"mqtt":27673},{"s":350,"fps":60,"mqtt":27752},{"s":351,"fps":60,"mqtt":27831},{"s":352,"fps":60,"mqtt":27910},{"s":353,"fps":60,"mqtt":27989},{"s":354,"fps":60,"mqtt":28069},{"s":355,"fps":60,"mqtt":28147},{"s":356,"fps":60,"mqtt":28226},{"s":357,"fps":60,"mqtt":28306},{"s":358,"fps":61,"mqtt":28384},{"s":359,"fps":59,"mqtt":28463},{"s":360,"fps":61,"mqtt":28542,"elapsed":360010,"heapMiB":29,"packets":186927,"complete":21632,"drop":0,"expired":0,"stale":0,"queuePeak":2,"malformed":0,"late":0,"receiveErrors":0,"unfinished":0},{"s":361,"fps":59,"mqtt":28621},{"s":362,"fps":60,"mqtt":28700},{"s":363,"fps":60,"mqtt":28780},{"s":364,"fps":60,"mqtt":28858},{"s":365,"fps":60,"mqtt":28937},{"s":366,"fps":61,"mqtt":29016},{"s":367,"fps":60,"mqtt":29095},{"s":368,"fps":59,"mqtt":29174},{"s":369,"fps":60,"mqtt":29253},{"s":370,"fps":61,"mqtt":29332},{"s":371,"fps":59,"mqtt":29411},{"s":372,"fps":59,"mqtt":29490},{"s":373,"fps":60,"mqtt":29569},{"s":374,"fps":61,"mqtt":29648},{"s":375,"fps":59,"mqtt":29727,"elapsed":375010,"heapMiB":44,"packets":194707,"complete":22532,"drop":0,"expired":0,"stale":0,"queuePeak":2,"malformed":0,"late":0,"receiveErrors":0,"unfinished":0},{"s":376,"fps":61,"mqtt":29806},{"s":377,"fps":59,"mqtt":29885},{"s":378,"fps":60,"mqtt":29963},{"s":379,"fps":60,"mqtt":30042},{"s":380,"fps":60,"mqtt":30121},{"s":381,"fps":60,"mqtt":30200},{"s":382,"fps":60,"mqtt":30279},{"s":383,"fps":60,"mqtt":30358},{"s":384,"fps":61,"mqtt":30437},{"s":385,"fps":59,"mqtt":30516},{"s":386,"fps":60,"mqtt":30595},{"s":387,"fps":60,"mqtt":30674},{"s":388,"fps":60,"mqtt":30753},{"s":389,"fps":60,"mqtt":30832},{"s":390,"fps":60,"mqtt":30911,"elapsed":390013,"heapMiB":26,"packets":202492,"complete":23433,"drop":0,"expired":0,"stale":0,"queuePeak":2,"malformed":0,"late":0,"receiveErrors":0,"unfinished":0},{"s":391,"fps":60,"mqtt":30990},{"s":392,"fps":60,"mqtt":31069},{"s":393,"fps":60,"mqtt":31148},{"s":394,"fps":60,"mqtt":31227},{"s":395,"fps":60,"mqtt":31306},{"s":396,"fps":61,"mqtt":31385},{"s":397,"fps":59,"mqtt":31464},{"s":398,"fps":60,"mqtt":31543},{"s":399,"fps":60,"mqtt":31622},{"s":400,"fps":60,"mqtt":31701},{"s":401,"fps":60,"mqtt":31780},{"s":402,"fps":60,"mqtt":31859},{"s":403,"fps":60,"mqtt":31938},{"s":404,"fps":60,"mqtt":32017},{"s":405,"fps":60,"mqtt":32096,"elapsed":405004,"heapMiB":49,"packets":210265,"complete":24332,"drop":0,"expired":0,"stale":0,"queuePeak":2,"malformed":0,"late":0,"receiveErrors":0,"unfinished":0},{"s":406,"fps":60,"mqtt":32175},{"s":407,"fps":60,"mqtt":32254},{"s":408,"fps":61,"mqtt":32333},{"s":409,"fps":59,"mqtt":32412},{"s":410,"fps":60,"mqtt":32491},{"s":411,"fps":60,"mqtt":32570},{"s":412,"fps":60,"mqtt":32649},{"s":413,"fps":60,"mqtt":32728},{"s":414,"fps":60,"mqtt":32807},{"s":415,"fps":60,"mqtt":32886},{"s":416,"fps":60,"mqtt":32965},{"s":417,"fps":60,"mqtt":33044},{"s":418,"fps":60,"mqtt":33123},{"s":419,"fps":60,"mqtt":33202},{"s":420,"fps":60,"mqtt":33281,"elapsed":420005,"heapMiB":39,"packets":218043,"complete":25232,"drop":0,"expired":0,"stale":0,"queuePeak":2,"malformed":0,"late":0,"receiveErrors":0,"unfinished":0}],"recordFromSec":-0.08106800000000021,"lastRecovery":null,"summary":{"mean":59.983213429256594,"p05":59,"median":60,"minimum":55,"max":65,"noImage":0,"frames":25232,"packets":33281},"recordToSec":420.49501950000007,"recorded":"已保存在内存 · 07:00 · 141.4 MB。可从赛事复盘载入，退出程序前请导出。","archive":{"exportMs":1392,"bytes":150128108,"importMs":1066,"messages":33328,"offsetMs":962,"telemetryMs":421576,"videoMs":420565,"resolution":[1920,1080],"seekMs":410614,"advancedMs":617,"pausedDriftMs":15,"clock":{"count":2108,"firstCountdown":420,"lastCountdown":0,"spanMs":421409,"elapsedSeconds":422,"driftMs":591,"peakMs":800}},"openReplayMs":394,"replayDurationMs":423194,"passed":true,"endedAt":"2026-12-28T06:43:41.299Z"}</script>
+    <script>
+      "use strict";
+      const $ = (id) => document.getElementById(id);
+      const num = (n) =>
+        Number.isFinite(n) ? n.toLocaleString("zh-CN", { maximumFractionDigits: 2 }) : "—";
+      const time = (s) =>
+        [Math.floor(s / 60), Math.floor(s % 60)].map((v) => String(v).padStart(2, "0")).join(":");
+      const stamp = (iso) => new Date(iso).toLocaleString("zh-CN", { hour12: false });
+      const el = (tag, text, className) => {
+        const element = document.createElement(tag);
+        if (text !== undefined) element.textContent = text;
+        if (className) element.className = className;
+        return element;
+      };
+      function pairs(target, rows) {
+        target.replaceChildren(
+          ...rows.map(([label, value, color, unit]) => {
+            const row = el("div"),
+              field = el("dd", value ?? "—", color);
+            if (unit) field.append(el("small", unit));
+            row.append(el("dt", label), field);
+            return row;
+          })
+        );
+      }
+      function error(text = "") {
+        $("error").textContent = text;
+        $("error").hidden = !text;
+        if (text) $("error").scrollIntoView({ block: "nearest" });
+      }
+      const clock = (n) => (Number.isFinite(n) ? num(n) + " ms" : "—");
+      const baseline = JSON.parse($("baseline").textContent);
+      let active,
+        geometry,
+        driving,
+        driveGeometry,
+        printing = false;
+      function updateCursor(value) {
+        if (!active || !geometry) return;
+        const i = Math.max(1, Math.min(active.samples.length, Math.round(value)));
+        const point = active.samples[i - 1],
+          count = i > 1 ? point.mqtt - active.samples[i - 2].mqtt : null;
+        $("cursor").value = i;
+        const x = geometry.x(i);
+        geometry.marker.setAttribute("x1", x);
+        geometry.marker.setAttribute("x2", x);
+        pairs($("detail"), [
+          ["采样时刻", time(i)],
+          ["绘制帧率", num(point.fps) + " FPS", "lime"],
+          ["本秒消息", num(count), "cyan"],
+          ["累计收包", num(point.mqtt)],
+        ]);
+        $("cursor").setAttribute(
+          "aria-valuetext",
+          time(i) + "，每秒绘制 " + point.fps + " 帧，累计收到 " + point.mqtt + " 条消息"
+        );
+      }
+      function trend(chart, fps, secondSeries) {
+        function chartElement(tag, attrs, content) {
+          const node = document.createElementNS("http://www.w3.org/2000/svg", tag);
+          for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, String(value));
+          if (content !== undefined) node.textContent = content;
+          chart.append(node);
+          return node;
+        }
+        // Chromium may issue beforeprint at the screen width. Use an A4
+        // viewBox so all seven minutes remain visible in the print layout.
+        const w = printing ? 680 : chart.clientWidth,
+          h = printing ? (chart.id === "drivePlot" ? 166 : 150) : chart.clientHeight;
+        if (w < 90 || h < 80) return;
+        chart.setAttribute("viewBox", "0 0 " + w + " " + h);
+        chart.setAttribute("preserveAspectRatio", "none");
+        const n = fps.length;
+        const max = Math.ceil(Math.max(80, ...secondSeries, ...fps) / 20) * 20;
+        const x = (s) => 32 + ((s - 1) / (n - 1)) * (w - 56),
+          y = (v) => h - 26 - (v / max) * (h - 39);
+        chart.replaceChildren();
+        const label = { fill: "var(--dim)", "font-size": 12 };
+        for (let j = 0; j <= 4; j++) {
+          const v = (j * max) / 4;
+          chartElement("line", { x1: x(1), y1: y(v), x2: x(n), y2: y(v), stroke: "var(--line)" });
+          chartElement("text", { ...label, x: 24, y: y(v) + 4, "text-anchor": "end" }, v);
+        }
+        const segments = w < 520 ? 3 : Math.min(7, Math.floor(w / 94));
+        for (let j = 0; j <= segments; j++) {
+          const s = Math.max(1, Math.round((j * n) / segments));
+          chartElement("text", { ...label, x: x(s), y: h - 4, "text-anchor": "middle" }, time(s));
+        }
+        function line(values, index, color) {
+          chartElement("polyline", {
+            points: values
+              .slice(index)
+              .map((v, i) => x(i + index + 1) + "," + y(v))
+              .join(" "),
+            fill: "none",
+            stroke: color,
+            "stroke-width": 1.6,
+            "stroke-linejoin": "round",
+            "stroke-linecap": "round",
+          });
+        }
+        line(secondSeries, 1, "var(--cyan)");
+        line(fps, 0, "var(--accent)");
+        const marker = chartElement("line", {
+          y1: 6,
+          y2: h - 24,
+          stroke: "var(--ink)",
+          "stroke-dasharray": "4 3",
+        });
+        return { x, w, n, marker };
+      }
+      function draw() {
+        if (active && !$("match").hidden) {
+          const data = active.samples;
+          geometry = trend(
+            $("plot"),
+            data.map((p) => p.fps),
+            data.map((p, i) => (i ? p.mqtt - data[i - 1].mqtt : 0))
+          );
+          updateCursor(Number($("cursor").value));
+        }
+        if (driving && !$("drive").hidden) {
+          driveGeometry = trend(
+            $("drivePlot"),
+            driving.samples.map((p) => p.fps),
+            driving.samples.map((p, i) => (i ? peerRate(p, driving.samples[i - 1]) : 0))
+          );
+          driveCursor(Number($("driveCursor").value));
+        }
+      }
+      function setReport(item) {
+        const ok =
+          item &&
+          item.passed === true &&
+          Array.isArray(item.samples) &&
+          item.samples.length === item.seconds &&
+          item.seconds >= 30 &&
+          item.seconds <= 1800 &&
+          item.samples.every(
+            (s, i) =>
+              s &&
+              s.s === i + 1 &&
+              Number.isInteger(s.fps) &&
+              s.fps >= 0 &&
+              s.fps <= 10000 &&
+              Number.isSafeInteger(s.mqtt) &&
+              s.mqtt >= 0 &&
+              (!i || s.mqtt >= item.samples[i - 1].mqtt)
+          ) &&
+          Number.isFinite(Date.parse(item.startedAt)) &&
+          Number.isFinite(item.summary?.mean) &&
+          Number.isFinite(item.summary?.p05) &&
+          typeof item.video?.["视频尺寸"] === "string" &&
+          ["P95 耗时¹", "P99 耗时¹"].every(
+            (key) =>
+              typeof item.video?.[key] === "string" &&
+              /^(?:≥\s*)?\d+(?:\.\d+)?\s*ms$/.test(item.video[key])
+          ) &&
+          (!item.archive ||
+            (Number.isFinite(item.archive.bytes) &&
+              Number.isFinite(item.archive.seekMs) &&
+              Number.isFinite(item.archive.videoMs))) &&
+          (!item.archive?.clock ||
+            ([
+              "count",
+              "firstCountdown",
+              "lastCountdown",
+              "peakMs",
+              "spanMs",
+              "elapsedSeconds",
+              "driftMs",
+            ].every((k) => Number.isSafeInteger(item.archive.clock[k])) &&
+              item.archive.clock.count > 1 &&
+              item.archive.clock.spanMs > 0 &&
+              item.archive.clock.peakMs >= 0 &&
+              item.archive.clock.driftMs ===
+                1000 * item.archive.clock.elapsedSeconds - item.archive.clock.spanMs &&
+              Math.abs(item.archive.clock.driftMs) <= item.archive.clock.peakMs)) &&
+          typeof item.fixture?.source === "string" &&
+          typeof item.exeSha256 === "string" &&
+          /^[a-f0-9]{64}$/.test(item.exeSha256);
+        if (!ok) throw new Error("请选择完整的长测结果 JSON。客户端诊断文件请在“诊断对比”中打开。");
+        const v = item.video,
+          s = item.summary,
+          a = item.archive,
+          p = item.samples.at(-1);
+        $("info").textContent = [
+          item === baseline ? "随附记录" : "导入记录",
+          stamp(item.startedAt),
+          time(item.seconds),
+          v["视频尺寸"],
+          "自定义字节 " + num(item.byteHz) + " Hz",
+          item.fullRecording ? "全程录像" : "分段录像",
+        ].join("　·　");
+        const msNumber = (key) => (v[key].startsWith("≥") ? "≥ 1000" : num(parseFloat(v[key])));
+        pairs($("metrics"), [
+          ["平均绘制帧率", s.mean.toFixed(2), "lime", "FPS"],
+          ["重组至绘制 P95", msNumber("P95 耗时¹"), "", "ms"],
+          ["重组至绘制 P99", msNumber("P99 耗时¹"), "", "ms"],
+          ["MQTT 收包", num(p.mqtt), "cyan", "条"],
+        ]);
+        pairs($("video"), [
+          ["帧率 P05 / 最低值", num(s.p05) + " / " + num(s.minimum) + " FPS"],
+          ["UDP 分片 / 重组帧", num(p.packets) + " / " + num(p.complete)],
+          ["积压 / 超时丢帧", num(p.drop) + " / " + num(p.stale)],
+          ["解码丢弃 / 恢复", v["解码丢弃"] + " / " + v["解码恢复"]],
+          ["接收错误 / 过期帧", num(p.receiveErrors) + " / " + num(p.expired)],
+          ["最大帧耗时", v["最大绘制耗时¹"]],
+          ["绘制间隔超过 50 ms", v["绘制间隔 > 50 ms"] + " 次"],
+          ["最长绘制间隔", v["最长绘制间隔"]],
+        ]);
+        const rows = [
+          ["会话复盘打开", clock(item.openReplayMs)],
+          ["会话时间线", num(item.replayDurationMs / 1000) + " 秒"],
+        ];
+        if (a)
+          rows.push(
+            ["复盘包大小", num(a.bytes / 1048576) + " MiB"],
+            ["导出 / 导入", clock(a.exportMs) + " / " + clock(a.importMs)],
+            ["包内遥测", num(a.messages) + " 条"],
+            ["包内录像时长", num(a.videoMs / 1000) + " 秒"],
+            ["从文件跳转至", time(a.seekMs / 1000)],
+            ["末段暂停时偏差", clock(a.pausedDriftMs)]
+          );
+        else
+          rows.push(
+            [
+              "录像采样区间",
+              time(Math.max(0, item.recordFromSec)) + " – " + time(item.recordToSec),
+            ],
+            ["磁盘回读", "本轮未检查"]
+          );
+        if (a?.clock) {
+          const c = a.clock;
+          rows.push(
+            ["比赛倒计时", time(c.firstCountdown) + " → " + time(c.lastCountdown)],
+            ["比赛状态报文", num(c.count) + " 条"],
+            ["比赛计时 / 实际跨度", num(c.elapsedSeconds) + " / " + num(c.spanMs / 1000) + " 秒"],
+            ["时钟最大偏差", clock(c.peakMs)]
+          );
+        }
+        pairs($("archive"), rows);
+        pairs($("source"), [
+          ["输入样本", item.fixture.source],
+          ["训练端 Node", item.trainingNode],
+          ["程序 SHA-256", item.exeSha256],
+          ["视频 SHA-256", item.fixture.sha256],
+          ...["simulation-clock.mjs", "mqtt-2027.mjs", "season27-state.mjs"]
+            .filter((name) => typeof item.simulationSha256?.[name] === "string")
+            .map((name) => [name + " SHA-256", item.simulationSha256[name]]),
+        ]);
+        $("reset").hidden = item === baseline;
+        active = item;
+        $("cursor").max = item.seconds;
+        $("cursor").value = item.seconds;
+        draw();
+      }
+      const peerRate = (point, previous) =>
+        ((point.frames - previous.frames) * 1000) / (point.elapsedMs - previous.elapsedMs);
+      function driveCursor(value) {
+        if (!driving || !driveGeometry) return;
+        const i = Math.min(driving.samples.length, Math.max(1, Math.round(value)));
+        const point = driving.samples[i - 1];
+        const rate = i > 1 ? num(peerRate(point, driving.samples[i - 2])) + " Hz" : "—";
+        $("driveCursor").value = i;
+        const { x, marker } = driveGeometry;
+        marker.setAttribute("x1", x(i));
+        marker.setAttribute("x2", x(i));
+        pairs($("driveDetail"), [
+          ["采样时刻", time(i)],
+          ["对端实收", rate, "cyan"],
+          ["终端发送", num(point.hz) + " Hz"],
+          ["绘制帧率", num(point.fps) + " FPS", "lime"],
+          ["最长收包间隔", clock(point.maxGapMs)],
+          ["累计实收", num(point.frames) + " 帧"],
+        ]);
+        $("driveCursor").setAttribute(
+          "aria-valuetext",
+          time(i) +
+            "，对端实收 " +
+            rate +
+            "，图传 " +
+            point.fps +
+            " FPS，最长间隔 " +
+            clock(point.maxGapMs)
+        );
+      }
+      function loadDriving() {
+        const d = JSON.parse($("drivingData").textContent);
+        if (d === null) return;
+        // Only the packaged release is eligible here. An imported telemetry
+        // report in the other tab must never replace this run or its chart.
+        const { summary: s, video: v, videoLoss: loss, diagnostic: first } = d;
+        const second = loss.diagnostic;
+        const valid =
+          d.format === "rmuc-driving-report/1" &&
+          d.profile === "localhost-rehearsal" &&
+          d.passed === true &&
+          d.releaseTargets === true &&
+          d.seconds === 420 &&
+          d.recording.continuous === true &&
+          d.recording.elapsedMs >= 420000 &&
+          d.exeSha256 === baseline.exeSha256 &&
+          d.fixture.sha256 === baseline.fixture.sha256 &&
+          d.samples.length === 420 &&
+          d.samples.every(
+            (p, i) =>
+              p.s === i + 1 &&
+              counter(p.fps) &&
+              counter(p.frames) &&
+              nonnegative(p.maxGapMs) &&
+              nonnegative(p.hz) &&
+              nonnegative(p.elapsedMs) &&
+              (!i ||
+                (p.elapsedMs > d.samples[i - 1].elapsedMs && p.frames > d.samples[i - 1].frames))
+          ) &&
+          loss.resumedOnRecovery === false &&
+          first.control.inputAcked === s.frames &&
+          first.control.frames === s.frames &&
+          second.control.inputAcked === d.totalInputAcked &&
+          second.control.frames === d.totalFrames &&
+          d.totalInputAcked === d.totalFrames &&
+          d.totalFrames === s.frames + loss.frames &&
+          [first, second].every(
+            (p) =>
+              p.source === d.profile &&
+              p.control.real === false &&
+              p.control.driving === false &&
+              p.control.pendingInputs === 0 &&
+              p.control.release === "归零帧已获代理确认"
+          );
+        if (!valid) throw new Error("Invalid driving report");
+        const gap = s.gapMs,
+          response = s.responseMs;
+        $("driveInfo").textContent = [
+          stamp(d.startedAt),
+          time(d.seconds),
+          "1080p60 合成图传",
+          "全程录像",
+          "QoS 1",
+          num(response.count) + " 次输入",
+        ].join("　·　");
+        pairs($("driveMetrics"), [
+          ["键鼠实收频率", s.hz.toFixed(2), "cyan", "Hz"],
+          ["输入至收包 P95", num(response.p95), "", "ms"],
+          ["最长收包间隔", num(gap.max), "", "ms"],
+          ["整局代理确认", num(first.control.inputAcked), "lime", "帧"],
+        ]);
+        pairs($("driveTiming"), [
+          ["实收 / 代理确认", num(s.frames) + " / " + num(first.control.inputAcked) + " 帧"],
+          ["输入响应均值 / P99", clock(response.mean) + " / " + clock(response.p99)],
+          ["收包间隔均值 / P99", clock(gap.mean) + " / " + clock(gap.p99)],
+          ["平均绘制帧率", num(v.fps.mean) + " FPS"],
+          [
+            "重组至绘制 P95 / P99",
+            clock(v.stats.p95DrawFrameAgeMs) + " / " + clock(v.stats.p99DrawFrameAgeMs),
+          ],
+          ["连续录像", num(d.recording.elapsedMs / 1000) + " 秒"],
+        ]);
+        const scale = Math.ceil(Math.max(d.escapeToNeutralMs, loss.killToNeutralMs) / 100) * 100;
+        for (const [id, ms] of [
+          ["driveEscape", d.escapeToNeutralMs],
+          ["driveLoss", loss.killToNeutralMs],
+        ]) {
+          $(id).textContent = clock(ms);
+          $(id + "Bar").style.width = (100 * ms) / scale + "%";
+        }
+        $("driveRecovery").textContent =
+          "画面恢复后未续发。两轮共实收 " +
+          num(d.totalFrames) +
+          " 帧，代理确认 " +
+          num(d.totalInputAcked) +
+          " 帧。";
+        for (const [key, label] of [
+          ["key", "键盘"],
+          ["button", "鼠标按键"],
+          ["move", "鼠标位移"],
+          ["wheel", "滚轮"],
+        ]) {
+          const t = s.responseByKindMs[key],
+            row = el("tr");
+          row.append(
+            el("td", label),
+            ...[t.count, t.mean, t.p95, t.p99, t.max].map((x) => el("td", num(x)))
+          );
+          $("driveLatency").append(row);
+        }
+        pairs($("driveSource"), [
+          ["启动至首帧", clock(d.startupMs)],
+          ["输入响应最大值", clock(response.max)],
+          ["终端最大发送间隔", clock(first.control.longestGapMs)],
+          ["训练端 Node", d.trainingNode],
+          ["程序 SHA-256", d.exeSha256],
+          ["视频 SHA-256", d.fixture.sha256],
+          ["训练运行时 SHA-256", d.runtimeSha256],
+          ["图传发送脚本 SHA-256", d.senderSha256],
+          ...["control-desktop.cjs", "control-probe.cjs", "soak-driving.cjs"].map((name) => [
+            name + " SHA-256",
+            d.scriptSha256[name],
+          ]),
+          ["整局诊断 SHA-256", first.sha256],
+          ["断流诊断 SHA-256", second.sha256],
+        ]);
+        $("saveDrive").onclick = () => {
+          const link = el("a");
+          link.href = URL.createObjectURL(
+            new Blob([JSON.stringify(d, null, 2) + "\n"], { type: "application/json" })
+          );
+          link.download = "RMUC_2027_driving.json";
+          link.click();
+          setTimeout(() => URL.revokeObjectURL(link.href), 30000);
+        };
+        driving = d;
+        $("driveReport").hidden = $("saveDrive").hidden = false;
+      }
+      function bindChart(chart, range, dimensions, update) {
+        function locate(e) {
+          const g = dimensions();
+          if (!g) return;
+          const left = e.clientX - chart.getBoundingClientRect().left;
+          update(1 + ((left - 32) / (g.w - 56)) * (g.n - 1));
+        }
+        range.addEventListener("input", (e) => update(Number(e.target.value)));
+        chart.addEventListener("pointermove", locate);
+        chart.addEventListener("pointerdown", locate);
+        new ResizeObserver(draw).observe(chart);
+      }
+      bindChart($("plot"), $("cursor"), () => geometry, updateCursor);
+      bindChart($("drivePlot"), $("driveCursor"), () => driveGeometry, driveCursor);
+      window.addEventListener("beforeprint", () => {
+        printing = true;
+        draw();
+      });
+      window.addEventListener("afterprint", () => {
+        printing = false;
+        draw();
+      });
+      const readings = { A: null, B: null };
+      const roles = {
+        hero: "英雄",
+        engineer: "工程",
+        infantry1: "步兵 1",
+        infantry2: "步兵 2",
+        infantry3: "步兵 3",
+        heavy: "重装",
+        aerial: "空中系统",
+        air: "空中系统",
+        sentry: "哨兵",
+      };
+      const channel = {
+        "localhost-simulator": "本机模拟器",
+        "localhost-rehearsal": "本机比赛演练",
+        "referee-readonly": "裁判系统只读",
+        "referee-control": "裁判系统比赛控制",
+        offline: "离线",
+      };
+      const state = {
+        connected: "已连接",
+        connecting: "连接中",
+        reconnecting: "重连中",
+        error: "异常",
+        idle: "未启动",
+        stalled: "已中断",
+        playing: "显示中",
+        waiting: "等待图传",
+        starting: "启动中",
+        disconnected: "已断开",
+        supported: "支持",
+        unsupported: "不支持",
+        available: "可用",
+        address_unavailable: "地址不可用",
+        in_use: "已占用",
+        denied: "无权限",
+        unavailable: "不可用",
+        invalid: "配置无效",
+        unknown: "未知",
+      };
+      const translated = (list, val) =>
+        typeof val === "string" ? (Object.hasOwn(list, val) ? list[val] : val) : "—";
+      const ms = (v) => (v === 1000 ? "≥ 1000 ms" : clock(v));
+      const usesControl = (v) =>
+        v?.source === "referee-control" || v?.source === "localhost-rehearsal";
+      const stages = ["未开赛", "准备阶段", "裁判系统自检", "五秒倒计时", "比赛进行中", "结算阶段"];
+      const releaseStates = [
+        "尚未启动",
+        "采集中",
+        "正在归零",
+        "归零帧已写入连接",
+        "归零已发送，等待代理确认",
+        "归零帧已获代理确认",
+        "链路中断，归零未送达",
+        "链路中断，归零确认未知",
+      ];
+      const releaseText = (c) => (releaseStates.includes(c.release) ? c.release : "归零状态未识别");
+      const driveText = (c) =>
+        (c.armed ? "已接管" : "未接管") + " · " + (c.driving ? "键鼠发送中" : "键鼠未发送");
+      const pendingCount = (c) => c.commands - c.acknowledged - c.unconfirmed;
+      function controlRows(entry) {
+        if (!usesControl(entry)) return [];
+        const c = entry.control;
+        if (!c) return [["控制快照", "未取得控制状态", "warn"]];
+        const pending = pendingCount(c);
+        const lostInputs =
+          c.inputAcked === undefined ? undefined : c.frames - c.inputAcked - c.pendingInputs;
+        return [
+          ["控制机体 / 阶段", c.robot + " 号 · " + (stages[c.stage] ?? "未知")],
+          ["已订阅", num(c.subscriptions) + " / 23", c.subscriptions < 23 ? "warn" : ""],
+          ["接管 / 键鼠", driveText(c), c.real && c.armed ? "warn" : ""],
+          ["控制说明", c.reason || "—"],
+          ["键鼠帧 / 频率", num(c.frames) + " 帧 · " + num(c.hz) + " Hz"],
+          ["最长键鼠间隔", clock(c.longestGapMs)],
+          [
+            "键鼠 PUBACK / 待确认",
+            c.inputAcked === undefined ? "—" : num(c.inputAcked) + " / " + num(c.pendingInputs),
+            !c.driving && c.pendingInputs ? "warn" : "",
+          ],
+          ["键鼠断链未确认", num(lostInputs), lostInputs ? "warn" : ""],
+          [
+            "键鼠归零",
+            releaseText(c),
+            ["尚未启动", "采集中", "归零帧已获代理确认"].includes(c.release) ? "" : "warn",
+          ],
+          ["指令 / 代理确认", num(c.commands) + " / " + num(c.acknowledged)],
+          [
+            "待确认 / 断链未确认",
+            num(pending) + " / " + num(c.unconfirmed),
+            pending || c.unconfirmed ? "warn" : "",
+          ],
+        ];
+      }
+      function drawTopics() {
+        const all = [readings.A, readings.B].map(
+          (r) => new Map((r?.topics || []).map((t) => [t.topic, t]))
+        );
+        const keys = [...new Set([...all[0].keys(), ...all[1].keys()])];
+        const query = $("query").value.trim().toLowerCase();
+        const filtered = keys.filter((name) => name.toLowerCase().includes(query));
+        $("frequencies").hidden = !keys.length;
+        $("topicRows").replaceChildren(
+          ...filtered.map((name) => {
+            const row = el("tr");
+            row.append(el("td", name));
+            for (const group of all) {
+              const t = group.get(name);
+              for (const n of [t?.received, t?.observedHz, t?.ageMs]) row.append(el("td", num(n)));
+            }
+            return row;
+          })
+        );
+        $("rowCount").textContent =
+          "显示 " +
+          filtered.length +
+          " / " +
+          keys.length +
+          " 个主题。横线表示没有可用数据，0 为实测值。";
+      }
+      // Preserve the same row order for a pair even when only one snapshot
+      // reported an error, ran a preflight or was still waiting for HEVC.
+      const details = { A: [], B: [] };
+      function alignSlots() {
+        const both = !!readings.A && !!readings.B;
+        const columns = [details.A, details.B].map(
+          (rows) => new Map(rows.map((row) => [row[0], row]))
+        );
+        const order = [...columns[0].keys()];
+        const right = [...columns[1].keys()];
+        for (const [index, key] of right.entries()) {
+          if (order.includes(key)) continue;
+          const next = right.slice(index + 1).find((label) => order.includes(label));
+          order.splice(next === undefined ? order.length : order.indexOf(next), 0, key);
+        }
+        $("slots").classList.toggle("parallel", both);
+        $("slots").style.setProperty("--lines", String(order.length + 3));
+        for (const [i, id] of ["A", "B"].entries()) {
+          if (!readings[id]) continue;
+          pairs(
+            $("body" + id).querySelector("dl"),
+            order.map((key) => columns[i].get(key) ?? [key, "—", "missing"])
+          );
+        }
+      }
+      // In 2027 the first infantry slot is ID 3 (red) or 103 (blue).
+      // Show the ID alongside the operator's slot name on the printed form.
+      function robotNumber(config) {
+        const slot = { hero: 1, infantry1: 3, infantry2: 4, aerial: 6, sentry: 7 }[config.robot];
+        return config.season === 2027 && slot
+          ? slot + (config.team === "blue" ? 100 : 0)
+          : undefined;
+      }
+      function diagnosticIdentity(config) {
+        const season = config.season ?? 2026;
+        const team = config.team === "blue" ? "蓝方" : "红方";
+        const role =
+          season === 2027 && config.robot === "hero" ? "重装" : translated(roles, config.robot);
+        const id = robotNumber(config);
+        return [season, team, role].join(" · ") + (id ? " · " + id + " 号" : "");
+      }
+      function displaySlot(id, entry) {
+        const area = $("body" + id);
+        if (!entry) area.replaceChildren(el("div", "选择或拖入诊断 JSON", "empty"));
+        else {
+          const { config, video, preflight } = entry;
+          const st = video.stats,
+            m = video.metrics;
+          const heading = diagnosticIdentity(config) + " · " + translated(channel, entry.source);
+          const list = el("dl", undefined, "pairs");
+          const checks = preflight?.native?.result?.checks;
+          const bind = (c) =>
+            c ? translated(state, c.status) + (c.os_error ? " · " + c.os_error : "") : "—";
+          const info = [
+            ["MQTT 状态", translated(state, entry.status)],
+            [
+              "消息 / 异常 / 丢弃",
+              [entry.received, entry.malformed, entry.dropped].map(num).join(" / "),
+              entry.malformed || entry.dropped ? "warn" : "",
+            ],
+            ["重连次数", num(entry.reconnects)],
+          ];
+          if (entry.reconnectExhausted) info.push(["重试", "次数已用尽", "warn"]);
+          else if (entry.retryAttempt)
+            info.push(["正在重试", "第 " + num(entry.retryAttempt) + " 次", "warn"]);
+          if (entry.error) info.push(["数据告警", entry.error, "warn"]);
+          if (entry.lastMalformed) info.push(["最近异常主题", entry.lastMalformed.topic, "warn"]);
+          info.push(...controlRows(entry));
+          info.push(["本机预检", preflight?.at ? stamp(preflight.at) : "未执行"]);
+          if (checks) {
+            info.push(
+              ["本地图传绑定", bind(checks.loopback_video)],
+              ["裁判网口绑定", bind(checks.referee_interface)],
+              ["裁判图传绑定", bind(checks.referee_video)]
+            );
+          } else if (preflight) {
+            const native = preflight.native;
+            info.push([
+              "本机绑定",
+              native?.error ||
+                translated(
+                  {
+                    browser: "浏览器中不适用",
+                    skipped_video_running: "图传运行中，已跳过",
+                    error: "检查失败",
+                  },
+                  native?.status
+                ),
+              native?.status === "error" ? "warn" : "",
+            ]);
+          }
+          if (preflight?.hevc) {
+            info.push([
+              "HEVC 预检",
+              translated(state, preflight.hevc.status) + " · " + preflight.hevc.codec,
+            ]);
+            if (preflight.hevc.error) info.push(["预检说明", preflight.hevc.error, "warn"]);
+            if (video.codec && preflight.hevc.codec !== video.codec)
+              info.push(["编码已变更", "当前 " + video.codec + "，请重新预检", "warn"]);
+          }
+          info.push(
+            [
+              "图传配置",
+              translated({ simulator: "本机模拟器", referee: "裁判系统" }, video.source),
+            ],
+            ["图传状态", translated(state, video.status)]
+          );
+          if (video.error) info.push(["图传告警", video.error, "warn"]);
+          if (video.metricsError) info.push(["接收统计", video.metricsError, "warn"]);
+          else if (video.metricsState === "pending") info.push(["接收统计", "等待读取"]);
+          else if (video.metricsAt) info.push(["统计采样", stamp(video.metricsAt)]);
+          if (
+            (video.metricsState === "available" || !video.metricsState) &&
+            Object.keys(m).length
+          ) {
+            info.push(
+              ["UDP 分片", num(m.packets_received)],
+              ["重组 / 过期帧", num(m.frames_completed) + " / " + num(m.frames_expired)],
+              [
+                "积压 / 超时丢帧",
+                num(m.frames_dropped_backpressure) + " / " + num(m.frames_dropped_stale),
+              ],
+              ["接收错误", num(m.receive_errors), m.receive_errors ? "warn" : ""]
+            );
+          }
+          if (video.status !== "idle" || st.decoded > 0 || st.dropped > 0) {
+            if (typeof st.parametersReady === "boolean")
+              info.push(["参数集", st.parametersReady ? "已收到" : "未收到"]);
+            info.push(["解码丢弃 / 恢复", num(st.dropped) + " / " + num(st.recoveries)]);
+            if (st.recoveryReason) info.push(["最近恢复", st.recoveryReason]);
+          }
+          if (st.width > 0 && st.height > 0) {
+            info.push(
+              ["画面", st.width + " × " + st.height + " · " + num(st.fps) + " FPS"],
+              ["P95 / P99", ms(st.p95DrawFrameAgeMs) + " / " + ms(st.p99DrawFrameAgeMs)],
+              ["绘制间隔 > 50 ms", num(st.drawGaps) + " 次"],
+              ["最长间隔", clock(st.longestDrawGapMs)]
+            );
+          }
+          details[id] = info;
+          area.replaceChildren(el("p", heading, "label"), el("p", stamp(entry.at), "muted"), list);
+        }
+        if (!entry) details[id] = [];
+        readings[id] = entry;
+        $("controlHint").hidden = !Object.values(readings).some(usesControl);
+        alignSlots();
+        $("clear" + id).disabled = !entry;
+        drawTopics();
+      }
+
+      const object = (v) => v !== null && typeof v === "object" && !Array.isArray(v);
+      const counter = (n) => Number.isSafeInteger(n) && n >= 0;
+      const nonnegative = (n) => Number.isFinite(n) && n >= 0;
+      function validControl(v) {
+        const c = v.control;
+        if (!usesControl(v)) return c === undefined;
+        const real = v.source === "referee-control";
+        const id = robotNumber(v.config);
+        if (
+          !id ||
+          (v.config.source !== undefined && v.config.source !== (real ? "referee" : "simulator")) ||
+          (v.config.port !== undefined &&
+            (!Number.isInteger(v.config.port) ||
+              v.config.port < 1 ||
+              v.config.port > 65535 ||
+              (real && v.config.port !== 3333))) ||
+          (v.config.mapWidth !== undefined && v.config.mapWidth !== 28) ||
+          (v.config.mapHeight !== undefined && v.config.mapHeight !== 15)
+        )
+          return false;
+        // The selected mode persists while connecting or disconnected, even
+        // when no control status has arrived for that connection yet.
+        if (c === undefined) return true;
+        return (
+          object(c) &&
+          c.real === real &&
+          c.robot === id &&
+          typeof c.armed === "boolean" &&
+          typeof c.driving === "boolean" &&
+          (!c.driving || c.armed) &&
+          (c.stage === null || (counter(c.stage) && c.stage < stages.length)) &&
+          counter(c.frames) &&
+          // Older control snapshots predate PUBACK counters. Never infer that
+          // the broker confirmed every frame, or that the missing count is zero.
+          ((c.inputAcked === undefined && c.pendingInputs === undefined) ||
+            (counter(c.inputAcked) &&
+              counter(c.pendingInputs) &&
+              c.inputAcked + c.pendingInputs <= c.frames)) &&
+          nonnegative(c.hz) &&
+          nonnegative(c.longestGapMs) &&
+          counter(c.commands) &&
+          counter(c.acknowledged) &&
+          counter(c.unconfirmed) &&
+          pendingCount(c) >= 0 &&
+          counter(c.subscriptions) &&
+          c.subscriptions <= 23 &&
+          short(c.release, 64) &&
+          short(c.reason, 160)
+        );
+      }
+      function isDiagnostic(v) {
+        const allowed = (t) => t === null || (Number.isFinite(t) && t >= 0);
+        const valid =
+          object(v) &&
+          typeof v.at === "string" &&
+          Number.isFinite(Date.parse(v.at)) &&
+          typeof v.source === "string" &&
+          Object.hasOwn(channel, v.source) &&
+          [2026, 2027].includes(v.config?.season ?? 2026) &&
+          ["red", "blue"].includes(v.config?.team) &&
+          typeof v.config.robot === "string" &&
+          Object.hasOwn(roles, v.config?.robot) &&
+          counter(v.received) &&
+          counter(v.malformed) &&
+          counter(v.dropped) &&
+          typeof v.status === "string" &&
+          object(v.video?.stats) &&
+          object(v.video?.metrics) &&
+          typeof v.video?.status === "string" &&
+          Array.isArray(v.topics) &&
+          v.topics.length <= 64 &&
+          v.topics.every(
+            (t) =>
+              t &&
+              typeof t.topic === "string" &&
+              /^[A-Za-z][A-Za-z0-9_]{0,79}$/.test(t.topic) &&
+              Number.isSafeInteger(t.received) &&
+              t.received >= 0 &&
+              allowed(t.ageMs) &&
+              allowed(t.observedHz)
+          ) &&
+          new Set(v.topics.map((t) => t.topic)).size === v.topics.length;
+        if (!valid)
+          throw new Error(
+            "请选择客户端导出的链路诊断 JSON。遥测、布局和长测记录不能作为诊断快照。"
+          );
+        if (!validControl(v)) throw new Error("控制摘要与来源、机位或计数不匹配，已保留原有数据。");
+      }
+      function fileLoader(input, accept, drop) {
+        let latest = 0;
+        const load = async (files) => {
+          if (!files?.length) return;
+          const seq = ++latest;
+          try {
+            if (
+              files.length !== 1 ||
+              !files[0].name.toLowerCase().endsWith(".json") ||
+              files[0].size > 2 * 1024 * 1024
+            )
+              throw new Error("请一次选择一个不超过 2 MiB 的 JSON 文件。");
+            const json = await files[0].text();
+            if (latest !== seq) return;
+            accept(JSON.parse(json));
+            error();
+          } catch (e) {
+            if (latest === seq)
+              error(
+                e instanceof SyntaxError
+                  ? "文件不是有效的 JSON，已保留现有报告。"
+                  : e instanceof TypeError
+                    ? "数据格式不完整，已保留现有报告。"
+                    : e.message
+              );
+          }
+        };
+        input.onchange = () => {
+          const files = Array.from(input.files);
+          input.value = "";
+          void load(files);
+        };
+        if (drop) {
+          drop.ondragover = (e) => {
+            e.preventDefault();
+            drop.classList.add("over");
+          };
+          drop.ondragleave = () => drop.classList.remove("over");
+          drop.ondrop = (e) => {
+            e.preventDefault();
+            drop.classList.remove("over");
+            void load(e.dataTransfer.files);
+          };
+        }
+        return () => {
+          latest++;
+          error();
+        };
+      }
+      for (const id of ["A", "B"]) {
+        const section = el("section", undefined, "panel slot");
+        section.id = "slot" + id;
+        const header = el("div", undefined, "row"),
+          actions = el("div", undefined, "actions");
+        const label = el("h2");
+        label.append(el("b", id), "诊断快照");
+        const body = el("div");
+        body.id = "body" + id;
+        const choose = el("button", "选择文件", "primary"),
+          clear = el("button", "清空"),
+          input = el("input");
+        choose.setAttribute("aria-label", "打开诊断 " + id);
+        clear.setAttribute("aria-label", "清空诊断 " + id);
+        clear.id = "clear" + id;
+        input.type = "file";
+        input.hidden = true;
+        input.accept = ".json";
+        input.setAttribute("aria-label", "诊断文件 " + id);
+        actions.append(choose, clear, input);
+        header.append(label, actions);
+        section.append(header, body);
+        $("slots").append(section);
+        const cancel = fileLoader(
+          input,
+          (item) => {
+            isDiagnostic(item);
+            displaySlot(id, item);
+          },
+          section
+        );
+        choose.onclick = () => input.click();
+        clear.onclick = () => {
+          cancel();
+          displaySlot(id, null);
+        };
+        displaySlot(id, null);
+      }
+      const cancelReport = fileLoader($("reportFile"), setReport);
+      $("query").oninput = drawTopics;
+      $("print").onclick = () => window.print();
+      $("openReport").onclick = () => $("reportFile").click();
+      $("reset").onclick = () => {
+        cancelReport();
+        setReport(baseline);
+      };
+      window.addEventListener("dragover", (e) => e.preventDefault());
+      window.addEventListener("drop", (e) => e.preventDefault());
+      // The field sheet deliberately keeps observed counters separate from human judgements.
+      // The original eight checks and six readings retain their order on import.
+      const tasks = [
+        ["机位与身份", "对照选手端核实阵营、编号和赛季，排除重复连接。"],
+        ["有线接入与预检", "接收前检查专用网口、端口绑定、HEVC 和录制支持。"],
+        ["比赛与资源", "同一时刻比对阶段、剩余时间、双方基地、前哨血量和经济。"],
+        ["机体与事件", "核对血量、热量、弹量、姿态与事件。记录异常主题。"],
+        ["定位与雷达", "实测原点、方向、标定误差和位置排列。注明使用的槽位数。"],
+        ["图传与时延", "核对分辨率、帧率与丢帧。另测相机到屏幕的延迟。"],
+        ["异常恢复", "联调时检查断流清屏、过期值隐藏和重连后的首包。"],
+        ["整局与复盘", "录制一局，重开复盘包，检查首尾同步和事件定位。"],
+        ["唯一键鼠来源", "在选手端仅选自定义终端。安全固定机体后再接管。"],
+        ["方向与按键", "核对 16 键、鼠标三键、位移方向和滚轮正负。"],
+        ["释放与断链", "Esc、失焦测归零停发。拔线测失联保护，重连不续发。"],
+        ["指令与执行", "复核机位与参数，核对代理回执、执行反馈和实际状态。"],
+      ];
+      const outcomes = ["未查", "符合", "异常", "不适用"];
+      const labels = ["时间与场次", "队伍与机位", "设备与固件", "记录人"];
+      const factNames = [
+        "身份",
+        "MQTT",
+        "图传",
+        "消息 / 异常 / 丢弃",
+        "画面",
+        "本机绘制 P95 / P99",
+        "接管 / 键鼠",
+        "指令 / 代理确认 / 断链未确认",
+        "键鼠帧 / 代理确认 / 待确认 · 归零",
+      ];
+      const modes = [
+        "本机联调",
+        "两路均为裁判系统配置 · 只读",
+        "离线来源",
+        "混合来源，分别核查两条链路",
+        "来源未确认",
+        "本机比赛演练",
+        "裁判系统比赛控制",
+      ];
+      const legacyFormat = "rmuc-field-check/1";
+      const checkFormat = "rmuc-field-check/2";
+      let sheetSnapshot = null,
+        edited = false;
+      function evidence(v) {
+        isDiagnostic(v);
+        const { config, video, control: c } = v,
+          st = video.stats;
+        let mode = 4;
+        if (v.source === "offline") mode = 2;
+        else if (video.source === "referee" || video.source === "simulator") {
+          const referee = v.source === "referee-readonly" || v.source === "referee-control";
+          if (referee !== (video.source === "referee")) mode = 3;
+          else if (usesControl(v)) mode = referee ? 6 : 5;
+          else mode = referee ? 1 : 0;
+        }
+        const showState = (key) =>
+          typeof key === "string" && Object.hasOwn(state, key) ? state[key] : "未知";
+        const picture =
+          video.status === "playing" &&
+          Number.isSafeInteger(st.width) &&
+          st.width > 0 &&
+          Number.isSafeInteger(st.height) &&
+          st.height > 0;
+        const videoOrigin =
+          video.source === "referee"
+            ? "裁判系统"
+            : video.source === "simulator"
+              ? "本机模拟器"
+              : "未指定";
+        return {
+          at: new Date(v.at).toISOString(),
+          mode,
+          facts: [
+            diagnosticIdentity(config),
+            channel[v.source] + " · " + showState(v.status),
+            videoOrigin + " · " + showState(video.status),
+            [v.received, v.malformed, v.dropped].map(num).join(" / "),
+            picture ? st.width + " × " + st.height + " · " + num(st.fps) + " FPS" : "—",
+            picture &&
+            st.p95DrawFrameAgeMs >= 0 &&
+            st.p99DrawFrameAgeMs >= 0 &&
+            Number.isFinite(st.p95DrawFrameAgeMs) &&
+            Number.isFinite(st.p99DrawFrameAgeMs)
+              ? ms(st.p95DrawFrameAgeMs) + " / " + ms(st.p99DrawFrameAgeMs)
+              : "—",
+            c ? driveText(c) : usesControl(v) ? "未取得控制状态" : "—",
+            c
+              ? [c.commands, c.acknowledged, c.unconfirmed].map(num).join(" / ") +
+                (pendingCount(c) ? " · 待确认 " + num(pendingCount(c)) : "")
+              : "—",
+            c
+              ? [c.frames, c.inputAcked, c.pendingInputs].map(num).join(" / ") +
+                " · " +
+                releaseText(c)
+              : "—",
+          ],
+        };
+      }
+      const emptyCheck = () => ({
+        format: checkFormat,
+        snapshot: null,
+        meta: labels.map(() => ""),
+        checks: tasks.map(() => ({ outcome: outcomes[0], note: "" })),
+      });
+      const short = (s, n) =>
+        typeof s === "string" && s.length <= n && !/[\u0000-\u001f\u007f]/.test(s);
+      function verifyCheck(data) {
+        const snap = data?.snapshot;
+        const legacy = data?.format === legacyFormat;
+        if (
+          (!legacy && data?.format !== checkFormat) ||
+          !Array.isArray(data.meta) ||
+          data.meta.length !== labels.length ||
+          !data.meta.every((x) => short(x, 24)) ||
+          !Array.isArray(data.checks) ||
+          data.checks.length !== (legacy ? 8 : tasks.length) ||
+          !data.checks.every((x) => outcomes.includes(x?.outcome) && short(x.note, 36)) ||
+          !(
+            snap === null ||
+            (snap &&
+              Number.isInteger(snap.mode) &&
+              snap.mode >= 0 &&
+              snap.mode < (legacy ? 5 : modes.length) &&
+              typeof snap.at === "string" &&
+              Number.isFinite(Date.parse(snap.at)) &&
+              Array.isArray(snap.facts) &&
+              snap.facts.length === (legacy ? 6 : factNames.length) &&
+              snap.facts.every((x) => short(x, 90)))
+          )
+        )
+          throw new Error("核对记录不完整或格式不匹配，已保留当前核对单。");
+        if (legacy) {
+          return {
+            format: checkFormat,
+            meta: data.meta,
+            checks: [...data.checks, ...emptyCheck().checks.slice(8)],
+            snapshot: snap ? { ...snap, facts: [...snap.facts, "—", "—", "—"] } : null,
+          };
+        }
+        return data;
+      }
+      function field(parent, label, length, placeholder) {
+        const input = el("input"),
+          paper = el("span", "", "checkPaper");
+        input.type = "text";
+        input.maxLength = length;
+        input.autocomplete = "off";
+        input.placeholder = placeholder;
+        input.setAttribute("aria-label", label);
+        paper.setAttribute("aria-hidden", "true");
+        parent.append(input, paper);
+        input.oninput = () => {
+          paper.textContent = input.value;
+          markEdited();
+        };
+        return { input, paper };
+      }
+      function markEdited() {
+        edited = true;
+        $("checkNote").textContent = "有未保存的记录";
+      }
+      const metaInputs = labels.map((name) => {
+        const label = el("label", name);
+        $("checkMeta").append(label);
+        return field(label, name, 24, "填写" + name);
+      });
+      const checkInputs = tasks.map(([name, detail], i) => {
+        const row = el("div", undefined, "checkItem"),
+          title = el("div", undefined, "checkTitle");
+        title.append(el("strong", name), el("span", detail));
+        const select = el("select"),
+          paper = el("span", "", "checkPaper");
+        paper.setAttribute("aria-hidden", "true");
+        select.setAttribute("aria-label", name + "结果");
+        select.append(...outcomes.map((value) => el("option", value)));
+        select.onchange = () => {
+          markEdited();
+          showProgress();
+        };
+        row.append(el("b", String(i + 1).padStart(2, "0")), title, select, paper);
+        $("checkItems").append(row);
+        return { select, paper, note: field(row, name + "备注", 36, "记录实测值或问题") };
+      });
+      function showProgress() {
+        let done = 0,
+          failed = 0;
+        $("checkProgress").replaceChildren(
+          ...checkInputs.map(({ select, paper }) => {
+            const dot = el("i");
+            dot.dataset.kind = select.dataset.kind = select.value;
+            if (select.selectedIndex > 0) done++;
+            if (select.value === "异常") failed++;
+            paper.textContent = select.selectedIndex > 0 ? select.value : "";
+            return dot;
+          })
+        );
+        $("checkCount").textContent = "已填 " + done + " / " + tasks.length;
+        $("checkCount").parentElement.dataset.empty = String(!done);
+        $("checkFailed").classList.toggle("warn", failed > 0);
+        $("checkFailed").textContent = "异常 " + failed;
+      }
+      function showCheck(data) {
+        const s = data.snapshot;
+        // Keep a copy of only what is visible, including when loading a previously saved sheet.
+        sheetSnapshot = s
+          ? { at: new Date(s.at).toISOString(), mode: s.mode, facts: [...s.facts] }
+          : null;
+        $("checkKind").dataset.blank = $("checkTime").dataset.blank = String(!s);
+        $("checkSnapshot").classList.toggle("blank", !s);
+        $("checkTime").textContent = s ? stamp(s.at) : "未载入";
+        $("checkKind").textContent = s ? modes[s.mode] : "可手填或拖入诊断 JSON";
+        pairs(
+          $("checkReadings"),
+          factNames.map((label, i) => [label, s ? s.facts[i] : "—"])
+        );
+        metaInputs.forEach(({ input, paper }, i) => {
+          input.value = paper.textContent = data.meta[i];
+        });
+        checkInputs.forEach(({ select, note }, i) => {
+          select.value = data.checks[i].outcome;
+          note.input.value = note.paper.textContent = data.checks[i].note;
+        });
+        showProgress();
+        edited = false;
+        $("checkNote").textContent = "";
+      }
+      const mayReplace = () =>
+        !edited || window.confirm("当前核对单有未保存的内容。确认放弃这些内容并更换记录吗？");
+      const cancelCheck = fileLoader(
+        $("checkFile"),
+        (data) => {
+          const raw = ![legacyFormat, checkFormat].includes(data?.format);
+          const next = verifyCheck(raw ? { ...emptyCheck(), snapshot: evidence(data) } : data);
+          if (!mayReplace()) return;
+          showCheck(next);
+          $("checkNote").textContent = raw
+            ? "已提取诊断数据，人工结果尚未填写。"
+            : data.format === legacyFormat
+              ? "已载入旧版核对记录。新增的四项控制检查仍待核验。"
+              : "已载入核对记录。";
+        },
+        $("checkSnapshot")
+      );
+      $("newCheck").onclick = () => {
+        if (mayReplace()) {
+          cancelCheck();
+          showCheck(emptyCheck());
+        }
+      };
+      $("loadCheck").onclick = () => $("checkFile").click();
+      $("printCheck").onclick = () => window.print();
+      $("saveCheck").onclick = () => {
+        const file = {
+          format: checkFormat,
+          snapshot: sheetSnapshot,
+          meta: metaInputs.map((x) => x.input.value),
+          checks: checkInputs.map(({ select, note }) => ({
+            outcome: select.value,
+            note: note.input.value,
+          })),
+        };
+        try {
+          verifyCheck(file);
+        } catch (e) {
+          error(e.message);
+          return;
+        }
+        const link = el("a");
+        link.href = URL.createObjectURL(
+          new Blob([JSON.stringify(file, null, 2)], { type: "application/json" })
+        );
+        link.download = "rmuc-check-" + Date.now() + ".json";
+        link.click();
+        setTimeout(() => URL.revokeObjectURL(link.href), 30000);
+        error();
+        edited = false;
+        $("checkNote").textContent = "已请求下载核对记录，请确认文件保存成功后再关闭页面。";
+      };
+      window.addEventListener("beforeunload", (event) => {
+        if (edited) {
+          event.preventDefault();
+          event.returnValue = true;
+        }
+      });
+      showCheck(emptyCheck());
+      function view() {
+        const hash = location.hash.slice(1);
+        const selected = ["drive", "compare", "check"].includes(hash) ? hash : "match";
+        document.title =
+          selected === "check"
+            ? "收发与控制核对单 · RMUC 2027"
+            : selected === "drive"
+              ? "键鼠实测 · RMUC 2027"
+              : "链路报告 · RMUC 2027";
+        for (const id of ["match", "drive", "compare", "check"]) $(id).hidden = id !== selected;
+        document.querySelectorAll("nav a").forEach((link) => {
+          if (link.hash === "#" + selected) link.setAttribute("aria-current", "page");
+          else link.removeAttribute("aria-current");
+        });
+        error();
+        draw();
+        window.scrollTo(0, 0);
+      }
+      window.addEventListener("hashchange", view);
+      try {
+        loadDriving();
+      } catch {
+        $("driveInfo").textContent = "键鼠结果不完整或与本版程序不匹配，已隐藏该份记录。";
+      }
+      setReport(baseline);
+      view();
+    </script>
+  </body>
+</html>

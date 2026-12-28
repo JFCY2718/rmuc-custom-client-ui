@@ -1,0 +1,69 @@
+{
+  "archiveSha256": "e921e4f8224d5b85463f24964ce1432e291e9bbd719abd81d1779b0fa8aa7b7c",
+  "videoSha256": "cbdec77e80f56d7142734c48c25092a193767dad39b5175590fbcbb6d223a875",
+  "recording": {
+    "format": "rmuc-replay/1",
+    "identity": {
+      "season": 2027,
+      "team": "red",
+      "robot": "infantry1"
+    },
+    "offsetMs": 962,
+    "durationMs": 421576,
+    "container": "mp4",
+    "videoBytes": 148245024,
+    "telemetryBytes": 1882314
+  },
+  "clock": {
+    "count": 2108,
+    "firstCountdown": 420,
+    "lastCountdown": 0,
+    "spanMs": 421409,
+    "elapsedSeconds": 422,
+    "driftMs": 591,
+    "peakMs": 800
+  },
+  "packets": {
+    "messages": 33328,
+    "topics": {
+      "GameStatus": 2108,
+      "RobotDynamicStatus": 4216,
+      "CustomByteBlock": 21070,
+      "RobotStaticStatus": 422,
+      "GlobalUnitStatus": 422,
+      "GlobalLogisticsStatus": 422,
+      "GlobalSpecialMechanism": 422,
+      "RobotInjuryStat": 422,
+      "RobotRespawnStatus": 422,
+      "RobotModuleStatus": 422,
+      "RobotPosition": 422,
+      "RadarInfoToClient": 422,
+      "TechCoreMotionStateSync": 422,
+      "RobotPerformanceSelectionSync": 422,
+      "RuneStatusSync": 422,
+      "SentryStatusSync": 422,
+      "DartSelectTargetStatusSync": 422,
+      "Buff": 21,
+      "Event": 2,
+      "PenaltyInfo": 1,
+      "RobotPathPlanInfo": 1,
+      "MapClickInfo": 1
+    },
+    "byteCount": 21070,
+    "byteHz": 49.98185195465124,
+    "maxByteGapMs": 40,
+    "sequenceBreaks": 0
+  },
+  "video": {
+    "frames": 12583,
+    "firstMs": 0,
+    "lastMs": 420531,
+    "backwards": 0,
+    "equalPairs": 0,
+    "gapsOver50ms": 319,
+    "p50Ms": 31,
+    "p95Ms": 49,
+    "p99Ms": 56,
+    "maxMs": 189.6
+  }
+}

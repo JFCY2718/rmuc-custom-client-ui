@@ -1,0 +1,400 @@
+{
+  "format": "rmuc-synthetic-uplinks/1",
+  "exeSha256": "5b7dd923eab01c70103e23bc64db668923b711cc40181d56fe5ceb371b111ceb",
+  "packets": [
+    {
+      "topic": "KeyboardMouseControl",
+      "values": {
+        "mouse_x": 0,
+        "mouse_y": 0,
+        "mouse_z": 0,
+        "left_button_down": false,
+        "right_button_down": false,
+        "keyboard_value": 0,
+        "mid_button_down": false
+      },
+      "hex": "0800100018002000280030003800"
+    },
+    {
+      "topic": "KeyboardMouseControl",
+      "values": {
+        "mouse_x": 0,
+        "mouse_y": 0,
+        "mouse_z": 0,
+        "left_button_down": false,
+        "right_button_down": false,
+        "keyboard_value": 1,
+        "mid_button_down": false
+      },
+      "hex": "0800100018002000280030013800"
+    },
+    {
+      "topic": "KeyboardMouseControl",
+      "values": {
+        "mouse_x": 0,
+        "mouse_y": 0,
+        "mouse_z": 0,
+        "left_button_down": false,
+        "right_button_down": false,
+        "keyboard_value": 2,
+        "mid_button_down": false
+      },
+      "hex": "0800100018002000280030023800"
+    },
+    {
+      "topic": "KeyboardMouseControl",
+      "values": {
+        "mouse_x": 0,
+        "mouse_y": 0,
+        "mouse_z": 0,
+        "left_button_down": false,
+        "right_button_down": false,
+        "keyboard_value": 4,
+        "mid_button_down": false
+      },
+      "hex": "0800100018002000280030043800"
+    },
+    {
+      "topic": "KeyboardMouseControl",
+      "values": {
+        "mouse_x": 0,
+        "mouse_y": 0,
+        "mouse_z": 0,
+        "left_button_down": false,
+        "right_button_down": false,
+        "keyboard_value": 8,
+        "mid_button_down": false
+      },
+      "hex": "0800100018002000280030083800"
+    },
+    {
+      "topic": "KeyboardMouseControl",
+      "values": {
+        "mouse_x": 0,
+        "mouse_y": 0,
+        "mouse_z": 0,
+        "left_button_down": false,
+        "right_button_down": false,
+        "keyboard_value": 16,
+        "mid_button_down": false
+      },
+      "hex": "0800100018002000280030103800"
+    },
+    {
+      "topic": "KeyboardMouseControl",
+      "values": {
+        "mouse_x": 0,
+        "mouse_y": 0,
+        "mouse_z": 0,
+        "left_button_down": false,
+        "right_button_down": false,
+        "keyboard_value": 32,
+        "mid_button_down": false
+      },
+      "hex": "0800100018002000280030203800"
+    },
+    {
+      "topic": "KeyboardMouseControl",
+      "values": {
+        "mouse_x": 0,
+        "mouse_y": 0,
+        "mouse_z": 0,
+        "left_button_down": false,
+        "right_button_down": false,
+        "keyboard_value": 64,
+        "mid_button_down": false
+      },
+      "hex": "0800100018002000280030403800"
+    },
+    {
+      "topic": "KeyboardMouseControl",
+      "values": {
+        "mouse_x": 0,
+        "mouse_y": 0,
+        "mouse_z": 0,
+        "left_button_down": false,
+        "right_button_down": false,
+        "keyboard_value": 128,
+        "mid_button_down": false
+      },
+      "hex": "080010001800200028003080013800"
+    },
+    {
+      "topic": "KeyboardMouseControl",
+      "values": {
+        "mouse_x": 0,
+        "mouse_y": 0,
+        "mouse_z": 0,
+        "left_button_down": false,
+        "right_button_down": false,
+        "keyboard_value": 256,
+        "mid_button_down": false
+      },
+      "hex": "080010001800200028003080023800"
+    },
+    {
+      "topic": "KeyboardMouseControl",
+      "values": {
+        "mouse_x": 0,
+        "mouse_y": 0,
+        "mouse_z": 0,
+        "left_button_down": false,
+        "right_button_down": false,
+        "keyboard_value": 512,
+        "mid_button_down": false
+      },
+      "hex": "080010001800200028003080043800"
+    },
+    {
+      "topic": "KeyboardMouseControl",
+      "values": {
+        "mouse_x": 0,
+        "mouse_y": 0,
+        "mouse_z": 0,
+        "left_button_down": false,
+        "right_button_down": false,
+        "keyboard_value": 1024,
+        "mid_button_down": false
+      },
+      "hex": "080010001800200028003080083800"
+    },
+    {
+      "topic": "KeyboardMouseControl",
+      "values": {
+        "mouse_x": 0,
+        "mouse_y": 0,
+        "mouse_z": 0,
+        "left_button_down": false,
+        "right_button_down": false,
+        "keyboard_value": 2048,
+        "mid_button_down": false
+      },
+      "hex": "080010001800200028003080103800"
+    },
+    {
+      "topic": "KeyboardMouseControl",
+      "values": {
+        "mouse_x": 0,
+        "mouse_y": 0,
+        "mouse_z": 0,
+        "left_button_down": false,
+        "right_button_down": false,
+        "keyboard_value": 4096,
+        "mid_button_down": false
+      },
+      "hex": "080010001800200028003080203800"
+    },
+    {
+      "topic": "KeyboardMouseControl",
+      "values": {
+        "mouse_x": 0,
+        "mouse_y": 0,
+        "mouse_z": 0,
+        "left_button_down": false,
+        "right_button_down": false,
+        "keyboard_value": 8192,
+        "mid_button_down": false
+      },
+      "hex": "080010001800200028003080403800"
+    },
+    {
+      "topic": "KeyboardMouseControl",
+      "values": {
+        "mouse_x": 0,
+        "mouse_y": 0,
+        "mouse_z": 0,
+        "left_button_down": false,
+        "right_button_down": false,
+        "keyboard_value": 16384,
+        "mid_button_down": false
+      },
+      "hex": "08001000180020002800308080013800"
+    },
+    {
+      "topic": "KeyboardMouseControl",
+      "values": {
+        "mouse_x": 0,
+        "mouse_y": 0,
+        "mouse_z": 0,
+        "left_button_down": false,
+        "right_button_down": false,
+        "keyboard_value": 32768,
+        "mid_button_down": false
+      },
+      "hex": "08001000180020002800308080023800"
+    },
+    {
+      "topic": "KeyboardMouseControl",
+      "values": {
+        "mouse_x": 0,
+        "mouse_y": 0,
+        "mouse_z": 0,
+        "left_button_down": false,
+        "right_button_down": false,
+        "keyboard_value": 65535,
+        "mid_button_down": false
+      },
+      "hex": "0800100018002000280030ffff033800"
+    },
+    {
+      "topic": "KeyboardMouseControl",
+      "values": {
+        "mouse_x": 0,
+        "mouse_y": 0,
+        "mouse_z": 0,
+        "left_button_down": true,
+        "right_button_down": true,
+        "keyboard_value": 17,
+        "mid_button_down": true
+      },
+      "hex": "0800100018002001280130113801"
+    },
+    {
+      "topic": "KeyboardMouseControl",
+      "values": {
+        "mouse_x": -20,
+        "mouse_y": -30,
+        "mouse_z": 0,
+        "left_button_down": true,
+        "right_button_down": false,
+        "keyboard_value": 17,
+        "mid_button_down": false
+      },
+      "hex": "08ecffffffffffffffff0110e2ffffffffffffffff0118002001280030113800"
+    },
+    {
+      "topic": "KeyboardMouseControl",
+      "values": {
+        "mouse_x": 21,
+        "mouse_y": 30,
+        "mouse_z": 0,
+        "left_button_down": true,
+        "right_button_down": false,
+        "keyboard_value": 17,
+        "mid_button_down": false
+      },
+      "hex": "0815101e18002001280030113800"
+    },
+    {
+      "topic": "KeyboardMouseControl",
+      "values": {
+        "mouse_x": 0,
+        "mouse_y": 0,
+        "mouse_z": -120,
+        "left_button_down": true,
+        "right_button_down": false,
+        "keyboard_value": 17,
+        "mid_button_down": false
+      },
+      "hex": "080010001888ffffffffffffffff012001280030113800"
+    },
+    {
+      "topic": "KeyboardMouseControl",
+      "values": {
+        "mouse_x": 0,
+        "mouse_y": 0,
+        "mouse_z": 120,
+        "left_button_down": true,
+        "right_button_down": false,
+        "keyboard_value": 17,
+        "mid_button_down": false
+      },
+      "hex": "0800100018782001280030113800"
+    },
+    {
+      "topic": "AssemblyCommand",
+      "values": {
+        "operation": 0,
+        "difficulty": 1
+      },
+      "hex": "08001001"
+    },
+    {
+      "topic": "CommonCommand",
+      "values": {
+        "cmd_type": 1,
+        "param": 10
+      },
+      "hex": "0801100a"
+    },
+    {
+      "topic": "CommonCommand",
+      "values": {
+        "cmd_type": 3,
+        "param": 0
+      },
+      "hex": "08031000"
+    },
+    {
+      "topic": "CustomControl",
+      "values": {
+        "data": "007f80ff"
+      },
+      "hex": "0a04007f80ff"
+    },
+    {
+      "topic": "DartCommand",
+      "values": {
+        "target_id": 2
+      },
+      "hex": "0802"
+    },
+    {
+      "topic": "DartCommand",
+      "values": {
+        "target_id": 2,
+        "launch_confirm": true
+      },
+      "hex": "08021801"
+    },
+    {
+      "topic": "DartCommand",
+      "values": {
+        "open": false
+      },
+      "hex": "1000"
+    },
+    {
+      "topic": "DartCommand",
+      "values": {
+        "open": true
+      },
+      "hex": "1001"
+    },
+    {
+      "topic": "MapClickCmd",
+      "values": {
+        "is_send_all": 0,
+        "robot_id": "03000000000000",
+        "mode": 2,
+        "enemy_id": 103,
+        "ascii": 0,
+        "type": 2,
+        "map_x": 0,
+        "map_y": 0
+      },
+      "hex": "080012070300000000000018022067280030023d000000004500000000"
+    },
+    {
+      "topic": "RobotPerformanceSelectionCommand",
+      "values": {
+        "shooter": 2
+      },
+      "hex": "0802"
+    },
+    {
+      "topic": "RuneActivateCommand",
+      "values": {
+        "activate": 1
+      },
+      "hex": "0801"
+    },
+    {
+      "topic": "SentryCtrlCommand",
+      "values": {
+        "command_id": 8
+      },
+      "hex": "0808"
+    }
+  ]
+}

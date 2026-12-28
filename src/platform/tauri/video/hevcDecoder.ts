@@ -1,12 +1,35 @@
+import { FrameTimings } from "./frameTimings";
+
 /** HEVC Annex B access units; no MP4/length-prefixed input is accepted. */
-export const DEFAULT_HEVC_CODEC = "hev1.1.6.L120.B0";
+// HEVC Main Level 4.1 covers the official 1920x1080 at 60 fps stream.
+export const DEFAULT_HEVC_CODEC = "hev1.1.6.L123.B0";
 export const MAX_DECODE_QUEUE = 4;
 export const MAX_ACCESS_UNIT_BYTES = 5 * 1024 * 1024;
+export const VIDEO_STALE_MS = 1500;
+export const MAX_FRAME_AGE_MS = 250;
+const MAX_PARAMETER_SET_BYTES = 64 * 1024;
+export type RecoveryCode =
+  | "sequence-gap"
+  | "input-expired"
+  | "queue-overflow"
+  | "invalid-input"
+  | "decoder-error"
+  | "stalled";
+export type DropCode =
+  | "late-input"
+  | "expired-input"
+  | "waiting-for-key"
+  | "invalid-input"
+  | "expired-output"
+  | "orphan-output";
 
 export interface CompressedVideoFrame {
   frame_number: number;
-  data: number[];
+  data: number[] | Uint8Array<ArrayBuffer>;
   timestamp: number;
+  backend_age_ms?: number;
+  received_age_ms?: number;
+  received_performance_ms?: number;
 }
 
 /** Read only the SPS prefix needed for the cropped image size (H.265 7.3.2.2.1).
@@ -61,8 +84,11 @@ function spsDimensions(nal: Uint8Array): { width: number; height: number } {
   return { width, height };
 }
 
-export function inspectAccessUnit(data: Uint8Array): {
+function parseAccessUnit(data: Uint8Array): {
   key: boolean;
+  irap: boolean;
+  pictures: number;
+  parameters: Map<number, Uint8Array>;
   dimensions?: { width: number; height: number };
 } {
   if (!data.length || data.length > MAX_ACCESS_UNIT_BYTES) throw new Error("Invalid HEVC size");
@@ -79,6 +105,7 @@ export function inspectAccessUnit(data: Uint8Array): {
     throw new Error("Expected HEVC Annex B start codes");
   }
   const types = new Set<number>();
+  const parameters = new Map<number, Uint8Array>();
   let pictures = 0;
   let dimensions: { width: number; height: number } | undefined;
   for (let i = 0; i < starts.length; i++) {
@@ -89,12 +116,33 @@ export function inspectAccessUnit(data: Uint8Array): {
     }
     const type = (data[header] >> 1) & 63;
     types.add(type);
+    if (type >= 32 && type <= 34) {
+      if (end - starts[i].start > MAX_PARAMETER_SET_BYTES)
+        throw new Error("Oversized HEVC parameter set");
+      parameters.set(type, data.slice(starts[i].start, end));
+    }
     if (type === 33) dimensions = spsDimensions(data.subarray(header, end));
     if (type <= 31 && data[header + 2] & 0x80) pictures++;
   }
-  if (pictures !== 1) throw new Error("Expected one HEVC picture per UDP frame");
+  if (pictures > 1 || (!pictures && !parameters.size))
+    throw new Error("Expected one HEVC picture per UDP frame");
   const irap = [...types].some((type) => type >= 16 && type <= 21);
-  return { key: irap && [32, 33, 34].every((type) => types.has(type)), dimensions };
+  return {
+    key: irap && [32, 33, 34].every((type) => types.has(type)),
+    irap,
+    pictures,
+    parameters,
+    dimensions,
+  };
+}
+
+export function inspectAccessUnit(data: Uint8Array): {
+  key: boolean;
+  dimensions?: { width: number; height: number };
+} {
+  const { key, dimensions, pictures } = parseAccessUnit(data);
+  if (pictures !== 1) throw new Error("Expected one HEVC picture per UDP frame");
+  return { key, dimensions };
 }
 
 export class HevcDecoder {
@@ -104,9 +152,52 @@ export class HevcDecoder {
   private timestamp = 0;
   private waitingForKey = true;
   private closed = false;
+  private parameters = new Map<number, Uint8Array>();
+  private dimensions?: { width: number; height: number };
+  private generation = 0;
+  private pendingFrames = new Map<number, { age: number; at: number }>();
+  private canvas: HTMLCanvasElement;
+  private lastPacketTick?: number;
+  private firstPacketTick?: number;
+  private lastDrawTick?: number;
+  private capacityWaiters = new Set<() => void>();
+  private pushPending = false;
+  decodeQueuePeak = 0;
+  backpressureWaits = 0;
+  backpressureWaitMs = 0;
+  maxBackpressureWaitMs = 0;
+  discardedInFlight = 0;
+  recoveryCode: RecoveryCode | null = null;
+  recoveryAt: number | null = null;
+  recoveryCounts: Record<RecoveryCode, number> = {
+    "sequence-gap": 0,
+    "input-expired": 0,
+    "queue-overflow": 0,
+    "invalid-input": 0,
+    "decoder-error": 0,
+    stalled: 0,
+  };
+  dropCounts: Record<DropCode, number> = {
+    "late-input": 0,
+    "expired-input": 0,
+    "waiting-for-key": 0,
+    "invalid-input": 0,
+    "expired-output": 0,
+    "orphan-output": 0,
+  };
+  recoveries = 0;
+  recoveryReason: string | null = null;
+  stale = false;
   decoded = 0;
   dropped = 0;
+  /** Unix ms for diagnostics only. Stream freshness uses monotonic ticks. */
   lastFrameAt = 0;
+  backendFrameAgeMs: number | null = null;
+  bridgeFrameAgeMs: number | null = null;
+  drawFrameAgeMs: number | null = null;
+  meanDrawFrameAgeMs: number | null = null;
+  maxDrawFrameAgeMs = 0;
+  readonly timings = new FrameTimings();
   width = 0;
   height = 0;
   error: string | null = null;
@@ -122,20 +213,48 @@ export class HevcDecoder {
   }
 
   constructor(canvas: HTMLCanvasElement, config: VideoDecoderConfig) {
+    this.canvas = canvas;
+    this.config = config;
+    this.decoder = this.createDecoder();
+    try {
+      this.decoder.configure(config);
+    } catch (error) {
+      this.decoder.close();
+      throw error;
+    }
+  }
+
+  private createDecoder(): VideoDecoder {
+    const canvas = this.canvas;
     const context = canvas.getContext("2d");
     if (!context) throw new Error("Canvas 2D unavailable");
-    this.config = config;
-    this.decoder = new VideoDecoder({
+    const generation = ++this.generation;
+    const decoder = new VideoDecoder({
       output: (frame) => {
         try {
-          if (this.closed) return;
+          if (this.closed || generation !== this.generation) return;
+          const received = this.pendingFrames.get(frame.timestamp);
+          this.pendingFrames.delete(frame.timestamp);
+          const age = received ? received.age + performance.now() - received.at : Infinity;
+          if (!received || age > MAX_FRAME_AGE_MS) {
+            this.drop(received ? "expired-output" : "orphan-output");
+            return;
+          }
           if (canvas.width !== frame.displayWidth) canvas.width = frame.displayWidth;
           if (canvas.height !== frame.displayHeight) canvas.height = frame.displayHeight;
           context.drawImage(frame, 0, 0);
+          this.lastDrawTick = performance.now();
+          this.drawFrameAgeMs = received.age + this.lastDrawTick - received.at;
+          this.timings.add(this.drawFrameAgeMs, this.lastDrawTick);
+          this.maxDrawFrameAgeMs = Math.max(this.maxDrawFrameAgeMs, this.drawFrameAgeMs);
+          this.meanDrawFrameAgeMs =
+            ((this.meanDrawFrameAgeMs ?? 0) * this.decoded + this.drawFrameAgeMs) /
+            (this.decoded + 1);
           this.width = frame.displayWidth;
           this.height = frame.displayHeight;
           this.decoded++;
           this.lastFrameAt = Date.now();
+          this.stale = false;
         } catch (error) {
           this.error = String(error);
         } finally {
@@ -143,22 +262,130 @@ export class HevcDecoder {
         }
       },
       error: (error) => {
-        this.error = error.message;
+        if (!this.closed && generation === this.generation)
+          this.resync(error.message, "decoder-error");
       },
     });
-    this.decoder.configure(config);
+    decoder.ondequeue = () => {
+      if (generation === this.generation) this.wakeCapacityWaiters();
+    };
+    return decoder;
   }
 
   get waiting(): boolean {
     return this.waitingForKey;
   }
 
-  private resync(): void {
-    this.waitingForKey = true;
-    if (this.decoder.state === "configured") {
-      this.decoder.reset();
-      this.decoder.configure(this.config);
+  get parametersReady(): boolean {
+    return [32, 33, 34].every((type) => this.parameters.has(type));
+  }
+
+  get queueSize(): number {
+    const size = this.decoder.state === "closed" ? 0 : this.decoder.decodeQueueSize;
+    this.decodeQueuePeak = Math.max(this.decodeQueuePeak, size);
+    return size;
+  }
+
+  get pendingOutputCount(): number {
+    return this.pendingFrames.size;
+  }
+
+  get oldestPendingAgeMs(): number | null {
+    const oldest = this.pendingFrames.values().next().value;
+    return oldest ? Math.max(0, oldest.age + performance.now() - oldest.at) : null;
+  }
+
+  private drop(code: DropCode): void {
+    this.dropped++;
+    this.dropCounts[code]++;
+  }
+
+  private wakeCapacityWaiters(): void {
+    for (const wake of this.capacityWaiters) wake();
+  }
+
+  /** One staged AU, with the same four-entry WebCodecs submission cap.
+   * Brief decoder contention must yield a JS turn rather than discard references.
+   */
+  async pushWhenReady(frame: CompressedVideoFrame): Promise<void> {
+    if (this.pushPending) throw new Error("Only one pending video submission is allowed");
+    if (this.closed || this.error) return;
+    if (this.queueSize < MAX_DECODE_QUEUE) {
+      this.push(frame);
+      return;
     }
+    this.pushPending = true;
+    const started = performance.now();
+    const age =
+      frame.received_age_ms ??
+      (frame.timestamp > 0 ? Math.max(0, Date.now() - frame.timestamp) : 0);
+    const receivedAt = frame.received_performance_ms ?? started;
+    const current = { ...frame, received_age_ms: age, received_performance_ms: receivedAt };
+    let waited = false;
+    try {
+      while (!this.closed && !this.error && this.queueSize >= MAX_DECODE_QUEUE) {
+        const remaining = MAX_FRAME_AGE_MS - age - (performance.now() - receivedAt);
+        if (remaining < 0) break;
+        if (!waited) {
+          waited = true;
+          this.backpressureWaits++;
+        }
+        await new Promise<void>((resolve) => {
+          const wake = () => {
+            clearTimeout(timer);
+            this.capacityWaiters.delete(wake);
+            resolve();
+          };
+          // dequeue is primary; a bounded watchdog also handles driver stalls.
+          const timer = setTimeout(wake, Math.min(remaining + 1, 50));
+          this.capacityWaiters.add(wake);
+        });
+      }
+      if (!this.closed && !this.error) this.push(current);
+    } finally {
+      if (waited) {
+        const elapsed = performance.now() - started;
+        this.backpressureWaitMs += elapsed;
+        this.maxBackpressureWaitMs = Math.max(this.maxBackpressureWaitMs, elapsed);
+      }
+      this.pushPending = false;
+    }
+  }
+
+  private resync(reason = "等待完整关键帧", code: RecoveryCode = "queue-overflow"): void {
+    this.waitingForKey = true;
+    this.discardedInFlight += this.pendingFrames.size;
+    this.pendingFrames.clear();
+    this.recoveryReason = reason;
+    this.recoveries++;
+    this.recoveryCode = code;
+    this.recoveryAt = Date.now();
+    this.recoveryCounts[code]++;
+    try {
+      if (this.decoder.state === "closed") this.decoder = this.createDecoder();
+      else this.decoder.reset();
+      this.decoder.configure(this.config);
+    } catch (error) {
+      this.error = String(error);
+    }
+    this.wakeCapacityWaiters();
+  }
+
+  frameAgeMs(now = performance.now()): number | null {
+    return this.lastDrawTick === undefined ? null : Math.max(0, now - this.lastDrawTick);
+  }
+
+  /** Clear expired output and accept a restarted sender's sequence on recovery.
+   * The watchdog must keep ticking even when the operator adjusts the wall clock.
+   */
+  checkStale(now = performance.now()): void {
+    const reference = this.lastDrawTick ?? this.firstPacketTick;
+    if (this.closed || this.stale || reference === undefined || now - reference <= VIDEO_STALE_MS)
+      return;
+    this.stale = true;
+    this.lastSequence = undefined;
+    this.resync("视频断流，等待关键帧恢复", "stalled");
+    this.canvas.getContext("2d")?.clearRect(0, 0, this.canvas.width, this.canvas.height);
   }
 
   push(frame: CompressedVideoFrame): void {
@@ -167,12 +394,68 @@ export class HevcDecoder {
       const sequence = frame.frame_number;
       if (!Number.isInteger(sequence) || sequence < 0 || sequence > 65535)
         throw new Error("Invalid frame number");
-      if (this.lastSequence !== undefined && sequence !== ((this.lastSequence + 1) & 65535))
-        this.resync();
+      const now = performance.now();
+      if (this.lastPacketTick !== undefined && now - this.lastPacketTick > VIDEO_STALE_MS)
+        this.lastSequence = undefined;
+      this.checkStale(now);
+      if (this.lastSequence !== undefined) {
+        const distance = (sequence - this.lastSequence + 65536) & 65535;
+        if (!distance || distance >= 32768) {
+          this.drop("late-input");
+          return;
+        }
+        if (distance !== 1) this.resync("帧序号不连续，等待关键帧", "sequence-gap");
+      }
       this.lastSequence = sequence;
+      this.lastPacketTick = now;
+      this.firstPacketTick ??= now;
+      const receivedAge =
+        frame.received_age_ms ??
+        (frame.timestamp > 0 ? Math.max(0, Date.now() - frame.timestamp) : 0);
+      const receivedAt = frame.received_performance_ms ?? performance.now();
+      this.backendFrameAgeMs = frame.backend_age_ms ?? null;
+      this.bridgeFrameAgeMs = receivedAge;
+      if (receivedAge + performance.now() - receivedAt > MAX_FRAME_AGE_MS) {
+        this.drop("expired-input");
+        if (!this.waitingForKey) this.resync("桥接帧已过期，等待实时关键帧", "input-expired");
+        return;
+      }
       if (frame.data.length > MAX_ACCESS_UNIT_BYTES) throw new Error("Oversized access unit");
-      const data = new Uint8Array(frame.data);
-      const { key, dimensions } = inspectAccessUnit(data);
+      let data = frame.data instanceof Uint8Array ? frame.data : new Uint8Array(frame.data);
+      const info = parseAccessUnit(data);
+      for (const [type, parameter] of info.parameters) {
+        const previous = this.parameters.get(type);
+        if (
+          previous &&
+          (previous.length !== parameter.length ||
+            previous.some((byte, i) => byte !== parameter[i]))
+        ) {
+          if (type === 32) {
+            this.parameters.delete(33);
+            this.dimensions = undefined;
+          }
+          if (type <= 33) this.parameters.delete(34);
+        }
+        this.parameters.set(type, parameter);
+      }
+      if (info.dimensions) this.dimensions = info.dimensions;
+      if (!info.pictures) return;
+      const key = info.irap && [32, 33, 34].every((type) => this.parameters.has(type));
+      const dimensions = this.dimensions;
+      if (key && !info.key) {
+        const parameters = [32, 33, 34].map((type) => this.parameters.get(type)!);
+        const prefixLength = parameters.reduce((sum, parameter) => sum + parameter.length, 0);
+        if (prefixLength + data.length > MAX_ACCESS_UNIT_BYTES)
+          throw new Error("Oversized access unit");
+        const prefixed = new Uint8Array(prefixLength + data.length);
+        let offset = 0;
+        for (const parameter of parameters) {
+          prefixed.set(parameter, offset);
+          offset += parameter.length;
+        }
+        prefixed.set(data, offset);
+        data = prefixed;
+      }
       if (
         key &&
         dimensions &&
@@ -187,24 +470,36 @@ export class HevcDecoder {
         };
         this.decoder.configure(this.config);
       }
-      if (this.decoder.decodeQueueSize >= MAX_DECODE_QUEUE) this.resync();
+      if (this.queueSize >= MAX_DECODE_QUEUE)
+        this.resync("解码队列达到上限，等待关键帧", "queue-overflow");
       if (this.waitingForKey && !key) {
-        this.dropped++;
+        this.drop("waiting-for-key");
         return;
       }
       this.timestamp += 16667; // Local 60 fps presentation clock; not capture latency.
+      // WebCodecs may finish a decode after a stall/reset. Only display output
+      // belonging to an accepted, still-current access unit.
+      for (const [timestamp, received] of this.pendingFrames) {
+        if (received.age + performance.now() - received.at > MAX_FRAME_AGE_MS)
+          this.pendingFrames.delete(timestamp);
+      }
+      this.pendingFrames.set(this.timestamp, { age: receivedAge, at: receivedAt });
       this.decoder.decode(
         new EncodedVideoChunk({ type: key ? "key" : "delta", timestamp: this.timestamp, data })
       );
+      this.decodeQueuePeak = Math.max(this.decodeQueuePeak, this.queueSize);
       this.waitingForKey = false;
-    } catch {
-      this.dropped++;
-      this.resync();
+    } catch (error) {
+      this.drop("invalid-input");
+      this.resync(String(error), "invalid-input");
     }
   }
 
   close(): void {
     this.closed = true;
+    this.pendingFrames.clear();
     if (this.decoder.state !== "closed") this.decoder.close();
+    this.wakeCapacityWaiters();
+    this.canvas.getContext("2d")?.clearRect(0, 0, this.canvas.width, this.canvas.height);
   }
 }

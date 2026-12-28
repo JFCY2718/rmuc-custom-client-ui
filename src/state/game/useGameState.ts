@@ -33,11 +33,12 @@ function createAdapterForMode(mode: ClientDataSourceMode): {
  * dev_official：DevOfficialAdapter（FakeMqttClient，共享实例）
  * official_locked：MockOfficialAdapter（不连接真实服务器）
  */
-export function useGameState(adapter?: DataAdapter): GameState {
+export function useGameState(adapter?: DataAdapter, enabled = true): GameState {
   const mode = useClientRuntimeStore((store) => store.runtime.mode);
   const [state, setState] = useState<GameState>(defaultGameState);
 
   useEffect(() => {
+    if (!enabled) return;
     // 如果外部传入了 adapter，优先使用（非共享）
     if (adapter) {
       adapter.connect().then(() => setState(adapter.getSnapshot()));
@@ -65,7 +66,7 @@ export function useGameState(adapter?: DataAdapter): GameState {
         currentAdapter.disconnect();
       }
     };
-  }, [mode, adapter]);
+  }, [mode, adapter, enabled]);
 
   return state;
 }

@@ -4,6 +4,12 @@ node_modules/
 # build output
 dist/
 dist-ssr/
+RMUC_CustomClient_2026.exe
+RMUC_CustomClient_2027.exe
+RMUC_CustomClient_2027-portable*/
+RMUC_CustomClient_2027-portable*.zip
+/RMUC_2027_整局联调复盘.zip
+legacy-qt/
 
 # logs
 *.log
