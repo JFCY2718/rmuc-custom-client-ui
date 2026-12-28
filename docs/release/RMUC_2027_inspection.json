@@ -1,6 +1,6 @@
 {
-  "archiveSha256": "e921e4f8224d5b85463f24964ce1432e291e9bbd719abd81d1779b0fa8aa7b7c",
-  "videoSha256": "cbdec77e80f56d7142734c48c25092a193767dad39b5175590fbcbb6d223a875",
+  "archiveSha256": "7a924fb925304c96c90ca6cf87e2dee9d6087b6156c1bcf0430b0a6f08e7e8ba",
+  "videoSha256": "7b5d1ce6d5e15871ad7b8a0bb32fdd83084f269885c4390fdf3298813eb25ced",
   "recording": {
     "format": "rmuc-replay/1",
     "identity": {
@@ -8,62 +8,62 @@
       "team": "red",
       "robot": "infantry1"
     },
-    "offsetMs": 962,
-    "durationMs": 421576,
+    "offsetMs": 920,
+    "durationMs": 421522,
     "container": "mp4",
-    "videoBytes": 148245024,
-    "telemetryBytes": 1882314
+    "videoBytes": 148278035,
+    "telemetryBytes": 1880944
   },
   "clock": {
     "count": 2108,
     "firstCountdown": 420,
     "lastCountdown": 0,
-    "spanMs": 421409,
-    "elapsedSeconds": 422,
-    "driftMs": 591,
-    "peakMs": 800
+    "spanMs": 421401,
+    "elapsedSeconds": 421,
+    "driftMs": -401,
+    "peakMs": 412
   },
   "packets": {
-    "messages": 33328,
+    "messages": 33307,
     "topics": {
       "GameStatus": 2108,
-      "RobotDynamicStatus": 4216,
-      "CustomByteBlock": 21070,
-      "RobotStaticStatus": 422,
-      "GlobalUnitStatus": 422,
-      "GlobalLogisticsStatus": 422,
-      "GlobalSpecialMechanism": 422,
-      "RobotInjuryStat": 422,
-      "RobotRespawnStatus": 422,
-      "RobotModuleStatus": 422,
-      "RobotPosition": 422,
-      "RadarInfoToClient": 422,
-      "TechCoreMotionStateSync": 422,
-      "RobotPerformanceSelectionSync": 422,
-      "RuneStatusSync": 422,
-      "SentryStatusSync": 422,
-      "DartSelectTargetStatusSync": 422,
+      "CustomByteBlock": 21064,
+      "RobotDynamicStatus": 4215,
+      "RobotStaticStatus": 421,
+      "GlobalUnitStatus": 421,
+      "GlobalLogisticsStatus": 421,
+      "GlobalSpecialMechanism": 421,
+      "RobotInjuryStat": 421,
+      "RobotRespawnStatus": 421,
+      "RobotModuleStatus": 421,
+      "RobotPosition": 421,
+      "RadarInfoToClient": 421,
+      "TechCoreMotionStateSync": 421,
+      "RobotPerformanceSelectionSync": 421,
+      "RuneStatusSync": 421,
+      "SentryStatusSync": 421,
+      "DartSelectTargetStatusSync": 421,
       "Buff": 21,
       "Event": 2,
       "PenaltyInfo": 1,
       "RobotPathPlanInfo": 1,
       "MapClickInfo": 1
     },
-    "byteCount": 21070,
-    "byteHz": 49.98185195465124,
+    "byteCount": 21064,
+    "byteHz": 49.97390148998766,
     "maxByteGapMs": 40,
     "sequenceBreaks": 0
   },
   "video": {
-    "frames": 12583,
+    "frames": 12584,
     "firstMs": 0,
-    "lastMs": 420531,
+    "lastMs": 420538,
     "backwards": 0,
     "equalPairs": 0,
-    "gapsOver50ms": 319,
+    "gapsOver50ms": 416,
     "p50Ms": 31,
     "p95Ms": 49,
-    "p99Ms": 56,
-    "maxMs": 189.6
+    "p99Ms": 59.1,
+    "maxMs": 192.8
   }
 }

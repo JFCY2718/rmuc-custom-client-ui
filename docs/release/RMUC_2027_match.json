@@ -2,20 +2,20 @@
   "format": "rmuc-match-release/1",
   "artifacts": {
     "executable": {
-      "bytes": 17175040,
-      "sha256": "5b7dd923eab01c70103e23bc64db668923b711cc40181d56fe5ceb371b111ceb"
+      "bytes": 17175552,
+      "sha256": "c97f853e590019c428abae2cdf6bba9ca227c60e112ba90de3423f6513aabe82"
     },
     "archive": {
-      "bytes": 66238179,
-      "sha256": "14341340a1358840819767f5709bc59a00cf8c304f4613a2996eac1079e6f208"
+      "bytes": 66238699,
+      "sha256": "e43a9f7854ffb941941bc822240eaae1a82f1fb436a95775b87f483d4478075c"
     },
     "manifest": {
-      "bytes": 164646,
-      "sha256": "e7578255042753f7c7f8e9b2a38b67081ce9288174eb010a82226bffd630b44f"
+      "bytes": 164651,
+      "sha256": "291115887cf5102cf3993c2ea050ad742dde29eb69556097415b5fbd5e60654b"
     },
     "replay": {
-      "bytes": 150128108,
-      "sha256": "e921e4f8224d5b85463f24964ce1432e291e9bbd719abd81d1779b0fa8aa7b7c"
+      "bytes": 150159749,
+      "sha256": "7a924fb925304c96c90ca6cf87e2dee9d6087b6156c1bcf0430b0a6f08e7e8ba"
     }
   },
   "lifecycle": {
@@ -23,63 +23,63 @@
     "profile": "localhost-rehearsal",
     "robot": 104,
     "speed": 1,
-    "exeSha256": "5b7dd923eab01c70103e23bc64db668923b711cc40181d56fe5ceb371b111ceb",
+    "exeSha256": "c97f853e590019c428abae2cdf6bba9ca227c60e112ba90de3423f6513aabe82",
     "scriptSha256": "9e4964e36e4edf85e3f00ed8fc6b10a4a56cae03d8c8662cb2c7d93ddf9668ad",
     "fixtureSha256": "c2f6e478d1472df6a7576c762282a0e6a7bcad739f43cac7ad625a38f10a84c4",
     "stages": [
       {
         "stage": 0,
-        "elapsedMs": 185,
+        "elapsedMs": 205,
         "remaining": 3,
         "frames": 0
       },
       {
         "stage": 1,
-        "elapsedMs": 3073,
+        "elapsedMs": 3102,
         "remaining": 180,
         "frames": 0
       },
       {
         "stage": 2,
-        "elapsedMs": 183103,
+        "elapsedMs": 183131,
         "remaining": 15,
         "frames": 10948
       },
       {
         "stage": 3,
-        "elapsedMs": 198064,
+        "elapsedMs": 198174,
         "remaining": 5,
         "frames": 10948
       },
       {
         "stage": 4,
-        "elapsedMs": 203136,
+        "elapsedMs": 203124,
         "remaining": 420,
         "frames": 10948
       },
       {
         "stage": 5,
-        "elapsedMs": 623102,
+        "elapsedMs": 623152,
         "remaining": 0,
-        "frames": 41813
+        "frames": 41829
       }
     ],
-    "startedAt": "2026-12-28T07:13:25.842Z",
+    "startedAt": "2026-12-28T07:51:30.776Z",
     "prep": {
       "remaining": 30,
       "frames": 10948
     },
-    "matchMs": 419966,
-    "matchFrames": 30871,
+    "matchMs": 420028,
+    "matchFrames": 30884,
     "keyboard": {
-      "frames": 41819,
+      "frames": 41832,
       "invalid": 0,
       "interruptions": 0,
       "neutral": true,
       "state": "stopped"
     },
-    "endedAt": "2026-12-28T07:23:50.553Z",
-    "acknowledged": 41819,
+    "endedAt": "2026-12-28T08:01:55.462Z",
+    "acknowledged": 41832,
     "commands": 1,
     "passed": true
   }

@@ -1,6 +1,6 @@
 {
-  "startedAt": "2026-12-28T06:36:34.542Z",
-  "exeSha256": "5b7dd923eab01c70103e23bc64db668923b711cc40181d56fe5ceb371b111ceb",
+  "startedAt": "2026-12-28T07:44:19.971Z",
+  "exeSha256": "c97f853e590019c428abae2cdf6bba9ca227c60e112ba90de3423f6513aabe82",
   "trainingNode": "v24.19.0",
   "simulationSha256": {
     "mqtt-2027.mjs": "ea3448feb9192d1f830f5d1149c06d731ecf68d6ce5aba973ae374a2943c1414",
@@ -19,56 +19,56 @@
   "video": {
     "视频尺寸": "1920 × 1080",
     "绘制帧率": "60 FPS",
-    "距上帧": "20 ms",
-    "解码帧": "25239",
+    "距上帧": "16 ms",
+    "解码帧": "25236",
     "解码丢弃": "0",
     "解码队列": "0",
-    "收到分片": "218050",
-    "重组完成": "25233",
+    "收到分片": "218037",
+    "重组完成": "25231",
     "过期帧": "0",
     "迟到分片": "0",
     "参数集": "已收到",
     "解码恢复": "0",
     "后端排队": "0.0 ms",
     "重组到前端": "1.0 ms",
-    "重组到绘制": "1.5 ms",
-    "平均绘制耗时¹": "3.0 ms",
-    "P95 耗时¹": "5.7 ms",
-    "P99 耗时¹": "14.0 ms",
-    "最大绘制耗时¹": "166.8 ms",
-    "超两帧周期¹": "30",
-    "绘制间隔 > 50 ms": "4",
-    "最长绘制间隔": "181.1 ms",
+    "重组到绘制": "1.6 ms",
+    "平均绘制耗时¹": "2.9 ms",
+    "P95 耗时¹": "5.5 ms",
+    "P99 耗时¹": "13.7 ms",
+    "最大绘制耗时¹": "188.3 ms",
+    "超两帧周期¹": "25",
+    "绘制间隔 > 50 ms": "3",
+    "最长绘制间隔": "188.6 ms",
     "后端积压丢帧": "0",
     "后端超时丢帧": "0",
-    "后端队列峰值": "2",
+    "后端队列峰值": "3",
     "后端待取帧": "0",
     "队列峰值": "4",
     "待输出帧": "0",
     "最早待输出帧": "—",
-    "队列等待次数": "2",
-    "最长队列等待": "31.7 ms",
+    "队列等待次数": "1",
+    "最长队列等待": "52.6 ms",
     "重置时未输出": "0"
   },
   "errors": [],
   "samples": [
     {
       "s": 1,
-      "fps": 35,
-      "mqtt": 161
+      "fps": 48,
+      "mqtt": 158
     },
     {
       "s": 2,
-      "fps": 67,
-      "mqtt": 240,
-      "elapsed": 2005,
-      "heapMiB": 14,
-      "packets": 1252,
-      "complete": 156,
+      "fps": 60,
+      "mqtt": 237,
+      "elapsed": 2007,
+      "heapMiB": 11,
+      "packets": 1236,
+      "complete": 154,
       "drop": 0,
       "expired": 0,
       "stale": 0,
-      "queuePeak": 2,
+      "queuePeak": 3,
       "malformed": 0,
       "late": 0,
       "receiveErrors": 0,
@@ -76,76 +76,76 @@
     },
     {
       "s": 3,
-      "fps": 59,
-      "mqtt": 320
+      "fps": 60,
+      "mqtt": 316
     },
     {
       "s": 4,
       "fps": 60,
-      "mqtt": 398
+      "mqtt": 395
     },
     {
       "s": 5,
-      "fps": 61,
-      "mqtt": 478
+      "fps": 60,
+      "mqtt": 474
     },
     {
       "s": 6,
-      "fps": 59,
-      "mqtt": 556
+      "fps": 60,
+      "mqtt": 551
     },
     {
       "s": 7,
-      "fps": 61,
-      "mqtt": 636
+      "fps": 60,
+      "mqtt": 632
     },
     {
       "s": 8,
-      "fps": 60,
-      "mqtt": 714
+      "fps": 61,
+      "mqtt": 711
     },
     {
       "s": 9,
-      "fps": 60,
-      "mqtt": 796
+      "fps": 59,
+      "mqtt": 793
     },
     {
       "s": 10,
-      "fps": 59,
-      "mqtt": 876
+      "fps": 61,
+      "mqtt": 873
     },
     {
       "s": 11,
-      "fps": 61,
-      "mqtt": 956
+      "fps": 59,
+      "mqtt": 952
     },
     {
       "s": 12,
-      "fps": 59,
-      "mqtt": 1036
+      "fps": 60,
+      "mqtt": 1033
     },
     {
       "s": 13,
-      "fps": 61,
-      "mqtt": 1116
+      "fps": 60,
+      "mqtt": 1113
     },
     {
       "s": 14,
-      "fps": 60,
-      "mqtt": 1197
+      "fps": 61,
+      "mqtt": 1193
     },
     {
       "s": 15,
-      "fps": 59,
-      "mqtt": 1277,
-      "elapsed": 15011,
-      "heapMiB": 13,
-      "packets": 8051,
-      "complete": 937,
+      "fps": 61,
+      "mqtt": 1273,
+      "elapsed": 15007,
+      "heapMiB": 16,
+      "packets": 8027,
+      "complete": 934,
       "drop": 0,
       "expired": 0,
       "stale": 0,
-      "queuePeak": 2,
+      "queuePeak": 3,
       "malformed": 0,
       "late": 0,
       "receiveErrors": 0,
@@ -154,85 +154,85 @@
     {
       "s": 16,
       "fps": 60,
-      "mqtt": 1357
+      "mqtt": 1353
     },
     {
       "s": 17,
-      "fps": 61,
-      "mqtt": 1436
+      "fps": 60,
+      "mqtt": 1433
     },
     {
       "s": 18,
       "fps": 60,
-      "mqtt": 1517
+      "mqtt": 1513
     },
     {
       "s": 19,
-      "fps": 60,
-      "mqtt": 1597
+      "fps": 59,
+      "mqtt": 1594
     },
     {
       "s": 20,
-      "fps": 59,
-      "mqtt": 1678
+      "fps": 60,
+      "mqtt": 1674
     },
     {
       "s": 21,
       "fps": 60,
-      "mqtt": 1758
+      "mqtt": 1752
     },
     {
       "s": 22,
-      "fps": 61,
-      "mqtt": 1838
+      "fps": 60,
+      "mqtt": 1834
     },
     {
       "s": 23,
-      "fps": 59,
-      "mqtt": 1917
+      "fps": 60,
+      "mqtt": 1914
     },
     {
       "s": 24,
       "fps": 61,
-      "mqtt": 1997
+      "mqtt": 1994
     },
     {
       "s": 25,
       "fps": 59,
-      "mqtt": 2077
+      "mqtt": 2074
     },
     {
       "s": 26,
-      "fps": 61,
-      "mqtt": 2157
+      "fps": 59,
+      "mqtt": 2154
     },
     {
       "s": 27,
-      "fps": 61,
-      "mqtt": 2238
+      "fps": 60,
+      "mqtt": 2234
     },
     {
       "s": 28,
-      "fps": 59,
-      "mqtt": 2318
+      "fps": 60,
+      "mqtt": 2314
     },
     {
       "s": 29,
       "fps": 60,
-      "mqtt": 2398
+      "mqtt": 2394
     },
     {
       "s": 30,
       "fps": 60,
-      "mqtt": 2477,
-      "elapsed": 30015,
-      "heapMiB": 24,
-      "packets": 15821,
-      "complete": 1837,
+      "mqtt": 2472,
+      "elapsed": 30009,
+      "heapMiB": 12,
+      "packets": 15802,
+      "complete": 1834,
       "drop": 0,
       "expired": 0,
       "stale": 0,
-      "queuePeak": 2,
+      "queuePeak": 3,
       "malformed": 0,
       "late": 0,
       "receiveErrors": 0,
@@ -241,85 +241,85 @@
     {
       "s": 31,
       "fps": 60,
-      "mqtt": 2556
+      "mqtt": 2551
     },
     {
       "s": 32,
-      "fps": 61,
-      "mqtt": 2635
+      "fps": 60,
+      "mqtt": 2629
     },
     {
       "s": 33,
-      "fps": 59,
-      "mqtt": 2713
+      "fps": 60,
+      "mqtt": 2709
     },
     {
       "s": 34,
-      "fps": 61,
-      "mqtt": 2793
+      "fps": 60,
+      "mqtt": 2788
     },
     {
       "s": 35,
-      "fps": 61,
-      "mqtt": 2872
+      "fps": 60,
+      "mqtt": 2867
     },
     {
       "s": 36,
-      "fps": 59,
-      "mqtt": 2950
+      "fps": 60,
+      "mqtt": 2946
     },
     {
       "s": 37,
       "fps": 60,
-      "mqtt": 3030
+      "mqtt": 3024
     },
     {
       "s": 38,
       "fps": 60,
-      "mqtt": 3108
+      "mqtt": 3102
     },
     {
       "s": 39,
       "fps": 60,
-      "mqtt": 3189
+      "mqtt": 3183
     },
     {
       "s": 40,
-      "fps": 61,
-      "mqtt": 3268
+      "fps": 60,
+      "mqtt": 3262
     },
     {
       "s": 41,
       "fps": 60,
-      "mqtt": 3346
+      "mqtt": 3341
     },
     {
       "s": 42,
       "fps": 60,
-      "mqtt": 3426
+      "mqtt": 3419
     },
     {
       "s": 43,
-      "fps": 59,
-      "mqtt": 3504
+      "fps": 60,
+      "mqtt": 3499
     },
     {
       "s": 44,
       "fps": 60,
-      "mqtt": 3584
+      "mqtt": 3578
     },
     {
       "s": 45,
-      "fps": 61,
-      "mqtt": 3663,
+      "fps": 60,
+      "mqtt": 3657,
       "elapsed": 45015,
-      "heapMiB": 34,
-      "packets": 23609,
-      "complete": 2737,
+      "heapMiB": 16,
+      "packets": 23585,
+      "complete": 2734,
       "drop": 0,
       "expired": 0,
       "stale": 0,
-      "queuePeak": 2,
+      "queuePeak": 3,
       "malformed": 0,
       "late": 0,
       "receiveErrors": 0,
@@ -327,86 +327,86 @@
     },
     {
       "s": 46,
-      "fps": 59,
-      "mqtt": 3742
+      "fps": 60,
+      "mqtt": 3736
     },
     {
       "s": 47,
-      "fps": 59,
-      "mqtt": 3821
+      "fps": 60,
+      "mqtt": 3815
     },
     {
       "s": 48,
       "fps": 60,
-      "mqtt": 3899
+      "mqtt": 3894
     },
     {
       "s": 49,
       "fps": 60,
-      "mqtt": 3980
+      "mqtt": 3974
     },
     {
       "s": 50,
       "fps": 60,
-      "mqtt": 4058
+      "mqtt": 4053
     },
     {
       "s": 51,
       "fps": 60,
-      "mqtt": 4137
+      "mqtt": 4132
     },
     {
       "s": 52,
       "fps": 60,
-      "mqtt": 4216
+      "mqtt": 4209
     },
     {
       "s": 53,
-      "fps": 61,
-      "mqtt": 4295
+      "fps": 60,
+      "mqtt": 4290
     },
     {
       "s": 54,
-      "fps": 61,
-      "mqtt": 4375
+      "fps": 60,
+      "mqtt": 4368
     },
     {
       "s": 55,
       "fps": 59,
-      "mqtt": 4454
+      "mqtt": 4448
     },
     {
       "s": 56,
-      "fps": 60,
-      "mqtt": 4532
+      "fps": 61,
+      "mqtt": 4527
     },
     {
       "s": 57,
       "fps": 60,
-      "mqtt": 4612
+      "mqtt": 4605
     },
     {
       "s": 58,
       "fps": 60,
-      "mqtt": 4690
+      "mqtt": 4685
     },
     {
       "s": 59,
       "fps": 60,
-      "mqtt": 4770
+      "mqtt": 4764
     },
     {
       "s": 60,
       "fps": 60,
-      "mqtt": 4849,
-      "elapsed": 60014,
-      "heapMiB": 22,
-      "packets": 31372,
-      "complete": 3636,
+      "mqtt": 4843,
+      "elapsed": 60009,
+      "heapMiB": 38,
+      "packets": 31354,
+      "complete": 3633,
       "drop": 0,
       "expired": 0,
       "stale": 0,
-      "queuePeak": 2,
+      "queuePeak": 3,
       "malformed": 0,
       "late": 0,
       "receiveErrors": 0,
@@ -415,85 +415,85 @@
     {
       "s": 61,
       "fps": 60,
-      "mqtt": 4928
+      "mqtt": 4921
     },
     {
       "s": 62,
-      "fps": 60,
-      "mqtt": 5006
+      "fps": 59,
+      "mqtt": 5001
     },
     {
       "s": 63,
-      "fps": 60,
-      "mqtt": 5085
+      "fps": 61,
+      "mqtt": 5080
     },
     {
       "s": 64,
       "fps": 60,
-      "mqtt": 5164
+      "mqtt": 5158
     },
     {
       "s": 65,
       "fps": 60,
-      "mqtt": 5244
+      "mqtt": 5238
     },
     {
       "s": 66,
       "fps": 60,
-      "mqtt": 5322
+      "mqtt": 5317
     },
     {
       "s": 67,
-      "fps": 60,
-      "mqtt": 5402
+      "fps": 59,
+      "mqtt": 5395
     },
     {
       "s": 68,
-      "fps": 60,
-      "mqtt": 5480
+      "fps": 61,
+      "mqtt": 5475
     },
     {
       "s": 69,
       "fps": 60,
-      "mqtt": 5560
+      "mqtt": 5554
     },
     {
       "s": 70,
       "fps": 60,
-      "mqtt": 5639
+      "mqtt": 5632
     },
     {
       "s": 71,
-      "fps": 60,
-      "mqtt": 5718
+      "fps": 59,
+      "mqtt": 5710
     },
     {
       "s": 72,
       "fps": 60,
-      "mqtt": 5796
+      "mqtt": 5790
     },
     {
       "s": 73,
       "fps": 60,
-      "mqtt": 5876
+      "mqtt": 5869
     },
     {
       "s": 74,
       "fps": 60,
-      "mqtt": 5955
+      "mqtt": 5948
     },
     {
       "s": 75,
       "fps": 60,
-      "mqtt": 6034,
-      "elapsed": 75007,
-      "heapMiB": 28,
-      "packets": 39159,
-      "complete": 4536,
+      "mqtt": 6026,
+      "elapsed": 75008,
+      "heapMiB": 20,
+      "packets": 39135,
+      "complete": 4533,
       "drop": 0,
       "expired": 0,
       "stale": 0,
-      "queuePeak": 2,
+      "queuePeak": 3,
       "malformed": 0,
       "late": 0,
       "receiveErrors": 0,
@@ -502,85 +502,85 @@
     {
       "s": 76,
       "fps": 60,
-      "mqtt": 6113
+      "mqtt": 6106
     },
     {
       "s": 77,
-      "fps": 60,
-      "mqtt": 6191
+      "fps": 61,
+      "mqtt": 6185
     },
     {
       "s": 78,
       "fps": 60,
-      "mqtt": 6270
+      "mqtt": 6264
     },
     {
       "s": 79,
       "fps": 60,
-      "mqtt": 6350
+      "mqtt": 6343
     },
     {
       "s": 80,
-      "fps": 60,
-      "mqtt": 6428
+      "fps": 59,
+      "mqtt": 6421
     },
     {
       "s": 81,
-      "fps": 60,
-      "mqtt": 6508
+      "fps": 61,
+      "mqtt": 6501
     },
     {
       "s": 82,
       "fps": 60,
-      "mqtt": 6587
+      "mqtt": 6579
     },
     {
       "s": 83,
-      "fps": 60,
-      "mqtt": 6666
+      "fps": 59,
+      "mqtt": 6658
     },
     {
       "s": 84,
       "fps": 60,
-      "mqtt": 6745
+      "mqtt": 6737
     },
     {
       "s": 85,
       "fps": 60,
-      "mqtt": 6824
+      "mqtt": 6816
     },
     {
       "s": 86,
       "fps": 60,
-      "mqtt": 6902
+      "mqtt": 6895
     },
     {
       "s": 87,
       "fps": 60,
-      "mqtt": 6981
+      "mqtt": 6974
     },
     {
       "s": 88,
       "fps": 60,
-      "mqtt": 7060
+      "mqtt": 7052
     },
     {
       "s": 89,
       "fps": 60,
-      "mqtt": 7140
+      "mqtt": 7132
     },
     {
       "s": 90,
-      "fps": 60,
-      "mqtt": 7218,
-      "elapsed": 90004,
-      "heapMiB": 27,
-      "packets": 46930,
-      "complete": 5436,
+      "fps": 61,
+      "mqtt": 7211,
+      "elapsed": 90012,
+      "heapMiB": 21,
+      "packets": 46912,
+      "complete": 5433,
       "drop": 0,
       "expired": 0,
       "stale": 0,
-      "queuePeak": 2,
+      "queuePeak": 3,
       "malformed": 0,
       "late": 0,
       "receiveErrors": 0,
@@ -588,86 +588,86 @@
     },
     {
       "s": 91,
-      "fps": 60,
-      "mqtt": 7298
+      "fps": 61,
+      "mqtt": 7290
     },
     {
       "s": 92,
-      "fps": 60,
-      "mqtt": 7376
+      "fps": 59,
+      "mqtt": 7368
     },
     {
       "s": 93,
       "fps": 60,
-      "mqtt": 7456
+      "mqtt": 7446
     },
     {
       "s": 94,
       "fps": 60,
-      "mqtt": 7535
+      "mqtt": 7526
     },
     {
       "s": 95,
       "fps": 60,
-      "mqtt": 7614
+      "mqtt": 7605
     },
     {
       "s": 96,
-      "fps": 60,
-      "mqtt": 7693
+      "fps": 61,
+      "mqtt": 7683
     },
     {
       "s": 97,
       "fps": 60,
-      "mqtt": 7771
+      "mqtt": 7762
     },
     {
       "s": 98,
-      "fps": 60,
-      "mqtt": 7851
+      "fps": 59,
+      "mqtt": 7842
     },
     {
       "s": 99,
-      "fps": 60,
-      "mqtt": 7929
+      "fps": 61,
+      "mqtt": 7920
     },
     {
       "s": 100,
-      "fps": 60,
-      "mqtt": 8008
+      "fps": 59,
+      "mqtt": 7999
     },
     {
       "s": 101,
-      "fps": 60,
-      "mqtt": 8088
+      "fps": 59,
+      "mqtt": 8078
     },
     {
       "s": 102,
-      "fps": 60,
-      "mqtt": 8167
+      "fps": 61,
+      "mqtt": 8157
     },
     {
       "s": 103,
-      "fps": 60,
-      "mqtt": 8246
+      "fps": 59,
+      "mqtt": 8237
     },
     {
       "s": 104,
       "fps": 60,
-      "mqtt": 8324
+      "mqtt": 8316
     },
     {
       "s": 105,
       "fps": 60,
-      "mqtt": 8404,
-      "elapsed": 105016,
+      "mqtt": 8395,
+      "elapsed": 105020,
       "heapMiB": 37,
-      "packets": 54717,
-      "complete": 6336,
+      "packets": 54693,
+      "complete": 6333,
       "drop": 0,
       "expired": 0,
       "stale": 0,
-      "queuePeak": 2,
+      "queuePeak": 3,
       "malformed": 0,
       "late": 0,
       "receiveErrors": 0,
@@ -676,85 +676,85 @@
     {
       "s": 106,
       "fps": 60,
-      "mqtt": 8482
+      "mqtt": 8473
     },
     {
       "s": 107,
       "fps": 60,
-      "mqtt": 8561
+      "mqtt": 8552
     },
     {
       "s": 108,
-      "fps": 60,
-      "mqtt": 8641
+      "fps": 61,
+      "mqtt": 8632
     },
     {
       "s": 109,
-      "fps": 60,
-      "mqtt": 8719
+      "fps": 59,
+      "mqtt": 8711
     },
     {
       "s": 110,
-      "fps": 60,
-      "mqtt": 8798
+      "fps": 59,
+      "mqtt": 8789
     },
     {
       "s": 111,
       "fps": 60,
-      "mqtt": 8878
+      "mqtt": 8869
     },
     {
       "s": 112,
       "fps": 60,
-      "mqtt": 8956
+      "mqtt": 8947
     },
     {
       "s": 113,
       "fps": 60,
-      "mqtt": 9036
+      "mqtt": 9026
     },
     {
       "s": 114,
       "fps": 60,
-      "mqtt": 9114
+      "mqtt": 9106
     },
     {
       "s": 115,
       "fps": 60,
-      "mqtt": 9194
+      "mqtt": 9185
     },
     {
       "s": 116,
       "fps": 60,
-      "mqtt": 9273
+      "mqtt": 9264
     },
     {
       "s": 117,
       "fps": 60,
-      "mqtt": 9351
+      "mqtt": 9343
     },
     {
       "s": 118,
       "fps": 60,
-      "mqtt": 9431
+      "mqtt": 9421
     },
     {
       "s": 119,
-      "fps": 60,
-      "mqtt": 9509
+      "fps": 61,
+      "mqtt": 9501
     },
     {
       "s": 120,
       "fps": 59,
-      "mqtt": 9589,
-      "elapsed": 120012,
-      "heapMiB": 43,
-      "packets": 62488,
-      "complete": 7236,
+      "mqtt": 9580,
+      "elapsed": 120017,
+      "heapMiB": 37,
+      "packets": 62470,
+      "complete": 7233,
       "drop": 0,
       "expired": 0,
       "stale": 0,
-      "queuePeak": 2,
+      "queuePeak": 3,
       "malformed": 0,
       "late": 0,
       "receiveErrors": 0,
@@ -762,86 +762,86 @@
     },
     {
       "s": 121,
-      "fps": 61,
-      "mqtt": 9667
+      "fps": 60,
+      "mqtt": 9658
     },
     {
       "s": 122,
       "fps": 60,
-      "mqtt": 9747
+      "mqtt": 9738
     },
     {
       "s": 123,
-      "fps": 60,
-      "mqtt": 9826
+      "fps": 61,
+      "mqtt": 9817
     },
     {
       "s": 124,
       "fps": 60,
-      "mqtt": 9905
+      "mqtt": 9896
     },
     {
       "s": 125,
-      "fps": 60,
-      "mqtt": 9984
+      "fps": 59,
+      "mqtt": 9975
     },
     {
       "s": 126,
       "fps": 60,
-      "mqtt": 10063
+      "mqtt": 10054
     },
     {
       "s": 127,
       "fps": 60,
-      "mqtt": 10142
+      "mqtt": 10133
     },
     {
       "s": 128,
       "fps": 60,
-      "mqtt": 10221
+      "mqtt": 10212
     },
     {
       "s": 129,
       "fps": 60,
-      "mqtt": 10300
+      "mqtt": 10290
     },
     {
       "s": 130,
       "fps": 60,
-      "mqtt": 10379
+      "mqtt": 10370
     },
     {
       "s": 131,
       "fps": 60,
-      "mqtt": 10458
+      "mqtt": 10448
     },
     {
       "s": 132,
       "fps": 60,
-      "mqtt": 10536
+      "mqtt": 10527
     },
     {
       "s": 133,
       "fps": 60,
-      "mqtt": 10616
+      "mqtt": 10607
     },
     {
       "s": 134,
       "fps": 60,
-      "mqtt": 10694
+      "mqtt": 10686
     },
     {
       "s": 135,
       "fps": 60,
-      "mqtt": 10773,
+      "mqtt": 10764,
       "elapsed": 135004,
-      "heapMiB": 23,
-      "packets": 70275,
-      "complete": 8136,
+      "heapMiB": 27,
+      "packets": 70243,
+      "complete": 8132,
       "drop": 0,
       "expired": 0,
       "stale": 0,
-      "queuePeak": 2,
+      "queuePeak": 3,
       "malformed": 0,
       "late": 0,
       "receiveErrors": 0,
@@ -849,86 +849,86 @@
     },
     {
       "s": 136,
-      "fps": 60,
-      "mqtt": 10853
+      "fps": 61,
+      "mqtt": 10844
     },
     {
       "s": 137,
-      "fps": 60,
-      "mqtt": 10932
+      "fps": 59,
+      "mqtt": 10922
     },
     {
       "s": 138,
       "fps": 60,
-      "mqtt": 11011
+      "mqtt": 11001
     },
     {
       "s": 139,
       "fps": 60,
-      "mqtt": 11090
+      "mqtt": 11080
     },
     {
       "s": 140,
       "fps": 60,
-      "mqtt": 11169
+      "mqtt": 11160
     },
     {
       "s": 141,
-      "fps": 55,
-      "mqtt": 11247
+      "fps": 60,
+      "mqtt": 11238
     },
     {
       "s": 142,
-      "fps": 65,
-      "mqtt": 11326
+      "fps": 60,
+      "mqtt": 11317
     },
     {
       "s": 143,
       "fps": 60,
-      "mqtt": 11406
+      "mqtt": 11396
     },
     {
       "s": 144,
       "fps": 60,
-      "mqtt": 11485
+      "mqtt": 11475
     },
     {
       "s": 145,
       "fps": 60,
-      "mqtt": 11563
+      "mqtt": 11553
     },
     {
       "s": 146,
       "fps": 60,
-      "mqtt": 11643
+      "mqtt": 11633
     },
     {
       "s": 147,
       "fps": 60,
-      "mqtt": 11722
+      "mqtt": 11711
     },
     {
       "s": 148,
       "fps": 60,
-      "mqtt": 11801
+      "mqtt": 11791
     },
     {
       "s": 149,
       "fps": 60,
-      "mqtt": 11879
+      "mqtt": 11869
     },
     {
       "s": 150,
-      "fps": 60,
-      "mqtt": 11958,
-      "elapsed": 150005,
-      "heapMiB": 27,
-      "packets": 78046,
-      "complete": 9036,
+      "fps": 61,
+      "mqtt": 11948,
+      "elapsed": 150006,
+      "heapMiB": 40,
+      "packets": 78028,
+      "complete": 9033,
       "drop": 0,
       "expired": 0,
       "stale": 0,
-      "queuePeak": 2,
+      "queuePeak": 3,
       "malformed": 0,
       "late": 0,
       "receiveErrors": 0,
@@ -936,86 +936,86 @@
     },
     {
       "s": 151,
-      "fps": 60,
-      "mqtt": 12037
+      "fps": 61,
+      "mqtt": 12027
     },
     {
       "s": 152,
-      "fps": 60,
-      "mqtt": 12117
+      "fps": 59,
+      "mqtt": 12107
     },
     {
       "s": 153,
       "fps": 60,
-      "mqtt": 12196
+      "mqtt": 12185
     },
     {
       "s": 154,
       "fps": 60,
-      "mqtt": 12275
+      "mqtt": 12264
     },
     {
       "s": 155,
       "fps": 60,
-      "mqtt": 12354
+      "mqtt": 12344
     },
     {
       "s": 156,
       "fps": 60,
-      "mqtt": 12432
+      "mqtt": 12422
     },
     {
       "s": 157,
-      "fps": 59,
-      "mqtt": 12511
+      "fps": 60,
+      "mqtt": 12502
     },
     {
       "s": 158,
-      "fps": 61,
-      "mqtt": 12591
+      "fps": 60,
+      "mqtt": 12580
     },
     {
       "s": 159,
       "fps": 60,
-      "mqtt": 12670
+      "mqtt": 12659
     },
     {
       "s": 160,
       "fps": 60,
-      "mqtt": 12748
+      "mqtt": 12738
     },
     {
       "s": 161,
       "fps": 60,
-      "mqtt": 12828
+      "mqtt": 12817
     },
     {
       "s": 162,
       "fps": 60,
-      "mqtt": 12907
+      "mqtt": 12896
     },
     {
       "s": 163,
       "fps": 60,
-      "mqtt": 12985
+      "mqtt": 12975
     },
     {
       "s": 164,
-      "fps": 59,
-      "mqtt": 13065
+      "fps": 60,
+      "mqtt": 13054
     },
     {
       "s": 165,
-      "fps": 61,
-      "mqtt": 13144,
-      "elapsed": 165021,
-      "heapMiB": 47,
-      "packets": 85833,
-      "complete": 9936,
+      "fps": 60,
+      "mqtt": 13133,
+      "elapsed": 165006,
+      "heapMiB": 28,
+      "packets": 85801,
+      "complete": 9932,
       "drop": 0,
       "expired": 0,
       "stale": 0,
-      "queuePeak": 2,
+      "queuePeak": 3,
       "malformed": 0,
       "late": 0,
       "receiveErrors": 0,
@@ -1024,85 +1024,85 @@
     {
       "s": 166,
       "fps": 60,
-      "mqtt": 13222
+      "mqtt": 13213
     },
     {
       "s": 167,
       "fps": 60,
-      "mqtt": 13301
+      "mqtt": 13291
     },
     {
       "s": 168,
-      "fps": 59,
-      "mqtt": 13381
+      "fps": 60,
+      "mqtt": 13371
     },
     {
       "s": 169,
-      "fps": 59,
-      "mqtt": 13459
+      "fps": 60,
+      "mqtt": 13449
     },
     {
       "s": 170,
       "fps": 60,
-      "mqtt": 13538
+      "mqtt": 13528
     },
     {
       "s": 171,
-      "fps": 61,
-      "mqtt": 13618
+      "fps": 60,
+      "mqtt": 13607
     },
     {
       "s": 172,
-      "fps": 59,
-      "mqtt": 13697
+      "fps": 60,
+      "mqtt": 13686
     },
     {
       "s": 173,
       "fps": 60,
-      "mqtt": 13775
+      "mqtt": 13765
     },
     {
       "s": 174,
       "fps": 60,
-      "mqtt": 13855
+      "mqtt": 13844
     },
     {
       "s": 175,
       "fps": 60,
-      "mqtt": 13933
+      "mqtt": 13924
     },
     {
       "s": 176,
       "fps": 60,
-      "mqtt": 14013
+      "mqtt": 14003
     },
     {
       "s": 177,
       "fps": 60,
-      "mqtt": 14092
+      "mqtt": 14081
     },
     {
       "s": 178,
       "fps": 60,
-      "mqtt": 14170
+      "mqtt": 14160
     },
     {
       "s": 179,
       "fps": 60,
-      "mqtt": 14250
+      "mqtt": 14240
     },
     {
       "s": 180,
       "fps": 60,
-      "mqtt": 14328,
-      "elapsed": 180004,
-      "heapMiB": 27,
-      "packets": 93598,
-      "complete": 10835,
+      "mqtt": 14319,
+      "elapsed": 180010,
+      "heapMiB": 29,
+      "packets": 93579,
+      "complete": 10832,
       "drop": 0,
       "expired": 0,
       "stale": 0,
-      "queuePeak": 2,
+      "queuePeak": 3,
       "malformed": 0,
       "late": 0,
       "receiveErrors": 0,
@@ -1111,85 +1111,85 @@
     {
       "s": 181,
       "fps": 60,
-      "mqtt": 14407
+      "mqtt": 14397
     },
     {
       "s": 182,
       "fps": 60,
-      "mqtt": 14487
+      "mqtt": 14476
     },
     {
       "s": 183,
       "fps": 60,
-      "mqtt": 14566
+      "mqtt": 14555
     },
     {
       "s": 184,
       "fps": 60,
-      "mqtt": 14645
+      "mqtt": 14634
     },
     {
       "s": 185,
       "fps": 60,
-      "mqtt": 14724
+      "mqtt": 14713
     },
     {
       "s": 186,
       "fps": 60,
-      "mqtt": 14802
+      "mqtt": 14792
     },
     {
       "s": 187,
       "fps": 60,
-      "mqtt": 14881
+      "mqtt": 14871
     },
     {
       "s": 188,
       "fps": 60,
-      "mqtt": 14960
+      "mqtt": 14950
     },
     {
       "s": 189,
       "fps": 60,
-      "mqtt": 15038
+      "mqtt": 15030
     },
     {
       "s": 190,
       "fps": 60,
-      "mqtt": 15118
+      "mqtt": 15108
     },
     {
       "s": 191,
       "fps": 60,
-      "mqtt": 15196
+      "mqtt": 15188
     },
     {
       "s": 192,
       "fps": 60,
-      "mqtt": 15276
+      "mqtt": 15266
     },
     {
       "s": 193,
       "fps": 60,
-      "mqtt": 15354
+      "mqtt": 15345
     },
     {
       "s": 194,
       "fps": 60,
-      "mqtt": 15433
+      "mqtt": 15424
     },
     {
       "s": 195,
       "fps": 60,
-      "mqtt": 15513,
-      "elapsed": 195016,
+      "mqtt": 15503,
+      "elapsed": 195007,
       "heapMiB": 38,
-      "packets": 101383,
-      "complete": 11735,
+      "packets": 101359,
+      "complete": 11732,
       "drop": 0,
       "expired": 0,
       "stale": 0,
-      "queuePeak": 2,
+      "queuePeak": 3,
       "malformed": 0,
       "late": 0,
       "receiveErrors": 0,
@@ -1198,85 +1198,85 @@
     {
       "s": 196,
       "fps": 60,
-      "mqtt": 15592
+      "mqtt": 15583
     },
     {
       "s": 197,
       "fps": 60,
-      "mqtt": 15670
+      "mqtt": 15661
     },
     {
       "s": 198,
       "fps": 60,
-      "mqtt": 15750
+      "mqtt": 15741
     },
     {
       "s": 199,
       "fps": 60,
-      "mqtt": 15829
+      "mqtt": 15820
     },
     {
       "s": 200,
       "fps": 60,
-      "mqtt": 15908
+      "mqtt": 15898
     },
     {
       "s": 201,
       "fps": 60,
-      "mqtt": 15987
+      "mqtt": 15978
     },
     {
       "s": 202,
       "fps": 60,
-      "mqtt": 16066
+      "mqtt": 16057
     },
     {
       "s": 203,
       "fps": 60,
-      "mqtt": 16144
+      "mqtt": 16135
     },
     {
       "s": 204,
       "fps": 60,
-      "mqtt": 16224
+      "mqtt": 16215
     },
     {
       "s": 205,
       "fps": 60,
-      "mqtt": 16303
+      "mqtt": 16293
     },
     {
       "s": 206,
       "fps": 60,
-      "mqtt": 16381
+      "mqtt": 16372
     },
     {
       "s": 207,
       "fps": 60,
-      "mqtt": 16461
+      "mqtt": 16451
     },
     {
       "s": 208,
       "fps": 60,
-      "mqtt": 16539
+      "mqtt": 16531
     },
     {
       "s": 209,
-      "fps": 59,
-      "mqtt": 16619
+      "fps": 60,
+      "mqtt": 16610
     },
     {
       "s": 210,
-      "fps": 61,
-      "mqtt": 16697,
-      "elapsed": 210003,
-      "heapMiB": 50,
-      "packets": 109150,
-      "complete": 12634,
+      "fps": 60,
+      "mqtt": 16688,
+      "elapsed": 210004,
+      "heapMiB": 37,
+      "packets": 109137,
+      "complete": 12632,
       "drop": 0,
       "expired": 0,
       "stale": 0,
-      "queuePeak": 2,
+      "queuePeak": 3,
       "malformed": 0,
       "late": 0,
       "receiveErrors": 0,
@@ -1284,86 +1284,86 @@
     },
     {
       "s": 211,
-      "fps": 59,
-      "mqtt": 16775
+      "fps": 60,
+      "mqtt": 16768
     },
     {
       "s": 212,
       "fps": 60,
-      "mqtt": 16855
+      "mqtt": 16847
     },
     {
       "s": 213,
       "fps": 60,
-      "mqtt": 16933
+      "mqtt": 16926
     },
     {
       "s": 214,
-      "fps": 61,
-      "mqtt": 17012
+      "fps": 60,
+      "mqtt": 17004
     },
     {
       "s": 215,
       "fps": 60,
-      "mqtt": 17092
+      "mqtt": 17084
     },
     {
       "s": 216,
-      "fps": 60,
-      "mqtt": 17170
+      "fps": 59,
+      "mqtt": 17162
     },
     {
       "s": 217,
-      "fps": 59,
-      "mqtt": 17250
+      "fps": 61,
+      "mqtt": 17241
     },
     {
       "s": 218,
       "fps": 61,
-      "mqtt": 17328
+      "mqtt": 17320
     },
     {
       "s": 219,
-      "fps": 59,
-      "mqtt": 17407
+      "fps": 60,
+      "mqtt": 17400
     },
     {
       "s": 220,
       "fps": 60,
-      "mqtt": 17487
+      "mqtt": 17478
     },
     {
       "s": 221,
-      "fps": 60,
-      "mqtt": 17565
+      "fps": 59,
+      "mqtt": 17557
     },
     {
       "s": 222,
-      "fps": 60,
-      "mqtt": 17644
+      "fps": 61,
+      "mqtt": 17636
     },
     {
       "s": 223,
       "fps": 60,
-      "mqtt": 17724
+      "mqtt": 17716
     },
     {
       "s": 224,
       "fps": 60,
-      "mqtt": 17803
+      "mqtt": 17795
     },
     {
       "s": 225,
       "fps": 60,
-      "mqtt": 17882,
-      "elapsed": 225010,
-      "heapMiB": 52,
-      "packets": 116933,
-      "complete": 13534,
+      "mqtt": 17873,
+      "elapsed": 225003,
+      "heapMiB": 40,
+      "packets": 116917,
+      "complete": 13532,
       "drop": 0,
       "expired": 0,
       "stale": 0,
-      "queuePeak": 2,
+      "queuePeak": 3,
       "malformed": 0,
       "late": 0,
       "receiveErrors": 0,
@@ -1372,85 +1372,85 @@
     {
       "s": 226,
       "fps": 60,
-      "mqtt": 17961
+      "mqtt": 17952
     },
     {
       "s": 227,
-      "fps": 61,
-      "mqtt": 18039
+      "fps": 60,
+      "mqtt": 18031
     },
     {
       "s": 228,
-      "fps": 59,
-      "mqtt": 18118
+      "fps": 60,
+      "mqtt": 18110
     },
     {
       "s": 229,
       "fps": 60,
-      "mqtt": 18196
+      "mqtt": 18190
     },
     {
       "s": 230,
       "fps": 60,
-      "mqtt": 18275
+      "mqtt": 18268
     },
     {
       "s": 231,
-      "fps": 59,
-      "mqtt": 18354
+      "fps": 60,
+      "mqtt": 18347
     },
     {
       "s": 232,
       "fps": 60,
-      "mqtt": 18433
+      "mqtt": 18426
     },
     {
       "s": 233,
       "fps": 60,
-      "mqtt": 18512
+      "mqtt": 18506
     },
     {
       "s": 234,
-      "fps": 61,
-      "mqtt": 18591
+      "fps": 60,
+      "mqtt": 18584
     },
     {
       "s": 235,
       "fps": 60,
-      "mqtt": 18671
+      "mqtt": 18664
     },
     {
       "s": 236,
       "fps": 60,
-      "mqtt": 18749
+      "mqtt": 18743
     },
     {
       "s": 237,
       "fps": 60,
-      "mqtt": 18828
+      "mqtt": 18821
     },
     {
       "s": 238,
       "fps": 60,
-      "mqtt": 18907
+      "mqtt": 18900
     },
     {
       "s": 239,
       "fps": 60,
-      "mqtt": 18986
+      "mqtt": 18980
     },
     {
       "s": 240,
       "fps": 60,
-      "mqtt": 19065,
-      "elapsed": 240007,
-      "heapMiB": 49,
-      "packets": 124708,
-      "complete": 14434,
+      "mqtt": 19058,
+      "elapsed": 240006,
+      "heapMiB": 28,
+      "packets": 124695,
+      "complete": 14432,
       "drop": 0,
       "expired": 0,
       "stale": 0,
-      "queuePeak": 2,
+      "queuePeak": 3,
       "malformed": 0,
       "late": 0,
       "receiveErrors": 0,
@@ -1459,85 +1459,85 @@
     {
       "s": 241,
       "fps": 60,
-      "mqtt": 19144
+      "mqtt": 19137
     },
     {
       "s": 242,
-      "fps": 59,
-      "mqtt": 19224
+      "fps": 60,
+      "mqtt": 19217
     },
     {
       "s": 243,
       "fps": 60,
-      "mqtt": 19302
+      "mqtt": 19295
     },
     {
       "s": 244,
       "fps": 60,
-      "mqtt": 19381
+      "mqtt": 19374
     },
     {
       "s": 245,
       "fps": 60,
-      "mqtt": 19461
+      "mqtt": 19453
     },
     {
       "s": 246,
-      "fps": 61,
-      "mqtt": 19540
+      "fps": 60,
+      "mqtt": 19532
     },
     {
       "s": 247,
       "fps": 60,
-      "mqtt": 19618
+      "mqtt": 19611
     },
     {
       "s": 248,
       "fps": 60,
-      "mqtt": 19698
+      "mqtt": 19691
     },
     {
       "s": 249,
-      "fps": 59,
-      "mqtt": 19776
+      "fps": 60,
+      "mqtt": 19770
     },
     {
       "s": 250,
-      "fps": 61,
-      "mqtt": 19855
+      "fps": 60,
+      "mqtt": 19849
     },
     {
       "s": 251,
       "fps": 60,
-      "mqtt": 19935
+      "mqtt": 19927
     },
     {
       "s": 252,
-      "fps": 59,
-      "mqtt": 20013
+      "fps": 60,
+      "mqtt": 20006
     },
     {
       "s": 253,
-      "fps": 59,
-      "mqtt": 20092
+      "fps": 60,
+      "mqtt": 20085
     },
     {
       "s": 254,
-      "fps": 61,
-      "mqtt": 20171
+      "fps": 60,
+      "mqtt": 20164
     },
     {
       "s": 255,
       "fps": 60,
-      "mqtt": 20250,
-      "elapsed": 255004,
-      "heapMiB": 29,
-      "packets": 132483,
-      "complete": 15333,
+      "mqtt": 20243,
+      "elapsed": 255007,
+      "heapMiB": 30,
+      "packets": 132475,
+      "complete": 15332,
       "drop": 0,
       "expired": 0,
       "stale": 0,
-      "queuePeak": 2,
+      "queuePeak": 3,
       "malformed": 0,
       "late": 0,
       "receiveErrors": 0,
@@ -1546,85 +1546,85 @@
     {
       "s": 256,
       "fps": 60,
-      "mqtt": 20329
+      "mqtt": 20323
     },
     {
       "s": 257,
       "fps": 60,
-      "mqtt": 20408
+      "mqtt": 20401
     },
     {
       "s": 258,
       "fps": 60,
-      "mqtt": 20487
+      "mqtt": 20481
     },
     {
       "s": 259,
       "fps": 60,
-      "mqtt": 20566
+      "mqtt": 20559
     },
     {
       "s": 260,
-      "fps": 59,
-      "mqtt": 20645
+      "fps": 60,
+      "mqtt": 20638
     },
     {
       "s": 261,
       "fps": 60,
-      "mqtt": 20723
+      "mqtt": 20718
     },
     {
       "s": 262,
-      "fps": 61,
-      "mqtt": 20803
+      "fps": 60,
+      "mqtt": 20796
     },
     {
       "s": 263,
       "fps": 60,
-      "mqtt": 20882
+      "mqtt": 20876
     },
     {
       "s": 264,
-      "fps": 59,
-      "mqtt": 20962
+      "fps": 60,
+      "mqtt": 20954
     },
     {
       "s": 265,
       "fps": 60,
-      "mqtt": 21041
+      "mqtt": 21034
     },
     {
       "s": 266,
       "fps": 60,
-      "mqtt": 21119
+      "mqtt": 21112
     },
     {
       "s": 267,
       "fps": 60,
-      "mqtt": 21199
+      "mqtt": 21192
     },
     {
       "s": 268,
       "fps": 60,
-      "mqtt": 21278
+      "mqtt": 21271
     },
     {
       "s": 269,
       "fps": 60,
-      "mqtt": 21356
+      "mqtt": 21349
     },
     {
       "s": 270,
       "fps": 60,
-      "mqtt": 21435,
-      "elapsed": 270007,
-      "heapMiB": 50,
+      "mqtt": 21429,
+      "elapsed": 270014,
+      "heapMiB": 39,
       "packets": 140260,
       "complete": 16233,
       "drop": 0,
       "expired": 0,
       "stale": 0,
-      "queuePeak": 2,
+      "queuePeak": 3,
       "malformed": 0,
       "late": 0,
       "receiveErrors": 0,
@@ -1632,86 +1632,86 @@
     },
     {
       "s": 271,
-      "fps": 61,
-      "mqtt": 21514
+      "fps": 60,
+      "mqtt": 21506
     },
     {
       "s": 272,
-      "fps": 59,
-      "mqtt": 21593
+      "fps": 60,
+      "mqtt": 21585
     },
     {
       "s": 273,
-      "fps": 60,
-      "mqtt": 21672
+      "fps": 59,
+      "mqtt": 21664
     },
     {
       "s": 274,
       "fps": 60,
-      "mqtt": 21752
+      "mqtt": 21743
     },
     {
       "s": 275,
-      "fps": 60,
-      "mqtt": 21830
+      "fps": 61,
+      "mqtt": 21823
     },
     {
       "s": 276,
-      "fps": 61,
-      "mqtt": 21909
+      "fps": 60,
+      "mqtt": 21901
     },
     {
       "s": 277,
-      "fps": 59,
-      "mqtt": 21988
+      "fps": 60,
+      "mqtt": 21980
     },
     {
       "s": 278,
       "fps": 60,
-      "mqtt": 22066
+      "mqtt": 22059
     },
     {
       "s": 279,
       "fps": 60,
-      "mqtt": 22146
+      "mqtt": 22138
     },
     {
       "s": 280,
       "fps": 60,
-      "mqtt": 22224
+      "mqtt": 22217
     },
     {
       "s": 281,
       "fps": 60,
-      "mqtt": 22303
+      "mqtt": 22297
     },
     {
       "s": 282,
-      "fps": 61,
-      "mqtt": 22382
+      "fps": 60,
+      "mqtt": 22375
     },
     {
       "s": 283,
-      "fps": 59,
-      "mqtt": 22461
+      "fps": 60,
+      "mqtt": 22454
     },
     {
       "s": 284,
-      "fps": 60,
-      "mqtt": 22541
+      "fps": 59,
+      "mqtt": 22533
     },
     {
       "s": 285,
-      "fps": 60,
-      "mqtt": 22619,
-      "elapsed": 285010,
-      "heapMiB": 31,
-      "packets": 148041,
-      "complete": 17133,
+      "fps": 61,
+      "mqtt": 22612,
+      "elapsed": 285007,
+      "heapMiB": 48,
+      "packets": 148033,
+      "complete": 17132,
       "drop": 0,
       "expired": 0,
       "stale": 0,
-      "queuePeak": 2,
+      "queuePeak": 3,
       "malformed": 0,
       "late": 0,
       "receiveErrors": 0,
@@ -1719,86 +1719,86 @@
     },
     {
       "s": 286,
-      "fps": 60,
-      "mqtt": 22699
+      "fps": 59,
+      "mqtt": 22692
     },
     {
       "s": 287,
-      "fps": 60,
-      "mqtt": 22777
+      "fps": 61,
+      "mqtt": 22770
     },
     {
       "s": 288,
       "fps": 60,
-      "mqtt": 22857
+      "mqtt": 22849
     },
     {
       "s": 289,
       "fps": 60,
-      "mqtt": 22935
+      "mqtt": 22928
     },
     {
       "s": 290,
-      "fps": 60,
-      "mqtt": 23015
+      "fps": 59,
+      "mqtt": 23008
     },
     {
       "s": 291,
       "fps": 61,
-      "mqtt": 23093
+      "mqtt": 23087
     },
     {
       "s": 292,
-      "fps": 59,
-      "mqtt": 23172
+      "fps": 60,
+      "mqtt": 23165
     },
     {
       "s": 293,
-      "fps": 59,
-      "mqtt": 23251
+      "fps": 60,
+      "mqtt": 23245
     },
     {
       "s": 294,
       "fps": 60,
-      "mqtt": 23331
+      "mqtt": 23324
     },
     {
       "s": 295,
       "fps": 60,
-      "mqtt": 23409
+      "mqtt": 23403
     },
     {
       "s": 296,
-      "fps": 60,
-      "mqtt": 23488
+      "fps": 59,
+      "mqtt": 23481
     },
     {
       "s": 297,
       "fps": 60,
-      "mqtt": 23567
+      "mqtt": 23560
     },
     {
       "s": 298,
       "fps": 60,
-      "mqtt": 23646
+      "mqtt": 23640
     },
     {
       "s": 299,
       "fps": 60,
-      "mqtt": 23725
+      "mqtt": 23719
     },
     {
       "s": 300,
       "fps": 60,
-      "mqtt": 23804,
-      "elapsed": 300009,
-      "heapMiB": 45,
-      "packets": 155818,
-      "complete": 18033,
+      "mqtt": 23797,
+      "elapsed": 300008,
+      "heapMiB": 36,
+      "packets": 155811,
+      "complete": 18032,
       "drop": 0,
       "expired": 0,
       "stale": 0,
-      "queuePeak": 2,
+      "queuePeak": 3,
       "malformed": 0,
       "late": 0,
       "receiveErrors": 0,
@@ -1806,86 +1806,86 @@
     },
     {
       "s": 301,
-      "fps": 60,
-      "mqtt": 23883
+      "fps": 61,
+      "mqtt": 23877
     },
     {
       "s": 302,
-      "fps": 60,
-      "mqtt": 23962
+      "fps": 61,
+      "mqtt": 23956
     },
     {
       "s": 303,
-      "fps": 60,
-      "mqtt": 24041
+      "fps": 59,
+      "mqtt": 24035
     },
     {
       "s": 304,
       "fps": 60,
-      "mqtt": 24120
+      "mqtt": 24113
     },
     {
       "s": 305,
       "fps": 60,
-      "mqtt": 24199
+      "mqtt": 24193
     },
     {
       "s": 306,
-      "fps": 60,
-      "mqtt": 24279
+      "fps": 61,
+      "mqtt": 24271
     },
     {
       "s": 307,
-      "fps": 60,
-      "mqtt": 24356
+      "fps": 59,
+      "mqtt": 24350
     },
     {
       "s": 308,
-      "fps": 60,
-      "mqtt": 24436
+      "fps": 59,
+      "mqtt": 24430
     },
     {
       "s": 309,
-      "fps": 60,
-      "mqtt": 24514
+      "fps": 61,
+      "mqtt": 24508
     },
     {
       "s": 310,
       "fps": 60,
-      "mqtt": 24593
+      "mqtt": 24587
     },
     {
       "s": 311,
-      "fps": 61,
-      "mqtt": 24672
+      "fps": 60,
+      "mqtt": 24666
     },
     {
       "s": 312,
-      "fps": 59,
-      "mqtt": 24751
+      "fps": 60,
+      "mqtt": 24746
     },
     {
       "s": 313,
-      "fps": 61,
-      "mqtt": 24830
+      "fps": 60,
+      "mqtt": 24824
     },
     {
       "s": 314,
-      "fps": 59,
-      "mqtt": 24910
+      "fps": 60,
+      "mqtt": 24903
     },
     {
       "s": 315,
       "fps": 60,
-      "mqtt": 24989,
-      "elapsed": 315016,
-      "heapMiB": 26,
-      "packets": 163607,
-      "complete": 18934,
+      "mqtt": 24982,
+      "elapsed": 315004,
+      "heapMiB": 36,
+      "packets": 163584,
+      "complete": 18931,
       "drop": 0,
       "expired": 0,
       "stale": 0,
-      "queuePeak": 2,
+      "queuePeak": 3,
       "malformed": 0,
       "late": 0,
       "receiveErrors": 0,
@@ -1894,85 +1894,85 @@
     {
       "s": 316,
       "fps": 60,
-      "mqtt": 25068
+      "mqtt": 25062
     },
     {
       "s": 317,
       "fps": 60,
-      "mqtt": 25146
+      "mqtt": 25140
     },
     {
       "s": 318,
       "fps": 60,
-      "mqtt": 25225
+      "mqtt": 25219
     },
     {
       "s": 319,
       "fps": 60,
-      "mqtt": 25304
+      "mqtt": 25298
     },
     {
       "s": 320,
       "fps": 60,
-      "mqtt": 25383
+      "mqtt": 25377
     },
     {
       "s": 321,
-      "fps": 60,
-      "mqtt": 25462
+      "fps": 59,
+      "mqtt": 25454
     },
     {
       "s": 322,
       "fps": 60,
-      "mqtt": 25541
+      "mqtt": 25533
     },
     {
       "s": 323,
       "fps": 60,
-      "mqtt": 25620
+      "mqtt": 25612
     },
     {
       "s": 324,
       "fps": 60,
-      "mqtt": 25699
+      "mqtt": 25692
     },
     {
       "s": 325,
       "fps": 60,
-      "mqtt": 25778
+      "mqtt": 25771
     },
     {
       "s": 326,
       "fps": 60,
-      "mqtt": 25856
+      "mqtt": 25849
     },
     {
       "s": 327,
       "fps": 61,
-      "mqtt": 25935
+      "mqtt": 25928
     },
     {
       "s": 328,
-      "fps": 59,
-      "mqtt": 26014
+      "fps": 60,
+      "mqtt": 26007
     },
     {
       "s": 329,
       "fps": 60,
-      "mqtt": 26093
+      "mqtt": 26086
     },
     {
       "s": 330,
-      "fps": 60,
-      "mqtt": 26172,
-      "elapsed": 330010,
-      "heapMiB": 43,
-      "packets": 171376,
-      "complete": 19833,
+      "fps": 59,
+      "mqtt": 26165,
+      "elapsed": 330012,
+      "heapMiB": 41,
+      "packets": 171363,
+      "complete": 19831,
       "drop": 0,
       "expired": 0,
       "stale": 0,
-      "queuePeak": 2,
+      "queuePeak": 3,
       "malformed": 0,
       "late": 0,
       "receiveErrors": 0,
@@ -1981,85 +1981,85 @@
     {
       "s": 331,
       "fps": 60,
-      "mqtt": 26251
+      "mqtt": 26244
     },
     {
       "s": 332,
       "fps": 60,
-      "mqtt": 26330
+      "mqtt": 26324
     },
     {
       "s": 333,
       "fps": 60,
-      "mqtt": 26409
+      "mqtt": 26402
     },
     {
       "s": 334,
-      "fps": 59,
-      "mqtt": 26489
+      "fps": 61,
+      "mqtt": 26481
     },
     {
       "s": 335,
-      "fps": 61,
-      "mqtt": 26567
+      "fps": 59,
+      "mqtt": 26560
     },
     {
       "s": 336,
       "fps": 59,
-      "mqtt": 26646
+      "mqtt": 26640
     },
     {
       "s": 337,
       "fps": 61,
-      "mqtt": 26725
+      "mqtt": 26718
     },
     {
       "s": 338,
-      "fps": 59,
-      "mqtt": 26804
+      "fps": 60,
+      "mqtt": 26797
     },
     {
       "s": 339,
-      "fps": 59,
-      "mqtt": 26883
+      "fps": 60,
+      "mqtt": 26876
     },
     {
       "s": 340,
       "fps": 60,
-      "mqtt": 26962
+      "mqtt": 26955
     },
     {
       "s": 341,
       "fps": 60,
-      "mqtt": 27041
+      "mqtt": 27034
     },
     {
       "s": 342,
-      "fps": 61,
-      "mqtt": 27120
+      "fps": 60,
+      "mqtt": 27113
     },
     {
       "s": 343,
       "fps": 59,
-      "mqtt": 27199
+      "mqtt": 27192
     },
     {
       "s": 344,
       "fps": 61,
-      "mqtt": 27278
+      "mqtt": 27271
     },
     {
       "s": 345,
-      "fps": 60,
-      "mqtt": 27357,
-      "elapsed": 345012,
-      "heapMiB": 42,
-      "packets": 179157,
-      "complete": 20733,
+      "fps": 59,
+      "mqtt": 27350,
+      "elapsed": 345007,
+      "heapMiB": 48,
+      "packets": 179094,
+      "complete": 20730,
       "drop": 0,
       "expired": 0,
       "stale": 0,
-      "queuePeak": 2,
+      "queuePeak": 3,
       "malformed": 0,
       "late": 0,
       "receiveErrors": 0,
@@ -2067,86 +2067,86 @@
     },
     {
       "s": 346,
-      "fps": 59,
-      "mqtt": 27436
+      "fps": 60,
+      "mqtt": 27429
     },
     {
       "s": 347,
       "fps": 60,
-      "mqtt": 27515
+      "mqtt": 27508
     },
     {
       "s": 348,
       "fps": 60,
-      "mqtt": 27594
+      "mqtt": 27587
     },
     {
       "s": 349,
       "fps": 60,
-      "mqtt": 27673
+      "mqtt": 27666
     },
     {
       "s": 350,
       "fps": 60,
-      "mqtt": 27752
+      "mqtt": 27745
     },
     {
       "s": 351,
       "fps": 60,
-      "mqtt": 27831
+      "mqtt": 27824
     },
     {
       "s": 352,
       "fps": 60,
-      "mqtt": 27910
+      "mqtt": 27903
     },
     {
       "s": 353,
       "fps": 60,
-      "mqtt": 27989
+      "mqtt": 27982
     },
     {
       "s": 354,
       "fps": 60,
-      "mqtt": 28069
+      "mqtt": 28061
     },
     {
       "s": 355,
       "fps": 60,
-      "mqtt": 28147
+      "mqtt": 28140
     },
     {
       "s": 356,
       "fps": 60,
-      "mqtt": 28226
+      "mqtt": 28219
     },
     {
       "s": 357,
       "fps": 60,
-      "mqtt": 28306
+      "mqtt": 28298
     },
     {
       "s": 358,
-      "fps": 61,
-      "mqtt": 28384
+      "fps": 60,
+      "mqtt": 28377
     },
     {
       "s": 359,
-      "fps": 59,
-      "mqtt": 28463
+      "fps": 60,
+      "mqtt": 28456
     },
     {
       "s": 360,
-      "fps": 61,
-      "mqtt": 28542,
-      "elapsed": 360010,
-      "heapMiB": 29,
-      "packets": 186927,
-      "complete": 21632,
+      "fps": 60,
+      "mqtt": 28535,
+      "elapsed": 360006,
+      "heapMiB": 48,
+      "packets": 186885,
+      "complete": 21630,
       "drop": 0,
       "expired": 0,
       "stale": 0,
-      "queuePeak": 2,
+      "queuePeak": 3,
       "malformed": 0,
       "late": 0,
       "receiveErrors": 0,
@@ -2154,86 +2154,86 @@
     },
     {
       "s": 361,
-      "fps": 59,
-      "mqtt": 28621
+      "fps": 60,
+      "mqtt": 28614
     },
     {
       "s": 362,
       "fps": 60,
-      "mqtt": 28700
+      "mqtt": 28693
     },
     {
       "s": 363,
       "fps": 60,
-      "mqtt": 28780
+      "mqtt": 28772
     },
     {
       "s": 364,
       "fps": 60,
-      "mqtt": 28858
+      "mqtt": 28851
     },
     {
       "s": 365,
       "fps": 60,
-      "mqtt": 28937
+      "mqtt": 28930
     },
     {
       "s": 366,
-      "fps": 61,
-      "mqtt": 29016
+      "fps": 60,
+      "mqtt": 29009
     },
     {
       "s": 367,
       "fps": 60,
-      "mqtt": 29095
+      "mqtt": 29088
     },
     {
       "s": 368,
-      "fps": 59,
-      "mqtt": 29174
+      "fps": 60,
+      "mqtt": 29167
     },
     {
       "s": 369,
       "fps": 60,
-      "mqtt": 29253
+      "mqtt": 29246
     },
     {
       "s": 370,
-      "fps": 61,
-      "mqtt": 29332
+      "fps": 60,
+      "mqtt": 29325
     },
     {
       "s": 371,
-      "fps": 59,
-      "mqtt": 29411
+      "fps": 60,
+      "mqtt": 29404
     },
     {
       "s": 372,
-      "fps": 59,
-      "mqtt": 29490
+      "fps": 60,
+      "mqtt": 29483
     },
     {
       "s": 373,
       "fps": 60,
-      "mqtt": 29569
+      "mqtt": 29562
     },
     {
       "s": 374,
-      "fps": 61,
-      "mqtt": 29648
+      "fps": 60,
+      "mqtt": 29641
     },
     {
       "s": 375,
-      "fps": 59,
-      "mqtt": 29727,
-      "elapsed": 375010,
-      "heapMiB": 44,
-      "packets": 194707,
-      "complete": 22532,
+      "fps": 60,
+      "mqtt": 29721,
+      "elapsed": 375016,
+      "heapMiB": 45,
+      "packets": 194700,
+      "complete": 22531,
       "drop": 0,
       "expired": 0,
       "stale": 0,
-      "queuePeak": 2,
+      "queuePeak": 3,
       "malformed": 0,
       "late": 0,
       "receiveErrors": 0,
@@ -2241,86 +2241,86 @@
     },
     {
       "s": 376,
-      "fps": 61,
-      "mqtt": 29806
+      "fps": 60,
+      "mqtt": 29799
     },
     {
       "s": 377,
-      "fps": 59,
-      "mqtt": 29885
+      "fps": 60,
+      "mqtt": 29878
     },
     {
       "s": 378,
       "fps": 60,
-      "mqtt": 29963
+      "mqtt": 29957
     },
     {
       "s": 379,
       "fps": 60,
-      "mqtt": 30042
+      "mqtt": 30036
     },
     {
       "s": 380,
       "fps": 60,
-      "mqtt": 30121
+      "mqtt": 30115
     },
     {
       "s": 381,
       "fps": 60,
-      "mqtt": 30200
+      "mqtt": 30194
     },
     {
       "s": 382,
       "fps": 60,
-      "mqtt": 30279
+      "mqtt": 30273
     },
     {
       "s": 383,
       "fps": 60,
-      "mqtt": 30358
+      "mqtt": 30352
     },
     {
       "s": 384,
-      "fps": 61,
-      "mqtt": 30437
+      "fps": 60,
+      "mqtt": 30431
     },
     {
       "s": 385,
-      "fps": 59,
-      "mqtt": 30516
+      "fps": 60,
+      "mqtt": 30510
     },
     {
       "s": 386,
       "fps": 60,
-      "mqtt": 30595
+      "mqtt": 30589
     },
     {
       "s": 387,
       "fps": 60,
-      "mqtt": 30674
+      "mqtt": 30668
     },
     {
       "s": 388,
       "fps": 60,
-      "mqtt": 30753
+      "mqtt": 30747
     },
     {
       "s": 389,
       "fps": 60,
-      "mqtt": 30832
+      "mqtt": 30826
     },
     {
       "s": 390,
       "fps": 60,
-      "mqtt": 30911,
-      "elapsed": 390013,
-      "heapMiB": 26,
-      "packets": 202492,
-      "complete": 23433,
+      "mqtt": 30905,
+      "elapsed": 390008,
+      "heapMiB": 31,
+      "packets": 202443,
+      "complete": 23430,
       "drop": 0,
       "expired": 0,
       "stale": 0,
-      "queuePeak": 2,
+      "queuePeak": 3,
       "malformed": 0,
       "late": 0,
       "receiveErrors": 0,
@@ -2329,85 +2329,85 @@
     {
       "s": 391,
       "fps": 60,
-      "mqtt": 30990
+      "mqtt": 30984
     },
     {
       "s": 392,
       "fps": 60,
-      "mqtt": 31069
+      "mqtt": 31063
     },
     {
       "s": 393,
       "fps": 60,
-      "mqtt": 31148
+      "mqtt": 31142
     },
     {
       "s": 394,
       "fps": 60,
-      "mqtt": 31227
+      "mqtt": 31221
     },
     {
       "s": 395,
       "fps": 60,
-      "mqtt": 31306
+      "mqtt": 31300
     },
     {
       "s": 396,
-      "fps": 61,
-      "mqtt": 31385
+      "fps": 60,
+      "mqtt": 31379
     },
     {
       "s": 397,
-      "fps": 59,
-      "mqtt": 31464
+      "fps": 60,
+      "mqtt": 31458
     },
     {
       "s": 398,
       "fps": 60,
-      "mqtt": 31543
+      "mqtt": 31537
     },
     {
       "s": 399,
       "fps": 60,
-      "mqtt": 31622
+      "mqtt": 31616
     },
     {
       "s": 400,
       "fps": 60,
-      "mqtt": 31701
+      "mqtt": 31695
     },
     {
       "s": 401,
       "fps": 60,
-      "mqtt": 31780
+      "mqtt": 31774
     },
     {
       "s": 402,
       "fps": 60,
-      "mqtt": 31859
+      "mqtt": 31853
     },
     {
       "s": 403,
       "fps": 60,
-      "mqtt": 31938
+      "mqtt": 31932
     },
     {
       "s": 404,
       "fps": 60,
-      "mqtt": 32017
+      "mqtt": 32011
     },
     {
       "s": 405,
       "fps": 60,
-      "mqtt": 32096,
-      "elapsed": 405004,
+      "mqtt": 32090,
+      "elapsed": 405007,
       "heapMiB": 49,
-      "packets": 210265,
-      "complete": 24332,
+      "packets": 210210,
+      "complete": 24330,
       "drop": 0,
       "expired": 0,
       "stale": 0,
-      "queuePeak": 2,
+      "queuePeak": 3,
       "malformed": 0,
       "late": 0,
       "receiveErrors": 0,
@@ -2415,133 +2415,133 @@
     },
     {
       "s": 406,
-      "fps": 60,
-      "mqtt": 32175
+      "fps": 59,
+      "mqtt": 32169
     },
     {
       "s": 407,
       "fps": 60,
-      "mqtt": 32254
+      "mqtt": 32248
     },
     {
       "s": 408,
       "fps": 61,
-      "mqtt": 32333
+      "mqtt": 32327
     },
     {
       "s": 409,
-      "fps": 59,
-      "mqtt": 32412
+      "fps": 61,
+      "mqtt": 32406
     },
     {
       "s": 410,
-      "fps": 60,
-      "mqtt": 32491
+      "fps": 59,
+      "mqtt": 32485
     },
     {
       "s": 411,
       "fps": 60,
-      "mqtt": 32570
+      "mqtt": 32564
     },
     {
       "s": 412,
-      "fps": 60,
-      "mqtt": 32649
+      "fps": 61,
+      "mqtt": 32640
     },
     {
       "s": 413,
       "fps": 60,
-      "mqtt": 32728
+      "mqtt": 32722
     },
     {
       "s": 414,
       "fps": 60,
-      "mqtt": 32807
+      "mqtt": 32801
     },
     {
       "s": 415,
       "fps": 60,
-      "mqtt": 32886
+      "mqtt": 32880
     },
     {
       "s": 416,
-      "fps": 60,
-      "mqtt": 32965
+      "fps": 59,
+      "mqtt": 32959
     },
     {
       "s": 417,
-      "fps": 60,
-      "mqtt": 33044
+      "fps": 61,
+      "mqtt": 33038
     },
     {
       "s": 418,
       "fps": 60,
-      "mqtt": 33123
+      "mqtt": 33117
     },
     {
       "s": 419,
       "fps": 60,
-      "mqtt": 33202
+      "mqtt": 33196
     },
     {
       "s": 420,
       "fps": 60,
-      "mqtt": 33281,
-      "elapsed": 420005,
-      "heapMiB": 39,
-      "packets": 218043,
-      "complete": 25232,
+      "mqtt": 33274,
+      "elapsed": 420006,
+      "heapMiB": 43,
+      "packets": 218001,
+      "complete": 25230,
       "drop": 0,
       "expired": 0,
       "stale": 0,
-      "queuePeak": 2,
+      "queuePeak": 3,
       "malformed": 0,
       "late": 0,
       "receiveErrors": 0,
       "unfinished": 0
     }
   ],
-  "recordFromSec": -0.08106800000000021,
+  "recordFromSec": -0.07311509999999999,
   "lastRecovery": null,
   "summary": {
-    "mean": 59.983213429256594,
+    "mean": 59.99760191846523,
     "p05": 59,
     "median": 60,
-    "minimum": 55,
-    "max": 65,
+    "minimum": 59,
+    "max": 61,
     "noImage": 0,
-    "frames": 25232,
-    "packets": 33281
+    "frames": 25230,
+    "packets": 33274
   },
-  "recordToSec": 420.49501950000007,
+  "recordToSec": 420.50430420000004,
   "recorded": "已保存在内存 · 07:00 · 141.4 MB。可从赛事复盘载入，退出程序前请导出。",
   "archive": {
-    "exportMs": 1392,
-    "bytes": 150128108,
-    "importMs": 1066,
-    "messages": 33328,
-    "offsetMs": 962,
-    "telemetryMs": 421576,
-    "videoMs": 420565,
+    "exportMs": 1287,
+    "bytes": 150159749,
+    "importMs": 1007,
+    "messages": 33307,
+    "offsetMs": 920,
+    "telemetryMs": 421522,
+    "videoMs": 420571,
     "resolution": [
       1920,
       1080
     ],
-    "seekMs": 410614,
+    "seekMs": 410602,
     "advancedMs": 617,
-    "pausedDriftMs": 15,
+    "pausedDriftMs": 16,
     "clock": {
       "count": 2108,
       "firstCountdown": 420,
       "lastCountdown": 0,
-      "spanMs": 421409,
-      "elapsedSeconds": 422,
-      "driftMs": 591,
-      "peakMs": 800
+      "spanMs": 421401,
+      "elapsedSeconds": 421,
+      "driftMs": -401,
+      "peakMs": 412
     }
   },
-  "openReplayMs": 394,
-  "replayDurationMs": 423194,
+  "openReplayMs": 262,
+  "replayDurationMs": 422872,
   "passed": true,
-  "endedAt": "2026-12-28T06:43:41.299Z"
+  "endedAt": "2026-12-28T07:51:27.007Z"
 }
