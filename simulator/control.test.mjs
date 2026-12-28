@@ -102,7 +102,7 @@ test("HTTP validates host, origin, content type, payload and routes", async (t) 
 const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 async function until(predicate, timeout = 5000) {
   const end = Date.now() + timeout;
-  while (!predicate()) {
+  while (!(await predicate())) {
     if (Date.now() > end) throw new Error("Timed out waiting for simulator");
     await delay(25);
   }
@@ -269,7 +269,7 @@ test(
         "--pause-after",
         "0.3",
         "--duration",
-        "2",
+        "3",
       ],
       { stdio: ["ignore", "pipe", "pipe"] }
     );
@@ -289,15 +289,16 @@ test(
       assert.equal(response.status, 200);
       await response.json();
     };
-    await delay(350);
-    assert.equal((await state()).paused, true);
+    await until(async () => (await state()).paused === true, 1000);
     await post("/api/state", { paused: false });
-    await delay(350);
+    // A manual resume must survive more than one full pause interval.
+    await delay(450);
     assert.equal((await state()).paused, false);
+    // Reset can occur anywhere within the 100 ms simulator tick. The next
+    // tick establishes zero, so 0.3 s of simulated time can take 400 ms.
     await post("/api/reset", {});
     assert.equal((await state()).paused, false);
-    await delay(350);
-    assert.equal((await state()).paused, true);
+    await until(async () => (await state()).paused === true, 1000);
     const [code] = await exited;
     assert.equal(code, 0);
     for (const freedPort of [port, webPort]) {
