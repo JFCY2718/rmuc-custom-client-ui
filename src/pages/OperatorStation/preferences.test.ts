@@ -63,6 +63,18 @@ describe("operator profiles", () => {
     expect(() => parseDisplayFile(" ".repeat(8192) + JSON.stringify(data))).toThrow(/8 KiB/);
     expect(() => parseDisplayFile("{")).toThrow(/JSON/);
   });
+  it("still opens a profile shared before the readouts at the sight could be turned off", () => {
+    const data = shareDisplay({ ...DEFAULT_DISPLAY, size: 40 });
+    const { aim, ...display } = data.display;
+    expect(aim).toBe(true);
+    expect(parseDisplayFile(JSON.stringify({ ...data, display }))).toMatchObject({
+      aim: true,
+      size: 40,
+    });
+    expect(() =>
+      parseDisplayFile(JSON.stringify({ ...data, display: { ...display, aim: "yes" } }))
+    ).toThrow();
+  });
   it("keeps season, alliance and robot selection distinct", () => {
     const id = displayKey({ season: 2027, team: "red", robot: "infantry1" });
     expect(id).toBe("2027/red/infantry1");

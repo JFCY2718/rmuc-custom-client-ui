@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Cable, Download, Power, RadioTower, Server, ShieldCheck } from "lucide-react";
 import { isTauri } from "@tauri-apps/api/core";
-import { useSimulatorStore } from "../../state/live/useSimulatorStore";
+import { useLiveView } from "../../state/live/pacedStore";
 import {
   refereeClientId,
   DEFAULT_SIMULATOR,
@@ -19,7 +19,7 @@ export function SimulatorSettings({
   onExport: () => void;
   onControl?: () => void;
 }) {
-  const live = useSimulatorStore();
+  const live = useLiveView();
   const [draft, setDraft] = useState(live.config);
   const [competition, setCompetition] = useState(!!live.matchProfile);
   const selectedProfile = competition
@@ -49,7 +49,7 @@ export function SimulatorSettings({
     connected: "MQTT 已连接",
     disconnected: live.enabled
       ? "MQTT 已断开，" +
-        (live.retryAttempt ? "正在重连 (" + live.retryAttempt + "/10)" : "等待重连")
+        (live.retryAttempt ? "正在重连，第 " + live.retryAttempt + " 次" : "等待重连")
       : "未连接",
     error: live.reconnectExhausted ? "MQTT 已断开，已停止重试" : "MQTT 连接失败",
   }[live.status];
@@ -329,7 +329,7 @@ export function SimulatorSettings({
 }
 
 export function SimulatorCommands() {
-  const live = useSimulatorStore();
+  const live = useLiveView();
   const [command, setCommand] = useState(8);
   const [confirm, setConfirm] = useState(false);
   if (live.config.source === "referee")

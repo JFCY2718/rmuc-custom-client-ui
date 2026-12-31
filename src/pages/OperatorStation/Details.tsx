@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowDownToLine, ChevronRight, Clock3, Shield, Swords } from "lucide-react";
+import { ArrowDownToLine, Clock3, Shield, Swords } from "lucide-react";
 import {
   BUFFS,
   DART_TARGETS,
@@ -19,7 +19,7 @@ import {
   type StationFrame,
   type Unit,
 } from "./stationModel";
-import { matchClock } from "./operatorModel";
+import { eventClock, matchClock } from "./operatorModel";
 import { downloadJsonFile, makeExportFilename } from "../../utils/fileTransfer";
 import { RoleDetails } from "./RoleReadout";
 import { Portrait, TeamText } from "./Artwork";
@@ -93,23 +93,21 @@ export function EventList({
       <div className="events-log" ref={list}>
         {filtered.length ? (
           filtered.map((e, i) => {
-            const elapsed = e.timestamp - (origin ?? 0);
             const content = (
               <>
-                <time>
-                  {origin !== undefined
-                    ? matchClock(elapsed / 1000)
-                    : new Date(e.timestamp).toLocaleTimeString("zh-CN", { hour12: false })}
-                </time>
+                <time>{eventClock(e, origin)}</time>
                 <span>
                   <TeamText text={e.text} />
                 </span>
-                {seek && <ChevronRight />}
               </>
             );
             const style = e.level + (active === i ? " current" : "");
             return seek ? (
-              <button key={e.id + i} className={style} onClick={() => seek(elapsed)}>
+              <button
+                key={e.id + i}
+                className={style}
+                onClick={() => seek(e.timestamp - (origin ?? 0))}
+              >
                 {content}
               </button>
             ) : (

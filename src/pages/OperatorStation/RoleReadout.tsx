@@ -1,4 +1,4 @@
-import { Bot, Box, CircleDot, Cpu, Timer } from "lucide-react";
+import { Bot, Box, CircleDot, Cpu } from "lucide-react";
 import { DART_TARGETS, fieldPacket, numeric } from "../../state/live/season27Telemetry";
 import {
   assemblyStatus,
@@ -75,27 +75,24 @@ export function RoleReadout({ frame: f, unit: u }: { frame: StationFrame; unit: 
   if (!f.available || !f.modern) return null;
   if (u.id === "hero" && f.core) {
     const a = assemblyStatus(f.core);
+    // The countdown of a step stands beside the step it belongs to.
+    const next = a.progress.find(({ value }) => value !== 1);
     return (
       <aside className="role-hud" aria-label="装配状态">
         <span>
           <Box />
           <b>科技核心</b>
-          {a.position}
+          {a.all ? "剩 " + a.all + " 秒" : a.position}
         </span>
         <div>
-          {a.progress.map(({ name, value }) => (
-            <i key={name} data-on={value === 1}>
-              {name}
-              {value === undefined ? " —" : value === 1 ? " ✓" : ""}
+          {a.progress.map((part) => (
+            <i key={part.name} data-on={part.value === 1}>
+              {part.name}
+              {part.value === undefined ? " —" : part.value === 1 ? " ✓" : ""}
+              {part === next && !!a.step && " " + a.step + " 秒"}
             </i>
           ))}
         </div>
-        {((a.all ?? 0) > 0 || (a.step ?? 0) > 0) && (
-          <span>
-            <Timer />
-            总计 {display(a.all)} · 步骤 {display(a.step)}
-          </span>
-        )}
         {a.opponent !== "—" && <span>对方 · {a.opponent}</span>}
       </aside>
     );

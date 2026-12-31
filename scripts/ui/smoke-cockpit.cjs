@@ -47,14 +47,14 @@ function checkGeometry() {
   for (const selector of [
     ".input-deck",
     ".pilot-live",
-    ".focus-controls",
+    ".focus-exit",
     ".source-badge",
     ".pilot-arm",
     ".pilot-start",
     ".command-trigger",
     ".station-footer",
     ".resources",
-    ".event-preview",
+    ".event-feed",
   ]) {
     inside(selector);
   }

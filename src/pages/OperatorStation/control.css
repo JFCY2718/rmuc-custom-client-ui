@@ -1,86 +1,36 @@
-.operator-station[data-competition] {
-  --pilot: var(--plate);
+/* Taking control is a state, not an alert: white like everything current. Yellow marks a real robot in
+ * one place only, the readout over the picture, so that a real warning still stands out. */
+.simulator-settings[data-profile="competition"] .connection-hint {
+  border-left-color: var(--signal);
 }
-.operator-station[data-competition="real"] {
-  --pilot: var(--signal);
-}
-.simulator-settings[data-profile="competition"] {
-  --channel-color: var(--signal);
-}
-.simulator-settings[data-profile="rehearsal"] {
-  --channel-color: var(--plate);
-}
-.simulator-settings:is([data-profile="competition"], [data-profile="rehearsal"]) .connection-hint {
-  border-left-color: var(--channel-color);
-  background: color-mix(in srgb, var(--channel-color) 6%, var(--floor));
-}
-.simulator-settings:is([data-profile="competition"], [data-profile="rehearsal"])
-  .connection-hint
-  :is(b, svg) {
-  color: var(--channel-color);
-}
-.station-dialog
-  .simulator-settings:is([data-profile="competition"], [data-profile="rehearsal"])
-  button.primary-action {
-  background: var(--channel-color);
-  color: var(--on-plate);
-}
-.operator-station[data-competition] .source-badge:not(.bad) {
-  color: var(--pilot);
-  border-color: color-mix(in srgb, var(--pilot) 39%, var(--edge));
-}
-.operator-station[data-competition] .source-badge:not(.bad) i {
-  background: var(--pilot);
-}
-.operator-station[data-competition] .operator-deck {
-  gap: clamp(5px, 0.66vw, 13px);
-}
-.operator-station[data-competition] .command-trigger {
-  min-width: 0;
-  padding-inline: 1.12em;
-}
-.operator-station[data-competition] .pilot-arm,
-.operator-station[data-competition] .pilot-start,
-button.focus-drive {
-  padding-inline: 1.08em;
-  font-weight: 700;
-  background: var(--slab);
-  border: 1px solid var(--edge);
-  border-radius: var(--radius);
-  color: var(--text);
-}
-.operator-station[data-competition] .pilot-arm:hover,
-button.focus-drive:hover,
-.operator-station[data-competition] .pilot-arm.granted,
-.operator-station[data-competition] .pilot-start {
-  color: var(--pilot);
-  border-color: color-mix(in srgb, var(--pilot) 52%, var(--edge));
-  background: color-mix(in srgb, var(--pilot) 8%, var(--slab));
-}
-.operator-station[data-competition] .pilot-start:hover {
-  background: var(--pilot);
-  color: var(--on-plate);
-}
-.focus-controls button.focus-drive {
-  color: var(--pilot);
-  background: #0d1013e6;
-  border-color: var(--pilot);
-}
-.operator-station[data-competition] .panic-button {
+.simulator-settings[data-profile="competition"] .connection-hint :is(b, svg) {
   color: var(--signal);
+}
+.operator-station[data-competition] .pilot-start:not(:disabled) {
+  color: var(--on-plate);
+  background: var(--alloy);
+  border-color: var(--plate);
+}
+.pilot-start:not(:disabled) kbd {
+  background: none;
+  color: inherit;
+  border-color: currentColor;
+}
+.operator-station .panic-button {
+  color: var(--text);
 }
 .operator-station[data-driving] {
   outline: none;
 }
-.operator-station[data-driving] :is(.main-video:not(.link-tile), .unit-console) {
-  outline: 2px solid var(--pilot);
+.operator-station[data-driving] :is(.main-video:not(.link-tile), .layout-standby .tactical-panel) {
+  outline: 2px solid var(--plate);
   outline-offset: -2px;
 }
 .pilot-live {
   position: absolute;
   z-index: 7;
-  top: 2.65cqw;
-  right: 2.95cqw;
+  top: 1.7cqw;
+  right: 1.7cqw;
   max-width: 30cqw;
   display: grid;
   grid-template-columns: auto auto;
@@ -92,9 +42,8 @@ button.focus-drive:hover,
   color: var(--text);
   background: rgba(6, 9, 13, 0.91);
   padding: 0.52em 0.9em;
-  border-radius: var(--radius);
-  border-left: 3px solid var(--pilot);
-  font-size: clamp(10px, 1.43cqw, 22px);
+  border-left: 3px solid var(--plate);
+  font-size: clamp(11px, 1.12cqw, 24px);
   font-weight: 600;
 }
 .pilot-live span,
@@ -106,28 +55,26 @@ button.focus-drive:hover,
   gap: 0.48em;
   align-items: center;
 }
-.pilot-live span:first-child,
-.pilot-live span:nth-child(2) {
-  color: var(--pilot);
+.pilot-live.actual {
+  border-left-color: var(--signal);
 }
-.pilot-live span:last-child {
+.pilot-live.actual span:first-child {
   color: var(--signal);
 }
 .video-stage:has(.pilot-live) .cam-actions,
-.operator-station[data-driving] .command-trigger,
-.operator-station[data-driving] .focus-controls button {
+.operator-station[data-driving] :is(.command-trigger, .focus-exit) {
   display: none;
 }
 .input-deck {
   display: flex;
-  flex: 0 0 min(34em, 38vw);
+  flex: 0 0 min(25em, 23vw);
   align-items: center;
   gap: 1em;
   color: var(--muted);
   padding: 0 1em;
   border-radius: var(--radius);
-  border: 1px solid color-mix(in srgb, var(--pilot) 34%, var(--edge));
-  background: color-mix(in srgb, var(--pilot) 5%, var(--slab));
+  border: 1px solid var(--edge);
+  background: var(--slab);
   font-size: 0.95em;
   white-space: nowrap;
 }
@@ -143,7 +90,7 @@ button.focus-drive:hover,
   font-size: 0.84em;
 }
 .drive-receipts b {
-  color: var(--pilot);
+  color: var(--text);
   font-family: var(--digits, inherit);
 }
 .drive-receipts[data-pending] b {
@@ -170,9 +117,9 @@ button.focus-drive:hover,
 }
 .input-deck .held-controls kbd,
 .input-deck kbd.pressed {
-  background: var(--pilot);
+  background: var(--plate);
   color: var(--on-plate);
-  border-color: var(--pilot);
+  border-color: var(--plate);
 }
 @container (max-width: 670px) {
   .pilot-live svg.lucide {
@@ -218,30 +165,25 @@ button.focus-drive:hover,
   place-items: center;
   width: 3.7em;
   height: 3.7em;
-  background: color-mix(in srgb, var(--pilot) 10%, var(--floor));
-  color: var(--pilot);
+  background: var(--floor);
   border-radius: var(--radius);
-  border: 1px solid color-mix(in srgb, var(--pilot) 36%, var(--edge));
+  border: 1px solid var(--edge);
 }
 .match-console .terminal-sigil svg.lucide {
   width: 1.85em;
   height: 1.85em;
 }
 .match-console .pilot-eyebrow {
-  color: var(--pilot);
+  color: var(--muted);
   font-size: 0.95em;
   font-weight: 600;
-  letter-spacing: 0.025em;
 }
 .match-console .console-target strong {
   font-size: 1.45em;
   margin-right: 0.6em;
 }
-.match-console .console-target strong.red {
-  color: var(--signal);
-}
-.match-console .console-target strong.blue {
-  color: var(--muted);
+.match-console .console-target strong {
+  color: var(--team-ink);
 }
 .match-console .auth-state {
   margin-left: auto;
@@ -253,7 +195,7 @@ button.focus-drive:hover,
   white-space: nowrap;
 }
 .match-console .auth-state.active {
-  color: var(--pilot);
+  color: var(--plate);
 }
 .match-metrics {
   display: grid;
@@ -317,13 +259,16 @@ button.focus-drive:hover,
 }
 .match-console .auth-choices button[aria-pressed="true"],
 .match-console .vision-row button[aria-pressed="true"] {
-  color: var(--pilot);
-  border-color: var(--pilot);
-  background: color-mix(in srgb, var(--pilot) 7%, var(--slab));
+  color: var(--on-plate);
+  border-color: var(--plate);
+  background: var(--alloy);
+}
+.match-console .auth-choices button[aria-pressed="true"] small {
+  color: inherit;
 }
 .match-console .auth-choices button:hover:not(:disabled),
 .match-console .vision-row button:hover:not(:disabled) {
-  border-color: var(--pilot);
+  border-color: var(--plate);
 }
 .match-console .drive-mode {
   padding: 1em;
@@ -357,7 +302,7 @@ button.focus-drive:hover,
   min-width: 7em;
 }
 .match-console .drive-scale output {
-  color: var(--pilot);
+  color: var(--plate);
   font-weight: 700;
 }
 .match-console .confirm-mission {
@@ -390,21 +335,19 @@ button.focus-drive:hover,
 }
 .match-console .console-foot small {
   flex: 1;
+  text-wrap: balance;
   min-width: 12em;
+}
+.match-console .console-foot .primary-action {
+  min-width: 15em;
 }
 .match-console .primary-action,
 .match-console .stop-permission {
   min-height: 3.1em;
   border-radius: var(--radius);
-  background: var(--pilot);
-  color: var(--on-plate);
-}
-.match-console .primary-action:hover:not(:disabled) {
-  background: var(--pilot);
-  filter: brightness(1.15);
 }
 .match-console .stop-permission {
-  background: var(--signal);
+  background: var(--alloy);
   color: var(--on-plate);
   padding: 0 0.95em;
   font-weight: 700;
@@ -416,18 +359,6 @@ button.focus-drive:hover,
 .station-dialog.control .match-console p {
   margin: 0;
 }
-@media (max-width: 1280px) {
-  .operator-station[data-competition] .event-name,
-  .operator-station[data-competition] .event-preview .divider {
-    display: none;
-  }
-  .operator-station[data-competition] :is(.pilot-arm, .pilot-start, .command-trigger) {
-    padding-inline: 0.8em;
-  }
-  .operator-station[data-competition] .pilot-arm.granted span {
-    display: none;
-  }
-}
 @media (max-height: 760px) {
   .station-dialog.control .match-console {
     gap: 0.72em;
@@ -438,16 +369,6 @@ button.focus-drive:hover,
   }
   .match-console .drive-mode {
     padding: 0.75em;
-  }
-}
-@media (max-width: 1080px) {
-  .operator-station[data-competition] .pilot-start kbd,
-  .operator-station[data-competition] .resources small,
-  .operator-station[data-competition] .rune-state {
-    display: none;
-  }
-  .operator-station[data-competition] .command-trigger kbd {
-    display: none;
   }
 }
 @media (max-width: 690px) {
@@ -463,16 +384,6 @@ button.focus-drive:hover,
   }
   .match-console .console-target {
     flex-wrap: wrap;
-  }
-  .operator-station[data-competition] .operator-deck {
-    display: flex;
-    flex-flow: row wrap;
-  }
-  .operator-station[data-competition] .operator-deck :is(.resources, .event-preview) {
-    display: none;
-  }
-  .operator-station[data-competition] .operator-deck button {
-    flex: auto;
   }
   .pilot-live {
     gap: 0.4em;

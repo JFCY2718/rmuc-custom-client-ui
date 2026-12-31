@@ -7,7 +7,7 @@ const PICTURES = import.meta.glob<string>("../../assets/season27/units/*.webp", 
   import: "default",
 });
 
-/** Portrait of a robot, base or outpost. Classes without a picture get their silhouette. */
+/** Portrait of a robot. Classes without a picture get their silhouette. */
 export function Portrait({ id, team, icon }: { id: string; team: Alliance; icon?: string }) {
   const src = PICTURES["../../assets/season27/units/" + id + "-" + team + ".webp"];
   return (
@@ -17,18 +17,26 @@ export function Portrait({ id, team, icon }: { id: string; team: Alliance; icon?
   );
 }
 
-/** Event text with the two team names in their colours. */
+/** Alert text with its numbers set large in the instrument face. */
+export function FigureText({ text }: { text: string }) {
+  return text.split(/(\d+)/).map((part, i) => (i % 2 ? <b key={i}>{part}</b> : part));
+}
+
+/** Event text with the two team names in their colours. A count stays on the line of its unit. */
 export function TeamText({ text }: { text: string }) {
-  return text.split(/(红方|蓝方)/).map((part, i) => {
-    const side = (["red", "blue"] as const).find((s) => SIDE_NAMES[s] === part);
-    return side ? (
-      <b key={i} className={"team-word " + side}>
-        {part}
-      </b>
-    ) : (
-      part
-    );
-  });
+  return text
+    .replace(/(\d) (?=[号臂环])/g, "$1\u00a0")
+    .split(/(红方|蓝方)/)
+    .map((part, i) => {
+      const side = (["red", "blue"] as const).find((s) => SIDE_NAMES[s] === part);
+      return side ? (
+        <b key={i} className={"team-word " + side}>
+          {part}
+        </b>
+      ) : (
+        part
+      );
+    });
 }
 
 export function UnitIcon({ kind }: { kind: string }) {

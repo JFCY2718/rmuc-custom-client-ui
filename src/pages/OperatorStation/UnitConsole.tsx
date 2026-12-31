@@ -1,7 +1,7 @@
-import { AlertTriangle, BatteryCharging, Cpu, Thermometer, X } from "lucide-react";
+import { AlertTriangle, BatteryCharging, Cpu, Thermometer } from "lucide-react";
 import type { ReactNode } from "react";
 import { fieldPacket, numeric, type Alliance } from "../../state/live/season27Telemetry";
-import { Portrait } from "./Artwork";
+import { FigureText, Portrait } from "./Artwork";
 import { ratio } from "./operatorModel";
 import type { DisplayOptions } from "./preferences";
 import { AirOverview, RoleReadout } from "./RoleReadout";
@@ -15,7 +15,7 @@ import {
   type Unit,
 } from "./stationModel";
 
-export function Vitals({
+function Vitals({
   unit,
   frame,
   options,
@@ -131,7 +131,7 @@ export function Vitals({
                 : "剩余允许发弹量"
             }
           >
-            <span>允许发弹量</span>
+            <span>弹量</span>
             <strong>{display(unit.ammo)}</strong>
             <small>发</small>
           </div>
@@ -143,15 +143,7 @@ export function Vitals({
     </section>
   );
 }
-export function UnitBadge({
-  unit,
-  team,
-  onClick,
-}: {
-  unit: Unit;
-  team: Alliance;
-  onClick: () => void;
-}) {
+function UnitBadge({ unit, team, onClick }: { unit: Unit; team: Alliance; onClick: () => void }) {
   return (
     <button className="pilot-badge" aria-label="机体详情" title="机体详情" onClick={onClick}>
       <b>{Number(unit.number)}</b>
@@ -190,57 +182,55 @@ export function StageNotices({
       {notice && (
         <span className={notice.level}>
           <AlertTriangle />
-          {notice.text}
+          <span>
+            <FigureText text={notice.text} />
+          </span>
         </span>
       )}
     </div>
   );
 }
 
-/** Own-robot readings below the map while no camera picture is available. */
+/** The row of own readings. It looks the same and stands in the same place in every view, and its
+ * right block has a fixed width, so taking control never moves a number. Focus mode lays the row
+ * over the lower edge of the picture. */
 export function UnitConsole({
   frame,
   unit,
   options,
   mismatch,
-  pilot,
-  focusDrive,
-  focus,
-  onFocus,
   onDetails,
+  children,
 }: {
   frame: StationFrame;
   unit: Unit;
   options: DisplayOptions;
   mismatch: boolean;
-  pilot?: ReactNode;
-  focusDrive?: ReactNode;
-  focus: boolean;
-  onFocus: () => void;
   onDetails: () => void;
+  children: ReactNode;
 }) {
+  const readings = options.vitals && !mismatch && frame.source !== "camera";
   return (
     <section
-      className={"unit-console " + frame.config.team + (unit.hp === 0 ? " down" : "")}
+      className={"operator-deck " + frame.config.team + (unit.hp === 0 ? " down" : "")}
       aria-label="当前机体"
     >
-      <UnitBadge unit={unit} team={frame.config.team} onClick={onDetails} />
-      {!mismatch && options.vitals && (
-        <>
-          <Vitals frame={frame} unit={unit} options={options} />
-          <RoleReadout frame={frame} unit={unit} />
-        </>
+      {frame.source !== "camera" && (
+        <UnitBadge unit={unit} team={frame.config.team} onClick={onDetails} />
       )}
-      {pilot}
-      {focus && (
-        <div className="focus-controls">
-          {focusDrive}
-          <button onClick={onFocus}>
-            <X />
-            退出专注
-          </button>
-        </div>
+      {frame.source === "camera" || mismatch ? (
+        <p className="deck-note">
+          {mismatch ? "图传与遥测来源不同，本机读数已隐藏" : "只接了图传，连接遥测后显示本机读数"}
+        </p>
+      ) : options.vitals ? (
+        <Vitals frame={frame} unit={unit} options={options} />
+      ) : (
+        <p className="deck-note" />
       )}
+      <div className="deck-side">
+        {readings && <RoleReadout frame={frame} unit={unit} />}
+        {children}
+      </div>
     </section>
   );
 }

@@ -18,7 +18,7 @@ import { isTauri } from "@tauri-apps/api/core";
 import { useVideoMetrics } from "../../platform/tauri/video/useVideoMetrics";
 import { downloadJsonFile, makeExportFilename } from "../../utils/fileTransfer";
 import { DEFAULT_HEVC_CODEC } from "../../platform/tauri/video/hevcDecoder";
-import { useSimulatorStore } from "../../state/live/useSimulatorStore";
+import { useLiveView } from "../../state/live/pacedStore";
 import { SEASON_BASELINE, BASELINE_2027 } from "../../protocol/official/seasonBaseline";
 import { TopicDiagnostics } from "./TopicDiagnostics";
 import { SimulatorSettings } from "./SimulatorSettings";
@@ -245,7 +245,7 @@ export function StationSettings({
   const [preflight, setPreflight] = useState<PreflightResult>();
   const receiver = useVideoMetrics(video);
   const { metrics: current, metricsError: problem } = receiver;
-  const live = useSimulatorStore();
+  const live = useLiveView();
   const report = () => {
     const at = Date.now();
     const topics = live.config.season === 2027 ? live.topicSummary(at) : [];

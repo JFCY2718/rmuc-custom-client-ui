@@ -63,10 +63,12 @@ describe("operator presentation", () => {
     expect(mapPoint(-10, 101, false)).toEqual({ x: 0, y: 100 });
     expect(mapPoint(NaN, Infinity, false)).toEqual({ x: 0, y: 0 });
   });
-  it("times events from the start of the run, or by wall clock without one", () => {
-    expect(eventClock(154000, 0)).toBe("02:34");
-    expect(eventClock(1000, 5000)).toBe("00:00");
-    expect(eventClock(0)).toMatch(/^\d{2}:\d{2}:\d{2}$/);
+  it("times events like the match clock when live and like the slider in a replay", () => {
+    const event = { timestamp: 154000, clock: 266 };
+    expect(eventClock(event)).toBe("04:26");
+    expect(eventClock(event, 0)).toBe("02:34");
+    expect(eventClock({ timestamp: 1000 }, 5000)).toBe("00:00");
+    expect(eventClock({ timestamp: 0 })).toMatch(/^\d{2}:\d{2}:\d{2}$/);
   });
   it("gives the main area to the camera only while it has a recent picture", () => {
     type Video = Parameters<typeof pictureOnStage>[0];

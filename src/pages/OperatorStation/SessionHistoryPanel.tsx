@@ -1,13 +1,13 @@
 import { useState } from "react";
 import { Download, History, Play, Trash2 } from "lucide-react";
-import { useSimulatorStore } from "../../state/live/useSimulatorStore";
+import { useLiveView } from "../../state/live/pacedStore";
 import { SIDE_NAMES } from "../../state/live/season27Telemetry";
 import { matchClock } from "./operatorModel";
 import { roleList } from "./stationModel";
 import { downloadJsonFile, makeExportFilename } from "../../utils/fileTransfer";
 
 export function SessionHistoryPanel({ onLoad }: { onLoad?: (sessionId: number) => void }) {
-  const { pastSessions, forgetSession, recording } = useSimulatorStore();
+  const { pastSessions, forgetSession, recording } = useLiveView();
   const [selected, ask] = useState<number>();
   const save = (id: number) => {
     const record = recording(id);

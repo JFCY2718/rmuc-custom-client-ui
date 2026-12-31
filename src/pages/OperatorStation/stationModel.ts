@@ -320,8 +320,11 @@ export function urgent(
   );
   if (active) return active;
   const warn = unitAlerts(unit, limits);
-  if (warn.hp) return { level: "critical", text: "低血量 · " + unit.hp + " HP" };
-  if (warn.heat)
-    return { level: "warning", text: "热量接近上限 · " + display(unit.heat) + " / " + unit.limit };
-  if (warn.ammo) return { level: "warning", text: "弹量不足 · 剩余 " + unit.ammo + " 发" };
+  const readings = [
+    warn.hp && "血量 " + unit.hp,
+    warn.heat && "热量 " + unit.heat + " / " + unit.limit,
+    warn.ammo && "弹量 " + unit.ammo,
+  ].filter(Boolean);
+  if (readings.length)
+    return { level: warn.hp ? "critical" : "warning", text: readings.join(" · ") };
 }

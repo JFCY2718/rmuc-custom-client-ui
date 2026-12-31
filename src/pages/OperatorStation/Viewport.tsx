@@ -4,7 +4,7 @@ import {
   Crosshair,
   Focus,
   Maximize2,
-  Minimize2,
+  X,
   Radio,
   RefreshCw,
   Scan,
@@ -12,12 +12,11 @@ import {
   Video,
   VideoOff,
 } from "lucide-react";
-import { Sight } from "./Sight";
+import { AimReadout, Sight } from "./Sight";
 import type { StationFrame, Unit, VideoController } from "./stationModel";
 import { ByteHud } from "./ByteSettings";
 import type { ByteLayout } from "./byteLayout";
-import { RoleReadout } from "./RoleReadout";
-import { StageNotices, UnitBadge, Vitals } from "./UnitConsole";
+import { StageNotices } from "./UnitConsole";
 import type { DisplayOptions } from "./preferences";
 
 const VIDEO_NAMES = {
@@ -66,13 +65,13 @@ function linkText(video: VideoController) {
       : "等待 VPS / SPS / PPS 与关键帧";
   }
   if (video.status === "stalled") return "未收到新画面，恢复后将自动显示";
+  if (!isTauri()) return "需在桌面版里接收";
   return video.source === "referee" ? "192.168.12.2 · UDP 3334" : "127.0.0.1 · UDP 3334";
 }
-/** The camera. Without a picture it shrinks to a link tile in the side rail. The canvas
+/** The camera. Own readings stay in the console row. Without a picture it shrinks to a link tile in the side rail. The canvas
  * stays mounted at one place in the tree, because the running decoder draws into it. */
 export function Viewport({
   pilot,
-  focusDrive,
   canvas,
   byteLayout,
   video,
@@ -86,12 +85,10 @@ export function Viewport({
   setOptions,
   onFocus,
   onView,
-  onDetails,
   onSettings,
   onReticle,
 }: {
   pilot?: React.ReactNode;
-  focusDrive?: React.ReactNode;
   canvas: React.RefObject<HTMLCanvasElement | null>;
   byteLayout: ByteLayout;
   video: VideoController;
@@ -105,12 +102,13 @@ export function Viewport({
   setOptions: (o: DisplayOptions) => void;
   onFocus: () => void;
   onView: () => void;
-  onDetails: () => void;
   onSettings: () => void;
   onReticle: () => void;
 }) {
   const active = video.status === "playing";
   const main = picture && !small;
+  // The last picture stays up, marked as paused, until the next keyframe or the stall limit.
+  const paused = main && video.status === "waiting" && video.stats.frameAgeMs !== null;
   const feed = video.source === "referee" ? "裁判" : "本地";
   const cameraOnly = frame.source === "camera";
   const sameDevice =
@@ -162,12 +160,10 @@ export function Viewport({
           ref={canvas}
           width={1280}
           height={720}
-          className={"hevc-picture" + (active ? " visible" : "")}
+          className={"hevc-picture" + (active || paused ? " visible" : "")}
           aria-label="HEVC 实时画面"
         />
-        {active ? (
-          <div className="shade" />
-        ) : (
+        {!active && !paused && (
           <div className="signal-lost">
             {video.status === "starting" || video.status === "waiting" ? <Radio /> : <VideoOff />}
             <h3>{VIDEO_NAMES[video.status]}</h3>
@@ -176,7 +172,6 @@ export function Viewport({
               <button
                 className="small-button"
                 disabled={!isTauri() || video.busy}
-                title={isTauri() ? undefined : "图传接收需要桌面版"}
                 onClick={() => void video.start()}
               >
                 <Video />
@@ -196,14 +191,6 @@ export function Viewport({
         )}
         {main && (
           <div className="camera-controls">
-            {cameraOnly ? (
-              <button className="pilot-badge" onClick={onSettings}>
-                <Video />
-                {feed}图传 · 无遥测
-              </button>
-            ) : (
-              <UnitBadge unit={unit} team={frame.config.team} onClick={onDetails} />
-            )}
             <div className="cam-actions">
               <button className="image-mode" onClick={onSettings}>
                 <Radio />
@@ -222,20 +209,26 @@ export function Viewport({
                   <Settings2 />
                 </button>
               )}
-              <button
-                title={focus ? "退出专注 (Z)" : "专注视图 (Z)"}
-                aria-label={focus ? "退出专注" : "专注视图"}
-                onClick={onFocus}
-              >
-                {focus ? <Minimize2 /> : <Focus />}
-              </button>
+              {/* In focus mode the console row carries the way out, unless there is no telemetry. */}
+              {!focus ? (
+                <button title="专注视图 (Z)" aria-label="专注视图" onClick={onFocus}>
+                  <Focus />
+                </button>
+              ) : (
+                cameraOnly && (
+                  <button className="image-mode" onClick={onFocus}>
+                    <X />
+                    退出专注
+                  </button>
+                )
+              )}
             </div>
           </div>
         )}
         {main && sameDevice && options.compass && unit.yaw !== undefined && (
           <CompassScale yaw={unit.yaw} />
         )}
-        {main && active && options.reticle && (
+        {main && active && (options.reticle || options.aim) && (
           <div
             className="sight-frame"
             style={
@@ -247,11 +240,21 @@ export function Viewport({
                 : undefined
             }
           >
-            <Sight options={options} />
+            {options.reticle && <Sight options={options} />}
+            {/* The 2027 command post has no gun, and its packet reads zero for both. */}
+            {options.aim && sameDevice && !(frame.modern && unit.id === "aerial") && (
+              <AimReadout unit={unit} options={options} />
+            )}
           </div>
         )}
         {main && (
           <StageNotices frame={frame} unit={unit} options={options} mismatch={mismatch}>
+            {paused && (
+              <span className="picture-paused">
+                <Radio />
+                画面暂停 · 等待关键帧
+              </span>
+            )}
             {!mismatch &&
               !sameDevice &&
               frame.sourceLive &&
@@ -264,18 +267,11 @@ export function Viewport({
               )}
           </StageNotices>
         )}
-        {main && readings && (
-          <>
-            <RoleReadout frame={frame} unit={unit} />
-            <Vitals frame={frame} unit={unit} options={options} />
-          </>
-        )}
         {picture && small && (
           <button className="preview-fill" aria-label="放大主视角" onClick={onView}>
             <Scan />
           </button>
         )}
-        {main && focus && focusDrive && <div className="focus-controls">{focusDrive}</div>}
         {readings && (main || !picture) && (
           <ByteHud frame={frame} unit={unit} layout={byteLayout} />
         )}

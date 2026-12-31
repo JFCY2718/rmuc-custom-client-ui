@@ -184,6 +184,8 @@ describe("competition tactical map", () => {
         index === 0 ? { target_pos_x: 1000, target_pos_y: 500, is_high_light: 1 } : {}
       ),
     });
+    // Positions are ordinary readings and appear with the next redraw.
+    act(() => vi.advanceTimersByTime(50));
     if (find("显示对方位置")) click("显示对方位置");
     click("查看对方重装");
     expect(find("标记指令")).toBeUndefined();

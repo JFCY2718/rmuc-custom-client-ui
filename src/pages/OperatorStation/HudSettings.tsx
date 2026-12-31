@@ -169,6 +169,7 @@ function DisplayFiles({
   const hidden = pending
     ? [
         [pending.reticle, "准星"],
+        [pending.aim, "准星旁读数"],
         [pending.compass, "方向刻度"],
         [pending.vitals, "机体数据"],
         [pending.opponents, "对方位置"],
@@ -370,6 +371,7 @@ export function HudSettings(props: Props) {
         {(
           [
             ["reticle", "参考准星"],
+            ["aim", "准星旁热量与弹量"],
             ["compass", "顶部方向刻度"],
             ["vitals", "底部机体数据"],
             ["opponents", "显示对方位置"],

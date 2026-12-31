@@ -1,4 +1,5 @@
-/* Broadcast score bug on top, the main surface below it. Colour roles and materials are fixed in
+/* One row of match state, the main surface, one row of own readings. Whatever fills the main
+ * surface, those two rows never move. Colour roles and materials are fixed in
  * docs/美术风格体系.md: red and blue mean a team, yellow means an alert, white means current. */
 .operator-station,
 .video-exit {
@@ -28,36 +29,59 @@
   --metal: var(--lip), var(--grain), #1d2126;
   --alloy: linear-gradient(180deg, #fff 1px, transparent 1px), var(--plate);
 }
+/* Digits and Latin letters inside running text use the instrument face too, enlarged to match the
+ * height of the Chinese beside them. Spaces and Chinese fall through to the system face. */
+@font-face {
+  font-family: "Station Latin";
+  src: url("@fontsource/barlow-condensed/files/barlow-condensed-latin-600-normal.woff2")
+    format("woff2");
+  font-weight: 100 600;
+  size-adjust: 112%;
+  unicode-range: U+21-7E;
+}
+@font-face {
+  font-family: "Station Latin";
+  src: url("@fontsource/barlow-condensed/files/barlow-condensed-latin-700-normal.woff2")
+    format("woff2");
+  font-weight: 700 900;
+  size-adjust: 112%;
+  unicode-range: U+21-7E;
+}
 .operator-station {
   --digits: "Barlow Condensed", "Arial Narrow", sans-serif;
-  --pad: clamp(12px, 1.25vw, 28px);
+  --face:
+    "Station Latin", "Segoe UI", "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", system-ui,
+    sans-serif;
   --radius: 2px;
-  --heading: clamp(34px, 4vh, 52px);
-  --deck: clamp(44px, 5.6vh, 76px);
-  --bar: clamp(42px, 4.9vh, 66px);
-  --strip: clamp(82px, 10.9vh, 146px);
+  --base: clamp(13px, min(0.94vw, 1.62vh), 28px);
+  --pad: clamp(6px, 0.52vw, 14px);
+  --gap: clamp(5px, 0.74vh, 14px);
+  --heading: clamp(28px, 3.2vh, 58px);
+  --top: clamp(54px, 6.9vh, 124px);
+  --strip: var(--top);
+  --deck: clamp(56px, 6.9vh, 124px);
+  --foot: clamp(20px, 2.2vh, 40px);
+  --stage: calc(100dvh - var(--top) - var(--deck) - var(--foot) - 2 * var(--gap));
+  /* The rail takes what a 16:9 picture of full height leaves over, within readable limits. */
+  --rail: clamp(
+    clamp(228px, 15.6vw, 560px),
+    calc(100vw - 2 * var(--pad) - var(--gap) - var(--stage) * 1.7778),
+    34vw
+  );
   /* tan(12deg). Every slanted edge multiplies its own height by this. */
   --lean: 0.2126;
   position: relative;
   isolation: isolate;
   display: grid;
-  grid-template-rows:
-    var(--bar) var(--strip) minmax(0, 1fr) var(--deck)
-    clamp(26px, 3.1vh, 42px);
+  grid-template-rows: var(--top) minmax(0, 1fr) var(--deck) var(--foot);
+  grid-template-columns: minmax(0, 1fr);
   width: 100%;
   height: 100dvh;
   min-height: 580px;
   overflow: hidden;
   background: var(--floor);
   color: var(--text);
-  font:
-    500 var(--base)/1.45 "Segoe UI",
-    "Microsoft YaHei UI",
-    "Microsoft YaHei",
-    "PingFang SC",
-    system-ui,
-    sans-serif;
-  font-variant-numeric: tabular-nums;
+  font: 500 var(--base)/1.45 var(--face);
   color-scheme: dark;
   -webkit-font-smoothing: antialiased;
 }
@@ -120,6 +144,10 @@
 .operator-station s {
   text-decoration: none;
 }
+/* The font shorthand resets this, and a ticking number must not shift. */
+.operator-station * {
+  font-variant-numeric: tabular-nums !important;
+}
 .operator-station :is(svg.lucide) {
   width: 1.3em;
   height: 1.3em;
@@ -161,12 +189,6 @@
 .operator-station .icon-btn[aria-pressed="true"] {
   color: var(--text);
 }
-.operator-station .divider {
-  width: 1px;
-  height: 1.4em;
-  background: var(--edge);
-  flex: none;
-}
 
 /* Rendered pictures, trimmed to their subject and always shown whole. */
 .portrait {
@@ -192,48 +214,27 @@
   color: var(--team-ink);
 }
 
-/* Top bar */
+/* Top row: views, match state, session */
 .station-topbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+  display: grid;
+  /* Equal sides keep the clock on the centre line of the screen, whatever stands beside it. */
+  grid-template-columns: minmax(19em, 1fr) minmax(0, 62vw) minmax(19em, 1fr);
+  align-items: stretch;
   padding: 0 var(--pad);
-  gap: clamp(18px, 3vw, 72px);
-}
-.station-brand {
-  display: flex;
-  align-items: baseline;
-  gap: 0.34em;
-  flex: none;
-  user-select: none;
-  font: italic 700 1.72em/1 var(--digits);
-  letter-spacing: 0.01em;
-}
-.brand-symbol {
-  height: 0.92em;
-  width: 1.3em;
-  align-self: center;
-}
-.station-brand strong,
-.station-brand em {
-  font: inherit;
-}
-.station-brand em {
-  color: var(--muted);
+  gap: clamp(8px, 1vw, 30px);
+  background: #0a0c0e;
 }
 .view-switch {
   display: flex;
-  align-self: stretch;
   align-items: center;
-  margin-right: auto;
 }
 .view-switch button {
-  --h: calc(var(--bar) * 0.7);
+  --h: calc(var(--top) * 0.54);
   --cut: calc(var(--h) * var(--lean));
   height: var(--h);
   font-weight: 600;
   color: var(--muted);
-  padding: 0 1.45em;
+  padding: 0 1.15em;
   clip-path: polygon(var(--cut) 0, 100% 0, calc(100% - var(--cut)) 100%, 0 100%);
 }
 .view-switch button:hover {
@@ -254,28 +255,30 @@
   background: #cfd3d7;
   color: var(--on-plate);
 }
-.view-switch button svg {
-  display: none;
-}
 .station-actions,
 .row-actions {
   display: flex;
   align-items: center;
 }
 .station-actions {
-  gap: 0.3em;
+  gap: 0.15em;
+  justify-content: flex-end;
 }
-.station-actions .divider {
-  margin: 0 0.5em;
-}
-button.source-badge {
+.source-badge {
   font-size: 0.92em;
   font-weight: 600;
   gap: 0.6em;
   padding: 0.38em 0.75em;
+  margin-right: 0.3em;
   border: 1px solid var(--edge);
   background: var(--slab);
   border-radius: 2px;
+  white-space: nowrap;
+  min-width: 0;
+}
+.source-badge span {
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .source-badge i,
 .live-status i,
@@ -302,33 +305,32 @@ button.source-badge:hover {
   background: var(--raised);
 }
 
-/* Score bug. The clock hangs from the top edge and every team shape runs parallel to it. */
+/* Match state. The clock hangs from the top edge and every team shape runs parallel to it. */
 .match-strip {
-  --share: clamp(4px, 0.46vh, 7px);
-  --row: calc((var(--strip) - var(--share)) * 0.56);
+  --share: clamp(3px, 0.37vh, 6px);
+  --row: calc((var(--strip) - var(--share)) * 0.53);
   --second: calc((var(--strip) - var(--share)) * 0.4);
-  --clock: clamp(196px, 17.4vw, 360px);
+  --clock: clamp(136px, 10.8vw, 300px);
   display: grid;
   grid-template-columns: minmax(0, 1fr) var(--clock) minmax(0, 1fr);
   grid-template-rows: minmax(0, 1fr) var(--share);
   position: relative;
   min-width: 0;
-  background: #0a0c0e;
 }
 .score-team {
   --cut: calc(var(--row) * var(--lean));
   --cut2: calc(var(--second) * var(--lean));
   display: grid;
-  grid-template-columns: clamp(122px, 10.9vw, 236px) minmax(0, 1fr) calc(var(--row) * 1.12);
+  grid-template-columns: clamp(70px, 5.4vw, 150px) minmax(0, 1fr) calc(var(--row) * 1.16);
   grid-template-rows: var(--row) var(--second);
   align-content: space-between;
-  column-gap: 5px;
+  column-gap: 4px;
   min-width: 0;
-  margin-right: 7px;
+  margin-right: 5px;
 }
 .score-team.blue {
   direction: rtl;
-  margin: 0 0 0 7px;
+  margin: 0 0 0 5px;
 }
 .score-team.blue > * {
   direction: ltr;
@@ -345,19 +347,11 @@ button.source-badge:hover {
   grid-row: span 2;
   height: calc(var(--tall) - 1px);
   background: var(--lip), var(--grain), var(--team);
-  display: flex;
-  align-items: center;
-  gap: 0.35em;
-  overflow: hidden;
-  padding-left: calc(var(--pad) * 0.5);
-}
-.team-plate .portrait {
-  height: 88%;
-  aspect-ratio: 0.8;
-}
-.team-plate > span:last-child {
   display: grid;
-  gap: 0.22em;
+  align-content: center;
+  gap: 0.2em;
+  padding: 0 calc(var(--cut3) * 0.8) 0 0.7em;
+  white-space: nowrap;
 }
 .red .team-plate {
   margin-right: calc(var(--cut3) * -0.44);
@@ -365,21 +359,28 @@ button.source-badge:hover {
 }
 .blue .team-plate {
   margin-left: calc(var(--cut3) * -0.44);
-  padding: 0 calc(var(--pad) * 0.5) 0 0;
-  flex-direction: row-reverse;
+  padding: 0 0.7em 0 calc(var(--cut3) * 0.8);
   text-align: right;
   clip-path: polygon(var(--cut3) 0, 100% 0, 100% 100%, 0 100%);
 }
 .team-plate b {
-  font-size: 1.72em;
+  font-size: 1.4em;
   line-height: 1.05;
   font-weight: 700;
-  font-style: italic;
-  white-space: nowrap;
 }
 .team-plate small {
   font-size: 0.86em;
-  line-height: 1.2;
+  line-height: 1.1;
+}
+.team-plate small.own {
+  justify-self: start;
+  padding: 0.16em 0.4em;
+  font-weight: 700;
+  background: var(--plate);
+  color: var(--on-plate);
+}
+.blue .team-plate small.own {
+  justify-self: end;
 }
 .hp-gauge {
   position: relative;
@@ -474,7 +475,7 @@ button.source-badge:hover {
 }
 .base-gauge > b {
   order: 1;
-  font: 700 calc(var(--row) * 0.68) / 1 var(--digits);
+  font: 700 calc(var(--row) * 0.74) / 1 var(--digits);
 }
 .base-gauge > span {
   order: 2;
@@ -508,10 +509,10 @@ button.source-badge:hover {
   grid-column: 2 / 4;
   display: flex;
   align-items: center;
-  gap: 1.5em;
+  gap: 1.2em;
   min-width: 0;
   background: var(--metal);
-  padding: 0 calc(var(--cut2) + 0.72em);
+  padding: 0 calc(var(--cut2) + 0.6em);
 }
 .red .score-second {
   margin: 0 calc((var(--strip) - var(--share)) * var(--lean) * -1) 0
@@ -537,11 +538,7 @@ button.source-badge:hover {
 }
 .outpost-gauge > i {
   flex: 1;
-  height: calc(var(--second) * 0.32);
-}
-.outpost-gauge .portrait {
-  height: calc(var(--second) * 0.92);
-  aspect-ratio: 0.54;
+  height: calc(var(--second) * 0.3);
 }
 .outpost-gauge span,
 .team-points span {
@@ -549,7 +546,7 @@ button.source-badge:hover {
   font-size: 0.92em;
 }
 .outpost-gauge b {
-  font: 700 calc(var(--second) * 0.66) / 1 var(--digits);
+  font: 700 calc(var(--second) * 0.74) / 1 var(--digits);
 }
 .team-points {
   display: flex;
@@ -558,7 +555,7 @@ button.source-badge:hover {
   flex: none;
 }
 .team-points b {
-  font: 700 calc(var(--second) * 0.92) / 1 var(--digits);
+  font: 700 calc(var(--second) * 0.86) / 1 var(--digits);
   color: var(--team-ink);
   min-width: 1.05em;
   text-align: center;
@@ -571,7 +568,7 @@ button.clock-block {
   gap: 0;
   position: relative;
   isolation: isolate;
-  padding: calc(var(--strip) * 0.045) var(--cut) calc(var(--strip) * 0.06);
+  padding: calc(var(--strip) * 0.04) calc(var(--cut) * 0.9) calc(var(--strip) * 0.05);
   min-width: 0;
   line-height: 1;
 }
@@ -591,14 +588,14 @@ button.clock-block {
 }
 .score-clock strong {
   display: block;
-  font: 700 calc(var(--strip) * 0.52) / 0.82 var(--digits);
+  font: 700 calc(var(--strip) * 0.58) / 0.76 var(--digits);
   letter-spacing: 0.01em;
 }
 .clock-block .phase {
   display: flex;
   gap: 0.7em;
-  font-size: 0.84em;
-  line-height: 1.25;
+  font-size: 0.86em;
+  line-height: 1.1;
   color: var(--muted);
 }
 .phase b {
@@ -624,7 +621,8 @@ button.clock-block {
   justify-content: center;
   gap: 0.6em;
   padding: 0.36em 1.3em 0.42em;
-  background: var(--floor);
+  background: var(--metal);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 0.9em) 100%, 0.9em 100%);
   white-space: nowrap;
   pointer-events: none;
 }
@@ -645,32 +643,20 @@ button.clock-block {
   color: var(--on-signal);
 }
 .positions {
-  --cell: calc(var(--strip) * 0.165);
   display: flex;
   gap: 3px;
   width: 100%;
 }
 .positions > span {
   flex: 1;
-  height: var(--cell);
-  display: grid;
-  place-items: center;
-  font-size: calc(var(--cell) * 0.7);
-  font-weight: 700;
-  background: var(--lip), var(--team);
+  height: calc(var(--strip) * 0.085);
+  background: var(--team-lit);
 }
 .positions > .unknown {
-  background: #0d1013;
-  color: var(--quiet);
+  background: var(--fine);
 }
 .positions > .temporary {
-  color: #fff;
-  background: repeating-linear-gradient(
-    115deg,
-    color-mix(in srgb, var(--team) 88%, var(--floor)) 0 5px,
-    color-mix(in srgb, var(--team) 40%, var(--floor)) 5px 10px
-  );
-  text-shadow: 0 0 3px var(--floor);
+  background: repeating-linear-gradient(115deg, var(--team-lit) 0 4px, var(--floor) 4px 7px);
 }
 .points-share {
   grid-column: 1 / -1;
@@ -694,31 +680,30 @@ button.clock-block {
 .station-workspace {
   display: grid;
   grid-template-columns: minmax(0, 1fr) var(--rail);
-  grid-template-rows: auto minmax(0, 1fr) auto;
-  grid-template-areas: "feed map" "feed squad" "feed squad";
+  grid-template-rows: auto auto minmax(0, 1fr);
+  grid-template-areas: "main tile" "main squad" "main log";
   padding: var(--gap) var(--pad);
   gap: var(--gap);
   min-height: 0;
   min-width: 0;
 }
-.layout-map .station-workspace {
-  grid-template-areas: "map feed" "map squad" "map squad";
+.main-video {
+  grid-area: main;
 }
-.layout-standby .station-workspace,
-.layout-map.no-picture .station-workspace {
-  grid-template-rows: auto auto minmax(0, 1fr) auto;
-  grid-template-areas: "map feed" "map squad" "map log" "unit log";
+.tactical-panel {
+  grid-area: tile;
 }
-.layout-standby[data-source="camera"] .station-workspace,
-.layout-map.no-picture .station-workspace {
-  grid-template-areas: "map feed" "map squad" "map log" "map log";
+:is(.layout-standby, .layout-map, .layout-replay) .tactical-panel {
+  grid-area: main;
+}
+:is(.layout-standby, .layout-map) .main-video {
+  grid-area: tile;
 }
 .layout-replay .station-workspace {
-  grid-template-areas: "map log" "map squad";
-  grid-template-rows: minmax(0, 1fr) minmax(min(46%, 15em), 0.98fr);
+  grid-template-areas: "main log" "main squad";
+  grid-template-rows: minmax(0, 1fr) minmax(min(46%, 15em), auto);
 }
-.station-panel,
-.unit-console {
+.station-panel {
   background: var(--slab);
   box-shadow: 0 10px 24px -14px #000;
 }
@@ -760,7 +745,6 @@ button.clock-block {
 
 /* Camera */
 .main-video {
-  grid-area: feed;
   display: flex;
   flex-direction: column;
   container-type: inline-size;
@@ -776,8 +760,7 @@ button.clock-block {
   background: #060708;
   user-select: none;
 }
-.hevc-picture,
-.shade {
+.hevc-picture {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -791,9 +774,6 @@ button.clock-block {
 .hevc-picture.visible {
   visibility: visible;
 }
-.shade {
-  background: linear-gradient(180deg, #060708b3, transparent 17%);
-}
 .camera-controls {
   position: absolute;
   top: 1.7cqw;
@@ -801,7 +781,6 @@ button.clock-block {
   right: 1.7cqw;
   display: flex;
   align-items: center;
-  justify-content: space-between;
   gap: 1em;
   z-index: 1;
   pointer-events: none;
@@ -809,54 +788,30 @@ button.clock-block {
 .camera-controls button {
   pointer-events: auto;
 }
-button.pilot-badge {
-  --h: clamp(32px, 4cqw, 62px);
-  --cut: calc(var(--h) * var(--lean));
-  height: var(--h);
-  gap: 0.6em;
-  padding: 0 calc(var(--cut) + 0.8em) 0 0.7em;
-  font-size: clamp(12px, 1.38cqw, 24px);
-  font-weight: 700;
-  background: var(--lip), var(--grain), var(--own);
-  clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% 100%, 0 100%);
-}
-button.pilot-badge:is(:hover, :focus-visible) {
-  filter: brightness(1.14);
-}
-.pilot-badge .portrait {
-  height: 86%;
-}
-.pilot-badge b {
-  font: italic 700 2.05em/1 var(--digits);
-}
-.pilot-badge small {
-  font: 600 1.04em/1 var(--digits);
-}
 .cam-actions {
   display: flex;
+  margin-left: auto;
   gap: 0.4em;
   align-items: center;
 }
-.cam-actions button,
-.focus-controls button {
+.cam-actions button {
   gap: 0.5em;
   line-height: 1;
   background: #0d1013d9;
   border-radius: 2px;
-  height: clamp(30px, 3.3cqw, 52px);
-  font-size: clamp(12px, 1.24cqw, 22px);
+  height: clamp(28px, 2.3cqw, 50px);
+  font-size: clamp(12px, 0.95cqw, 22px);
   padding: 0 0.8em;
 }
 .cam-actions button:not(.image-mode) {
-  width: clamp(30px, 3.3cqw, 52px);
+  width: clamp(28px, 2.3cqw, 50px);
   padding: 0;
 }
 .cam-actions button[aria-pressed="true"] {
   background: var(--plate);
   color: var(--on-plate);
 }
-.cam-actions button:not([aria-pressed="true"]):hover,
-.focus-controls button:hover {
+.cam-actions button:not([aria-pressed="true"]):hover {
   background: var(--edge);
 }
 .bearing {
@@ -933,23 +888,69 @@ button.pilot-badge:is(:hover, :focus-visible) {
   filter: drop-shadow(0 0 1px #000) drop-shadow(0 1px 1px #000a);
 }
 
-/* Own readings. The same block sits over the camera or in the console under the map. */
-.hud-vitals {
-  --u: 1cqw;
+/* Two readings beside the sight. Quiet until one of them needs attention. */
+.aim-readout {
+  position: absolute;
+  transform: translateY(-50%);
   display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: calc(var(--u) * 2.4);
-  font-size: calc(var(--u) * 1.42);
-  line-height: 1.2;
-  pointer-events: none;
+  align-items: center;
+  gap: 0.4em;
+  padding: 0.3em 0.5em;
+  font-size: clamp(14px, 1.02cqw, 24px);
+  background: #0d1013a6;
 }
-.video-stage > .hud-vitals {
+.aim-readout > span {
+  display: grid;
+  justify-items: center;
+  gap: 0.1em;
+}
+.aim-readout b {
+  font: 700 2em/0.86 var(--digits);
+}
+.aim-readout small {
+  font-size: 0.86em;
+  line-height: 1.1;
+  color: #ffffffd0;
+}
+.aim-heat i {
+  position: relative;
+  width: 0.34em;
+  height: 3em;
+  background: #0a0c0e;
+}
+.aim-heat em {
   position: absolute;
   inset: auto 0 0;
-  padding: 0.4cqw 2.2cqw 1.4cqw;
-  background: #0d1013c7;
-  font-size: max(11px, 1.42cqw);
+  background: var(--plate);
+  transition: height 180ms linear;
+}
+.aim-readout.low {
+  background: var(--signal);
+  color: var(--on-signal);
+}
+.aim-readout.low small {
+  color: inherit;
+}
+.aim-heat.low i {
+  background: #1a140040;
+}
+.aim-heat.low em {
+  background: var(--on-signal);
+}
+
+/* Own readings in the console row */
+.hud-vitals {
+  --u: calc(var(--deck) * 0.104);
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(12px, 1.7cqw, 48px);
+  padding: 0 clamp(10px, 1.3cqw, 36px);
+  font-size: 0.92em;
+  line-height: 1.2;
+  pointer-events: none;
 }
 .hud-vitals > div > div:first-child,
 .hud-ammo {
@@ -971,7 +972,7 @@ button.pilot-badge:is(:hover, :focus-visible) {
   font: 700 calc(var(--u) * 2.7) / 0.86 var(--digits);
 }
 .hud-vitals small {
-  font-size: calc(var(--u) * 1.75);
+  font-size: max(12px, calc(var(--u) * 1.75));
   font-weight: 600;
 }
 .track {
@@ -992,6 +993,8 @@ button.pilot-badge:is(:hover, :focus-visible) {
   --gauge: var(--own-lit);
 }
 .hud-ammo {
+  /* Room for three digits, so the bars keep their length as the count runs down. */
+  min-width: calc(var(--u) * 15.6);
   padding-bottom: calc(var(--u) * 2.37);
 }
 .hud-life .track {
@@ -1029,8 +1032,7 @@ button.pilot-badge:is(:hover, :focus-visible) {
 .hud-vitals .low :is(strong, b) {
   color: var(--signal);
 }
-.hud-life .track.unknown,
-.squad-track.no-limit {
+.hud-life .track.unknown {
   background: repeating-linear-gradient(-45deg, var(--edge) 0 2px, var(--fine) 2px 5px);
 }
 .hud-observation,
@@ -1056,6 +1058,9 @@ button.pilot-badge:is(:hover, :focus-visible) {
 }
 .air-overview .strength {
   flex: 1.3;
+}
+.air-overview svg.lucide {
+  display: none;
 }
 .air-overview .strength > span,
 .air-sentry > span:last-child {
@@ -1110,16 +1115,15 @@ button.pilot-badge:is(:hover, :focus-visible) {
 .air-posture[data-alert="true"] small {
   color: var(--signal);
 }
-.squad-head .air-label {
-  margin-left: auto;
-  font-size: 0.86em;
-  color: var(--muted);
-}
 .role-hud {
   display: grid;
   align-content: center;
   justify-items: start;
-  gap: 0.4em;
+  flex: none;
+  gap: 0.35em;
+  padding: 0 1.1em;
+  font-size: 0.94em;
+  line-height: 1.3;
   white-space: nowrap;
   pointer-events: none;
   color: var(--muted);
@@ -1127,7 +1131,7 @@ button.pilot-badge:is(:hover, :focus-visible) {
 .role-hud :is(span, div) {
   display: flex;
   align-items: center;
-  gap: 0.6em;
+  gap: 0.42em;
 }
 .role-hud svg.lucide {
   display: none;
@@ -1143,80 +1147,79 @@ button.pilot-badge:is(:hover, :focus-visible) {
 .role-hud i {
   font-style: normal;
 }
-.video-stage > .role-hud {
-  position: absolute;
-  top: 7.4cqw;
-  left: 1.7cqw;
-  padding: 0.7em 0.9em;
-  background: #0d1013d9;
-  font-size: clamp(11px, 1.28cqw, 21px);
-}
 
-/* Console */
-.unit-console {
-  grid-area: unit;
-  container-type: inline-size;
+/* Console row */
+.operator-deck,
+.replay-strip {
   display: flex;
   align-items: stretch;
-  --tall: clamp(74px, 11.4vh, 164px);
-  height: var(--tall);
   min-width: 0;
+  background: var(--metal);
 }
-.unit-console > .pilot-badge {
-  --h: var(--tall);
+.operator-deck {
+  container-type: inline-size;
+  position: relative;
+}
+button.pilot-badge {
+  --h: var(--deck);
+  --cut: calc(var(--h) * var(--lean));
+  flex: 0 0 calc(var(--deck) * 2.8);
+  height: var(--h);
   display: grid;
   grid-template-columns: auto auto;
-  grid-template-rows: 1fr auto;
-  align-content: center;
-  justify-items: start;
-  column-gap: 0.5em;
-  row-gap: 0.16em;
-  font-size: clamp(12px, 1.36cqw, 22px);
-  padding-left: 0.2em;
-  flex: none;
+  place-content: center start;
+  align-items: center;
+  column-gap: 0.55em;
+  padding: 0 calc(var(--cut) + 0.4em) 0 calc(var(--pad) + 0.2em);
+  font-weight: 700;
+  line-height: 1.15;
+  background: var(--lip), var(--grain), var(--own);
+  clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% 100%, 0 100%);
 }
-.unit-console > .pilot-badge > .portrait {
-  grid-row: 1 / span 2;
-  grid-column: 1;
-  height: calc(var(--tall) * 0.84);
-  margin-left: 0.5em;
+button.pilot-badge:is(:hover, :focus-visible) {
+  filter: brightness(1.14);
 }
-.unit-console > .pilot-badge > b {
+.pilot-badge > .portrait {
+  grid-area: 1 / 1 / span 2;
+  height: calc(var(--deck) * 0.76);
+}
+.pilot-badge > b {
   grid-area: 1 / 2;
-  align-self: end;
-  font-size: calc(var(--tall) * 0.42);
-  line-height: 0.8;
+  justify-self: start;
+  font: italic 700 calc(var(--deck) * 0.42) / 0.92 var(--digits);
 }
-.unit-console > .pilot-badge > span:not(.portrait) {
+.pilot-badge > span:not(.portrait) {
   grid-area: 2 / 2;
-  padding-bottom: calc(var(--tall) * 0.17);
 }
-.unit-console > .pilot-badge > small {
-  position: absolute;
-  right: calc(var(--cut) + 0.6em);
-  top: 0.7em;
+.pilot-badge > small {
+  grid-area: 1 / 2;
+  justify-self: end;
+  font: 600 1.04em/1 var(--digits);
   color: #ffffffd9;
 }
-.unit-console .hud-vitals {
-  --u: clamp(7.5px, 1cqw, 15px);
+.deck-note {
   flex: 1;
-  align-items: center;
+  align-self: center;
+  padding: 0 1.1em;
+  color: var(--muted);
+}
+/* Fixed width: whatever the buttons say, the readings on the left stay where they are. */
+.deck-side {
+  flex: 0 0 40%;
   min-width: 0;
-  padding: 0 1.4em 0 1.1em;
-}
-.unit-console .role-hud {
-  flex: none;
-  padding: 0 1.2em;
+  display: flex;
   border-left: 1px solid var(--edge);
-  font-size: clamp(11px, 1.16cqw, 18px);
 }
-.unit-console .focus-controls {
-  flex: none;
-  padding: 0 1em;
-  background: none;
+.deck-actions {
+  margin-left: auto;
 }
-.unit-console .focus-controls button {
-  background: var(--metal);
+.deck-actions {
+  display: flex;
+  align-items: stretch;
+  gap: 0.5em;
+  flex: 0 1 calc(var(--rail) + var(--pad));
+  min-width: max-content;
+  padding: calc(var(--deck) * 0.14) var(--pad) calc(var(--deck) * 0.14) 0;
 }
 
 /* Link tile: the camera while there is no picture */
@@ -1342,6 +1345,9 @@ button.preview-fill:focus-visible {
   white-space: nowrap;
   font-weight: 700;
 }
+.camera-notices b {
+  font: 700 1.4em/0.8 var(--digits);
+}
 .camera-notices .warning {
   color: var(--signal);
   box-shadow: inset 0 0 0 2px var(--signal);
@@ -1371,32 +1377,24 @@ button.preview-fill:focus-visible {
   display: block;
 }
 .focus-mode
-  :is(
-    .station-topbar,
-    .match-strip,
-    .operator-deck,
-    .station-footer,
-    .tactical-panel,
-    .squad-panel,
-    .event-feed
-  ) {
+  :is(.station-topbar, .station-footer, .main-video:not(.focused), .squad-panel, .event-feed),
+.focus-mode:not(.layout-standby) .tactical-panel {
   display: none;
 }
+.layout-standby.focus-mode {
+  grid-template-rows: minmax(0, 1fr) var(--deck);
+}
 .layout-standby.focus-mode .station-workspace {
+  position: static;
   grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: auto minmax(0, 1fr) auto;
-  grid-template-areas: "clock" "map" "unit";
+  grid-template-rows: auto minmax(0, 1fr);
+  grid-template-areas: "clock" "main";
   gap: 0;
   background: var(--floor);
 }
-.layout-standby.focus-mode .tactical-panel {
-  display: grid;
-}
 .layout-standby .focus-clock {
   grid-area: clock;
-}
-.layout-standby.focus-mode .main-video {
-  display: none;
+  justify-self: center;
 }
 .focused.main-video {
   height: 100%;
@@ -1411,7 +1409,6 @@ button.preview-fill:focus-visible {
   left: 50%;
   transform: translateX(-50%);
   z-index: 2;
-  clip-path: polygon(0 0, 100% 0, calc(100% - 0.9em) 100%, 0.9em 100%);
 }
 .focused .bearing {
   top: calc(clamp(48px, 6.4vh, 92px) + 2.2em);
@@ -1419,33 +1416,17 @@ button.preview-fill:focus-visible {
 .focused .camera-notices {
   top: calc(clamp(48px, 6.4vh, 92px) + 2.2em + 5.4cqw);
 }
-.focus-controls {
+/* The picture fills the screen, and the console row lies on its lower edge. */
+.focus-mode:not(.layout-standby) .operator-deck {
   position: absolute;
-  bottom: 11cqw;
-  left: 50%;
-  transform: translateX(-50%);
-  display: flex;
-  align-items: center;
-  gap: 1.2em;
-  font-size: 0.88em;
-}
-.unit-console .focus-controls {
-  position: static;
-  transform: none;
-}
-.focus-controls span {
-  display: flex;
-  align-items: center;
-  gap: 0.6em;
-}
-.focus-controls button {
-  height: 2.2em;
-  font-size: 1em;
+  inset: auto 0 0;
+  height: var(--deck);
+  z-index: 6;
+  background: #0d1013e6;
 }
 
 /* Tactical map */
 .tactical-panel {
-  grid-area: map;
   display: flex;
   flex-direction: column;
   container-type: inline-size;
@@ -1574,10 +1555,13 @@ button.place-mark {
   pointer-events: none;
   z-index: -2;
 }
+.field-art.fallen {
+  filter: grayscale(1) brightness(0.42);
+}
 .holdings path {
   fill: color-mix(in srgb, var(--team-lit) 34%, transparent);
   stroke: var(--team-ink);
-  stroke-width: 2;
+  stroke-width: 2.6;
 }
 .holdings pattern path {
   stroke: var(--team-lit);
@@ -1654,6 +1638,13 @@ button.place-mark {
 .expanded .objective svg {
   display: none;
 }
+.battle-map .objective.down {
+  color: var(--quiet);
+}
+.tactical-panel:not(.expanded) .objective.down {
+  background: #0d1013cc;
+  box-shadow: inset 0 0 0 1px var(--quiet);
+}
 .objective svg {
   width: calc(var(--marker) * 0.6);
   fill: currentColor;
@@ -1663,7 +1654,7 @@ button.place-mark {
   top: 114%;
   left: 50%;
   transform: translateX(-50%);
-  font-family: "Segoe UI", "Microsoft YaHei UI", "PingFang SC", sans-serif;
+  font-family: var(--face);
   font-size: clamp(11px, 1.14cqw, 18px);
   font-weight: 600;
   line-height: 1.2;
@@ -1783,6 +1774,19 @@ button.place-mark {
 .map-options {
   min-height: calc(var(--heading) * 0.92);
 }
+/* The small map keeps marking and perspective in its title bar. */
+.tactical-panel:not(.expanded) .map-options {
+  position: absolute;
+  top: 0;
+  right: 5.6em;
+  min-height: 0;
+  height: var(--heading);
+  padding: 0;
+  z-index: 2;
+}
+.tactical-panel:not(.expanded) .map-legend {
+  display: none;
+}
 .map-legend {
   gap: 1.1em;
   font-size: 0.88em;
@@ -1867,7 +1871,6 @@ button.place-mark[aria-pressed="true"] {
   color: var(--on-plate);
 }
 .squad-list {
-  flex: 1;
   min-height: 0;
   display: flex;
   flex-direction: column;
@@ -1876,11 +1879,11 @@ button.place-mark[aria-pressed="true"] {
   scrollbar-color: var(--edge) transparent;
 }
 button.squad-row {
-  flex: 1;
-  min-height: 35px;
+  flex: none;
+  height: clamp(32px, 4.1vh, 74px);
   width: 100%;
-  padding: 0 0.95em 0 0;
-  gap: 0.75em;
+  padding: 0 0.8em 0 0;
+  gap: 0.6em;
   position: relative;
   justify-content: flex-start;
   border-bottom: 1px solid var(--fine);
@@ -1893,19 +1896,13 @@ button.squad-row:hover {
   align-self: stretch;
   display: grid;
   place-items: center;
-  width: 1.75em;
-  font: italic 700 1.7em/1 var(--digits);
+  width: 1.5em;
+  font: italic 700 1.6em/1 var(--digits);
   color: var(--team-ink);
-}
-.squad-row .portrait {
-  width: clamp(72px, 5.1em, 132px);
-  max-height: calc(100% - 10px);
-  color: var(--muted);
-  background: radial-gradient(closest-side, #4a525b, transparent);
 }
 .squad-info {
   display: grid;
-  gap: 0.36em;
+  gap: 0.28em;
   flex: 1;
   min-width: 0;
 }
@@ -1924,6 +1921,10 @@ button.squad-row:hover {
   font: 600 0.94em/1 var(--digits);
   white-space: nowrap;
 }
+.squad-head > small {
+  font: inherit;
+  font-size: 0.86em;
+}
 .hp-value {
   margin-left: auto;
   font: 700 1.46em/1 var(--digits);
@@ -1936,7 +1937,7 @@ button.squad-row:hover {
 }
 .squad-track {
   width: 100%;
-  height: clamp(6px, 0.94vh, 14px);
+  height: clamp(4px, 0.56vh, 10px);
 }
 .squad-track > :is(s, span) {
   position: absolute;
@@ -1945,28 +1946,12 @@ button.squad-row:hover {
   box-shadow: inset -2px 0 var(--plate);
   transition: width 180ms linear;
 }
-.squad-status {
-  display: grid;
-  place-items: center;
-  width: 1.02em;
-  color: var(--quiet);
-}
-.squad-status i {
-  display: none;
-}
-.squad-status svg.lucide {
-  width: 1.12em;
-  height: 1.12em;
-}
 button.squad-row.selected {
   background: #2a3037;
 }
 .squad-row.selected .squad-number {
   background: var(--alloy);
   color: var(--on-plate);
-}
-.squad-row.selected .squad-status {
-  color: var(--text);
 }
 .squad-row.low .squad-track > span {
   background: var(--signal);
@@ -1981,23 +1966,11 @@ button.squad-row.selected {
 .squad-row.down :is(.hp-value, .squad-head > small) {
   color: var(--signal);
 }
-.unit-console.down .pilot-badge {
+.operator-deck.down .pilot-badge {
   background: var(--lip), var(--grain), #2a2f35;
 }
-.unit-console.down .portrait,
-.squad-row.down .portrait {
+.operator-deck.down .portrait {
   filter: grayscale(1) brightness(0.6);
-}
-.legacy .squad-row {
-  min-height: 32px;
-}
-.legacy .squad-info {
-  gap: 2px;
-}
-
-:is(.layout-standby, .no-picture) button.squad-row {
-  flex: none;
-  height: clamp(44px, 7vh, 96px);
 }
 .event-feed {
   grid-area: log;
@@ -2010,6 +1983,7 @@ button.squad-row.selected {
   padding: 0;
   flex: 1;
   min-height: 0;
+  /* Rows that do not fit wrap into a hidden second column instead of showing half a line. */
   display: flex;
   flex-flow: column wrap;
   overflow: hidden;
@@ -2018,86 +1992,59 @@ button.squad-row.selected {
   width: 100%;
   display: flex;
   align-items: baseline;
-  gap: 0.9em;
-  padding: 0.52em 0.95em;
+  gap: 0.7em;
+  padding: 0.42em 0.8em;
   border-bottom: 1px solid var(--fine);
   font-size: 0.92em;
+  line-height: 1.35;
+  color: var(--muted);
+}
+/* Break between names, never inside a word. */
+.event-feed li > span,
+.events-log :is(button, article) > span {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+.event-feed li:first-child {
+  color: var(--text);
+  font-weight: 600;
+}
+.event-feed time {
+  flex: none;
+  min-width: 2.5em;
+  font: 600 1.1em/1 var(--digits);
 }
 .event-feed li:is(.warning, .critical) time {
   color: var(--signal);
 }
-.event-feed time {
-  flex: 0 0 2.5em;
-  font: 600 1.1em/1 var(--digits);
-  color: var(--muted);
-}
 .event-feed p {
-  padding: 0.8em 0.95em;
+  padding: 0.8em;
   color: var(--quiet);
 }
+.event-feed .text-action {
+  font-size: 0.88em;
+  color: var(--muted);
+}
 
-/* Lower band */
-.operator-deck,
-.replay-strip {
-  display: flex;
-  align-items: stretch;
-  min-width: 0;
-  background: var(--metal);
-}
-.operator-deck {
-  padding-left: var(--pad);
-}
-button.event-preview {
-  flex: 1;
-  min-width: 0;
-  justify-content: flex-start;
-  gap: 0.9em;
-  --level: var(--muted);
-}
-button.event-preview:hover,
 button.resources:hover {
   background: var(--raised);
 }
-button.event-preview:is(.warning, .critical) {
-  --level: var(--signal);
-}
-.ticker-symbol {
-  color: var(--level);
-  display: flex;
-}
-.event-name {
-  font-weight: 700;
-}
-.event-preview time {
-  color: var(--muted);
-  font: 600 1.16em/1 var(--digits);
-}
-.event-text {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  max-width: 100%;
-}
-.event-preview.critical .event-text {
-  color: var(--signal);
-}
-.event-preview > svg.lucide {
-  color: var(--quiet);
-  margin: 0 1em 0 auto;
-  width: 1.18em;
-}
 button.resources {
   align-items: center;
-  padding-inline: 1.4em;
-  gap: 1.7em;
+  flex: none;
+  padding-inline: 1.2em;
+  gap: 1.3em;
+}
+.role-hud + button.resources {
   border-left: 1px solid var(--edge);
+  padding-inline: 0.65em;
+  gap: 0.65em;
 }
 .resources span {
   display: inline-flex;
   align-items: baseline;
   gap: 0.5em;
-}
-.resources span svg.lucide {
-  display: none;
 }
 .resources span small {
   color: var(--muted);
@@ -2112,24 +2059,33 @@ button.resources {
   line-height: 1.4;
   font-family: inherit;
 }
-button.command-trigger {
-  background: var(--alloy);
-  color: var(--on-plate);
-  font-size: 1.05em;
+/* Buttons stay quieter than the readings beside them. */
+.deck-actions button {
+  flex: 1;
+  padding: 0 0.9em;
   font-weight: 700;
-  gap: 0.6em;
-  min-width: calc(var(--rail) * 0.5 + var(--pad));
-  padding: 0 1.6em;
-}
-button.command-trigger:is(:hover, :focus-visible):not(:disabled) {
-  background: #cfd3d7;
-}
-button.command-trigger:disabled {
-  opacity: 1;
   background: var(--raised);
+  border: 1px solid var(--edge);
+  border-radius: var(--radius);
+}
+.deck-actions button:is(:hover, :focus-visible):not(:disabled) {
+  background: var(--plate);
+  color: var(--on-plate);
+}
+/* A state that opens its panel. It stands apart from the button that starts the robot. */
+.deck-actions .pilot-arm.granted {
+  flex: none;
+  margin-right: 0.9em;
+  border-color: transparent;
+  background: none;
+  font-weight: 600;
+}
+.deck-actions button:disabled {
+  opacity: 1;
+  background: none;
   color: var(--quiet);
 }
-.command-trigger kbd {
+.deck-actions > button > kbd {
   background: none;
   color: inherit;
   border-color: currentColor;
@@ -2150,9 +2106,6 @@ button.command-trigger:disabled {
 }
 .station-footer > div {
   gap: 1.4em;
-}
-.station-footer .divider {
-  height: 1.1em;
 }
 .station-footer button:hover {
   color: var(--text);

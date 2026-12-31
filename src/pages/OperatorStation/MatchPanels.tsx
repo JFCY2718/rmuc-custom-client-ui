@@ -1,21 +1,12 @@
-import {
-  ChartNoAxesCombined,
-  Bot,
-  ChevronRight,
-  ChevronsUp,
-  Ellipsis,
-  Shield,
-  ShieldCheck,
-  ShieldOff,
-} from "lucide-react";
+import { ChartNoAxesCombined, Shield, ShieldCheck, ShieldOff } from "lucide-react";
 import { useState } from "react";
 import type { Alerts } from "./preferences";
 import { Trends } from "./Trends";
 import type { Replay } from "../../state/live/recording";
 import type { PlayControl } from "./usePlayback";
 import { otherSide, SIDE_NAMES } from "../../state/live/season27Telemetry";
-import type { RobotId } from "../../state/game/gameState";
-import { Portrait, TeamText } from "./Artwork";
+import type { GameEvent, RobotId } from "../../state/game/gameState";
+import { TeamText } from "./Artwork";
 import { eventClock, matchClock, ratio } from "./operatorModel";
 import {
   BASE_DEFENSE,
@@ -45,11 +36,8 @@ function ScoreSide({ team, modern }: { team: TeamInfo; modern: boolean }) {
   return (
     <div className={"score-team " + team.side}>
       <div className="team-plate">
-        <Portrait id="base" team={team.side} />
-        <span>
-          <b>{SIDE_NAMES[team.side]}</b>
-          <small>{team.own ? "己方" : "对方"}</small>
-        </span>
+        <b>{SIDE_NAMES[team.side]}</b>
+        <small className={team.own ? "own" : undefined}>{team.own ? "己方" : "对方"}</small>
       </div>
       <div className="hp-gauge base-gauge">
         <Meter value={team.base} total={total} />
@@ -66,7 +54,6 @@ function ScoreSide({ team, modern }: { team: TeamInfo; modern: boolean }) {
       )}
       <div className="score-second">
         <div className="hp-gauge outpost-gauge">
-          <Portrait id="outpost" team={team.side} />
           <span>前哨站</span>
           <Meter value={team.outpost} total={post} />
           <b>{display(team.outpost)}</b>
@@ -81,17 +68,18 @@ function ScoreSide({ team, modern }: { team: TeamInfo; modern: boolean }) {
     </div>
   );
 }
-/** Who holds the four positions, in field order from the red base to the blue base. */
+/** Who holds the four positions, in field order from the red base to the blue base. The map names
+ * them, this is the same colour code at a glance. */
 function Positions({ frame }: { frame: StationFrame }) {
   const list = [
-    ["红方基地", "基地", frame.red.baseControl],
-    ["红方前哨", "前哨", frame.red.outpostControl],
-    ["蓝方前哨", "前哨", frame.blue.outpostControl],
-    ["蓝方基地", "基地", frame.blue.baseControl],
+    ["红方基地", frame.red.baseControl],
+    ["红方前哨", frame.red.outpostControl],
+    ["蓝方前哨", frame.blue.outpostControl],
+    ["蓝方基地", frame.blue.baseControl],
   ] as const;
   return (
     <span className="positions">
-      {list.map(([name, label, c]) => {
+      {list.map(([name, c]) => {
         const state = c
           ? SIDE_NAMES[c.owner] + (c.temporary ? "临时控制" : "完全控制")
           : "控制方未知";
@@ -101,9 +89,7 @@ function Positions({ frame }: { frame: StationFrame }) {
             className={(c?.owner ?? "unknown") + (c?.temporary ? " temporary" : "")}
             title={name + "阵地 · " + state}
             aria-label={name + "阵地 " + state}
-          >
-            {label}
-          </span>
+          />
         );
       })}
     </span>
@@ -168,18 +154,21 @@ export function MatchStrip({
   );
 }
 
-/** Recent events beside the map, for screens tall enough to hold more than the ticker. */
-export function EventFeed({ events, origin }: { events: StationFrame["events"]; origin?: number }) {
+/** Recent events in the side rail, the newest one brightest. */
+export function EventFeed({ events, onOpen }: { events: GameEvent[]; onOpen: () => void }) {
   return (
     <section className="station-panel event-feed" aria-label="近期事件">
       <header className="rail-title">
         <h2>近期事件</h2>
+        <button className="text-action" aria-label="全部事件" title="全部事件 (E)" onClick={onOpen}>
+          全部
+        </button>
       </header>
       {events.length ? (
         <ol>
-          {events.slice(0, 12).map((e) => (
+          {events.slice(0, 16).map((e) => (
             <li key={e.id} className={e.level}>
-              <time>{eventClock(e.timestamp, origin)}</time>
+              <time>{eventClock(e)}</time>
               <span>
                 <TeamText text={e.text} />
               </span>
@@ -191,6 +180,19 @@ export function EventFeed({ events, origin }: { events: StationFrame["events"]; 
       )}
     </section>
   );
+}
+
+/** The one word worth reading beside a name: what is wrong, else whether radar sees it. */
+function rowNote(item: Unit, enemy: boolean, down: boolean, frame: StationFrame) {
+  if (down) return (enemy ? item.enemyHp : item.hp) === 0 ? "已阵亡" : "离线";
+  if (enemy) return item.target ? "已定位" : "未定位";
+  if (item.id === "aerial" && frame.modern) {
+    if (frame.config.robot === "aerial") return "指挥端";
+    return item.position ? "已定位" : "未定位";
+  }
+  // Said only while others are on the map, where a missing one could pass for being elsewhere.
+  if (frame.modern && !item.position && frame.units.some((u) => u.position)) return "未定位";
+  return item.level !== undefined && item.id.startsWith("infantry") ? "LV." + item.level : "";
 }
 
 export function Roster({
@@ -278,64 +280,23 @@ export function Roster({
                 aria-pressed={selected}
               >
                 <span className="squad-number">{Number(item.number)}</span>
-                <Portrait id={item.id} team={side} icon={item.icon} />
                 <span className="squad-info">
                   <span className="squad-head">
                     <span className="squad-name">{item.name}</span>
-                    {down ? (
-                      <small>{hp === 0 ? "已阵亡" : "离线"}</small>
-                    ) : (
-                      !enemy &&
-                      item.level !== undefined &&
-                      item.id.startsWith("infantry") && <small>LV.{item.level}</small>
-                    )}
-                    {air ? (
-                      <span className="air-label">
-                        {enemy
-                          ? item.target
-                            ? "已定位"
-                            : "未定位"
-                          : frame.config.robot === "aerial"
-                            ? "指挥端"
-                            : item.position
-                              ? "已定位"
-                              : "未定位"}
-                      </span>
-                    ) : (
+                    <small>{rowNote(item, enemy, down, frame)}</small>
+                    {!air && (
                       <span className="hp-value">
                         {display(hp)}
-                        {max ? (
-                          <small> / {max}</small>
-                        ) : hp !== undefined ? (
-                          <small> HP</small>
-                        ) : null}
+                        {max ? <small>/ {max}</small> : hp !== undefined && <small>HP</small>}
                       </span>
                     )}
                   </span>
-                  {!air && (
-                    <i className={"squad-track" + (max ? "" : " no-limit")}>
-                      <s style={{ width: ratio(hp ?? 0, max ?? 0) + "%" }} />
-                      <span style={{ width: ratio(hp ?? 0, max ?? 0) + "%" }} />
+                  {/* The protocol gives a maximum for the connected robot only. */}
+                  {!air && !!max && (
+                    <i className="squad-track">
+                      <s style={{ width: ratio(hp ?? 0, max) + "%" }} />
+                      <span style={{ width: ratio(hp ?? 0, max) + "%" }} />
                     </i>
-                  )}
-                </span>
-                <span className="squad-status">
-                  {selected ? (
-                    <ChevronRight />
-                  ) : enemy ? (
-                    item.target ? (
-                      <Bot />
-                    ) : (
-                      <Ellipsis />
-                    )
-                  ) : item.online === undefined ? (
-                    item.position ? (
-                      <ChevronsUp />
-                    ) : (
-                      <Ellipsis />
-                    )
-                  ) : (
-                    <i />
                   )}
                 </span>
               </button>

@@ -4,6 +4,8 @@ import type { SimulatorConfig } from "../../state/live/liveTelemetry";
 export type Alerts = { lowHp: number; highHeat: number; lowAmmo: number };
 export type DisplayOptions = Alerts & {
   reticle: boolean;
+  /** Heat and ammunition beside the sight. */
+  aim: boolean;
   compass: boolean;
   vitals: boolean;
   opponents: boolean;
@@ -17,6 +19,7 @@ export type DisplayOptions = Alerts & {
 export const COLORS = ["#c3ff55", "#ffffff", "#ffbb43", "#44edf1", "#ff5260"];
 export const DEFAULT_DISPLAY: DisplayOptions = {
   reticle: true,
+  aim: true,
   compass: true,
   vitals: true,
   opponents: true,
@@ -42,7 +45,7 @@ export function readDisplay(value: unknown) {
   const raw = value as Partial<DisplayOptions>;
   const result = { ...DEFAULT_DISPLAY };
   if (raw && typeof raw === "object" && !Array.isArray(raw)) {
-    for (const key of ["reticle", "compass", "vitals", "opponents", "sound"] as const)
+    for (const key of ["reticle", "aim", "compass", "vitals", "opponents", "sound"] as const)
       if (typeof raw[key] === "boolean") result[key] = raw[key];
     for (const key of Object.keys(SLIDER_LIMITS) as (keyof typeof SLIDER_LIMITS)[]) {
       const v = raw[key];
@@ -85,9 +88,10 @@ export function parseDisplayFile(text: string): SharedDisplay {
   ) {
     throw new Error("请选择本客户端导出的画面方案");
   }
-  const source = value.display;
-  if (!source || typeof source !== "object" || Array.isArray(source))
+  if (!value.display || typeof value.display !== "object" || Array.isArray(value.display))
     throw new Error("缺少画面配置");
+  // Files saved before the readings beside the sight existed do not carry that switch.
+  const source = { aim: DEFAULT_DISPLAY.aim, ...value.display };
   const expected = shareDisplay(readDisplay(source)).display;
   const keys = Object.keys(expected) as (keyof SharedDisplay)[];
   if (

@@ -4,34 +4,28 @@ import {
   AlertTriangle,
   ChevronDown,
   ChevronRight,
-  CircuitBoard,
   Clock3,
-  Coins,
   Crosshair,
   Download,
   Expand,
   Gauge,
   History,
-  Map as MapIcon,
-  Megaphone,
   Minimize,
   PanelRightOpen,
   Pause,
   Play,
   Radio,
-  ScanLine,
   Settings,
   ShieldCheck,
   Signal,
   Volume2,
   VolumeX,
   X,
-  Zap,
 } from "lucide-react";
 import { invoke, isTauri } from "@tauri-apps/api/core";
 import type { RobotId } from "../../state/game/gameState";
 import { useGameState } from "../../state/game/useGameState";
-import { useSimulatorStore } from "../../state/live/useSimulatorStore";
+import { useLiveView } from "../../state/live/pacedStore";
 import { useClientRuntimeStore } from "../../state/runtime/useClientRuntimeStore";
 import {
   DEFAULT_SIMULATOR,
@@ -54,7 +48,7 @@ import type { UplinkTopic } from "../../protocol/season27/wire";
 import { useLocalVideo } from "../../platform/tauri/video/useLocalVideo";
 import { downloadJsonFile, makeExportFilename } from "../../utils/fileTransfer";
 import { CommandArea } from "../../components/CommandArea/CommandArea";
-import { eventClock, isEditing, matchClock } from "./operatorModel";
+import { isEditing, matchClock } from "./operatorModel";
 import {
   asFrame,
   display,
@@ -63,7 +57,6 @@ import {
   urgent,
   type Source,
 } from "./stationModel";
-import { TeamText } from "./Artwork";
 import { EventFeed, FocusClock, MatchStrip, Roster } from "./MatchPanels";
 import { TacticalMap } from "./TacticalMap";
 import { StageNotices, UnitConsole } from "./UnitConsole";
@@ -131,7 +124,7 @@ function playAlert(audio: AudioContext) {
 }
 export function OperatorStation({ onDeveloper }: { onDeveloper: () => void }) {
   const mode = useClientRuntimeStore((s) => s.runtime.mode);
-  const live = useSimulatorStore();
+  const live = useLiveView();
   const { canvas, ...video } = useLocalVideo();
   const matchesSource = live.enabled && live.config.source === video.source;
   const capture = useMatchVideo(
@@ -297,7 +290,6 @@ export function OperatorStation({ onDeveloper }: { onDeveloper: () => void }) {
       !live.busy);
   const alert =
     receivingVideo && live.enabled && !matchesSource ? undefined : urgent(frame, unit, options);
-  const latest = frame.events[0];
   const changeUnit = (id: RobotId) => select({ id, context });
   const toggleView = () => {
     setFocus(false);
@@ -470,7 +462,7 @@ export function OperatorStation({ onDeveloper }: { onDeveloper: () => void }) {
     setOptions({ ...options, sound: on });
   };
   // Changes in HP, heat and countdown values must not trigger a tone on every packet.
-  const alertKey = alert?.text.split(" · ")[0].replace(/\d+/g, "");
+  const alertKey = alert?.text.replace(/\d+/g, "");
   const lastChime = useRef(-Infinity);
   useEffect(() => {
     if (!options.sound || !alertKey || reviewing || performance.now() - lastChime.current < 1600)
@@ -601,7 +593,7 @@ export function OperatorStation({ onDeveloper }: { onDeveloper: () => void }) {
         : live.reconnectExhausted
           ? "重连已停止"
           : live.retryAttempt
-            ? "重连中 · " + live.retryAttempt + "/10"
+            ? "重连中 · " + live.retryAttempt + " 次"
             : "MQTT 未连接"
     : sourceNames[source];
   const linkWarning =
@@ -614,20 +606,12 @@ export function OperatorStation({ onDeveloper }: { onDeveloper: () => void }) {
             ? "雷达排列不符，已暂停雷达投点"
             : live.error
       : "";
-  const timeline = reviewing ? (run?.start ?? 0) : training ? 0 : undefined;
-  const tick = latest ? eventClock(latest.timestamp, timeline) : "";
+  const matchDay = matchMode || (live.enabled && refMode);
   const exportRun = () => {
     const tape = live.recording();
     if (tape) downloadJsonFile(makeExportFilename("rmuc-telemetry"), tape);
   };
   const pilot = matchMode && <InputReadout desk={desk} />;
-  const driveReady = desk.armed && !desk.driveBlock && readyScreen;
-  const focusDrive = matchMode && desk.lock === "off" && (
-    <button className="focus-drive" onClick={() => (driveReady ? desk.start() : takeover())}>
-      <ShieldCheck />
-      {driveReady ? "启动键鼠 · F8" : "控制接管"}
-    </button>
-  );
   const hasTape = live.hasRecording();
   const onSwitchMap = () => {
     setModal(null);
@@ -650,40 +634,40 @@ export function OperatorStation({ onDeveloper }: { onDeveloper: () => void }) {
       tabIndex={-1}
     >
       <header className="station-topbar">
-        <div className="station-brand" aria-label={"RMUC " + (frame.modern ? 2027 : 2026)}>
-          <svg className="brand-symbol" viewBox="0 0 51 36" fill="currentColor" aria-hidden="true">
-            <path d="M0 32 13 4h24l-3.4 7.3h-15L9 32zm12.5 0 8.3-17.6h12l5-10.4H49L39 24h-6l7 8H27l-6-8-3.6 8z" />
-          </svg>
-          <strong>RMUC</strong>
-          <em>{frame.modern ? "2027" : "2026"}</em>
-        </div>
         <nav className="view-switch" aria-label="主视图">
           {(
             [
-              ["video", "作战视图", ScanLine],
-              ["map", "战术地图", MapIcon],
-              ["replay", "赛事复盘", History],
+              ["video", "作战视图"],
+              ["map", "战术地图"],
+              ["replay", "赛事复盘"],
             ] as const
-          ).map(([key, label, Icon]) => (
-            <button key={key} aria-pressed={view === key} onClick={() => goTo(key)}>
-              <Icon />
-              {label}
-            </button>
-          ))}
+          )
+            // Leaving for a replay cuts the link, so on match day it moves behind the source menu.
+            .filter(([key]) => key !== "replay" || !matchDay)
+            .map(([key, label]) => (
+              <button key={key} aria-pressed={view === key} onClick={() => goTo(key)}>
+                {label}
+              </button>
+            ))}
         </nav>
+        <MatchStrip frame={frame} reviewing={reviewing} onClick={() => setModal("match")} />
         <div className="station-actions">
-          <button
-            className={
-              "source-badge" +
-              (live.enabled && (live.status !== "connected" || linkWarning) ? " bad" : "")
-            }
-            onClick={() => (reviewing ? exitReview() : setModal("source"))}
-            title={reviewing ? "退出复盘" : linkWarning || "选择数据来源"}
-          >
-            {linkWarning ? <AlertTriangle aria-label="链路告警" /> : <i />}
-            {reviewing ? "退出复盘" : sourceLabel}
-            {reviewing ? <X /> : <ChevronDown />}
-          </button>
+          {reviewing ? (
+            <span className="source-badge">{sourceLabel}</span>
+          ) : (
+            <button
+              className={
+                "source-badge" +
+                (live.enabled && (live.status !== "connected" || linkWarning) ? " bad" : "")
+              }
+              onClick={() => setModal("source")}
+              title={linkWarning || "选择数据来源"}
+            >
+              {linkWarning ? <AlertTriangle aria-label="链路告警" /> : <i />}
+              <span>{sourceLabel}</span>
+              <ChevronDown />
+            </button>
+          )}
           {training && !reviewing && (
             <button
               className="icon-btn"
@@ -694,7 +678,6 @@ export function OperatorStation({ onDeveloper }: { onDeveloper: () => void }) {
               {play.playing ? <Pause /> : <Play />}
             </button>
           )}
-          <span className="divider" />
           <button
             className="icon-btn sound-btn"
             title={options.sound ? "关闭告警提示音" : "开启告警提示音"}
@@ -723,13 +706,11 @@ export function OperatorStation({ onDeveloper }: { onDeveloper: () => void }) {
           )}
         </div>
       </header>
-      <MatchStrip frame={frame} reviewing={reviewing} onClick={() => setModal("match")} />
       <div className="station-workspace">
         {focus && source !== "camera" && <FocusClock frame={frame} />}
         {!reviewing && (
           <Viewport
             pilot={pilot}
-            focusDrive={focusDrive}
             canvas={canvas}
             byteLayout={bytes.layout}
             frame={frame}
@@ -743,7 +724,6 @@ export function OperatorStation({ onDeveloper }: { onDeveloper: () => void }) {
             setOptions={setOptions}
             onFocus={() => setFocus(!focus)}
             onView={toggleView}
-            onDetails={() => details()}
             onSettings={() => openSettings("video")}
             onReticle={() => openSettings("hud")}
           />
@@ -775,7 +755,10 @@ export function OperatorStation({ onDeveloper }: { onDeveloper: () => void }) {
             notice={
               view !== "replay" &&
               !(view === "video" && picture) && (
-                <StageNotices frame={frame} unit={unit} options={options} mismatch={mismatch} />
+                <>
+                  {view === "video" && pilot}
+                  <StageNotices frame={frame} unit={unit} options={options} mismatch={mismatch} />
+                </>
               )
             }
             toggle={() => (reviewing ? exitReview() : toggleView())}
@@ -786,19 +769,6 @@ export function OperatorStation({ onDeveloper }: { onDeveloper: () => void }) {
             onCommand={commandAllowed ? () => commands("MapClickCmd") : undefined}
             showOpponents={options.opponents}
             setShowOpponents={(value) => setOptions({ ...options, opponents: value })}
-          />
-        )}
-        {standby && source !== "camera" && (
-          <UnitConsole
-            frame={frame}
-            unit={unit}
-            options={options}
-            mismatch={mismatch}
-            pilot={pilot}
-            focusDrive={focusDrive}
-            focus={focus}
-            onFocus={() => setFocus(!focus)}
-            onDetails={() => details()}
           />
         )}
         {reviewing && (
@@ -830,7 +800,7 @@ export function OperatorStation({ onDeveloper }: { onDeveloper: () => void }) {
           onSelect={changeUnit}
           onDetails={details}
         />
-        {!reviewing && !picture && <EventFeed events={frame.events} origin={timeline} />}
+        {!reviewing && <EventFeed events={frame.events} onOpen={() => setModal("events")} />}
       </div>
       {reviewing ? (
         <ReplayStrip
@@ -839,45 +809,30 @@ export function OperatorStation({ onDeveloper }: { onDeveloper: () => void }) {
           videoDuration={videoOnly ? clip?.duration : undefined}
           onExit={() => exitReview()}
         />
-      ) : (
-        <div className="operator-deck">
-          <button
-            className={"event-preview " + (latest?.level ?? "")}
-            onClick={() => setModal("events")}
-            aria-label="赛事事件"
-          >
-            <span className="ticker-symbol">
-              {latest?.level === "critical" ? <AlertTriangle /> : <Megaphone />}
-            </span>
-            <span className="event-name">赛事事件</span>
-            <span className="divider" />
-            <time>{tick}</time>
-            <span className="event-text">
-              <TeamText
-                text={latest?.text ?? (frame.available ? "暂无赛事事件" : "等待遥测接入")}
-              />
-            </span>
-            <ChevronRight />
-          </button>
+      ) : focus && source === "camera" ? null : (
+        <UnitConsole
+          frame={frame}
+          unit={unit}
+          options={options}
+          mismatch={mismatch}
+          onDetails={() => details()}
+        >
           <button
             className="resources"
             onClick={() => setModal("match")}
             aria-label="资源与场地机制"
           >
             <span title="队伍经济">
-              <Coins />
               <small>金币</small>
               <b>{display(frame.economy)}</b>
             </span>
             {frame.modern && (
               <>
                 <span title="己方科技等级">
-                  <CircuitBoard />
                   <small>科技</small>
                   <b>Lv.{display(frame.tech)}</b>
                 </span>
                 <span className="rune-state" title="能量机关">
-                  <Zap />
                   <small>能量机关</small>
                   <b>
                     {["—", "未激活", "激活中", "已激活"][numeric(frame.rune, "rune_status") ?? 0] ??
@@ -887,40 +842,50 @@ export function OperatorStation({ onDeveloper }: { onDeveloper: () => void }) {
               </>
             )}
           </button>
-          {matchMode && (
-            <DriveButtons
-              desk={desk}
-              onOpen={() => takeover()}
-              onPrepare={prepareDrive}
-              eligible={readyScreen}
-            />
-          )}
-          <button
-            className="command-trigger"
-            hidden={matchMode && desk.driving}
-            disabled={source !== "camera" && !commandAllowed}
-            onClick={() => (source === "camera" ? openSettings() : commands())}
-          >
-            {source === "camera" ? (
-              <>
-                <Radio />
-                连接遥测
-              </>
-            ) : (
-              <>
-                {refMode && !matchMode ? <ShieldCheck /> : <PanelRightOpen />}
-                {matchMode
-                  ? "比赛指令"
-                  : refMode
-                    ? "裁判只读"
-                    : live.enabled
-                      ? "指令联调"
-                      : "指令面板"}
-                {(matchMode || !refMode) && <kbd>C</kbd>}
-              </>
+          <div className="deck-actions">
+            {matchMode && (
+              <DriveButtons
+                desk={desk}
+                onOpen={() => takeover()}
+                onPrepare={prepareDrive}
+                eligible={readyScreen}
+              />
             )}
-          </button>
-        </div>
+            {focus ? (
+              <button className="focus-exit" onClick={() => setFocus(false)}>
+                <X />
+                退出专注
+                <kbd>Z</kbd>
+              </button>
+            ) : (
+              <button
+                className="command-trigger"
+                hidden={matchMode && desk.driving}
+                disabled={source !== "camera" && !commandAllowed}
+                onClick={() => (source === "camera" ? openSettings() : commands())}
+              >
+                {source === "camera" ? (
+                  <>
+                    <Radio />
+                    连接遥测
+                  </>
+                ) : (
+                  <>
+                    {refMode && !matchMode ? <ShieldCheck /> : <PanelRightOpen />}
+                    {matchMode
+                      ? "比赛指令"
+                      : refMode
+                        ? "裁判只读"
+                        : live.enabled
+                          ? "指令联调"
+                          : "指令面板"}
+                    {(matchMode || !refMode) && <kbd>C</kbd>}
+                  </>
+                )}
+              </button>
+            )}
+          </div>
+        </UnitConsole>
       )}
       <footer className="station-footer">
         <div>
@@ -941,7 +906,6 @@ export function OperatorStation({ onDeveloper }: { onDeveloper: () => void }) {
                   ? "演示数据"
                   : sourceLabel}
           </button>
-          <span className="divider" />
           {!reviewing && (
             <button onClick={() => openSettings("video")}>
               <Signal />
@@ -964,7 +928,8 @@ export function OperatorStation({ onDeveloper }: { onDeveloper: () => void }) {
           {reviewing && <span>{clip ? "本地视频" : "遥测"}回放 · 不发送指令</span>}
         </div>
         <div className="footer-shortcuts">
-          {matchMode && (
+          <span>RMUC {frame.modern ? 2027 : 2026}</span>
+          {desk.armed && !desk.driving && (
             <button className="panic-button" onClick={desk.disarm} title="解除全部接管">
               <kbd>F10</kbd>解除接管
             </button>
@@ -1074,7 +1039,9 @@ export function OperatorStation({ onDeveloper }: { onDeveloper: () => void }) {
             }
           />
         )}
-        {modal === "events" && <EventList events={frame.events} origin={timeline} />}
+        {modal === "events" && (
+          <EventList events={frame.events} origin={reviewing ? (run?.start ?? 0) : undefined} />
+        )}
         {modal === "match" && <MatchInfo frame={frame} />}
         {modal === "details" && (
           <UnitInfo
@@ -1243,6 +1210,16 @@ export function OperatorStation({ onDeveloper }: { onDeveloper: () => void }) {
                   </button>
                 ))}
               </div>
+            )}
+            {matchDay && (
+              <button onClick={startReview}>
+                <History />
+                <span>
+                  <b>赛事复盘</b>
+                  <small>会断开当前连接，进入前再次确认</small>
+                </span>
+                <ChevronRight />
+              </button>
             )}
             {live.pastSessions.length > 0 && (
               <button onClick={() => setModal("history")}>

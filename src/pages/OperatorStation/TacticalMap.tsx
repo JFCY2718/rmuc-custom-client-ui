@@ -17,17 +17,18 @@ import { mapPoint, objectiveCaption, ratio } from "./operatorModel";
 import field from "../../assets/season27/field.webp";
 import legacyField from "../../assets/official-2026/field-v2.2.0.png";
 
-// Figure 5-23 of the rule manual, in map units of 40 per metre. An outpost
-// position is the highland strip plus the outpost point. A base position is its base point only.
+// Figure 5-23 of the rule manual, in map units of 40 per metre. An outpost position is the
+// highland strip plus the outpost point, its outer edge right on the line painted by
+// scripts/art/field.py. A base position is its base point only.
 const HOLDINGS = [
   { name: "红方基地阵地", d: "M32 252 88 222l54 31.500h72v95h-72L88 381l-56-31z" },
   {
     name: "红方前哨阵地",
-    d: "M504 106v53l-58 77v147l26 70v17l-24 22h-25l5-20-3-57-11-24V223z",
+    d: "M504 100v59l-58 77v147l26 70v17l-24 22h-25l5-20 2-48-14-34V227z",
   },
   {
     name: "蓝方前哨阵地",
-    d: "M616 494v-53l58-77V217l-26-70v-17l24-22h25l-5 20 3 57 11 24v168z",
+    d: "M616 500v-59l58-77V217l-26-70v-17l24-22h25l-5 20-2 48 14 34v163z",
   },
   { name: "蓝方基地阵地", d: "M1088 348l-56 30-54-31.500h-72v-95h72l54-32.500 56 31z" },
 ];
@@ -189,6 +190,17 @@ export function TacticalMap({
     frame.blue.baseControl,
   ];
   const labels = expanded && modern;
+  // Before a match every health reads zero, which does not mean destroyed.
+  const started = ["比赛进行中", "比赛暂停", "比赛结束"].includes(frame.phase);
+  const fallen = PINS.flatMap(({ x, y }, i) => {
+    const team = i < 2 ? frame.red : frame.blue;
+    const base = i === 0 || i === 3;
+    return modern && started && (base ? team.base : team.outpost) === 0
+      ? [[x, y, base ? 4.4 : 2.9]]
+      : [];
+  });
+  const alive = units.filter((u) => u.id !== "aerial" && u.hp !== 0 && u.online !== false);
+  const located = alive.filter((u) => u.position).length;
   return (
     <section
       className={"tactical-panel station-panel" + (expanded ? " expanded" : "")}
@@ -204,7 +216,7 @@ export function TacticalMap({
             onClick={onMirror}
           >
             <RotateCw />
-            {mirrored ? "蓝方" : "红方"}视角
+            {expanded && <span>{mirrored ? "蓝方" : "红方"}视角</span>}
           </button>
           <button
             className="icon-btn"
@@ -244,6 +256,20 @@ export function TacticalMap({
             draggable={false}
             alt={modern ? "RMUC 2027 战场俯视示意图" : "2026 赛季场地示意图"}
           />
+          {/* The rendered field shows every tower lit. A destroyed one gets a dark copy on top. */}
+          {fallen.map(([x, y, size]) => (
+            <img
+              key={x}
+              className="field-art fallen"
+              src={field}
+              style={{
+                clipPath: `circle(${size}% at ${x}% ${y}%)`,
+                transform: mirrored ? "rotate(180deg)" : undefined,
+              }}
+              draggable={false}
+              alt=""
+            />
+          ))}
           {modern && (
             <svg
               className="holdings"
@@ -332,10 +358,11 @@ export function TacticalMap({
               const caption = objectiveCaption(mapPoint(pin.x, pin.y, mirrored), visiblePoints);
               const base = i === 0 || i === 3;
               const hp = base ? team.base : team.outpost;
+              const down = started && hp === 0;
               return (
                 <div
                   key={HOLDINGS[i].name}
-                  className={"objective " + team.side}
+                  className={"objective " + (down ? "down" : team.side)}
                   style={position(pin, true)}
                   title={
                     HOLDINGS[i].name +
@@ -355,10 +382,16 @@ export function TacticalMap({
                   {expanded && caption !== "hidden" && (
                     <small className={caption}>
                       <span>{label} </span>
-                      <b>{display(hp)}</b>
-                      <i>
-                        <em style={{ width: ratio(hp ?? 0, base ? 10000 : 1000) + "%" }} />
-                      </i>
+                      {down ? (
+                        "已击毁"
+                      ) : (
+                        <>
+                          <b>{display(hp)}</b>
+                          <i>
+                            <em style={{ width: ratio(hp ?? 0, base ? 10000 : 1000) + "%" }} />
+                          </i>
+                        </>
+                      )}
                     </small>
                   )}
                 </div>
@@ -442,7 +475,7 @@ export function TacticalMap({
         <div className="map-legend">
           <span className={side}>
             <i />
-            己方
+            己方{located < alive.length && ` · ${located}/${alive.length} 有定位`}
           </span>
           {modern && (
             <button

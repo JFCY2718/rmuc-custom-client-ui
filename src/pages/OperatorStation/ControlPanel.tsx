@@ -4,6 +4,7 @@ import {
   Cable,
   Check,
   CircleStop,
+  ClipboardList,
   Crosshair,
   Gauge,
   Keyboard,
@@ -143,17 +144,15 @@ export function ControlPanel({
       )}
       {s && (
         <p role="status">
-          {!s.armBlock && !desk.problem && !desk.conflict ? s.reason + " · " : ""}
-          {s.release}
-          {s.frames > 0
-            ? " · 键鼠累计确认 " +
-              s.inputAcked +
-              " / " +
-              s.frames +
-              " · 当前待确认 " +
-              s.pendingInputs
-            : ""}
-          {s.unconfirmed > 0 ? " · " + s.unconfirmed + " 条未确认" : ""}
+          {[
+            !s.armBlock && !desk.problem && !desk.conflict && s.reason,
+            s.release,
+            s.frames > 0 &&
+              `键鼠累计确认 ${s.inputAcked} / ${s.frames} · 当前待确认 ${s.pendingInputs}`,
+            s.unconfirmed > 0 && s.unconfirmed + " 条未确认",
+          ]
+            .filter(Boolean)
+            .join(" · ")}
         </p>
       )}
       {armed ? (
@@ -199,7 +198,7 @@ export function ControlPanel({
                 confirmSource(undefined);
               }}
             >
-              <ShieldCheck />
+              <ClipboardList />
               <span>
                 <b>仅比赛指令</b>
                 <small>保留官方键鼠来源</small>
@@ -378,7 +377,7 @@ export function DriveButtons({
       <button
         className="pilot-arm granted"
         aria-label="控制接管"
-        title="控制接管 · F10 解除"
+        title="查看接管状态 · F10 解除"
         onClick={onOpen}
       >
         <ShieldCheck />
@@ -459,7 +458,7 @@ export function InputReadout({ desk }: { desk: ControlDesk }) {
         {s.hz.toFixed(1)} Hz
       </span>
       <span>
-        <kbd>Esc</kbd>释键
+        <kbd>Esc</kbd>松开键鼠
       </span>
       <span>
         <CircleStop />

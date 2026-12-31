@@ -1,4 +1,4 @@
-"""Portraits of the robots, the base and the outpost.
+"""Portraits of the robots.
 
     blender -b -P scripts/art/units.py -- src/assets/season27/units [samples] [size] [names,...]
 
@@ -485,84 +485,6 @@ def drone(rig, number):
     rig.group(n, (0.04, 0, z))
 
 
-def base(rig, number):
-    six = [math.radians(60 * k + 30) for k in range(6)]
-
-    def hexagon(r):
-        return [(r * math.cos(a), r * math.sin(a)) for a in six]
-
-    rig.keep(kit.loft("part", hexagon(0.66), hexagon(0.6), 0, 0.1, rig.m["grey"], 0.006))
-    rig.slab(hexagon(0.52), 0.1, 0.13, "frame", 0.004)
-    rig.bolts([(0.56 * math.cos(a), 0.56 * math.sin(a)) for a in six], 0.102, 0.012)
-    rig.keep(kit.loft("part", hexagon(0.3), hexagon(0.16), 0.12, 1.0, rig.m["shell"], 0.006))
-    for k in range(3):
-        n = rig.mark
-        # One armoured petal: folded shell, inner spine, two armour plates and lamp channels.
-        rig.keep(kit.loft("part", [(-0.04, -0.27), (0.05, -0.27), (0.13, -0.15), (0.13, 0.15), (0.05, 0.27), (-0.04, 0.27)],
-                          [(-0.04, -0.13), (0.0, -0.13), (0.05, -0.08), (0.05, 0.08), (0.0, 0.13), (-0.04, 0.13)],
-                          0, 0.88, rig.m["frame"], 0.006))  # fmt: skip
-        slope = math.degrees(math.atan2(0.08, 0.88))
-        rig.box((0.012, 0.2, 0.34), (0.112, 0, 0.25), "carbon", 0.004, (0, -slope, 0))
-        rig.box((0.012, 0.14, 0.24), (0.084, 0, 0.6), "carbon", 0.004, (0, -slope, 0))
-        rig.box((0.008, 0.15, 0.27), (0.119, 0, 0.25), "grey", 0.003, (0, -slope, 0))
-        rig.box((0.008, 0.1, 0.18), (0.09, 0, 0.6), "grey", 0.003, (0, -slope, 0))
-        for z in (0.11, 0.39):
-            rig.bolts([(-0.062, z), (0.062, z)], 0.123 - (z - 0.25) * 0.091, 0.007, "X")
-        for s in (-1, 1):
-            lean = s * math.degrees(math.atan2(0.09, 0.88))
-            rig.box((0.016, 0.03, 0.62), (0.083, s * 0.166, 0.42), "shell", 0.003, (lean, -slope, 0))
-            rig.box((0.018, 0.012, 0.56), (0.0835, s * 0.166, 0.42), "light", 0.002, (lean, -slope, 0))
-            rig.wire([(0.0, s * 0.25, 0.04), (-0.02, s * 0.22, 0.4), (-0.02, s * 0.14, 0.8)], 0.007)
-        a = math.radians(120 * k)
-        rig.group(n, (0.2 * math.cos(a), 0.2 * math.sin(a), 0.13), (0, 0, 120 * k))
-    rig.rod(0.14, 0.03, (0, 0, 1.01), "alloy")
-    rig.rod(0.1, 0.1, (0, 0, 1.06), "frame")
-    rig.rod(0.12, 0.02, (0, 0, 1.12), "alloy")
-    n = rig.mark
-    rig.box((0.22, 0.2, 0.05), (0, 0, 0), "shell", 0.008)
-    rig.box((0.14, 0.13, 0.02), (0, 0, 0.032), "carbon", 0.004)
-    for s in (-1, 1):
-        rig.box((0.16, 0.25, 0.045), (0, s * 0.23, 0.02), "frame", 0.008, (s * 6, 0, 0))
-        rig.box((0.1, 0.17, 0.01), (0, s * 0.235, 0.046), "carbon", 0.003, (s * 6, 0, 0))
-        rig.box((0.012, 0.2, 0.012), (0.083, s * 0.23, 0.024), "light", 0.002, (s * 6, 0, 0))
-        rig.box((0.03, 0.12, 0.03), (-0.04, s * 0.13, -0.02), "alloy", 0.003)
-    rig.group(n, (0, 0, 1.18), (0, 16, 0))
-
-
-def outpost(rig, number):
-    eight = [math.radians(45 * k + 22.5) for k in range(8)]
-
-    def octagon(r):
-        return [(r * math.cos(a), r * math.sin(a)) for a in eight]
-
-    rig.keep(kit.loft("part", octagon(0.38), octagon(0.33), 0, 0.12, rig.m["grey"], 0.006))
-    rig.slab(octagon(0.27), 0.12, 0.15, "frame", 0.004)
-    rig.bolts([(0.3 * math.cos(a), 0.3 * math.sin(a)) for a in eight], 0.122, 0.01)
-    rig.keep(kit.loft("part", octagon(0.21), octagon(0.13), 0.15, 0.78, rig.m["frame"], 0.005))
-    for k in range(4):
-        n = rig.mark
-        lean = math.degrees(math.atan2(0.075, 0.63))
-        rig.box((0.014, 0.1, 0.54), (0, 0, 0), "carbon", 0.004)
-        rig.box((0.018, 0.014, 0.48), (0, 0, 0), "light", 0.002)
-        rig.bolts([(s * 0.036, z) for s in (-1, 1) for z in (-0.23, 0.23)], 0.008, 0.005, "X")
-        a = math.radians(90 * k)
-        rig.group(n, (0.162 * math.cos(a), 0.162 * math.sin(a), 0.46), (0, -lean, 90 * k))
-    rig.rod(0.16, 0.025, (0, 0, 0.79), "alloy")
-    rig.rod(0.13, 0.05, (0, 0, 0.82), "frame")
-    rig.rod(0.085, 0.42, (0, 0, 1.03), "shell")
-    for z in (0.88, 1.0, 1.18):
-        rig.rod(0.09, 0.012, (0, 0, z), "alloy")
-    for k in range(3):
-        n = rig.mark
-        z = 1.05 + (k - 1) * 0.035
-        armour(rig, (0.25, 0, z), 0, "", True, 14, 0.2)
-        rig.wire([(0.22, 0.03, z - 0.03), (0.15, 0.05, z - 0.09), (0.08, 0.02, z - 0.06)], 0.006)
-        rig.group(n, (0, 0, 0), (0, 0, 120 * k + 8))
-    rig.rod(0.11, 0.03, (0, 0, 1.25), "frame", bevel=0.006)
-    rig.rod(0.113, 0.01, (0, 0, 1.25), "light", bevel=0.001)
-    rig.rod(0.07, 0.03, (0, 0, 1.275), "alloy", bevel=0.004)
-
-
 # Number on the armour, camera azimuth, elevation, look-at height and framing width.
 VIEWS = {
     "infantry1": (infantry, "3", -38, 17, 0.2, 0.82),
@@ -570,8 +492,6 @@ VIEWS = {
     "hero": (heavy, "1", -38, 17, 0.28, 1.1),
     "sentry": (sentry, "", -38, 17, 0.21, 0.88),
     "aerial": (drone, "", -38, 24, 0.27, 1.12),
-    "base": (base, "", -26, 12, 0.6, 1.55),
-    "outpost": (outpost, "", -26, 12, 0.64, 1.5),
 }
 
 for name in NAMES or VIEWS:

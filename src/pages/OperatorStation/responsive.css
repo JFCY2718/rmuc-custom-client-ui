@@ -1,37 +1,6 @@
-/* Every size below follows from a few root variables; breakpoints change those first. */
-.operator-station {
-  --rail: clamp(284px, min(26vw, 45vh), 560px);
-  --base: clamp(13px, min(0.94vw, 1.7vh), 19px);
-  --gap: clamp(8px, min(0.75vw, 1.3vh), 18px);
-  grid-template-columns: minmax(0, 1fr);
-}
-/* The map is limited by height here, so the lists take the width it cannot use. */
-@media (min-aspect-ratio: 3/2) and (min-width: 1200px) {
-  .layout-standby .station-workspace {
-    --rail: clamp(320px, 30vw, 700px);
-  }
-}
-@media (min-width: 2100px) and (min-height: 1280px) {
-  .operator-station {
-    --base: clamp(19px, 0.9vw, 28px);
-    --heading: calc(var(--base) * 2.6);
-    --deck: calc(var(--base) * 3.6);
-    --bar: calc(var(--base) * 3);
-    --strip: calc(var(--base) * 6.8);
-    --rail: min(26vw, 45vh);
-  }
-  .unit-console .hud-vitals {
-    --u: calc(var(--base) * 0.82);
-  }
-}
+/* Sizes follow from the variables at the top of operatorStation.css. Breakpoints change those
+ * first and hide only what has another way in. */
 @media (max-height: 695px) {
-  .operator-station {
-    --heading: 34px;
-    --bar: 42px;
-    --strip: 76px;
-    --deck: 42px;
-    --gap: 8px;
-  }
   .station-dialog.settings,
   .station-dialog.commands {
     height: 93dvh;
@@ -51,118 +20,94 @@
   }
 }
 @media (max-height: 610px) {
-  .operator-station {
-    --heading: 32px;
-    --bar: 38px;
-    --strip: 68px;
-    --deck: 38px;
-    --rail: 268px;
-    --pad: 12px;
-  }
-  button.squad-row {
-    min-height: 30px;
-  }
   .replay-type {
     padding-block: 0.44em;
   }
 }
-@media (max-width: 1199px) {
+/* Too narrow for one row: views and session above, match state below. */
+@media (max-width: 1179px) {
   .operator-station {
-    --pad: 13px;
+    --bar: 36px;
+    --strip: clamp(50px, 7.4vh, 64px);
+    --top: calc(var(--bar) + var(--strip));
   }
   .station-topbar {
-    gap: 2.4vw;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: var(--bar) var(--strip);
+    gap: 0;
   }
   .view-switch button {
-    padding-inline: 1.2em;
+    --h: 27px;
   }
-  .score-second {
-    gap: 1em;
+  .match-strip {
+    grid-area: 2 / 1 / auto / span 2;
   }
   .map-hint > span {
     display: none;
   }
-  .operator-deck button {
-    gap: 0.72em;
-  }
-  button.resources {
-    padding-inline: 1.1em;
-    gap: 1.2em;
-  }
-}
-@media (max-width: 1050px) {
-  .station-brand {
-    font-size: 1.5em;
-  }
-  .station-actions .divider {
-    margin: 0 0.3em;
-  }
-  .score-team {
-    grid-template-columns: clamp(76px, 8vw, 96px) minmax(0, 1fr) calc(var(--row) * 1.12);
-  }
-  .team-plate {
-    padding-inline: var(--pad);
-  }
-  .match-strip .portrait {
-    display: none;
-  }
-  .team-plate b {
-    font-size: 1.4em;
-  }
-  .base-gauge > span svg.lucide,
-  .outpost-gauge > i,
-  .event-preview .event-name,
-  .event-preview .divider,
-  .resources .rune-state small {
-    display: none;
-  }
-  .outpost-gauge {
-    justify-content: space-between;
-  }
   .station-footer > div {
     gap: 1.2em;
-  }
-}
-@media (max-width: 910px) {
-  .operator-station {
-    --rail: 254px;
-    --pad: 10px;
-  }
-  .station-actions .divider,
-  .station-brand em,
-  .command-trigger kbd {
-    display: none;
-  }
-  .station-actions {
-    gap: 0.1em;
-  }
-  .station-topbar {
-    gap: 1.25vw;
-  }
-  .view-switch button {
-    padding-inline: 0.95em;
-  }
-  .match-strip {
-    --clock: 168px;
-  }
-  .station-footer > div {
-    gap: 0.78em;
   }
   .rail-title {
-    padding-inline: 0.8em;
-  }
-  .map-legend {
-    gap: 0.8em;
-  }
-  button.squad-row {
-    gap: 0.5em;
-  }
-  .replay-strip {
-    gap: 0.68em;
+    padding-inline: 0.7em;
   }
 }
 
-/* Readings shrink with their own container, not with the window. */
+/* The console row drops captions and side details before it squeezes a reading. While the terminal
+ * holds the control, its longer buttons take the place of the resources. */
+@container (max-width: 1700px) {
+  .role-hud + .resources > span + span {
+    display: none;
+  }
+}
+@container (max-width: 1500px) {
+  .deck-side .rune-state {
+    display: none;
+  }
+}
+.deck-side:has(.granted, .input-deck, .role-hud) .rune-state,
+.deck-side:has(.role-hud):has(.granted, .input-deck) .resources {
+  display: none;
+}
+@container (max-width: 1400px) {
+  .hud-vitals:has(+ .deck-side > .role-hud) .hud-ammo small {
+    display: none;
+  }
+  .deck-side .resources {
+    padding-inline: 0.9em;
+    gap: 0.9em;
+  }
+  .deck-side > .role-hud {
+    padding: 0 0.6em;
+    font-size: 0.86em;
+  }
+  .deck-side .deck-actions button {
+    padding-inline: 0.7em;
+  }
+  .deck-side:has(.granted, .input-deck) .resources {
+    display: none;
+  }
+}
+@container (max-width: 1100px) {
+  .deck-side .resources {
+    display: none;
+  }
+  button.pilot-badge {
+    flex-basis: calc(var(--deck) * 1.9);
+  }
+  .pilot-badge > .portrait {
+    display: none;
+  }
+}
+@container (max-width: 940px) {
+  .deck-side > .role-hud,
+  .deck-side .deck-actions > button > kbd,
+  .operator-deck .hud-energy {
+    display: none;
+  }
+}
+
+/* Readings over the picture shrink with it, not with the window. */
 @container (max-width: 690px) {
   .bearing {
     width: 28%;
@@ -179,22 +124,10 @@
   .cam-actions {
     gap: 0.36em;
   }
-  .hud-vitals,
-  .unit-console .hud-vitals {
-    --u: 1.2cqw;
-    gap: 1.6cqw;
-  }
-  .unit-console .role-hud {
-    display: none;
-  }
 }
 @container (max-width: 590px) {
   .bearing {
     display: none;
-  }
-  .hud-vitals,
-  .unit-console .hud-vitals {
-    --u: 1.65cqw;
   }
   .camera-notices {
     font-size: 11px;
@@ -211,15 +144,6 @@
   }
 }
 @container (max-width: 480px) {
-  .hud-vitals,
-  .unit-console .hud-vitals {
-    --u: 2cqw;
-    gap: 3cqw;
-  }
-  .hud-life > div > small,
-  .hud-ammo > small {
-    display: none;
-  }
   /* Too small for captions: markers, tower labels and their hit points stay. */
   .place-name,
   .objective small > span {
@@ -228,70 +152,39 @@
   .camera-controls {
     top: 3cqw;
   }
-  .video-stage > .focus-controls {
-    bottom: 16cqw;
-  }
-  .map-legend,
-  .expanded .orientation span {
+  .map-legend {
     display: none !important;
   }
 }
 
 /* Portrait and narrow windows: one scrolling page. */
-@media (max-width: 819px), (max-aspect-ratio: 6/5) and (max-width: 1199px) {
+@media (max-width: 819px), (max-aspect-ratio: 6/5) and (max-width: 1179px) {
   .operator-station:not(.focus-mode) {
     --heading: 41px;
-    --bar: 92px;
-    --strip: 84px;
-    --pad: 13px;
-    --gap: 10px;
-    --deck: 52px;
+    --bar: 46px;
+    --strip: 62px;
+    --deck: 96px;
+    --pad: 10px;
+    --gap: 9px;
     height: auto;
     min-height: 100dvh;
-    grid-template-rows: var(--bar) var(--strip) auto var(--deck) auto;
+    grid-template-rows: var(--top) auto auto auto;
     align-content: start;
   }
-  .station-topbar {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    grid-template-rows: 50px 1fr;
-    gap: 0;
-  }
-  .station-brand em {
-    display: inline;
-  }
-  .view-switch {
-    --bar: 58px;
-    grid-row: 2;
-    grid-column: span 2;
-    margin: 0;
-  }
   .view-switch button {
-    flex: 1;
+    --h: 34px;
   }
   .match-strip {
-    --clock: 150px;
+    --clock: 140px;
   }
   .operator-station:not(.focus-mode) .station-workspace {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    grid-template-rows: auto minmax(222px, auto);
-    grid-template-areas: "feed feed" "map squad";
-  }
-  .operator-station.layout-standby:not(.focus-mode) .station-workspace {
-    grid-template-rows: auto auto auto minmax(150px, 1fr);
-    grid-template-areas: "map map" "unit unit" "squad feed" "squad log";
-  }
-  .operator-station.layout-standby[data-source="camera"]:not(.focus-mode) .station-workspace,
-  .operator-station.layout-map.no-picture:not(.focus-mode) .station-workspace {
-    grid-template-rows: auto auto minmax(150px, 1fr);
-    grid-template-areas: "map map" "squad feed" "squad log";
-  }
-  .operator-station.layout-map:not(.focus-mode) .station-workspace {
-    grid-template-areas: "map map" "feed squad";
+    grid-template-rows: auto auto minmax(160px, auto);
+    grid-template-areas: "main main" "tile squad" "log squad";
   }
   .operator-station.layout-replay:not(.focus-mode) .station-workspace {
-    grid-template-areas: "map map" "log squad";
-    grid-template-rows: auto 245px;
+    grid-template-areas: "main main" "log squad";
+    grid-template-rows: auto 300px;
   }
   .main-video:not(.small-feed, .link-tile) {
     aspect-ratio: 16/9;
@@ -300,13 +193,46 @@
   .operator-station:not(.focus-mode) .tactical-panel.expanded {
     height: calc((100vw - 4em) * 0.536 + var(--heading) + 1.4em);
   }
-  .tactical-panel:not(.expanded) {
-    align-self: stretch;
-    height: auto;
-    justify-content: space-between;
-  }
   .small-feed .video-stage {
     margin: auto;
+  }
+  .event-feed ol {
+    max-height: 220px;
+  }
+  button.squad-row {
+    height: 46px;
+  }
+  /* Two lines: readings above, actions below. */
+  .operator-deck {
+    flex-wrap: wrap;
+    position: sticky;
+    bottom: 0;
+    z-index: 7;
+    box-shadow: 0 -1px 0 var(--edge);
+  }
+  .operator-deck > :is(.pilot-badge, .hud-vitals, .deck-note) {
+    height: 52px;
+  }
+  .operator-deck > .pilot-badge {
+    --h: 52px;
+    flex-basis: auto;
+  }
+  .deck-side {
+    display: contents;
+  }
+  .operator-deck .hud-vitals {
+    --u: 5.4px;
+  }
+  .deck-actions {
+    flex: 1 0 100%;
+    height: 44px;
+  }
+  .replay-strip {
+    height: var(--deck);
+    position: sticky;
+    bottom: 0;
+    z-index: 7;
+    box-shadow: 0 -1px 0 var(--edge);
   }
   .station-footer {
     min-height: 36px;
@@ -324,43 +250,25 @@
 }
 @media (max-width: 680px) {
   .operator-station:not(.focus-mode) {
-    --pad: 10px;
-    --gap: 9px;
-    --deck: 94px;
+    --heading: 44px;
   }
-  .operator-deck {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    grid-template-rows: 1fr 1fr;
-    padding: 0;
-  }
-  .operator-deck .event-preview {
-    grid-column: span 2;
-    padding-left: var(--pad);
-  }
-  .operator-deck .resources {
-    justify-content: space-around;
-    border: 0;
-  }
-  .operator-deck .resources small {
-    display: inline;
-  }
-  .operator-deck .resources span {
-    flex-direction: column;
-    align-items: center;
-    gap: 0.2em;
+  .view-switch button {
+    --h: 44px;
   }
   .station-actions .icon-btn,
-  .rail-title .icon-btn {
+  .rail-title .icon-btn,
+  .expanded .row-actions .icon-btn {
     width: 44px;
+    height: 44px;
+  }
+  .link-tile .small-button,
+  button:is(.orientation, .place-mark),
+  .roster-toggle button {
+    min-width: 44px;
     height: 44px;
   }
   .rail-title .icon-btn {
     margin-right: -0.8em;
-  }
-  button.command-trigger {
-    min-width: 11em;
-    --cut: 10px;
   }
   .replay-strip {
     display: grid;
@@ -476,23 +384,24 @@
   }
 }
 @media (max-width: 560px) {
-  .operator-station:not(.focus-mode) {
-    --bar: 90px;
-    --strip: 74px;
+  .view-switch button {
+    padding-inline: 0.7em;
   }
-  .station-brand {
-    font-size: 1.36em;
+  /* The dot tells the link state, and the menu behind it names the source. */
+  .source-badge {
+    height: 44px;
   }
-  .station-brand em,
-  .team-plate {
+  .source-badge span {
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+  }
+  .station-actions .icon-btn:nth-of-type(n + 3):not(:last-child) {
     display: none;
   }
-  button.source-badge {
-    gap: 0.42em;
-    padding: 0.4em 0.55em;
-  }
   .match-strip {
-    --clock: 124px;
+    --clock: 104px;
+    min-width: 0;
   }
   .score-team {
     grid-template-columns: minmax(0, 1fr) calc(var(--row) * 0.9);
@@ -501,123 +410,67 @@
   .score-team.blue {
     margin-inline: 3px 0;
   }
+  .team-plate {
+    display: none;
+  }
   .score-second {
     grid-column: 1 / -1;
   }
-  .red .base-gauge {
-    clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% 100%, 0 100%);
-  }
-  .blue .base-gauge {
-    clip-path: polygon(var(--cut) 0, 100% 0, 100% 100%, 0 100%);
-  }
-  .red .score-second {
+  .red :is(.base-gauge, .score-second) {
     margin-left: 0;
     clip-path: polygon(0 0, calc(100% - var(--cut2)) 0, 100% 100%, 0 100%);
   }
-  .blue .score-second {
+  .blue :is(.base-gauge, .score-second) {
     margin-right: 0;
     clip-path: polygon(var(--cut2) 0, 100% 0, 100% 100%, 0 100%);
-  }
-  .base-gauge > b {
-    font-size: calc(var(--row) * 0.56);
   }
   .base-gauge > span {
     font-size: 0.82em;
   }
   .base-gauge,
   .score-second {
-    padding-inline: 0.7em 0.9em;
+    padding-inline: 0.5em 0.9em;
+    gap: 0.3em;
   }
   .blue :is(.base-gauge, .score-second) {
-    padding-inline: 0.9em 0.7em;
-  }
-  .score-second {
-    gap: 0.5em;
+    padding-inline: 0.9em 0.5em;
   }
   .outpost-gauge {
-    justify-content: flex-start;
     gap: 0.35em;
   }
+  .outpost-gauge > i,
   .team-points > span,
   .clock-block .phase > b {
     display: none;
   }
   .operator-station:not(.focus-mode) .station-workspace,
-  .operator-station.layout-map:not(.focus-mode) .station-workspace,
-  .operator-station.layout-standby:not(.focus-mode) .station-workspace {
+  .operator-station.layout-replay:not(.focus-mode) .station-workspace {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: none;
     grid-auto-rows: auto;
-    grid-template-areas: "feed" "map" "squad";
-  }
-  .operator-station.layout-map:not(.focus-mode) .station-workspace {
-    grid-template-areas: "map" "feed" "squad";
-  }
-  .operator-station.layout-standby:not(.focus-mode) .station-workspace {
-    grid-template-areas: "map" "unit" "feed" "squad" "log";
-  }
-  .operator-station.layout-standby[data-source="camera"]:not(.focus-mode) .station-workspace,
-  .operator-station.layout-map.no-picture:not(.focus-mode) .station-workspace {
-    grid-template-rows: none;
-    grid-template-areas: "map" "feed" "squad" "log";
+    grid-template-areas: "main" "tile" "squad" "log";
   }
   .operator-station.layout-replay:not(.focus-mode) .station-workspace {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: "map" "log" "squad";
-    grid-template-rows: auto 224px 236px;
+    grid-template-areas: "main" "log" "squad";
+    grid-template-rows: auto 224px auto;
   }
-  .unit-console {
-    --tall: 62px;
-    flex-wrap: wrap;
-    height: auto;
+  .base-gauge svg,
+  .pilot-badge > span:not(.portrait),
+  .operator-deck .hud-heat .track {
+    display: none;
   }
-  .unit-console .hud-vitals {
-    --u: 8.5px;
-    flex: 1 0 100%;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    align-items: end;
-    gap: 0.5em 1.8em;
-    padding: 0.4em 0.9em 0.9em;
-  }
-  .unit-console .hud-ammo {
-    order: -1;
-    padding-bottom: 0;
-    justify-content: space-between;
-  }
-  .unit-console .hud-life {
-    order: -2;
-  }
-  button.squad-row {
-    min-height: 46px;
-  }
-  .operator-deck,
-  .replay-strip {
-    position: sticky;
-    bottom: 0;
-    z-index: 7;
-    box-shadow: 0 -1px 0 var(--edge);
+  .operator-deck .hud-vitals {
+    font-size: 11px;
+    gap: 9px;
+    padding: 0 8px;
   }
   .operator-station.focus-mode {
     min-height: 0;
   }
 }
 @media (max-width: 390px) {
-  .station-brand strong {
+  .orientation span {
     display: none;
-  }
-  .view-switch button {
-    padding-inline: 0.35em;
-  }
-  .match-strip {
-    --clock: 112px;
-  }
-  .operator-deck button {
-    gap: 0.38em;
-    padding-inline: 0.61em;
-  }
-  button.command-trigger {
-    min-width: 9em;
   }
   .station-dialog .settings-grid {
     grid-template-columns: 1fr;
@@ -633,12 +486,5 @@
   }
   .slider-list input {
     min-width: 0;
-  }
-}
-@media (max-width: 345px) {
-  .station-brand .brand-symbol,
-  .station-actions .sound-btn,
-  .resources .rune-state {
-    display: none;
   }
 }

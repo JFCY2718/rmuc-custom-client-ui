@@ -4,12 +4,6 @@
   --review-border: var(--edge);
 }
 
-.command-layout[data-competition="real"] {
-  --review-accent: var(--signal);
-  --review-panel: var(--warn-floor);
-  --review-border: #6a5628;
-}
-
 .command-layout[data-competition] .mini-flag,
 .command-layout[data-competition] .command-context {
   background: var(--review-panel);
@@ -19,6 +13,13 @@
 .command-layout[data-competition] .command-context {
   border-left: 3px solid var(--review-accent);
   padding-block: 0.72em;
+}
+/* As over the picture: a line and the label say that a real robot will act, the buttons stay white. */
+.command-layout[data-competition="real"] .command-context {
+  border-left-color: var(--signal);
+}
+.command-layout[data-competition="real"] .mini-flag {
+  color: var(--signal);
 }
 
 .command-layout[data-competition] .command-context svg.lucide {
@@ -100,7 +101,6 @@
 .competition-review dd {
   margin: 0;
   overflow-wrap: anywhere;
-  font-family: Consolas, Menlo, "Microsoft YaHei UI", monospace;
 }
 
 .competition-review .inline-actions {
@@ -141,11 +141,11 @@
 }
 .match-receipt b {
   font-weight: 600;
-  color: var(--pilot);
+  color: var(--text);
 }
 .match-receipt[data-result="unknown"] b {
   color: var(--signal);
 }
 .match-receipt[data-result="pending"] b {
-  color: var(--signal);
+  color: var(--muted);
 }

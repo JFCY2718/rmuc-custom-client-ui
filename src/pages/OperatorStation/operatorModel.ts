@@ -1,4 +1,4 @@
-import type { RobotId, MatchPhase } from "../../state/game/gameState";
+import type { GameEvent, RobotId, MatchPhase } from "../../state/game/gameState";
 
 export const ROBOT_ROLES: { id: RobotId; number: string; name: string; icon: string }[] = [
   { id: "hero", number: "01", name: "英雄", icon: "hero" },
@@ -25,11 +25,13 @@ export function matchClock(seconds: number): string {
   const safe = Number.isFinite(seconds) ? Math.max(0, Math.floor(seconds)) : 0;
   return `${String(Math.floor(safe / 60)).padStart(2, "0")}:${String(safe % 60).padStart(2, "0")}`;
 }
-/** Elapsed match time when the origin is known, otherwise the local time of day. */
-export function eventClock(timestamp: number, origin?: number): string {
-  return origin !== undefined
-    ? matchClock((timestamp - origin) / 1000)
-    : new Date(timestamp).toLocaleTimeString("zh-CN", { hour12: false });
+/** With an origin, the elapsed time a replay slider shows. Live, the remaining time the match
+ * clock showed at that moment, or the time of day outside a running match. */
+export function eventClock(event: Pick<GameEvent, "timestamp" | "clock">, origin?: number): string {
+  if (origin !== undefined) return matchClock((event.timestamp - origin) / 1000);
+  return event.clock !== undefined
+    ? matchClock(event.clock)
+    : new Date(event.timestamp).toLocaleTimeString("zh-CN", { hour12: false });
 }
 // Adapted from RM26_Client TacticalRadarMap.qml's normalized mirrored view.
 // See src/assets/rm26/LICENSE.txt and NOTICE.md. Coordinates remain 0..100 here.
