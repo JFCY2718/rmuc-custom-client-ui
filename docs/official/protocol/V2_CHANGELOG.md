@@ -167,4 +167,3 @@ V2.0.0 changelog 未提及以下消息的字段变更，**推断字段定义与 
 ---
 
 **生成时间**: 2026-08-30  
-**生成工具**: Claude Opus 5 + Python YAML parser

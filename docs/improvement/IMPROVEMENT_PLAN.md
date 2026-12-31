@@ -364,5 +364,4 @@ MQTT Server → Protobuf Decoder → Normalizer → Zustand Store → React Comp
 
 ---
 
-**生成工具**: Claude Opus 5  
 **更新频率**: 每周日更新进度

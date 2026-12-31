@@ -259,5 +259,4 @@ git push origin main
 ---
 
 **生成时间**: 2026-08-30  
-**完成者**: Claude Opus 5 (1M context)  
 **下次更新**: 完成 GameStatus V2 Normalizer 后
