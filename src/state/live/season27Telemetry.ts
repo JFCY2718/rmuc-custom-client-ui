@@ -101,9 +101,9 @@ export function numeric(d: Record<string, unknown> | undefined, key: string) {
   return typeof v === "number" && Number.isFinite(v) ? v : undefined;
 }
 function robotName(id: number) {
-  return NAMES[id % 100] && id > 0 && id < 200
-    ? (id > 100 ? "蓝方" : "红方") + NAMES[id % 100]
-    : "未知单位";
+  const name = id > 0 && id < 200 ? NAMES[id % 100] : undefined;
+  if (!name) return "未知单位";
+  return (id > 100 ? "蓝方" : "红方") + (/^\d/.test(name) ? " " : "") + name;
 }
 export function describeEvent(
   data: Record<string, unknown>
@@ -134,7 +134,7 @@ export function describeEvent(
       break;
     case 3:
       text =
-        "大能量机关 · " +
+        "大能量机关 " +
         (Number.isFinite(a) ? a : "—") +
         " 臂，平均 " +
         (Number.isFinite(b) ? b : "—") +
@@ -145,13 +145,13 @@ export function describeEvent(
       break;
     case 5:
     case 6:
-      text = (id === 5 ? "R" : "B") + " 前哨阵地 · " + (control[a] || "控制状态变化");
+      text = (id === 5 ? "红方" : "蓝方") + "前哨阵地 · " + (control[a] || "控制状态变化");
       break;
     case 7:
     case 8:
       text =
-        (id === 7 ? "R" : "B") +
-        " 基地阵地 · " +
+        (id === 7 ? "红方" : "蓝方") +
+        "基地阵地 · " +
         (a === 1
           ? (id === 7 ? "红方" : "蓝方") + "完全控制"
           : a === 2
@@ -260,7 +260,12 @@ export function applySeason27Message(
         : identity;
   const round =
     topic === "GameStatus" && mismatch === undefined ? number("current_round") : undefined;
-  const newRound = round !== undefined && prior?.roundId !== undefined && round !== prior.roundId;
+  const stage = topic === "GameStatus" ? (number("current_stage") ?? 0) : 0;
+  // A replayed round keeps its number, but goes back to preparation.
+  const replayed =
+    stage > 0 && stage < 4 && Number(prior?.packets.GameStatus?.data.current_stage) >= 4;
+  const newRound =
+    round !== undefined && prior?.roundId !== undefined && (round !== prior.roundId || replayed);
   const identityChanged = mismatch !== prior?.identityMismatch;
   if (newRound || (identityChanged && mismatch === undefined)) previous = emptyTelemetry(config);
   const projection = mismatch === undefined ? previous.field : undefined;
@@ -304,8 +309,12 @@ export function applySeason27Message(
   };
   const event = (item: Pick<GameEvent, "level" | "text"> | null) => {
     if (!item || game.events.some((e) => e.text === item.text && at - e.timestamp < 600)) return;
+    const clock =
+      field.packets.GameStatus?.data.current_stage === 4 && at - (seen.clock ?? -Infinity) < 1500
+        ? game.match.remainingSeconds
+        : undefined;
     game.events = [
-      { ...item, id: topic + "-" + at + "-" + field.lastSequence, timestamp: at },
+      { ...item, id: topic + "-" + at + "-" + field.lastSequence, timestamp: at, clock },
       ...game.events,
     ].slice(0, 128);
   };

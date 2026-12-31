@@ -90,6 +90,8 @@ let recordedData = false;
 let sequence = 0;
 let acknowledgement: ReturnType<typeof setTimeout> | undefined;
 const uncertainCommands = new Set<number>();
+// Commands whose reply is merely late on this same connection. It still settles them.
+const overdue = new Map<number, number>();
 export const useSimulatorStore = create<SimulatorState>((set, get) => {
   const history = new SessionHistory();
   let topics = new TopicMonitor();
@@ -101,6 +103,7 @@ export const useSimulatorStore = create<SimulatorState>((set, get) => {
     }));
   const invalidatePending = (reason: string) => {
     clearTimeout(acknowledgement);
+    overdue.clear();
     for (const item of get().commands.filter((item) => item.pending)) {
       uncertainCommands.add(item.commandId);
       finishCommand(item.id, reason);
@@ -205,6 +208,7 @@ export const useSimulatorStore = create<SimulatorState>((set, get) => {
     acknowledgement = setTimeout(() => {
       if (client !== active || get().sessionId !== sessionId) return;
       uncertainCommands.add(commandId);
+      overdue.set(commandId, id);
       finishCommand(id, "回执超时，执行结果未知");
     }, 5000);
     try {
@@ -310,6 +314,7 @@ export const useSimulatorStore = create<SimulatorState>((set, get) => {
         /* Optional preference persistence. */
       }
       uncertainCommands.clear();
+      overdue.clear();
       clearTimeout(acknowledgement);
       sentAt.clear();
       const epoch = ++transportEpoch;
@@ -335,7 +340,14 @@ export const useSimulatorStore = create<SimulatorState>((set, get) => {
             if (client !== active || transportEpoch !== epoch || get().status !== "connected")
               return;
             try {
-              const previous = get().telemetry;
+              const stored = get().telemetry;
+              // After the system clock is set back, every new packet looks late and the old
+              // readings look fresh. Start over instead.
+              const previous =
+                Date.now() < stored.game.updatedAt - 2000 &&
+                stored.field?.identityMismatch === undefined
+                  ? emptyTelemetry(settings)
+                  : stored;
               const { decoded, next } = applyPacket(
                 previous,
                 settings,
@@ -360,14 +372,19 @@ export const useSimulatorStore = create<SimulatorState>((set, get) => {
                 return;
               }
               if (topic === "SentryCtrlResult") {
+                const late = overdue.get(Number(decoded.command_id));
                 const pending = get().commands.find(
                   (item) =>
-                    item.pending &&
+                    (item.pending || item.id === late) &&
                     item.commandId === decoded.command_id &&
                     message.receivedAt >= item.at
                 );
                 if (pending && typeof decoded.result_code === "number") {
-                  clearTimeout(acknowledgement);
+                  if (pending.pending) clearTimeout(acknowledgement);
+                  else {
+                    overdue.delete(pending.commandId);
+                    uncertainCommands.delete(pending.commandId);
+                  }
                   finishCommand(
                     pending.id,
                     decoded.result_code === 0

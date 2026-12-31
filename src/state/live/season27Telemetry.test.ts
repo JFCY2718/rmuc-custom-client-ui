@@ -35,6 +35,16 @@ const radar = () =>
   }));
 
 describe("2027 projection correctness", () => {
+  it("stamps an event with the remaining time only while the match clock is running", () => {
+    const at = (stage: number, seconds: number, wait: number) => {
+      const data = { current_stage: stage, current_round: 1, stage_countdown_sec: seconds };
+      const state = push(emptyTelemetry(config), "GameStatus", data);
+      return push(state, "Event", { event_id: 11 }, 100 + wait).game.events[0];
+    };
+    expect(at(4, 231, 400)).toMatchObject({ timestamp: 500, clock: 231 });
+    expect(at(4, 231, 1500).clock).toBeUndefined();
+    expect(at(1, 90, 400).clock).toBeUndefined();
+  });
   it("maps blue ally/enemy bases and eight ground HP values while keeping fixed R/B outposts", () => {
     const state = push(
       emptyTelemetry(blue),
@@ -273,6 +283,23 @@ describe("2027 projection correctness", () => {
     expect(push(state, "GlobalLogisticsStatus", { remaining_economy: 100 }, 299)).toBe(state);
     expect(push(state, "RobotStaticStatus", { robot_id: 103 }, 299)).toBe(state);
     expect(() => push(state, "Event", {}, NaN)).toThrow();
+  });
+
+  it("clears a finished round when the same round number is played again", () => {
+    let state = push(
+      emptyTelemetry(config),
+      "GameStatus",
+      { current_round: 2, current_stage: 4 },
+      100
+    );
+    state = push(state, "Event", { event_id: 11 }, 150);
+    state = push(state, "GameStatus", { current_round: 2, current_stage: 5 }, 200);
+    expect(state.game.events).toHaveLength(1);
+    state = push(state, "GameStatus", { current_round: 2, current_stage: 1 }, 300);
+    expect(state.game.events).toEqual([]);
+    state = push(state, "Event", { event_id: 11 }, 350);
+    state = push(state, "GameStatus", { current_round: 2, current_stage: 3 }, 400);
+    expect(state.game.events).toHaveLength(1);
   });
 
   it("does not overwrite newer per-robot HP with older cross-topic global data", () => {

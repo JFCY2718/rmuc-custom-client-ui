@@ -258,8 +258,7 @@ describe("2027 competition command preview", () => {
       review("CommonCommand", { cmd_type: 6 }, frameAt(4, { seconds }));
     expect(heal(420).rows.join()).toContain("50 金币");
     expect(heal(419).rows.join()).toContain("51 金币");
-    expect(heal(419).binding).toEqual(heal(417).binding);
-    expect(heal(419).binding).not.toEqual(heal(416).binding);
+    expect(heal(419).binding).toEqual(heal(410).binding);
     expect(() =>
       review("CommonCommand", { cmd_type: 6 }, frameAt(4, { seconds: 416, economy: 51 }))
     ).toThrow("金币不足");

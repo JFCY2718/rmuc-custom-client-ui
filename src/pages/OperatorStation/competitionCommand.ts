@@ -239,6 +239,7 @@ function interventionFee(frame: StationFrame): Row {
   ];
 }
 
+const COST = "预计花费";
 function describeCommon(frame: StationFrame, p: Payload, rows: Row[]) {
   const t = Number(p.cmd_type);
   const amount = Number(p.param ?? 0);
@@ -272,7 +273,12 @@ function describeCommon(frame: StationFrame, p: Payload, rows: Row[]) {
   }
   if (estimate !== undefined && frame.economy !== undefined && estimate > frame.economy)
     throw new Error("当前金币不足。");
-  rows.push(["预计花费", estimate === undefined ? "以裁判系统结算为准" : estimate + " 金币"]);
+  rows.push([
+    COST,
+    estimate === undefined
+      ? "以裁判系统结算为准"
+      : estimate + " 金币" + (t === 6 ? "，每 3 秒涨 1 金币" : ""),
+  ]);
 }
 
 function describeMap(frame: StationFrame, p: Payload, rows: Row[], calibrated: boolean) {
@@ -411,7 +417,11 @@ export function reviewCommand(
     refereeClientId(frame.config),
     topic,
     hex(bytes),
-    rows,
+    // Remote healing gets dearer with the clock, by three coins at most before a review expires.
+    // Whether the team can pay is checked again on every review.
+    topic === "CommonCommand" && payload.cmd_type === 6
+      ? rows.filter(([name]) => name !== COST)
+      : rows,
     topic === "DartCommand" && [frame.dart?.target_id, frame.dart?.open, panel.dartSwitch],
     topic === "AssemblyCommand" &&
       payload.operation !== 2 && [

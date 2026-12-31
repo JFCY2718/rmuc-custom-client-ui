@@ -85,6 +85,8 @@ export type GameEvent = {
   timestamp: number;
   level: "info" | "warning" | "critical";
   text: string;
+  /** Remaining match seconds when it happened. Absent outside a running match. */
+  clock?: number;
 };
 
 export type GameState = {

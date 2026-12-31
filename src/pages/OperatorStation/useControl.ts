@@ -8,6 +8,7 @@ import {
 } from "react";
 import { createDriveInput } from "../../protocol/season27/driveInput";
 import type { ControlSession } from "../../state/live/controlSession";
+import { FRESH_FRAME_MS } from "../../platform/tauri/video/hevcDecoder";
 import type { VideoController } from "./stationModel";
 
 const idle = { status: undefined, problem: "" };
@@ -21,7 +22,8 @@ export function useControl(
   session: ControlSession | undefined,
   element: RefObject<HTMLElement | null>,
   video: VideoController,
-  conflict: boolean,
+  /** Why these readings cannot belong to the connected robot. Empty when they do. */
+  conflict: string,
   eligible: boolean,
   notify: (message: string) => void
 ) {
@@ -44,10 +46,9 @@ export function useControl(
     [session]
   );
   const driving = armed && !!status?.driving && lock === "active";
-  const cameraReady = video.status === "playing" && (video.stats.frameAgeMs ?? Infinity) < 350;
-  const blocked = conflict
-    ? "图传与遥测来源不符，请先断开不匹配的图传"
-    : problem || status?.armBlock || (!status ? "等待控制通道就绪" : "");
+  const cameraReady =
+    video.status === "playing" && (video.stats.frameAgeMs ?? Infinity) < FRESH_FRAME_MS;
+  const blocked = conflict || problem || status?.armBlock || (!status ? "等待控制通道就绪" : "");
   const driveBlock =
     blocked ||
     (!armed || !status?.keyboard
@@ -102,7 +103,7 @@ export function useControl(
       return;
     }
     const check = () => {
-      if (camera.current === binding && session.hasAuthority() && binding.age() >= 350)
+      if (camera.current === binding && session.hasAuthority() && binding.age() >= FRESH_FRAME_MS)
         emergency("图传超过 350 ms 未更新，接管已解除");
     };
     check();
@@ -120,7 +121,7 @@ export function useControl(
   ]);
   useLayoutEffect(() => {
     if (!session) return;
-    if (conflict && (armed || status?.armed)) emergency("图传来源已改变，接管已解除");
+    if (conflict && (armed || status?.armed)) emergency("接管已解除：" + conflict);
     else if (input.current && (!eligible || (lock === "active" && !driving))) {
       input.current.stop(
         problem || (!status?.driving && status?.reason) || "已离开作战画面，键鼠已停止"
@@ -149,7 +150,7 @@ export function useControl(
   const arm = async (keyboard: boolean, options: DrivePrefs, epoch: number) => {
     if (!session || conflict) throw new Error("请重新检查连接");
     const requireCamera = keyboard && options.vision === "camera";
-    if (requireCamera && (!cameraReady || video.currentFrameAge() >= 350))
+    if (requireCamera && (!cameraReady || video.currentFrameAge() >= FRESH_FRAME_MS))
       throw new Error("请先接入同源图传，或者确认使用独立画面");
     camera.current = requireCamera
       ? { session, id: video.sessionId, age: video.currentFrameAge }
@@ -163,7 +164,7 @@ export function useControl(
       if (driveBlock) notify(driveBlock);
       return;
     }
-    if (prefs.vision === "camera" && video.currentFrameAge() >= 350) {
+    if (prefs.vision === "camera" && video.currentFrameAge() >= FRESH_FRAME_MS) {
       notify("实时图传已过期");
       return;
     }
@@ -184,7 +185,7 @@ export function useControl(
           });
       },
       onFrame: (frame) => {
-        if (prefs.vision === "camera" && video.currentFrameAge() >= 350) {
+        if (prefs.vision === "camera" && video.currentFrameAge() >= FRESH_FRAME_MS) {
           emergency("图传超过 350 ms 未更新，接管已解除");
           return;
         }
@@ -216,6 +217,6 @@ export function useControl(
     arm,
     start,
     disarm: () => emergency(""),
-    conflict,
+    conflict: !!conflict,
   };
 }

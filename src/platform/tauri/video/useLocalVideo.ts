@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import {
   DEFAULT_HEVC_CODEC,
+  FRESH_FRAME_MS,
   VIDEO_STALE_MS,
   type RecoveryCode,
   type DropCode,
@@ -89,10 +90,13 @@ export function useLocalVideo() {
           fps: Math.round(((decoder.decoded - sample.current.frames) * 1000) / elapsed),
         };
       }
+      // One lost packet makes the decoder wait for the next keyframe. While the drawn picture
+      // is still fresh that is no interruption, and must not cost the operator the control.
+      const waiting = decoder.waiting && age >= FRESH_FRAME_MS;
       setStatus(
         decoder.stale
           ? "stalled"
-          : decoder.waiting
+          : waiting
             ? "waiting"
             : age > VIDEO_STALE_MS
               ? "stalled"

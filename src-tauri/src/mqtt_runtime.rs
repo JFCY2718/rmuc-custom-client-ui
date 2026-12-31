@@ -18,9 +18,10 @@ use std::time::Duration;
 use tokio::sync::{mpsc, Mutex, RwLock};
 use tokio::task::JoinHandle;
 
-const MAX_RECONNECT_ATTEMPTS: u32 = 10;
+// The peer is one cable away, so a long wait only costs match time. About ten minutes in all.
+const MAX_RECONNECT_ATTEMPTS: u32 = 300;
 const MIN_RECONNECT_DELAY_MS: u64 = 1000;
-const MAX_RECONNECT_DELAY_MS: u64 = 30000;
+const MAX_RECONNECT_DELAY_MS: u64 = 2000;
 const MAX_INBOUND_PAYLOAD_SIZE: usize = 1024 * 1024; // 1MB per message
 static CONNECTION_SEQUENCE: AtomicU64 = AtomicU64::new(1);
 
@@ -952,8 +953,8 @@ mod tests {
     #[test]
     fn test_reconnect_backoff_bounds() {
         assert_eq!(MIN_RECONNECT_DELAY_MS, 1000);
-        assert_eq!(MAX_RECONNECT_DELAY_MS, 30000);
-        assert_eq!(MAX_RECONNECT_ATTEMPTS, 10);
+        assert_eq!(MAX_RECONNECT_DELAY_MS, 2000);
+        assert_eq!(MAX_RECONNECT_ATTEMPTS, 300);
     }
 
     #[test]

@@ -159,3 +159,21 @@ it("coalesces concurrent stops and permits retry after a failed stop", async () 
     vi.mocked(invoke).mock.calls.filter(([command]) => command === "udp_video_stop")
   ).toHaveLength(2);
 });
+
+it("keeps the stream header of each source for a restarted receiver", async () => {
+  const header = { parameters: new Map(), dimensions: { width: 1920, height: 1080 } };
+  const receive = async (source: "simulator" | "referee", seen?: object) => {
+    vi.mocked(HevcDecoder.create).mockResolvedValueOnce({
+      close,
+      header: seen,
+    } as unknown as HevcDecoder);
+    const session = new LocalVideoSession();
+    await session.start({} as HTMLCanvasElement, "codec", source);
+    await session.stop();
+    return vi.mocked(HevcDecoder.create).mock.lastCall![2];
+  };
+  await receive("referee", header);
+  expect(await receive("simulator")).toBeUndefined();
+  expect(await receive("referee")).toBe(header);
+  expect(await receive("referee")).toBeUndefined();
+});

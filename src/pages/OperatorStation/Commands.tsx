@@ -21,6 +21,7 @@ import type { UplinkTopic } from "../../protocol/season27/wire";
 import { codec27 } from "../../state/live/recording";
 import { supplyCost, type TrainingChanges } from "../../state/live/training";
 import { dartHint, postureHint, logisticsAt } from "../../state/live/trainingMechanics";
+import { useLiveView } from "../../state/live/pacedStore";
 import { useSimulatorStore } from "../../state/live/useSimulatorStore";
 import {
   DART_TARGETS,
@@ -285,7 +286,7 @@ export function Commands({
   onTraining: Sender;
   onMap: () => void;
 }) {
-  const live = useSimulatorStore();
+  const live = useLiveView();
   const receipts = useSyncExternalStore(
     live.control?.subscribe ?? noListener,
     live.control?.history ?? noHistory
@@ -879,7 +880,8 @@ export function Commands({
           setPreparedAt(estimate ?? 0);
           return;
         }
-        if (topic === "CommonCommand" && estimate !== undefined && estimate > preparedAt)
+        const drift = build().cmd_type === 6 ? 3 : 0;
+        if (topic === "CommonCommand" && estimate !== undefined && estimate > preparedAt + drift)
           throw new Error("费用已变化，请重新核对");
       }
       setBusy(true);

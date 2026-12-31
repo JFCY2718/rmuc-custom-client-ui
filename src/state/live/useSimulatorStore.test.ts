@@ -353,7 +353,7 @@ it("uses actual monotonic intervals despite wall-clock jumps, including a final 
   region.remove();
 });
 
-it("matches acknowledgements once and blocks uncertain retries after timeout or auto-reconnect", async () => {
+it("blocks uncertain retries after a timeout, until the late reply or a reconnect decides", async () => {
   vi.useFakeTimers();
   const { transport, changed, packet } = await open();
   await useSimulatorStore.getState().send27("SentryCtrlCommand", { command_id: 8 });
@@ -361,8 +361,13 @@ it("matches acknowledgements once and blocks uncertain retries after timeout or 
   expect(useSimulatorStore.getState().commands[0].pending).toBe(true);
   await vi.advanceTimersByTimeAsync(5000);
   expect(useSimulatorStore.getState().commands[0].text).toContain("超时");
+  await expect(
+    useSimulatorStore.getState().send27("SentryCtrlCommand", { command_id: 8 })
+  ).rejects.toThrow("未知");
   packet("SentryCtrlResult", codec27.encode("SentryCtrlResult", { command_id: 8, result_code: 0 }));
-  expect(useSimulatorStore.getState().commands[0].text).toContain("超时");
+  expect(useSimulatorStore.getState().commands[0].text).toBe("模拟器确认成功");
+  await useSimulatorStore.getState().send27("SentryCtrlCommand", { command_id: 8 });
+  await vi.advanceTimersByTimeAsync(5000);
   changed(connection(false));
   changed(connection());
   await expect(
@@ -374,7 +379,23 @@ it("matches acknowledgements once and blocks uncertain retries after timeout or 
     pending: false,
     text: "模拟器确认成功",
   });
-  expect(transport.publish).toHaveBeenCalledTimes(2);
+  expect(transport.publish).toHaveBeenCalledTimes(3);
+});
+
+it("starts over when the system clock is set back instead of showing old readings as fresh", async () => {
+  vi.useFakeTimers();
+  vi.setSystemTime(100000);
+  const { packet } = await open();
+  const hp = (current_health: number) =>
+    packet("RobotDynamicStatus", codec27.encode("RobotDynamicStatus", { current_health }));
+  const read = () => useSimulatorStore.getState().telemetry.game.robots.infantry1.hp;
+  hp(128);
+  vi.setSystemTime(99000);
+  hp(127);
+  expect(read()).toBe(128);
+  vi.setSystemTime(40000);
+  hp(126);
+  expect(read()).toBe(126);
 });
 
 it("propagates a strict publish failure without leaking its late rejection into a later session", async () => {

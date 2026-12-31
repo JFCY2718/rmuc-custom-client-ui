@@ -370,7 +370,8 @@ export const PRESET_CONFIGS: Record<ConnectionProfile, MqttConfig> = {
     broker_host: "192.168.12.1",
     broker_port: 3333,
     client_id: "rmuc-client-lab",
-    keep_alive: 60,
+    // A dead link must show within seconds. The broker gives no notice when it loses power.
+    keep_alive: 10,
   },
   Competition: {
     profile: "Competition",

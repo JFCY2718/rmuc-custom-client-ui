@@ -1,6 +1,10 @@
 import { invoke } from "@tauri-apps/api/core";
-import { HevcDecoder } from "./hevcDecoder";
+import { HevcDecoder, type StreamHeader } from "./hevcDecoder";
 import { parseBinaryVideoFrame } from "./binaryVideoFrame";
+
+// The official client may send the parameter sets only once, when it first connects. A receiver
+// restarted by the operator would otherwise wait for them forever. Newer sets replace these.
+const headers = new Map<string, StreamHeader>();
 
 /** A session owns one receiver, one pull request and one decoder. */
 export class LocalVideoSession {
@@ -8,6 +12,7 @@ export class LocalVideoSession {
   error: string | null = null;
   private stopped = false;
   private ownsReceiver = false;
+  private source = "simulator";
   private startTask?: Promise<void>;
   private stopTask?: Promise<void>;
   private timer?: ReturnType<typeof setTimeout>;
@@ -27,8 +32,9 @@ export class LocalVideoSession {
     codec: string,
     source: "simulator" | "referee"
   ): Promise<void> {
+    this.source = source;
     try {
-      this.decoder = await HevcDecoder.create(canvas, codec);
+      this.decoder = await HevcDecoder.create(canvas, codec, headers.get(source));
       if (this.stopped) {
         this.decoder.close();
         return;
@@ -82,7 +88,12 @@ export class LocalVideoSession {
     this.stopped = true;
     clearTimeout(this.timer);
     await this.startTask?.catch(() => undefined);
-    this.decoder?.close();
+    if (this.decoder) {
+      const header = this.decoder.header;
+      if (header) headers.set(this.source, header);
+      else headers.delete(this.source);
+      this.decoder.close();
+    }
     if (this.ownsReceiver) {
       await invoke("udp_video_stop");
       this.ownsReceiver = false;

@@ -201,6 +201,15 @@ describe("HEVC decoder", () => {
     expect(chunk.type).toBe("key");
     expect([...chunk.data]).toEqual(key);
   });
+  it("hands its parameter sets to the next decoder, unless they only ever failed", async () => {
+    const first = await create();
+    first.push(frame(0, [...nal(32), ...sps, ...nal(34)]));
+    const next = await HevcDecoder.create(canvas, DEFAULT_HEVC_CODEC, first.header);
+    next.push(frame(7, nal(19)));
+    expect(FakeDecoder.latest.decode).toHaveBeenCalledTimes(1);
+    init.error(new DOMException("decode failed"));
+    expect(next.header).toBeUndefined();
+  });
   it("recreates a closed decoder after an asynchronous error and waits for real IRAP", async () => {
     const decoder = await create();
     decoder.push(frame(0));

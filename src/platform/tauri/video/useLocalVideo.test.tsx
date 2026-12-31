@@ -140,3 +140,23 @@ it("coalesces restart attempts while a failed session is still releasing its rec
   });
   expect(instances).toHaveLength(2);
 });
+it("does not report an interruption while the last picture is still fresh", async () => {
+  await act(async () => latest.start());
+  let age = 90;
+  Object.assign(instances[0], {
+    decoder: {
+      timings: new FrameTimings(),
+      decoded: 60,
+      checkStale: vi.fn(),
+      frameAgeMs: () => age,
+      waiting: true,
+      stale: false,
+    },
+  });
+  const sample = () => act(async () => void (await vi.advanceTimersByTimeAsync(250)));
+  await sample();
+  expect(latest.status).toBe("playing");
+  age = 400;
+  await sample();
+  expect(latest.status).toBe("waiting");
+});

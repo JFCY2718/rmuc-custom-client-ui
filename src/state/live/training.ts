@@ -177,7 +177,9 @@ function healthAt(at: number, changes: TrainingChanges, role: RobotId) {
     ? changes.revive?.paid || at >= 380000
       ? max
       : Math.round(max * 0.1)
-    : max - damage;
+    : at < TRAINING_EVENTS[0].timestamp
+      ? max
+      : max - damage;
   // If death occurs before the six seconds elapse, the payment is lost.
   return heals.reduce(
     (hp, heal) =>
@@ -513,7 +515,8 @@ export function trainingFrame(at: number, changes = INITIAL_TRAINING, role: Robo
       push(topic as DownlinkTopic, data);
   snap.game.events = [...changes.messages, ...TRAINING_EVENTS]
     .filter((e) => e.timestamp <= at)
-    .sort((a, b) => b.timestamp - a.timestamp);
+    .sort((a, b) => b.timestamp - a.timestamp)
+    .map((e) => ({ ...e, clock: ROUND_LENGTH / 1000 - Math.floor(e.timestamp / 1000) }));
   // The built-in training fixture has full squad information, unlike a single live feed.
   GROUND.forEach((r) => {
     const { max, limit: heat, level: lv } = profile(r, s, changes);

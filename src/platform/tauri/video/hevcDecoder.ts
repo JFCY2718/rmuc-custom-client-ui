@@ -7,6 +7,8 @@ export const MAX_DECODE_QUEUE = 4;
 export const MAX_ACCESS_UNIT_BYTES = 5 * 1024 * 1024;
 export const VIDEO_STALE_MS = 1500;
 export const MAX_FRAME_AGE_MS = 250;
+/** Driving by this picture needs a frame drawn within this time. */
+export const FRESH_FRAME_MS = 350;
 const MAX_PARAMETER_SET_BYTES = 64 * 1024;
 export type RecoveryCode =
   | "sequence-gap"
@@ -31,6 +33,12 @@ export interface CompressedVideoFrame {
   received_age_ms?: number;
   received_performance_ms?: number;
 }
+
+/** What a decoder must know before it can use a keyframe. */
+export type StreamHeader = {
+  parameters: ReadonlyMap<number, Uint8Array>;
+  dimensions: { width: number; height: number };
+};
 
 /** Read only the SPS prefix needed for the cropped image size (H.265 7.3.2.2.1).
  * The browser remains responsible for full HEVC syntax/bitstream validation.
@@ -202,19 +210,27 @@ export class HevcDecoder {
   height = 0;
   error: string | null = null;
 
-  static async create(canvas: HTMLCanvasElement, codec: string): Promise<HevcDecoder> {
+  static async create(
+    canvas: HTMLCanvasElement,
+    codec: string,
+    header?: StreamHeader
+  ): Promise<HevcDecoder> {
     if (typeof VideoDecoder === "undefined")
       throw new Error("当前运行环境没有 WebCodecs VideoDecoder");
     if (!/^(hev1|hvc1)\./.test(codec)) throw new Error("请输入 HEVC codec string");
     const config: VideoDecoderConfig = { codec, optimizeForLatency: true };
     const support = await VideoDecoder.isConfigSupported(config);
     if (!support.supported) throw new Error(`当前运行环境不支持 HEVC：${codec}`);
-    return new HevcDecoder(canvas, config);
+    return new HevcDecoder(canvas, config, header);
   }
 
-  constructor(canvas: HTMLCanvasElement, config: VideoDecoderConfig) {
+  constructor(canvas: HTMLCanvasElement, config: VideoDecoderConfig, header?: StreamHeader) {
     this.canvas = canvas;
     this.config = config;
+    if (header) {
+      this.parameters = new Map(header.parameters);
+      this.dimensions = header.dimensions;
+    }
     this.decoder = this.createDecoder();
     try {
       this.decoder.configure(config);
@@ -278,6 +294,14 @@ export class HevcDecoder {
 
   get parametersReady(): boolean {
     return [32, 33, 34].every((type) => this.parameters.has(type));
+  }
+
+  /** Worth keeping for the next decoder, unless this stream header only ever failed. */
+  get header(): StreamHeader | undefined {
+    const failed = !this.decoded && this.recoveryCounts["decoder-error"] > 0;
+    return this.parametersReady && this.dimensions && !failed
+      ? { parameters: new Map(this.parameters), dimensions: this.dimensions }
+      : undefined;
   }
 
   get queueSize(): number {

@@ -267,11 +267,16 @@ export function OperatorStation({ onDeveloper }: { onDeveloper: () => void }) {
   const mismatch = sourceMismatch(frame, video);
   const standby = view === "video" && !picture;
   const readyScreen = view === "video" && unit.id === live.config.robot;
+  const identityMismatch = frame.raw.field?.identityMismatch;
   const desk = useControl(
     live.control,
     root,
     video,
-    (receivingVideo && !matchesSource) || frame.raw.field?.identityMismatch !== undefined,
+    identityMismatch !== undefined
+      ? "收到的是 " + identityMismatch + " 号机体的数据，请核对阵营和编号"
+      : receivingVideo && !matchesSource
+        ? "图传与遥测来源不符，请先断开不匹配的图传"
+        : "",
     readyScreen && modal === null && matchMode,
     setNotice
   );

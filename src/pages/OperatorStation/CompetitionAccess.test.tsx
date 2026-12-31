@@ -180,6 +180,7 @@ describe("competition terminal consent", () => {
     expect(find(approve).disabled).toBe(true);
     await click(approve);
     expect(requests).toEqual([]);
+    expect(host.querySelector(".console-warn")!.textContent).toContain("104 号机体");
   });
   it("requires fresh consent after a vision switch, epoch change and settlement", async () => {
     await open();
