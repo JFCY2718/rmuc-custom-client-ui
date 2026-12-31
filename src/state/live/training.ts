@@ -128,7 +128,8 @@ function profile(role: RobotId, seconds: number, changes: TrainingChanges) {
       (changes.assembly?.completed.some((c) => c.level === 3 && seconds * 1000 >= c.start + 3000) ??
         false);
     return {
-      max: [400, 450, 500, 600, 600][tech],
+      // 600 only once the 42 mm launcher is installed (rule manual V1.1.0, 5.7.1).
+      max: armed ? 600 : [400, 450, 500, 500, 500][tech],
       power: 50,
       limit: armed ? 300 : 0,
       cooldown: armed ? 100 : 0,

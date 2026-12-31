@@ -45,14 +45,14 @@ const documents = {
     3412081,
   ],
   rules: [
-    "RoboMaster 2027 机甲大师超级对抗赛比赛规则手册V1.0.0（20261015）.pdf",
-    "9e2eed9295536c6fd547b62d634df1d5e70a2e1e2250e5dff3521d557e5d54be",
-    22455861,
+    "RoboMaster 2027 机甲大师超级对抗赛比赛规则手册V1.1.0（20261230）.pdf",
+    "26a7a7e45f324f680b781f5fc54a01257df4d9d6ba47cb48f54efdfa48cfc424",
+    22720084,
   ],
   building: [
-    "RoboMaster 2027 机甲大师高校系列赛机器人制作规范手册V1.0.0（20261015）.pdf",
-    "3287fe5f521f8801ce69632032ea17a9c8d8a099091558f58618cd7721154a3c",
-    18240763,
+    "RoboMaster 2027 机甲大师高校系列赛机器人制作规范手册V1.1.0（20261230）.pdf",
+    "95b3d3c5d426871b8d48a32109ddae11df0bf7279a14ebbc2064606afbaccb0b",
+    19808615,
   ],
   participant: [
     "RoboMaster 2027 机甲大师超级对抗赛参赛手册V1.1.0（20261217）.pdf",
