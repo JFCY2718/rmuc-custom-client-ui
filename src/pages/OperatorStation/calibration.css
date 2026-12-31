@@ -1,29 +1,29 @@
 .calibration-settings {
   min-width: 0;
-  color: #bdc8d6;
+  color: var(--muted);
 }
 .calibration-settings p {
   line-height: 1.65;
   overflow-wrap: anywhere;
 }
 .calibration-notice {
-  border-left: 3px solid #c9ae67;
+  border-left: 3px solid var(--signal);
   padding: 0.75em 1em;
-  background: #c9ae670c;
-  border-radius: 4px;
+  background: var(--warn-floor);
+  border-radius: var(--radius);
 }
 .calibration-notice b {
-  color: #e0c683;
+  color: var(--signal);
 }
 .calibration-thumbnail {
   position: relative;
   width: 100%;
   padding: 0;
   overflow: hidden;
-  border: 1px solid #455160;
-  border-radius: 6px;
+  border: 1px solid var(--edge);
+  border-radius: var(--radius);
   cursor: crosshair;
-  background: #111820;
+  background: var(--slab);
   outline-offset: 3px;
 }
 .calibration-thumbnail img {
@@ -46,13 +46,13 @@
   height: 1.8em;
   border-radius: 50%;
   font: 600 0.82em/1 sans-serif;
-  background: #c9f773;
-  color: #132313;
-  border: 1px solid #203421;
-  box-shadow: 0 0 0 2px #14201788;
+  background: var(--plate);
+  color: var(--on-plate);
+  border: 1px solid var(--edge);
+  box-shadow: 0 0 0 2px #0d1013b3;
 }
 .calibration-cursor {
-  color: #ffe2a5;
+  color: var(--signal);
   filter: drop-shadow(0 1px 2px #000);
 }
 .calibration-cursor svg {
@@ -61,7 +61,7 @@
 }
 .calibration-caption {
   font-size: 0.86em;
-  color: #9baaba;
+  color: var(--muted);
 }
 .calibration-inputs {
   margin: 1em 0;
@@ -73,9 +73,9 @@
 .calibration-import-preview {
   padding: 0.8em 1em;
   margin: 1em 0;
-  background: #c9ae6710;
-  border: 1px solid #8d7a4b;
-  border-radius: 6px;
+  background: var(--warn-floor);
+  border: 1px solid var(--quiet);
+  border-radius: var(--radius);
   overflow-wrap: anywhere;
 }
 .calibration-import-preview h4 {
@@ -96,11 +96,11 @@
   align-items: center;
   gap: 0.8em;
   padding: 0.7em 0;
-  border-bottom: 1px solid #303945;
+  border-bottom: 1px solid var(--edge);
   min-width: 0;
 }
 .calibration-points li > b {
-  color: #c9f773;
+  color: var(--text);
   width: 1.5em;
   flex: none;
   text-align: center;
@@ -113,7 +113,7 @@
 .calibration-points li small {
   display: block;
   margin-top: 0.3em;
-  color: #9baaba;
+  color: var(--muted);
 }
 .calibration-points li > button {
   flex: none;
@@ -124,19 +124,19 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.8em;
   padding: 0.9em;
-  background: #161e27;
-  border-radius: 5px;
+  background: var(--raised);
+  border-radius: var(--radius);
 }
 .calibration-errors > div {
   min-width: 0;
 }
 .calibration-errors dt {
-  color: #99a9ba;
+  color: var(--muted);
   font-size: 0.86em;
 }
 .calibration-errors dd {
   margin: 0.35em 0 0;
-  color: #e0e9f3;
+  color: var(--text);
   font-variant-numeric: tabular-nums;
   overflow-wrap: anywhere;
 }
@@ -149,12 +149,7 @@
   margin: 1em 0;
 }
 .station-dialog .calibration-enable input[type="checkbox"] {
-  width: 1.15em;
-  height: 1.15em;
-  min-height: 0;
-  flex: none;
   margin: 0.25em 0 0;
-  accent-color: #c9f773;
 }
 @media (max-width: 600px) {
   .calibration-backup-actions {

@@ -21,7 +21,7 @@ export const DEFAULT_DISPLAY: DisplayOptions = {
   vitals: true,
   opponents: true,
   sight: "range",
-  sightColor: COLORS[0],
+  sightColor: COLORS[1],
   offsetX: 0,
   offsetY: 0,
   size: 24,

@@ -1,11 +1,11 @@
 .video-exit {
   margin: auto;
-  border: 1px solid #37434b;
-  border-radius: 12px;
+  border: 1px solid var(--edge);
+  border-radius: 0;
   width: min(93vw, 590px);
   padding: 26px;
-  background: #151a20;
-  color: #fff;
+  background: var(--slab);
+  color: var(--text);
   box-shadow: 0 16px 50px #000a;
   font:
     14px/1.65 "Segoe UI",
@@ -13,8 +13,7 @@
     sans-serif;
 }
 .video-exit::backdrop {
-  background: #05080ac9;
-  backdrop-filter: blur(3px);
+  background: #070809c7;
 }
 .video-exit h2,
 .video-exit div,
@@ -29,10 +28,10 @@
 }
 .video-exit h2 svg,
 .video-exit p[role="status"] {
-  color: #c3ff55;
+  color: var(--text);
 }
 .video-exit p {
-  color: #c5d0dc;
+  color: var(--muted);
   margin-block: 0.8em;
 }
 .video-exit div {
@@ -42,26 +41,26 @@
 }
 .video-exit button {
   padding: 0.65em 0.95em;
-  border: 1px solid #3c4756;
-  border-radius: 6px;
-  background: #22282f;
+  border: 1px solid var(--edge);
+  border-radius: 0;
+  background: var(--raised);
   color: white;
   font: inherit;
   font-weight: 600;
   cursor: pointer;
 }
 .video-exit button:focus-visible {
-  outline: 2px solid #e2ff9a;
+  outline: 2px solid var(--plate);
   outline-offset: 3px;
 }
 .video-exit .export-before-close {
-  background: #c3ff55;
-  color: #101510;
+  background: var(--plate);
+  color: var(--on-plate);
 }
 .video-exit .discard-and-quit {
   background: transparent;
   border-color: transparent;
-  color: #ffaa9f;
+  color: var(--signal);
 }
 .video-exit button:disabled {
   opacity: 0.5;

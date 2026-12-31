@@ -1,14 +1,14 @@
 .operator-station[data-competition] {
-  --pilot: #58e3d1;
+  --pilot: var(--plate);
 }
 .operator-station[data-competition="real"] {
-  --pilot: #ffbd52;
+  --pilot: var(--signal);
 }
 .simulator-settings[data-profile="competition"] {
-  --channel-color: #ffbd52;
+  --channel-color: var(--signal);
 }
 .simulator-settings[data-profile="rehearsal"] {
-  --channel-color: #58e3d1;
+  --channel-color: var(--plate);
 }
 .simulator-settings:is([data-profile="competition"], [data-profile="rehearsal"]) .connection-hint {
   border-left-color: var(--channel-color);
@@ -23,7 +23,7 @@
   .simulator-settings:is([data-profile="competition"], [data-profile="rehearsal"])
   button.primary-action {
   background: var(--channel-color);
-  color: #0c1117;
+  color: var(--on-plate);
 }
 .operator-station[data-competition] .source-badge:not(.bad) {
   color: var(--pilot);
@@ -59,21 +59,22 @@ button.focus-drive:hover,
 }
 .operator-station[data-competition] .pilot-start:hover {
   background: var(--pilot);
-  color: #111;
+  color: var(--on-plate);
 }
 .focus-controls button.focus-drive {
   color: var(--pilot);
-  background: #10161be6;
+  background: #0d1013e6;
   border-color: var(--pilot);
 }
 .operator-station[data-competition] .panic-button {
-  color: #ff909b;
+  color: var(--signal);
 }
 .operator-station[data-driving] {
   outline: none;
 }
-.operator-station[data-driving] .main-video {
-  border-color: var(--pilot);
+.operator-station[data-driving] :is(.main-video:not(.link-tile), .unit-console) {
+  outline: 2px solid var(--pilot);
+  outline-offset: -2px;
 }
 .pilot-live {
   position: absolute;
@@ -88,14 +89,13 @@ button.focus-drive:hover,
   gap: 0.45em 1.1em;
   font-variant-numeric: tabular-nums;
   pointer-events: none;
-  color: #e3e8f0;
+  color: var(--text);
   background: rgba(6, 9, 13, 0.91);
   padding: 0.52em 0.9em;
-  border-radius: 4px;
+  border-radius: var(--radius);
   border-left: 3px solid var(--pilot);
   font-size: clamp(10px, 1.43cqw, 22px);
   font-weight: 600;
-  box-shadow: 0 2px 10px #0005;
 }
 .pilot-live span,
 .drive-scale span,
@@ -111,7 +111,7 @@ button.focus-drive:hover,
   color: var(--pilot);
 }
 .pilot-live span:last-child {
-  color: #ff96a1;
+  color: var(--signal);
 }
 .video-stage:has(.pilot-live) .cam-actions,
 .operator-station[data-driving] .command-trigger,
@@ -147,7 +147,7 @@ button.focus-drive:hover,
   font-family: var(--digits, inherit);
 }
 .drive-receipts[data-pending] b {
-  color: #ffae68;
+  color: var(--signal);
 }
 .input-deck .held-controls,
 .input-deck .held-buttons {
@@ -171,7 +171,7 @@ button.focus-drive:hover,
 .input-deck .held-controls kbd,
 .input-deck kbd.pressed {
   background: var(--pilot);
-  color: #091214;
+  color: var(--on-plate);
   border-color: var(--pilot);
 }
 @container (max-width: 670px) {
@@ -220,7 +220,7 @@ button.focus-drive:hover,
   height: 3.7em;
   background: color-mix(in srgb, var(--pilot) 10%, var(--floor));
   color: var(--pilot);
-  border-radius: 9px;
+  border-radius: var(--radius);
   border: 1px solid color-mix(in srgb, var(--pilot) 36%, var(--edge));
 }
 .match-console .terminal-sigil svg.lucide {
@@ -238,17 +238,17 @@ button.focus-drive:hover,
   margin-right: 0.6em;
 }
 .match-console .console-target strong.red {
-  color: #ff6878;
+  color: var(--signal);
 }
 .match-console .console-target strong.blue {
-  color: #68aeff;
+  color: var(--muted);
 }
 .match-console .auth-state {
   margin-left: auto;
-  color: #b9c2d0;
+  color: var(--muted);
   background: var(--raised);
   padding: 0.46em 0.7em;
-  border-radius: 6px;
+  border-radius: var(--radius);
   font-weight: 600;
   white-space: nowrap;
 }
@@ -258,9 +258,9 @@ button.focus-drive:hover,
 .match-metrics {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  background: #0a0e13;
+  background: var(--floor);
   border: 1px solid var(--edge);
-  border-radius: 8px;
+  border-radius: var(--radius);
   padding: 0.8em;
 }
 .match-metrics div {
@@ -273,7 +273,7 @@ button.focus-drive:hover,
 .match-metrics span,
 .match-console small {
   display: block;
-  color: #aeb8c6;
+  color: var(--muted);
   font-size: 0.9em;
   line-height: 1.58;
 }
@@ -292,7 +292,7 @@ button.focus-drive:hover,
   display: flex;
   align-items: center;
   gap: 0.55em;
-  color: #ffbd52;
+  color: var(--signal);
   line-height: 1.6;
 }
 .match-console .auth-choices {
@@ -301,8 +301,8 @@ button.focus-drive:hover,
   gap: 0.85em;
 }
 .match-console .auth-choices button {
-  border-radius: 8px;
-  border: 1px solid #39424d;
+  border-radius: var(--radius);
+  border: 1px solid var(--edge);
   background: var(--raised);
   justify-content: flex-start;
   gap: 0.95em;
@@ -327,9 +327,9 @@ button.focus-drive:hover,
 }
 .match-console .drive-mode {
   padding: 1em;
-  background: #0e1217;
+  background: var(--floor);
   border: 1px solid var(--edge);
-  border-radius: 8px;
+  border-radius: var(--radius);
   display: grid;
   gap: 0.65em;
 }
@@ -343,19 +343,17 @@ button.focus-drive:hover,
 .vision-row span,
 .drive-scale span {
   min-width: 8em;
-  color: #c6cfd9;
+  color: var(--muted);
   font-weight: 600;
 }
 .match-console .vision-row button {
-  border: 1px solid #3b424e;
+  border: 1px solid var(--edge);
   padding: 0.32em 0.85em;
-  border-radius: 6px;
+  border-radius: var(--radius);
   font-weight: 600;
 }
 .match-console label.drive-scale input {
-  padding: 0;
   flex: 1;
-  accent-color: var(--pilot);
   min-width: 7em;
 }
 .match-console .drive-scale output {
@@ -374,18 +372,10 @@ button.focus-drive:hover,
   cursor: pointer;
   font-size: 1em;
   line-height: 1.6;
-  color: #e1e7ef;
+  color: var(--text);
 }
 .station-dialog .confirm-mission input[type="checkbox"] {
-  appearance: auto;
-  flex: none;
-  width: 1.23em;
-  height: 1.23em;
-  min-height: 0;
   margin: 0.15em 0 0;
-  padding: 0;
-  accent-color: var(--pilot);
-  cursor: pointer;
 }
 .match-console .console-foot,
 .match-console .auth-details {
@@ -405,22 +395,22 @@ button.focus-drive:hover,
 .match-console .primary-action,
 .match-console .stop-permission {
   min-height: 3.1em;
-  border-radius: 7px;
+  border-radius: var(--radius);
   background: var(--pilot);
-  color: #081310;
+  color: var(--on-plate);
 }
 .match-console .primary-action:hover:not(:disabled) {
   background: var(--pilot);
   filter: brightness(1.15);
 }
 .match-console .stop-permission {
-  background: #ff6777;
-  color: #1c0c0e;
+  background: var(--signal);
+  color: var(--on-plate);
   padding: 0 0.95em;
   font-weight: 700;
 }
 .match-console .auth-details {
-  color: #dbe3ed;
+  color: var(--text);
   line-height: 2;
 }
 .station-dialog.control .match-console p {

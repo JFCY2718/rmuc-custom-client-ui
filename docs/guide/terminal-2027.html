@@ -16,8 +16,8 @@
         --edge: #2a333e;
         --muted: #acb9c9;
         --fg: #eff3f7;
-        --lime: #bffc55;
-        --gold: #ffc259;
+        --accent: #9cc0f2;
+        --gold: #edb23c;
         --gap: clamp(18px, 3vw, 42px);
         font:
           16px/1.82 "Segoe UI",
@@ -37,7 +37,7 @@
         margin: 0;
       }
       a {
-        color: var(--lime);
+        color: var(--accent);
         text-underline-offset: 0.25em;
         text-decoration-thickness: 1px;
       }
@@ -46,7 +46,7 @@
       }
       a:focus-visible,
       summary:focus-visible {
-        outline: 2px solid var(--lime);
+        outline: 2px solid var(--accent);
         outline-offset: 5px;
       }
       header {
@@ -82,12 +82,12 @@
       }
       .brand svg {
         width: 2.4rem;
-        fill: var(--lime);
+        fill: var(--accent);
       }
       .brand b,
       .small {
         font-size: 0.82rem;
-        color: var(--lime);
+        color: var(--accent);
         letter-spacing: 0.08em;
       }
       .brand b {
@@ -126,7 +126,7 @@
       }
       nav a:hover,
       nav a:focus-visible {
-        color: var(--lime);
+        color: var(--accent);
         background: #172018;
         text-decoration: none;
       }
@@ -147,7 +147,7 @@
       nav .lab {
         border: 1px solid var(--edge);
         margin-top: 0.8rem;
-        color: var(--lime);
+        color: var(--accent);
         justify-content: space-between;
       }
       main {
@@ -180,7 +180,7 @@
         font:
           italic 700 1.24rem/1 Consolas,
           monospace;
-        color: var(--lime);
+        color: var(--accent);
       }
       h3 {
         font-size: 1.12rem;
@@ -209,7 +209,7 @@
         border-top: 1px solid var(--edge);
       }
       .section:target h2 i {
-        border-bottom: 3px solid var(--lime);
+        border-bottom: 3px solid var(--accent);
         padding-bottom: 0.38rem;
       }
       figure {
@@ -263,7 +263,7 @@
         margin: 0.4rem 0;
       }
       li::marker {
-        color: var(--lime);
+        color: var(--accent);
         font-weight: bold;
       }
       .grid {
@@ -282,7 +282,7 @@
         font-size: 0.96rem;
       }
       .info {
-        border-left: 3px solid var(--lime);
+        border-left: 3px solid var(--accent);
         background: #161e15;
         padding: 0.95rem 1.27rem;
         margin: 1.15rem 0;
@@ -319,7 +319,7 @@
         cursor: pointer;
       }
       summary::marker {
-        color: var(--lime);
+        color: var(--accent);
       }
       details p {
         margin: 0.7rem 1rem 0;
@@ -408,7 +408,7 @@
           --bg: white;
           --fg: #121512;
           --muted: #343b40;
-          --lime: #365203;
+          --accent: #1c4688;
           --panel: #f5f6f2;
           --edge: #ccd0ca;
           font-size: 10.5pt;
@@ -487,14 +487,14 @@
         <figure>
           <a href="../images/operator-2027.png" target="_blank" rel="noopener"
             ><img
-              alt="离线作战视图中，顶部是比分与比赛计时，中央为准星，右侧是地图和机体栏。"
+              alt="离线作战视图中，顶部是比分与比赛计时，中央是战术地图和当前机体读数，右侧是图传状态、机体栏和近期事件。"
               src="../images/operator-2027.png"
               width="1600"
               height="900"
           /></a>
           <figcaption>
             离线演练 · 右上角切换开局、前哨争夺、步兵复活和最后 31
-            秒。画面为静态示意。点击本指南中的截图可看大图。
+            秒。图传连上后，中央自动换成实时画面，地图移到右侧。点击本指南中的截图可看大图。
           </figcaption>
         </figure>
         <div class="grid">
@@ -708,7 +708,7 @@
                 alt="红方视角的战术地图、己方方向和对方位置"
             /></a>
             <figcaption>
-              地图为重绘示意。己方使用圆点，对方使用菱形，当前机体使用荧光色。地图轮廓不能代替实测。
+              地图为重绘示意。己方使用圆点，对方使用菱形，当前机体为白底圆点。地图轮廓不能代替实测。
             </figcaption>
           </figure>
           <h3>把实测坐标投到地图上</h3>

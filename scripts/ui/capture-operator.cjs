@@ -28,7 +28,7 @@ const { mkdir } = require("node:fs/promises");
     };
     await mkdir("docs/images", { recursive: true });
     await page.goto(url.href, { waitUntil: "networkidle" });
-    await page.locator(".training-shot").evaluate((img) => img.decode());
+    await page.locator(".field-art").evaluate((img) => img.decode());
     await page.mouse.move(0, 0);
     await capture("operator");
     await click("战术地图");

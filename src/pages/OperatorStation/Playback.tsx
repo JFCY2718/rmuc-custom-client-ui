@@ -6,6 +6,7 @@ import { readTextFile } from "../../utils/fileTransfer";
 import { MAX_RECORDING_SIZE, prepareReplay, type Replay } from "../../state/live/recording";
 import { EventList } from "./Details";
 import { matchClock } from "./operatorModel";
+import { Slider } from "./Slider";
 import { TRAINING_EVENTS, ROUND_LENGTH } from "../../state/live/training";
 export function ReplayStrip({
   control,
@@ -58,8 +59,7 @@ export function ReplayStrip({
                 />
               ))}
         </div>
-        <input
-          type="range"
+        <Slider
           aria-label="复盘时间"
           value={Math.round(position)}
           min={0}
@@ -167,10 +167,7 @@ export function Timeline({
   return (
     <section className="station-panel replay-log" aria-label="复盘事件">
       <header className="rail-title">
-        <h2>
-          <History />
-          事件时间线
-        </h2>
+        <h2>事件时间线</h2>
         {showHistory && (
           <button
             className="icon-btn"

@@ -5,8 +5,7 @@
   width: min(23%, 190px);
   z-index: 4;
   pointer-events: none;
-  color: #fff;
-  text-shadow: 0 1px 3px #000;
+  color: var(--text);
   font-variant-numeric: tabular-nums;
 }
 .byte-hud > div {
@@ -16,9 +15,9 @@
   gap: 0.6rem;
   margin-bottom: 0.35rem;
   padding: 0.35rem 0.55rem;
-  background: rgba(7, 16, 22, 0.72);
-  border-right: 2px solid rgba(114, 219, 202, 0.65);
-  border-radius: 3px;
+  background: #0d1013c7;
+  border-right: 2px solid var(--quiet);
+  border-radius: var(--radius);
 }
 .byte-hud span {
   overflow: hidden;
@@ -37,20 +36,20 @@
   opacity: 0.8;
 }
 .byte-hud > .byte-alarm {
-  border-color: #ffaf47;
-  background: rgba(91, 39, 10, 0.82);
-  color: #ffcf87;
+  border-color: var(--signal);
+  background: var(--warn-floor);
+  color: var(--signal);
 }
 .byte-settings .byte-field {
-  border: 1px solid var(--line, #ffffff21);
-  border-radius: 7px;
+  border: 1px solid var(--edge);
+  border-radius: var(--radius);
   padding: 0.65rem 0.75rem;
   margin: 0.8rem 0;
   min-width: 0;
 }
 .byte-field legend {
   font-size: 0.76rem;
-  color: var(--muted, #aab7bc);
+  color: var(--muted, var(--muted));
   padding: 0 0.25rem;
 }
 .byte-field label {
@@ -88,9 +87,9 @@
   max-height: 10rem;
   overflow: auto;
   padding: 0.75rem;
-  border: 1px solid #ffffff21;
-  background: #0003;
-  border-radius: 5px;
+  border: 1px solid var(--quiet);
+  background: var(--floor);
+  border-radius: var(--radius);
   white-space: pre-wrap;
   overflow-wrap: anywhere;
   font-size: 0.75rem;
@@ -106,10 +105,10 @@
   display: flex;
   justify-content: space-between;
   gap: 0.4rem;
-  background: #ffffff07;
+  background: var(--floor);
   padding: 0.5rem;
   font-size: 0.8rem;
-  border-radius: 4px;
+  border-radius: var(--radius);
 }
 .byte-preview dt {
   overflow: hidden;
@@ -122,12 +121,12 @@
   white-space: nowrap;
 }
 .byte-preview .byte-alarm {
-  color: #ffbf72;
-  background: #a855111f;
+  color: var(--signal);
+  background: var(--warn-floor);
 }
 .byte-empty {
-  border: 1px dashed #ffffff24;
-  border-radius: 5px;
+  border: 1px dashed var(--quiet);
+  border-radius: var(--radius);
   padding: 0.8rem;
 }
 .main-video.small-feed .byte-hud {

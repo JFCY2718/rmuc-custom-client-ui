@@ -25,6 +25,12 @@ export function matchClock(seconds: number): string {
   const safe = Number.isFinite(seconds) ? Math.max(0, Math.floor(seconds)) : 0;
   return `${String(Math.floor(safe / 60)).padStart(2, "0")}:${String(safe % 60).padStart(2, "0")}`;
 }
+/** Elapsed match time when the origin is known, otherwise the local time of day. */
+export function eventClock(timestamp: number, origin?: number): string {
+  return origin !== undefined
+    ? matchClock((timestamp - origin) / 1000)
+    : new Date(timestamp).toLocaleTimeString("zh-CN", { hour12: false });
+}
 // Adapted from RM26_Client TacticalRadarMap.qml's normalized mirrored view.
 // See src/assets/rm26/LICENSE.txt and NOTICE.md. Coordinates remain 0..100 here.
 export function mapPoint(x: number, y: number, mirrored: boolean) {
@@ -33,10 +39,13 @@ export function mapPoint(x: number, y: number, mirrored: boolean) {
 }
 /** Keep fixed objectives anchored. Only move their text if moving units
  * occupy the caption area on the expanded map. Inputs are screen percentages. */
-export function objectiveCaption(x: number, points: { x: number; y: number }[]) {
-  const near = points.filter((p) => Math.abs(p.x - x) <= 6);
-  if (!near.some((p) => p.y >= 51 && p.y <= 64)) return "below";
-  return near.some((p) => p.y >= 36 && p.y <= 49) ? "hidden" : "above";
+export function objectiveCaption(
+  pin: { x: number; y: number },
+  points: { x: number; y: number }[]
+): "below" | "above" | "hidden" {
+  const near = points.filter((p) => Math.abs(p.x - pin.x) <= 6).map((p) => p.y - pin.y);
+  if (!near.some((dy) => dy >= 1 && dy <= 14)) return "below";
+  return near.some((dy) => dy >= -14 && dy <= -1) ? "hidden" : "above";
 }
 export function isEditing(target: EventTarget | null): boolean {
   return (

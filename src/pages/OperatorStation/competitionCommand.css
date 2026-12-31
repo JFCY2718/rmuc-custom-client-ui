@@ -1,13 +1,13 @@
 .command-layout[data-competition] {
-  --review-accent: var(--lime);
-  --review-panel: #1b241a;
-  --review-border: #45553a;
+  --review-accent: var(--plate);
+  --review-panel: var(--raised);
+  --review-border: var(--edge);
 }
 
 .command-layout[data-competition="real"] {
-  --review-accent: #ffc271;
-  --review-panel: #292116;
-  --review-border: #675033;
+  --review-accent: var(--signal);
+  --review-panel: var(--warn-floor);
+  --review-border: #6a5628;
 }
 
 .command-layout[data-competition] .mini-flag,
@@ -51,7 +51,7 @@
 .competition-review {
   border: 1px solid var(--review-border);
   background: var(--review-panel);
-  border-radius: 8px;
+  border-radius: var(--radius);
   padding: 1em 1.15em;
 }
 
@@ -93,14 +93,14 @@
 }
 
 .competition-review dt {
-  color: #b9c0ca;
+  color: var(--muted);
   font-size: 0.93em;
 }
 
 .competition-review dd {
   margin: 0;
   overflow-wrap: anywhere;
-  font-family: Consolas, "Microsoft YaHei UI", monospace;
+  font-family: Consolas, Menlo, "Microsoft YaHei UI", monospace;
 }
 
 .competition-review .inline-actions {
@@ -112,23 +112,18 @@
   flex-direction: row;
   align-items: center;
   margin: 1em 0;
-  color: #f3e6db;
+  color: var(--signal);
   cursor: pointer;
 }
 
 .station-dialog .review-consent input[type="checkbox"] {
-  accent-color: var(--review-accent);
-  min-height: 0;
-  width: 1.18em;
-  height: 1.18em;
-  flex: none;
   cursor: pointer;
   padding: 0;
 }
 
 .operator-station .competition-review .primary-action {
   background: var(--review-accent);
-  color: #11140c;
+  color: var(--on-plate);
 }
 
 .operator-station .competition-review .primary-action:hover:not(:disabled) {
@@ -149,8 +144,8 @@
   color: var(--pilot);
 }
 .match-receipt[data-result="unknown"] b {
-  color: #ffac8e;
+  color: var(--signal);
 }
 .match-receipt[data-result="pending"] b {
-  color: #ffdb93;
+  color: var(--signal);
 }

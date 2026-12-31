@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import type { ControlDesk, DrivePrefs } from "./useControl";
 import { destination, identityLabel } from "./competitionCommand";
+import { Slider } from "./Slider";
 import type { SimulatorConfig } from "../../state/live/liveTelemetry";
 import { KEYBOARD_BITS } from "../../protocol/season27/keyboard";
 
@@ -285,13 +286,12 @@ export function ControlPanel({
                   <Gauge />
                   鼠标灵敏度
                 </span>
-                <input
+                <Slider
                   aria-label="鼠标灵敏度"
                   disabled={busy}
-                  type="range"
-                  min="0.25"
-                  max="3"
-                  step="0.05"
+                  min={0.25}
+                  max={3}
+                  step={0.05}
                   value={sensitivity}
                   onChange={(e) => scale(Number(e.target.value))}
                 />

@@ -15,6 +15,26 @@ import {
 import { PHASE_NAMES, ROBOT_ROLES } from "./operatorModel";
 import type { useLocalVideo } from "../../platform/tauri/video/useLocalVideo";
 export type VideoController = Omit<ReturnType<typeof useLocalVideo>, "canvas">;
+/** A short gap keeps the camera in place. After this the map takes the main area back. */
+export const PICTURE_HOLD_MS = 3000;
+export function pictureOnStage(video: Pick<VideoController, "status" | "running" | "stats">) {
+  if (video.status === "playing") return true;
+  return (
+    video.running &&
+    (video.status === "stalled" || video.status === "waiting") &&
+    (video.stats.frameAgeMs ?? Infinity) < PICTURE_HOLD_MS
+  );
+}
+/** Pictures and telemetry from two different links must never be read as one robot. */
+export function sourceMismatch(
+  frame: Pick<StationFrame, "source" | "sourceLive" | "config">,
+  video: Pick<VideoController, "status" | "source">
+) {
+  return (
+    (frame.source === "demo" && video.status === "playing") ||
+    (frame.sourceLive && video.source !== frame.config.source && video.status !== "idle")
+  );
+}
 export type Source = "demo" | "live" | "camera" | "replay" | "locked" | "development";
 export type StationRole = (typeof ROBOT_ROLES)[number];
 export const LINEUP_27: StationRole[] = [
@@ -289,7 +309,7 @@ export function urgent(
         unit.name +
         " 已阵亡" +
         (unit.id === frame.config.robot && frame.respawn?.is_pending_respawn
-          ? " · 复活进度 " +
+          ? " · 复活读条 " +
             (numeric(frame.respawn, "current_respawn_progress") ?? "—") +
             " / " +
             (numeric(frame.respawn, "total_respawn_progress") ?? "—")

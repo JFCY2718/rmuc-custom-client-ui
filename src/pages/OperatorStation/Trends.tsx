@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { ChartNoAxesCombined, Download, UsersRound } from "lucide-react";
+import { Download, UsersRound } from "lucide-react";
 import type { RobotId } from "../../state/game/gameState";
 import type { Replay } from "../../state/live/recording";
 import {
@@ -55,10 +55,7 @@ export function Trends({
   return (
     <section className="squad-panel station-panel trend-panel" aria-label="数据趋势">
       <header className="rail-title">
-        <h2>
-          <ChartNoAxesCombined />
-          数据趋势
-        </h2>
+        <h2>数据趋势</h2>
         <div className="row-actions">
           <select
             aria-label="趋势机体"

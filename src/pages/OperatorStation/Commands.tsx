@@ -491,7 +491,7 @@ export function Commands({
             )}
             {respawn && (
               <p>
-                复活进度 {display(numeric(frame.respawn, "current_respawn_progress"))} /{" "}
+                复活读条 {display(numeric(frame.respawn, "current_respawn_progress"))} /{" "}
                 {display(numeric(frame.respawn, "total_respawn_progress"))}
               </p>
             )}

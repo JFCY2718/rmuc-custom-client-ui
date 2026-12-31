@@ -1,7 +1,7 @@
 import { useRef, useState, type KeyboardEvent, type MouseEvent } from "react";
 import { Crosshair, Download, MapPinned, RotateCcw, Trash2, Undo2, Upload } from "lucide-react";
 import type { SimulatorConfig } from "../../state/live/liveTelemetry";
-import field from "../../assets/season27/field.svg";
+import field from "../../assets/season27/field.webp";
 import legacyField from "../../assets/official-2026/field-v2.2.0.png";
 import {
   calibrationStorageKey,

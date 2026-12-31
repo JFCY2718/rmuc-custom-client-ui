@@ -288,10 +288,7 @@ export function VideoCompare({
   return (
     <section className="station-panel compare-panel" aria-label="对照视频">
       <header className="rail-title">
-        <h2>
-          <Clapperboard />
-          {telemetry ? "视频对照" : "本地视频"}
-        </h2>
+        <h2>{telemetry ? "视频对照" : "本地视频"}</h2>
         <span title={clip.file.name}>{clip.file.name}</span>
         <button className="text-action" onClick={toMap}>
           <Map />

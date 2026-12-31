@@ -1,37 +1,49 @@
-/* The arena is the primary surface. Dimensions scale with the operator's display. */
+/* Broadcast score bug on top, the main surface below it. Colour roles and materials are fixed in
+ * docs/美术风格体系.md: red and blue mean a team, yellow means an alert, white means current. */
+.operator-station,
+.video-exit {
+  --floor: #0d1013;
+  --slab: #16191d;
+  --raised: #1f2429;
+  --edge: #39414a;
+  --fine: #272c32;
+  --text: #eceef0;
+  --muted: #a9b1ba;
+  --quiet: #89929d;
+  --plate: #e6e8ea;
+  --on-plate: #0d1013;
+  --red: #b3242e;
+  --red-lit: #cf4148;
+  --red-ink: #f08d8f;
+  --blue: #24559f;
+  --blue-lit: #3e78c9;
+  --blue-ink: #8fb7ef;
+  --signal: #edb23c;
+  --on-signal: #1a1400;
+  --warn-floor: #2b2619;
+  /* Brushed grain, see scripts/art/grain.py. Always the top layer of a matt surface. */
+  --grain: url("../../assets/season27/grain.webp");
+  /* Matt paint is one flat tone. Thickness comes from the lit top edge alone. */
+  --lip: linear-gradient(180deg, #ffffff2e 1px, transparent 1px);
+  --metal: var(--lip), var(--grain), #1d2126;
+  --alloy: linear-gradient(180deg, #fff 1px, transparent 1px), var(--plate);
+}
 .operator-station {
-  --floor: #090b0e;
-  --slab: #111419;
-  --raised: #191d24;
-  --edge: #282e36;
-  --fine: #22272e;
-  --text: #f4f6fa;
-  --muted: #9da6b3;
-  --quiet: #84909d;
-  --lime: #c1fa54;
-  --accent: #c1fa54;
-  --red: #ff5366;
-  --blue: #49a1ff;
-  --gold: #ffbd52;
-  --aqua: #4fd6cb;
-  --digits: "Rajdhani", "Arial Narrow", sans-serif;
-  --tall: "Barlow Condensed", "Arial Narrow", sans-serif;
-  --pad: clamp(14px, 1.55vw, 32px);
-  --gap: clamp(10px, 0.9vw, 18px);
-  --radius: 10px;
-  --base: clamp(13px, 0.89vw, 18px);
-  --rail: clamp(300px, 25.25vw, 540px);
-  --heading: clamp(39px, 5.2vh, 60px);
-  --deck: clamp(54px, 7.35vh, 86px);
-  --bar: clamp(54px, 7.1vh, 82px);
+  --digits: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --pad: clamp(12px, 1.25vw, 28px);
+  --radius: 2px;
+  --heading: clamp(34px, 4vh, 52px);
+  --deck: clamp(44px, 5.6vh, 76px);
+  --bar: clamp(42px, 4.9vh, 66px);
+  --strip: clamp(82px, 10.9vh, 146px);
+  /* tan(12deg). Every slanted edge multiplies its own height by this. */
+  --lean: 0.2126;
   position: relative;
   isolation: isolate;
   display: grid;
-  grid-template-rows: var(--bar) clamp(80px, 11.4vh, 134px) minmax(0, 1fr) var(--deck) clamp(
-      32px,
-      4.5vh,
-      54px
-    );
+  grid-template-rows:
+    var(--bar) var(--strip) minmax(0, 1fr) var(--deck)
+    clamp(26px, 3.1vh, 42px);
   width: 100%;
   height: 100dvh;
   min-height: 580px;
@@ -49,6 +61,25 @@
   color-scheme: dark;
   -webkit-font-smoothing: antialiased;
 }
+.operator-station,
+.operator-station .red {
+  --team: var(--red);
+  --team-lit: var(--red-lit);
+  --team-ink: var(--red-ink);
+}
+.operator-station .blue {
+  --team: var(--blue);
+  --team-lit: var(--blue-lit);
+  --team-ink: var(--blue-ink);
+}
+.operator-station {
+  --own: var(--red);
+  --own-lit: var(--red-lit);
+}
+.operator-station[data-side="blue"] {
+  --own: var(--blue);
+  --own-lit: var(--blue-lit);
+}
 .operator-station :is(button, input, select, textarea) {
   font: inherit;
   color: inherit;
@@ -63,22 +94,22 @@
   background: none;
   cursor: pointer;
   transition:
-    background 0.14s,
-    color 0.14s,
-    border-color 0.14s;
+    background 0.12s,
+    color 0.12s,
+    border-color 0.12s;
   white-space: nowrap;
   user-select: none;
 }
 .operator-station button:disabled {
-  opacity: 0.44;
+  opacity: 0.5;
   cursor: not-allowed;
 }
 .operator-station :is(button, input, select, textarea, summary, [tabindex]):focus-visible {
-  outline: 2px solid var(--lime);
+  outline: 2px solid var(--plate);
   outline-offset: 2px;
 }
 .operator-station button:not(:disabled):active {
-  filter: brightness(0.85);
+  filter: brightness(0.86);
 }
 .operator-station button svg {
   flex-shrink: 0;
@@ -86,28 +117,25 @@
 .operator-station :is(h2, h3, h4, p, dl, dt, dd) {
   margin: 0;
 }
+.operator-station s {
+  text-decoration: none;
+}
 .operator-station :is(svg.lucide) {
-  width: 1.35em;
-  height: 1.35em;
+  width: 1.3em;
+  height: 1.3em;
   stroke-width: 1.85;
 }
 .operator-station kbd {
   display: inline-grid;
   place-items: center;
-  font: 600 0.82em/1 var(--digits);
-  background: #181c21;
-  color: #b7c1cc;
+  font: 600 0.88em/1 var(--digits);
+  background: var(--raised);
+  color: var(--muted);
   min-width: 1.58em;
   height: 1.56em;
   padding-inline: 0.34em;
-  border: 1px solid #343b45;
-  border-radius: 4px;
-}
-.operator-station .red {
-  --team: var(--red);
-}
-.operator-station .blue {
-  --team: var(--blue);
+  border: 1px solid var(--edge);
+  border-radius: 2px;
 }
 .operator-station .sr-only {
   position: absolute;
@@ -118,101 +146,116 @@
   width: 1px;
 }
 .operator-station .icon-btn {
-  width: 2.52em;
-  height: 2.52em;
+  width: 2.3em;
+  height: 2.3em;
   display: grid;
   place-items: center;
-  color: #b9c2ce;
-  border-radius: 6px;
+  color: var(--muted);
+  border-radius: 2px;
   flex: 0 0 auto;
 }
-.operator-station :is(.icon-btn, .orientation, .place-mark):hover:not(:disabled) {
-  background: #ffffff0c;
-  color: white;
+.operator-station :is(.icon-btn, .orientation, .place-mark, .link-source):hover:not(:disabled) {
+  background: var(--raised);
+  color: var(--text);
 }
 .operator-station .icon-btn[aria-pressed="true"] {
-  color: var(--lime);
+  color: var(--text);
 }
 .operator-station .divider {
   width: 1px;
-  height: 1.45em;
-  background: #343941;
+  height: 1.4em;
+  background: var(--edge);
   flex: none;
 }
+
+/* Rendered pictures, trimmed to their subject and always shown whole. */
+.portrait {
+  display: block;
+  position: relative;
+  flex: none;
+  aspect-ratio: 1.38;
+}
+.portrait img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.portrait .unit-icon {
+  position: absolute;
+  inset: 14%;
+  width: 72%;
+  height: 72%;
+}
+.team-word {
+  font-weight: 700;
+  color: var(--team-ink);
+}
+
+/* Top bar */
 .station-topbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: 0 var(--pad);
-  background: #0e1115;
-  border-bottom: 1px solid var(--edge);
-  gap: clamp(18px, 4vw, 100px);
+  gap: clamp(18px, 3vw, 72px);
 }
 .station-brand {
   display: flex;
-  align-items: center;
+  align-items: baseline;
+  gap: 0.34em;
   flex: none;
   user-select: none;
+  font: italic 700 1.72em/1 var(--digits);
+  letter-spacing: 0.01em;
 }
 .brand-symbol {
-  height: 2.55em;
-  width: 3.32em;
-  color: var(--lime);
-  margin-right: 0.55em;
+  height: 0.92em;
+  width: 1.3em;
+  align-self: center;
 }
 .station-brand strong,
 .station-brand em {
-  font:
-    italic 700 2.03em/0.94 "Chakra Petch",
-    sans-serif;
-  letter-spacing: -0.06em;
-  transform: skewX(-5deg);
+  font: inherit;
 }
 .station-brand em {
-  font-size: 1.05em;
-  margin-left: 0.64em;
-  border: 1px solid #4c5c33;
-  padding: 0.26em 0.4em 0.2em;
-  border-radius: 4px;
-  color: var(--lime);
-  letter-spacing: 0;
-  background: #baff570d;
+  color: var(--muted);
 }
 .view-switch {
   display: flex;
   align-self: stretch;
-  gap: 1.08em;
-  align-items: stretch;
+  align-items: center;
   margin-right: auto;
 }
 .view-switch button {
-  font-size: 1.05em;
+  --h: calc(var(--bar) * 0.7);
+  --cut: calc(var(--h) * var(--lean));
+  height: var(--h);
   font-weight: 600;
-  letter-spacing: 0.03em;
-  position: relative;
-  gap: 0.65em;
   color: var(--muted);
-  padding: 0 1.23em;
+  padding: 0 1.45em;
+  clip-path: polygon(var(--cut) 0, 100% 0, calc(100% - var(--cut)) 100%, 0 100%);
 }
 .view-switch button:hover {
-  color: white;
+  color: var(--text);
+  background: var(--raised);
 }
 .view-switch button[aria-pressed="true"] {
-  color: var(--lime);
-  background: linear-gradient(0deg, #c1fa5410, transparent 85%);
+  color: var(--on-plate);
+  background: var(--alloy);
+  font-weight: 700;
 }
-.view-switch button[aria-pressed="true"]:after {
-  content: "";
-  position: absolute;
-  inset: auto 0.4em 0;
-  height: 3px;
-  background: var(--lime);
-  box-shadow: 0 0 16px #c1fa5433;
+.view-switch button:focus-visible {
+  outline: none;
+  background: var(--edge);
+  color: var(--text);
 }
-.view-switch button svg.lucide {
-  width: 1.3em;
-  height: 1.3em;
-  stroke-width: 2;
+.view-switch button[aria-pressed="true"]:focus-visible {
+  background: #cfd3d7;
+  color: var(--on-plate);
+}
+.view-switch button svg {
+  display: none;
 }
 .station-actions,
 .row-actions {
@@ -220,289 +263,466 @@
   align-items: center;
 }
 .station-actions {
-  gap: 0.5em;
+  gap: 0.3em;
 }
 .station-actions .divider {
-  margin: 0 0.55em;
-  height: 1.32em;
-}
-.station-actions .icon-btn {
-  font-size: 1.12em;
+  margin: 0 0.5em;
 }
 button.source-badge {
-  font-size: 0.94em;
+  font-size: 0.92em;
   font-weight: 600;
-  color: #d9dfe5;
-  gap: 0.68em;
-  padding: 0.45em 0.8em;
-  border: 1px solid #303740;
-  background: #181d23;
-  border-radius: 6px;
+  gap: 0.6em;
+  padding: 0.38em 0.75em;
+  border: 1px solid var(--edge);
+  background: var(--slab);
+  border-radius: 2px;
 }
 .source-badge i,
 .live-status i,
 .device-list i {
-  height: 0.54em;
-  width: 0.54em;
+  height: 0.5em;
+  width: 0.5em;
   display: block;
-  border-radius: 100%;
-  background: var(--lime);
-  box-shadow: 0 0 9px #bafa5460;
+  border-radius: 50%;
+  background: var(--plate);
+}
+.source-badge.bad {
+  color: var(--signal);
+  border-color: var(--signal);
 }
 .source-badge.bad i {
-  background: var(--gold);
-  box-shadow: 0 0 8px #ffbb4344;
+  background: var(--signal);
 }
 .source-badge svg.lucide {
-  width: 1.08em;
-  height: 1.08em;
+  width: 1.05em;
+  height: 1.05em;
   color: var(--muted);
 }
 button.source-badge:hover {
-  background: #252b33;
+  background: var(--raised);
 }
+
+/* Score bug. The clock hangs from the top edge and every team shape runs parallel to it. */
 .match-strip {
-  margin: 0 var(--pad);
+  --share: clamp(4px, 0.46vh, 7px);
+  --row: calc((var(--strip) - var(--share)) * 0.56);
+  --second: calc((var(--strip) - var(--share)) * 0.4);
+  --clock: clamp(196px, 17.4vw, 360px);
   display: grid;
-  grid-template-columns: minmax(0, 1fr) clamp(175px, 17vw, 320px) minmax(0, 1fr);
-  align-items: center;
+  grid-template-columns: minmax(0, 1fr) var(--clock) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) var(--share);
   position: relative;
+  min-width: 0;
+  background: #0a0c0e;
 }
-.score-team,
-.team-insignia,
-.score-gauges,
-.hp-gauge > div,
-.team-points,
-.hp-gauge span {
+.score-team {
+  --cut: calc(var(--row) * var(--lean));
+  --cut2: calc(var(--second) * var(--lean));
+  display: grid;
+  grid-template-columns: clamp(122px, 10.9vw, 236px) minmax(0, 1fr) calc(var(--row) * 1.12);
+  grid-template-rows: var(--row) var(--second);
+  align-content: space-between;
+  column-gap: 5px;
+  min-width: 0;
+  margin-right: 7px;
+}
+.score-team.blue {
+  direction: rtl;
+  margin: 0 0 0 7px;
+}
+.score-team.blue > * {
+  direction: ltr;
+}
+.red :is(.base-gauge, .round-score) {
+  clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% 100%, var(--cut) 100%);
+}
+.blue :is(.base-gauge, .round-score) {
+  clip-path: polygon(var(--cut) 0, 100% 0, calc(100% - var(--cut)) 100%, 0 100%);
+}
+.team-plate {
+  --tall: calc(var(--strip) - var(--share));
+  --cut3: calc(var(--tall) * var(--lean));
+  grid-row: span 2;
+  height: calc(var(--tall) - 1px);
+  background: var(--lip), var(--grain), var(--team);
+  display: flex;
+  align-items: center;
+  gap: 0.35em;
+  overflow: hidden;
+  padding-left: calc(var(--pad) * 0.5);
+}
+.team-plate .portrait {
+  height: 88%;
+  aspect-ratio: 0.8;
+}
+.team-plate > span:last-child {
+  display: grid;
+  gap: 0.22em;
+}
+.red .team-plate {
+  margin-right: calc(var(--cut3) * -0.44);
+  clip-path: polygon(0 0, calc(100% - var(--cut3)) 0, 100% 100%, 0 100%);
+}
+.blue .team-plate {
+  margin-left: calc(var(--cut3) * -0.44);
+  padding: 0 calc(var(--pad) * 0.5) 0 0;
+  flex-direction: row-reverse;
+  text-align: right;
+  clip-path: polygon(var(--cut3) 0, 100% 0, 100% 100%, 0 100%);
+}
+.team-plate b {
+  font-size: 1.72em;
+  line-height: 1.05;
+  font-weight: 700;
+  font-style: italic;
+  white-space: nowrap;
+}
+.team-plate small {
+  font-size: 0.86em;
+  line-height: 1.2;
+}
+.hp-gauge {
+  position: relative;
+  min-width: 0;
   display: flex;
   align-items: center;
 }
-.score-team {
-  gap: clamp(12px, 1.66vw, 38px);
-  min-width: 0;
+/* A slot milled into the band. Notches mark every tenth of the full value. */
+.hp-gauge > i,
+.track,
+.squad-track {
+  display: block;
   position: relative;
-  height: 100%;
-  isolation: isolate;
+  overflow: hidden;
+  background: #0a0c0e;
+  box-shadow: inset 0 -1px 0 #ffffff1a;
 }
-.score-team:before {
-  pointer-events: none;
-  position: absolute;
+.hp-gauge > i::after,
+.hud-life .track::after {
   content: "";
-  inset: 0 -6% 0 calc(-1 * var(--pad));
-  z-index: -1;
-  background: radial-gradient(
-    ellipse at left center,
-    color-mix(in srgb, var(--team) 8%, transparent),
-    transparent 71%
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0 calc(10% - 1px),
+    #0a0c0e99 calc(10% - 1px) 10%
   );
 }
-.score-team.blue:before {
-  transform: scaleX(-1);
-  inset: 0 calc(-1 * var(--pad)) 0 -6%;
+.base-gauge > i::after {
+  top: 84%;
 }
-.team-insignia {
-  gap: 0.82em;
-  flex: none;
+.hp-gauge > i > :is(s, em) {
+  position: absolute;
+  inset: 0 auto 0 0;
+  transition: width 180ms linear;
 }
-.team-insignia b {
-  font-size: 1.24em;
-  line-height: 1.25;
-  display: block;
-  letter-spacing: 0.05em;
+.blue .hp-gauge > i > :is(s, em) {
+  inset: 0 0 0 auto;
 }
-.team-insignia small {
-  display: block;
-  font-size: 0.8em;
-  color: #a9b3bf;
-  margin-top: 0.32em;
-  letter-spacing: 0.18em;
+.hp-gauge > i > s,
+.track > s,
+.squad-track > s {
+  background: #e6e8ea8c;
+  transition: width 180ms linear 600ms !important;
 }
-.team-insignia .crest {
-  width: 3.05em;
-  color: var(--team);
+.hp-gauge > i > em {
+  background: var(--team-lit);
+  box-shadow: inset -2px 0 var(--plate);
 }
-.score-gauges {
-  flex: 1;
-  min-width: 0;
-  gap: 1.2vw;
+.blue .hp-gauge > i > em {
+  box-shadow: inset 2px 0 var(--plate);
 }
-.hp-gauge {
-  flex: 1;
-  min-width: 0;
+/* Bands with a slanted end: what is left and what was just lost must share the slope. */
+.base-gauge > i > :is(s, em),
+.hud-life .track > :is(s, i) {
+  clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% 100%, 0 100%);
+}
+/* The base band carries its own digits, so it keeps the deeper paint. */
+.base-gauge > i > em {
+  background: var(--lip), var(--grain), var(--team);
+}
+.base-gauge > i > em::after,
+.hud-life .track > i::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 3px;
+  background: var(--plate);
+  transform-origin: bottom;
+  transform: skewX(12deg);
+}
+.blue .base-gauge > i > :is(s, em) {
+  clip-path: polygon(var(--cut) 0, 100% 0, 100% 100%, 0 100%);
+}
+.blue .base-gauge > i > em::after {
+  inset: 0 auto 0 0;
+  transform: skewX(-12deg);
+}
+.hp-gauge.base-gauge > i > em {
+  box-shadow: none;
+}
+.base-gauge > i {
+  position: absolute;
+  inset: 0;
 }
 .base-gauge {
-  flex: 1.48;
+  gap: 0.72em;
+  padding: 0 calc(var(--cut) + 0.72em);
 }
-.hp-gauge > div {
-  gap: 0.28em;
-  justify-content: space-between;
-  line-height: 1.2;
+.base-gauge > :is(b, span) {
+  position: relative;
+}
+.base-gauge > b {
+  order: 1;
+  font: 700 calc(var(--row) * 0.68) / 1 var(--digits);
+}
+.base-gauge > span {
+  order: 2;
+  display: flex;
+  align-items: center;
+  gap: 0.3em;
+  font-weight: 700;
   white-space: nowrap;
 }
-.hp-gauge span {
-  color: #bdc5cf;
-  gap: 0.35em;
-  font-size: 0.94em;
+.blue .base-gauge {
+  flex-direction: row-reverse;
 }
-.hp-gauge span svg.lucide {
-  color: var(--team);
-  width: 1.15em;
-  height: 1.15em;
+.blue .base-gauge > span {
+  flex-direction: row-reverse;
 }
-.hp-gauge b {
-  font: 700 1.7em/0.95 var(--digits);
-  color: #f6f7fc;
-  letter-spacing: -0.02em;
+.round-score {
+  display: grid;
+  place-items: center;
+  background: var(--lip), var(--grain), var(--team);
+  font: italic 700 calc(var(--row) * 0.74) / 1 var(--digits);
 }
-.hp-gauge > i,
-.squad-track,
-.track {
-  display: block;
-  width: 100%;
-  background: #ffffff1c;
-  overflow: hidden;
-  border-radius: 1px;
+.red .round-score {
+  margin-right: calc(-1 * var(--cut));
+  margin-left: calc(-1 * var(--cut));
 }
-.hp-gauge > i {
-  margin-top: 0.53em;
-  height: clamp(5px, 0.63vh, 8px);
-  background: color-mix(in srgb, var(--team) 20%, #20232a);
+.blue .round-score {
+  margin-left: calc(-1 * var(--cut));
+  margin-right: calc(-1 * var(--cut));
 }
-.hp-gauge > i em,
-.squad-track span,
-.track i {
-  display: block;
-  height: 100%;
-  background: var(--team);
-  transition: width 180ms ease;
+.score-second {
+  grid-column: 2 / 4;
+  display: flex;
+  align-items: center;
+  gap: 1.5em;
+  min-width: 0;
+  background: var(--metal);
+  padding: 0 calc(var(--cut2) + 0.72em);
 }
-.hp-gauge > i em {
-  background:
-    repeating-linear-gradient(
-      90deg,
-      transparent 0 calc(100% / 10 - 2px),
-      #10121677 calc(100% / 10 - 2px) 10%
-    ),
-    var(--team);
+.red .score-second {
+  margin: 0 calc((var(--strip) - var(--share)) * var(--lean) * -1) 0
+    calc((var(--row) + var(--strip) * 0.04) * var(--lean));
+  clip-path: polygon(0 0, calc(100% - var(--cut2)) 0, 100% 100%, var(--cut2) 100%);
+}
+.blue .score-second {
+  margin: 0 calc((var(--row) + var(--strip) * 0.04) * var(--lean)) 0
+    calc((var(--strip) - var(--share)) * var(--lean) * -1);
+  clip-path: polygon(var(--cut2) 0, 100% 0, calc(100% - var(--cut2)) 100%, 0 100%);
+}
+.score-second,
+.outpost-gauge,
+.team-points {
+  white-space: nowrap;
+}
+.blue :is(.score-second, .outpost-gauge, .team-points) {
+  flex-direction: row-reverse;
+}
+.outpost-gauge {
+  flex: 1;
+  gap: 0.68em;
+}
+.outpost-gauge > i {
+  flex: 1;
+  height: calc(var(--second) * 0.32);
+}
+.outpost-gauge .portrait {
+  height: calc(var(--second) * 0.92);
+  aspect-ratio: 0.54;
+}
+.outpost-gauge span,
+.team-points span {
+  color: var(--muted);
+  font-size: 0.92em;
+}
+.outpost-gauge b {
+  font: 700 calc(var(--second) * 0.66) / 1 var(--digits);
 }
 .team-points {
-  gap: 0.8em;
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
   flex: none;
 }
 .team-points b {
-  font: 700 2.65em/1 var(--digits);
-  color: var(--team);
-  letter-spacing: -0.04em;
-  min-width: 1.1em;
+  font: 700 calc(var(--second) * 0.92) / 1 var(--digits);
+  color: var(--team-ink);
+  min-width: 1.05em;
   text-align: center;
 }
-.team-points span {
-  color: #aab3bd;
-  font-size: 0.86em;
-}
-.score-team.blue,
-.blue .team-insignia,
-.blue .score-gauges,
-.blue .hp-gauge > div,
-.blue .hp-gauge span,
-.blue .team-points {
-  flex-direction: row-reverse;
-}
-.blue .team-insignia {
-  text-align: right;
-}
-.blue .hp-gauge > i {
-  transform: scaleX(-1);
-}
 button.clock-block {
-  justify-self: stretch;
-  height: 100%;
-  align-self: center;
-  position: relative;
+  --cut: calc((var(--strip) - var(--share)) * var(--lean));
   flex-direction: column;
-  gap: 0.35em;
-  padding: 0.18em 1.2em 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0;
+  position: relative;
   isolation: isolate;
+  padding: calc(var(--strip) * 0.045) var(--cut) calc(var(--strip) * 0.06);
+  min-width: 0;
+  line-height: 1;
 }
-.clock-block:before,
-.clock-block:after {
+.clock-block:before {
   position: absolute;
   content: "";
-  inset: 0 1.1em 7% 1.1em;
-  z-index: -2;
-  background: linear-gradient(0deg, #343b44, #252a32 60%);
-  clip-path: polygon(0 0, 100% 0, 91% 86%, 83% 100%, 17% 100%, 9% 86%);
-}
-.clock-block:after {
-  inset: 0 calc(1.1em + 1px) calc(7% + 1px);
+  inset: 0;
   z-index: -1;
-  background: linear-gradient(180deg, #1a1e25, #12151a);
+  background: var(--metal);
+  clip-path: polygon(0 0, 100% 0, calc(100% - var(--cut)) 100%, var(--cut) 100%);
 }
-.clock-block:hover:after {
-  background: #20262c;
+.clock-block:is(:hover, :focus-visible):before {
+  filter: brightness(1.18);
 }
-.score-clock {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: clamp(9px, 1vw, 20px);
+.operator-station .clock-block:focus-visible {
+  outline-offset: -4px;
 }
 .score-clock strong {
-  font: 600 clamp(36px, 5.5vh, 78px)/0.92 var(--tall);
-  color: #f9fbff;
-  letter-spacing: 0.025em;
-}
-.score-clock span {
-  font: 700 1.38em/1 var(--digits);
-  color: var(--team);
+  display: block;
+  font: 700 calc(var(--strip) * 0.52) / 0.82 var(--digits);
+  letter-spacing: 0.01em;
 }
 .clock-block .phase {
   display: flex;
-  align-items: center;
-  gap: 0.55em;
-  font-size: 0.78em;
-  color: #c4cbd4;
-  line-height: 1.2;
-  padding-bottom: 0.65em;
+  gap: 0.7em;
+  font-size: 0.84em;
+  line-height: 1.25;
+  color: var(--muted);
 }
 .phase b {
-  font-weight: 500;
-  color: #a0aabd;
+  font-weight: 600;
+  color: var(--text);
 }
-.phase i {
-  display: inline-block;
-  width: 3px;
-  height: 3px;
-  background: #76828e;
-  border-radius: 50%;
+.clock-block:is(.closing, .paused) strong,
+.clock-block.paused .phase {
+  color: var(--signal);
 }
-.last-seconds strong {
-  color: var(--red);
+.clock-block.closing:before {
+  background: linear-gradient(0deg, var(--signal) 4px, transparent 4px), var(--metal);
 }
-.paused strong {
-  color: var(--gold);
+.clock-block.final:before {
+  background: var(--signal);
 }
+.clock-block.final :is(strong, .phase, .phase b) {
+  color: var(--on-signal);
+}
+.focus-clock {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.6em;
+  padding: 0.36em 1.3em 0.42em;
+  background: var(--floor);
+  white-space: nowrap;
+  pointer-events: none;
+}
+.focus-clock strong {
+  font: 700 clamp(48px, 6.4vh, 92px) / 0.8 var(--digits);
+}
+.focus-clock span {
+  color: var(--muted);
+}
+.focus-clock:is(.closing, .paused) {
+  color: var(--signal);
+  box-shadow: inset 0 -4px var(--signal);
+}
+.focus-clock.final {
+  background: var(--signal);
+}
+.focus-clock.final :is(strong, span) {
+  color: var(--on-signal);
+}
+.positions {
+  --cell: calc(var(--strip) * 0.165);
+  display: flex;
+  gap: 3px;
+  width: 100%;
+}
+.positions > span {
+  flex: 1;
+  height: var(--cell);
+  display: grid;
+  place-items: center;
+  font-size: calc(var(--cell) * 0.7);
+  font-weight: 700;
+  background: var(--lip), var(--team);
+}
+.positions > .unknown {
+  background: #0d1013;
+  color: var(--quiet);
+}
+.positions > .temporary {
+  color: #fff;
+  background: repeating-linear-gradient(
+    115deg,
+    color-mix(in srgb, var(--team) 88%, var(--floor)) 0 5px,
+    color-mix(in srgb, var(--team) 40%, var(--floor)) 5px 10px
+  );
+  text-shadow: 0 0 3px var(--floor);
+}
+.points-share {
+  grid-column: 1 / -1;
+  display: block;
+  background: var(--blue-lit);
+  border-top: 1px solid #000;
+}
+.points-share em {
+  display: block;
+  height: 100%;
+  background: var(--red-lit);
+  border-right: 3px solid var(--plate);
+  transition: width 180ms linear;
+}
+.points-share.even,
+.points-share.even em {
+  background: var(--edge);
+}
+
+/* Workspace */
 .station-workspace {
   display: grid;
   grid-template-columns: minmax(0, 1fr) var(--rail);
-  grid-template-rows: minmax(0, auto) minmax(0, 1fr);
-  grid-template-areas: "feed map" "feed squad";
-  padding: 0 var(--pad) var(--gap);
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  grid-template-areas: "feed map" "feed squad" "feed squad";
+  padding: var(--gap) var(--pad);
   gap: var(--gap);
   min-height: 0;
   min-width: 0;
 }
 .layout-map .station-workspace {
-  grid-template-areas: "map feed" "map squad";
+  grid-template-areas: "map feed" "map squad" "map squad";
+}
+.layout-standby .station-workspace,
+.layout-map.no-picture .station-workspace {
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
+  grid-template-areas: "map feed" "map squad" "map log" "unit log";
+}
+.layout-standby[data-source="camera"] .station-workspace,
+.layout-map.no-picture .station-workspace {
+  grid-template-areas: "map feed" "map squad" "map log" "map log";
 }
 .layout-replay .station-workspace {
   grid-template-areas: "map log" "map squad";
-  grid-template-rows: 55% minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) minmax(min(46%, 15em), 0.98fr);
+}
+.station-panel,
+.unit-console {
+  background: var(--slab);
+  box-shadow: 0 10px 24px -14px #000;
 }
 .station-panel {
-  background: var(--slab);
-  border: 1px solid var(--edge);
-  border-radius: var(--radius);
   min-width: 0;
   min-height: 0;
   overflow: hidden;
@@ -513,42 +733,37 @@ button.clock-block {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 0 1.05em;
+  padding: 0 0.9em;
   gap: 0.4em;
   flex-shrink: 0;
+  background: var(--metal);
+  box-shadow: 0 1px 0 #000;
+  z-index: 1;
 }
 .rail-title h2 {
-  font-size: 1.03em;
-  letter-spacing: 0.04em;
-  display: inline-flex;
-  gap: 0.55em;
-  align-items: center;
-  font-weight: 650;
+  font-size: 1em;
+  font-weight: 700;
   white-space: nowrap;
 }
-.rail-title h2 svg.lucide {
-  width: 1.23em;
-  height: 1.23em;
-  color: var(--lime);
-}
 .rail-title .icon-btn {
-  width: 1.88em;
-  height: 1.88em;
+  width: 1.9em;
+  height: 1.9em;
   margin-right: -0.35em;
 }
 .rail-title .icon-btn svg.lucide {
-  width: 1.12em;
-  height: 1.12em;
+  width: 1.14em;
+  height: 1.14em;
 }
 .rail-title .row-actions {
   gap: 0.45em;
 }
+
+/* Camera */
 .main-video {
   grid-area: feed;
   display: flex;
   flex-direction: column;
   container-type: inline-size;
-  background: #0e1217;
 }
 .video-stage {
   container-type: size;
@@ -558,18 +773,15 @@ button.clock-block {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  background: #050709;
-  color: white;
+  background: #060708;
   user-select: none;
 }
-.training-shot,
 .hevc-picture,
 .shade {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
   pointer-events: none;
 }
 .hevc-picture {
@@ -580,60 +792,13 @@ button.clock-block {
   visibility: visible;
 }
 .shade {
-  background:
-    linear-gradient(
-      180deg,
-      #020508af 0%,
-      #03060933 18%,
-      transparent 36%,
-      transparent 56%,
-      #05080a2b 68%,
-      #040608c7 95%,
-      #040709e6
-    ),
-    radial-gradient(ellipse at center, transparent 42%, #00000030);
-}
-.hud-outline {
-  position: absolute;
-  inset: 1.45cqw;
-  pointer-events: none;
-  --c: #ffffff88;
-}
-.hud-outline i {
-  position: absolute;
-  width: 1.6cqw;
-  height: 1.6cqw;
-  border: 0 solid var(--c);
-}
-.hud-outline i:nth-child(1) {
-  top: 0;
-  left: 0;
-  border-top-width: 2px;
-  border-left-width: 2px;
-}
-.hud-outline i:nth-child(2) {
-  top: 0;
-  right: 0;
-  border-top-width: 2px;
-  border-right-width: 2px;
-}
-.hud-outline i:nth-child(3) {
-  bottom: 0;
-  left: 0;
-  border-bottom-width: 2px;
-  border-left-width: 2px;
-}
-.hud-outline i:nth-child(4) {
-  bottom: 0;
-  right: 0;
-  border-bottom-width: 2px;
-  border-right-width: 2px;
+  background: linear-gradient(180deg, #060708b3, transparent 17%);
 }
 .camera-controls {
   position: absolute;
-  top: 2.65cqw;
-  left: 2.95cqw;
-  right: 2.95cqw;
+  top: 1.7cqw;
+  left: 1.7cqw;
+  right: 1.7cqw;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -644,76 +809,70 @@ button.clock-block {
 .camera-controls button {
   pointer-events: auto;
 }
-button.pilot-badge,
-.cam-actions button,
-.focus-controls button {
-  display: flex;
-  align-items: center;
-  gap: 0.58em;
-  line-height: 1;
-  background: #080c10a6;
-  border: 1px solid #ffffff2b;
-  backdrop-filter: blur(12px);
-  border-radius: 5px;
-  height: clamp(30px, 3.65cqw, 56px);
-  font-size: clamp(12px, 1.34cqw, 24px);
-  padding: 0 0.88em;
-}
 button.pilot-badge {
-  font-weight: 600;
-  gap: 0.7em;
-  border-left: 3px solid var(--lime);
+  --h: clamp(32px, 4cqw, 62px);
+  --cut: calc(var(--h) * var(--lean));
+  height: var(--h);
+  gap: 0.6em;
+  padding: 0 calc(var(--cut) + 0.8em) 0 0.7em;
+  font-size: clamp(12px, 1.38cqw, 24px);
+  font-weight: 700;
+  background: var(--lip), var(--grain), var(--own);
+  clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% 100%, 0 100%);
 }
-.pilot-badge .unit-icon {
-  width: 1.9em;
-  color: var(--lime);
+button.pilot-badge:is(:hover, :focus-visible) {
+  filter: brightness(1.14);
+}
+.pilot-badge .portrait {
+  height: 86%;
 }
 .pilot-badge b {
-  font: 700 1.6em/1 var(--digits);
-  color: var(--lime);
+  font: italic 700 2.05em/1 var(--digits);
 }
 .pilot-badge small {
-  font: 700 0.94em/1 var(--digits);
-  color: #d5dce2;
-  letter-spacing: 0.035em;
-  border-left: 1px solid #ffffff40;
-  padding-left: 0.74em;
+  font: 600 1.04em/1 var(--digits);
 }
 .cam-actions {
   display: flex;
-  gap: 0.54em;
+  gap: 0.4em;
   align-items: center;
 }
+.cam-actions button,
+.focus-controls button {
+  gap: 0.5em;
+  line-height: 1;
+  background: #0d1013d9;
+  border-radius: 2px;
+  height: clamp(30px, 3.3cqw, 52px);
+  font-size: clamp(12px, 1.24cqw, 22px);
+  padding: 0 0.8em;
+}
 .cam-actions button:not(.image-mode) {
-  width: clamp(30px, 3.65cqw, 56px);
+  width: clamp(30px, 3.3cqw, 52px);
   padding: 0;
 }
 .cam-actions button[aria-pressed="true"] {
-  color: var(--lime);
+  background: var(--plate);
+  color: var(--on-plate);
 }
-.cam-actions .image-mode {
-  font-size: clamp(11px, 1.18cqw, 20px);
-  color: #eef0f4;
-}
-.image-mode svg.lucide {
-  width: 1.1em;
-  height: 1.1em;
-}
-.cam-actions button:hover,
-button.pilot-badge:hover,
+.cam-actions button:not([aria-pressed="true"]):hover,
 .focus-controls button:hover {
-  background: #11161ee6;
-  border-color: #ffffff77;
+  background: var(--edge);
 }
 .bearing {
   position: absolute;
   left: 50%;
-  top: 2.6cqw;
-  width: 32%;
+  top: 1.9cqw;
+  width: 30%;
   transform: translateX(-50%);
-  height: 4.7cqw;
+  height: 4.4cqw;
   pointer-events: none;
-  filter: drop-shadow(0 1px 3px #000);
+}
+.bearing::before {
+  content: "";
+  position: absolute;
+  inset: -0.7cqw -2cqw 0;
+  background: linear-gradient(90deg, transparent, #0d1013c7 18% 82%, transparent);
 }
 .bearing-scale {
   position: absolute;
@@ -731,8 +890,7 @@ button.pilot-badge:hover,
   bottom: calc(100% + 0.27cqw);
   left: 50%;
   transform: translateX(-50%);
-  font: 600 1.28cqw/1 var(--digits);
-  letter-spacing: 0.045em;
+  font: 600 1.34cqw/1 var(--digits);
 }
 .bearing-scale i {
   display: block;
@@ -749,10 +907,8 @@ button.pilot-badge:hover,
   position: absolute;
   left: 50%;
   transform: translateX(-50%);
-  font: 700 1.96cqw/0.96 var(--digits);
+  font: 700 2cqw/0.96 var(--digits);
   top: -0.32cqw;
-  letter-spacing: 0.02em;
-  color: var(--lime);
 }
 .bearing b {
   position: absolute;
@@ -762,7 +918,7 @@ button.pilot-badge:hover,
   clip-path: polygon(50% 0, 100% 100%, 0 100%);
   width: 1.1cqw;
   height: 0.72cqw;
-  background: var(--lime);
+  background: var(--plate);
 }
 .sight-frame {
   position: absolute;
@@ -774,116 +930,108 @@ button.pilot-badge:hover,
   position: absolute;
   transform: translate(-50%, -50%);
   pointer-events: none;
-  filter: drop-shadow(0 1px 1px #101600) drop-shadow(0 0 4px #0a0c0388);
+  filter: drop-shadow(0 0 1px #000) drop-shadow(0 1px 1px #000a);
 }
+
+/* Own readings. The same block sits over the camera or in the console under the map. */
 .hud-vitals {
-  position: absolute;
-  inset: auto 3.65cqw 3.45cqw;
+  --u: 1cqw;
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 2.1cqw;
-  color: white;
-  text-shadow: 0 2px 6px #000b;
-  font-size: clamp(12px, 1.47cqw, 27px);
+  gap: calc(var(--u) * 2.4);
+  font-size: calc(var(--u) * 1.42);
+  line-height: 1.2;
   pointer-events: none;
+}
+.video-stage > .hud-vitals {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 0.4cqw 2.2cqw 1.4cqw;
+  background: #0d1013c7;
+  font-size: max(11px, 1.42cqw);
 }
 .hud-vitals > div > div:first-child,
 .hud-ammo {
   display: flex;
   align-items: baseline;
-  gap: 0.43em;
+  gap: 0.42em;
+  white-space: nowrap;
+}
+/* An empty strut gives every reading the same baseline, whatever its digit size. */
+.hud-vitals > div > div:first-child::before,
+.hud-ammo::before {
+  content: "";
+  width: 0;
+  height: calc(var(--u) * 4.7);
+  margin-right: -0.42em;
+}
+.hud-vitals small,
+.hud-vitals :is(strong, b) {
+  font: 700 calc(var(--u) * 2.7) / 0.86 var(--digits);
+}
+.hud-vitals small {
+  font-size: calc(var(--u) * 1.75);
   font-weight: 600;
 }
-.hud-vitals .track {
-  margin-top: 1cqw;
-  height: 0.62cqw;
-  background: #ffffff42;
-  box-shadow: 0 1px 4px #0005;
+.track {
+  --cut: calc(var(--u) * 1.2 * var(--lean));
+  width: 100%;
+  margin: calc(var(--u) * 0.72) 0 calc(var(--u) * 1.03);
+  height: calc(var(--u) * 0.62);
 }
-.track i {
+.track > :is(s, i) {
+  position: absolute;
+  inset: 0 auto 0 0;
   background: var(--gauge);
+  box-shadow: inset -2px 0 var(--plate);
+  transition: width 180ms linear;
 }
 .hud-life {
-  width: 27%;
-  --gauge: var(--lime);
+  flex: 1.7;
+  --gauge: var(--own-lit);
+}
+.hud-ammo {
+  padding-bottom: calc(var(--u) * 2.37);
 }
 .hud-life .track {
-  height: 1.12cqw;
-  mask-image: repeating-linear-gradient(
-    90deg,
-    #000 0 calc(5% - 2px),
-    transparent calc(5% - 2px) 5%
-  );
+  --cut: calc(var(--u) * 1.65 * var(--lean));
+  margin-bottom: 0;
+  height: calc(var(--u) * 1.65);
+  clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% 100%, 0 100%);
 }
 .hud-life strong,
 .hud-ammo strong {
-  font: 700 5.7cqw/0.72 var(--digits);
-  letter-spacing: -0.035em;
+  font-size: calc(var(--u) * 5);
+  line-height: 0.76;
 }
-.cross-plus {
-  width: 3.05cqw;
-  align-self: center;
-  color: var(--gauge);
-  margin-right: 0.5cqw;
-  filter: drop-shadow(0 2px 6px #0007);
+.hud-life strong {
+  font-size: calc(var(--u) * 6);
 }
-.hud-life span {
-  font: 600 2.3cqw/1 var(--digits);
-  color: #e1e5e8;
-  white-space: nowrap;
-}
-.hud-life span b {
-  font-size: 0.73em;
+.hud-life .track > i {
+  box-shadow: none;
 }
 .hud-energy,
 .hud-heat {
-  width: 19%;
-  --gauge: #e6eef8;
-  padding-bottom: 0.12cqw;
-}
-.hud-heat {
-  --gauge: #ffba53;
-}
-.hud-vitals svg.lucide {
-  color: var(--gauge);
-  align-self: center;
-  width: 1.45em;
-  height: 1.45em;
-}
-.hud-energy svg.lucide {
-  color: var(--lime);
+  flex: 1;
+  --gauge: var(--plate);
 }
 .hud-energy b,
 .hud-heat b {
   margin-left: auto;
-  font: 700 2.75cqw/0.88 var(--digits);
 }
-.hud-energy small,
-.hud-heat small {
-  font: 600 1.68cqw/1 var(--digits);
-  color: #e1e5e8;
-}
-.hud-ammo {
-  align-items: baseline;
-  gap: 0.53em;
-  padding-bottom: 0.18cqw;
-}
-.hud-ammo svg {
-  width: 3.1cqw;
-  align-self: center;
-  color: var(--lime);
-  margin-right: 0.45cqw;
-}
-.hud-ammo strong {
-  font-size: 5.15cqw;
+.hud-vitals > div > div:first-child > svg {
+  display: none;
 }
 .hud-vitals .low {
-  --gauge: var(--red);
-  color: #ff6b70;
+  --gauge: var(--signal);
 }
-.hud-life .track.unknown {
-  background: repeating-linear-gradient(-45deg, #adb6c77d 0 2px, #292e3980 2px 4px);
+.hud-vitals .low :is(strong, b) {
+  color: var(--signal);
+}
+.hud-life .track.unknown,
+.squad-track.no-limit {
+  background: repeating-linear-gradient(-45deg, var(--edge) 0 2px, var(--fine) 2px 5px);
 }
 .hud-observation,
 .hud-module,
@@ -891,10 +1039,8 @@ button.pilot-badge:hover,
 .air-posture,
 .air-overview .strength {
   display: grid;
-  gap: 0.84cqw;
-  line-height: 1.2;
+  gap: calc(var(--u) * 0.6);
   white-space: nowrap;
-  font-weight: 600;
 }
 .hud-observation > span,
 .hud-module > span,
@@ -903,17 +1049,13 @@ button.pilot-badge:hover,
   display: flex;
   align-items: center;
   gap: 0.38em;
-  color: #c3cdda;
-  font-size: max(10px, 1.34cqw);
-  --gauge: var(--lime);
 }
 .hud-observation b,
 .hud-module b {
-  font-size: max(11px, 1.87cqw);
-  font-variant-numeric: tabular-nums;
+  font-size: max(12px, calc(var(--u) * 2));
 }
 .air-overview .strength {
-  width: 23%;
+  flex: 1.3;
 }
 .air-overview .strength > span,
 .air-sentry > span:last-child {
@@ -922,133 +1064,177 @@ button.pilot-badge:hover,
   gap: 0.45em;
 }
 .air-overview strong {
-  font: 700 3.5cqw/0.86 var(--digits);
+  font-size: calc(var(--u) * 3);
 }
 .air-overview .strength strong {
   margin-left: auto;
-}
-.air-overview small {
-  color: #d4dce7;
-  font: 600 1.86cqw/1 var(--digits);
+  color: var(--text);
 }
 .air-overview ol {
   display: flex;
   padding: 0;
   margin: 0;
   list-style: none;
-  gap: 0.4cqw;
+  gap: 3px;
 }
 .air-overview li {
   flex: 1;
-  background: #0d1118a8;
-  border-bottom: 0.34cqw solid var(--team);
+  background: var(--team);
+  color: #fff;
   text-align: center;
-  font: 700 1.55cqw/1.32 var(--digits);
+  font: 700 calc(var(--u) * 1.6) / 1.35 var(--digits);
 }
 .air-overview li[data-status="unknown"] {
-  color: #bac5d4;
-  border-color: #a7b2c0;
-  border-bottom-style: dotted;
+  background: var(--edge);
+  color: var(--muted);
 }
 .air-overview li[data-status="down"] {
-  color: #a6aebe;
-  border-color: transparent;
+  background: var(--fine);
+  color: var(--quiet);
   text-decoration: line-through;
 }
 .air-posture > span:last-child {
   display: flex;
   gap: 0.52em;
   align-items: baseline;
-  font-size: 2.15cqw;
-  line-height: 3.05cqw;
-  color: var(--lime);
+  font-weight: 700;
+  color: var(--text);
+  font-size: calc(var(--u) * 2.2);
+  line-height: 1.2;
 }
 .air-posture > span:last-child small {
-  font-weight: 600;
-  font-family: inherit;
-  font-size: max(10px, 1.44cqw);
+  font: inherit;
+  font-size: 0.68em;
 }
 .air-posture[data-alert="true"] > span:last-child,
 .air-posture[data-alert="true"] small {
-  color: #ffbe67;
+  color: var(--signal);
 }
 .squad-head .air-label {
   margin-left: auto;
-  font-size: 0.8em;
-  letter-spacing: 0.05em;
+  font-size: 0.86em;
   color: var(--muted);
 }
-@container (max-width: 690px) {
-  .air-overview .strength {
-    width: 26%;
-  }
-  .air-overview {
-    font-size: max(10px, 1.87cqw);
-  }
-  .air-overview li {
-    font-size: max(9px, 1.9cqw);
-  }
-  .air-sentry > span:first-child svg,
-  .air-posture small,
-  .hud-module svg {
-    display: none;
-  }
-  .air-posture > span:last-child {
-    font-size: max(11px, 2.6cqw);
-  }
-}
-@container (max-width: 420px) {
-  .air-overview .strength > span {
-    gap: 0.18em;
-  }
-  .air-overview small {
-    font-size: 10px;
-  }
-  .air-overview .strength {
-    width: 27%;
-  }
-  .hud-observation b,
-  .hud-module b {
-    font-size: max(9px, 2.55cqw);
-  }
-}
-.camera-notices {
+.role-hud {
   display: grid;
-  gap: 0.6em;
-  position: absolute;
-  left: 50%;
-  top: 21%;
-  transform: translateX(-50%);
-  justify-items: center;
-  text-align: center;
+  align-content: center;
+  justify-items: start;
+  gap: 0.4em;
+  white-space: nowrap;
   pointer-events: none;
+  color: var(--muted);
 }
-.camera-notices span,
-.map-unavailable {
+.role-hud :is(span, div) {
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 0.5em;
-  border: 1px solid #ffffff36;
-  background: #070b10cb;
-  box-shadow: 0 3px 18px #0004;
-  border-radius: 5px;
-  padding: 0.6em 1.05em;
-  white-space: nowrap;
-  font-weight: 600;
+  gap: 0.6em;
 }
-.camera-notices .warning {
-  color: #ffd776;
-  border-color: #ffbd52aa;
+.role-hud svg.lucide {
+  display: none;
 }
-.camera-notices .critical {
-  background: #53191dde;
-  color: #ffebeb;
-  border-color: var(--red);
+.role-hud b,
+.role-hud i[data-on="true"] {
+  color: var(--text);
+  font-weight: 700;
 }
-.camera-notices .round-end {
-  font-size: 1.42em;
-  color: var(--lime);
+.role-hud[data-alert="true"] b {
+  color: var(--signal);
+}
+.role-hud i {
+  font-style: normal;
+}
+.video-stage > .role-hud {
+  position: absolute;
+  top: 7.4cqw;
+  left: 1.7cqw;
+  padding: 0.7em 0.9em;
+  background: #0d1013d9;
+  font-size: clamp(11px, 1.28cqw, 21px);
+}
+
+/* Console */
+.unit-console {
+  grid-area: unit;
+  container-type: inline-size;
+  display: flex;
+  align-items: stretch;
+  --tall: clamp(74px, 11.4vh, 164px);
+  height: var(--tall);
+  min-width: 0;
+}
+.unit-console > .pilot-badge {
+  --h: var(--tall);
+  display: grid;
+  grid-template-columns: auto auto;
+  grid-template-rows: 1fr auto;
+  align-content: center;
+  justify-items: start;
+  column-gap: 0.5em;
+  row-gap: 0.16em;
+  font-size: clamp(12px, 1.36cqw, 22px);
+  padding-left: 0.2em;
+  flex: none;
+}
+.unit-console > .pilot-badge > .portrait {
+  grid-row: 1 / span 2;
+  grid-column: 1;
+  height: calc(var(--tall) * 0.84);
+  margin-left: 0.5em;
+}
+.unit-console > .pilot-badge > b {
+  grid-area: 1 / 2;
+  align-self: end;
+  font-size: calc(var(--tall) * 0.42);
+  line-height: 0.8;
+}
+.unit-console > .pilot-badge > span:not(.portrait) {
+  grid-area: 2 / 2;
+  padding-bottom: calc(var(--tall) * 0.17);
+}
+.unit-console > .pilot-badge > small {
+  position: absolute;
+  right: calc(var(--cut) + 0.6em);
+  top: 0.7em;
+  color: #ffffffd9;
+}
+.unit-console .hud-vitals {
+  --u: clamp(7.5px, 1cqw, 15px);
+  flex: 1;
+  align-items: center;
+  min-width: 0;
+  padding: 0 1.4em 0 1.1em;
+}
+.unit-console .role-hud {
+  flex: none;
+  padding: 0 1.2em;
+  border-left: 1px solid var(--edge);
+  font-size: clamp(11px, 1.16cqw, 18px);
+}
+.unit-console .focus-controls {
+  flex: none;
+  padding: 0 1em;
+  background: none;
+}
+.unit-console .focus-controls button {
+  background: var(--metal);
+}
+
+/* Link tile: the camera while there is no picture */
+.link-source {
+  font-size: 0.88em;
+  color: var(--muted);
+  padding: 0.3em 0.5em !important;
+  margin-right: -0.5em;
+}
+.link-tile {
+  container-type: normal;
+}
+.link-tile .video-stage {
+  container-type: normal;
+  background: none;
+}
+.link-tile .hevc-picture {
+  display: none;
 }
 .signal-lost {
   display: flex;
@@ -1057,42 +1243,59 @@ button.pilot-badge:hover,
   inset: 0;
   align-items: center;
   justify-content: center;
-  gap: 0.85em;
-  background:
-    radial-gradient(ellipse at center, #202730b0, transparent 74%),
-    linear-gradient(#242e3833 1px, transparent 1px),
-    linear-gradient(90deg, #242e3833 1px, transparent 1px), #0a0d11;
-  background-size:
-    auto,
-    36px 36px,
-    36px 36px,
-    auto;
+  gap: 0.7em;
+  background: var(--floor);
 }
 .signal-lost > svg.lucide {
-  width: 2.8em;
-  height: 2.8em;
-  color: #89939d;
-  stroke-width: 1.35;
+  width: 2.4em;
+  height: 2.4em;
+  color: var(--quiet);
 }
 .signal-lost h3 {
-  font-size: 1.38em;
+  font-size: 1.3em;
 }
 .signal-lost p {
-  max-width: 80%;
+  max-width: min(86%, 58em);
+  max-height: 5.2em;
+  overflow: auto;
   text-align: center;
   color: var(--muted);
   overflow-wrap: anywhere;
+}
+.link-tile .signal-lost {
+  position: static;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.1em 1em;
+  padding: 0.85em 0.9em;
+  background: none;
+}
+.link-tile .signal-lost > svg.lucide {
+  display: none;
+}
+.link-tile .signal-lost h3 {
+  font-size: 1.2em;
+  line-height: 1.3;
+}
+.link-tile .signal-lost p {
+  grid-row: 2;
+  max-width: none;
+  text-align: left;
+  font-size: 0.88em;
+}
+.link-tile .signal-lost .small-button {
+  grid-area: 1 / 2 / span 2;
+}
+:is(.status-error, .status-stalled) .signal-lost h3 {
+  color: var(--signal);
 }
 .small-feed .video-stage {
   aspect-ratio: 16/9;
   flex: none;
 }
-.small-feed
-  :is(.camera-controls, .hud-outline, .signal-lost .primary-action, .signal-lost .small-button) {
+.small-feed :is(.signal-lost .small-button, .signal-lost p) {
   display: none;
-}
-.small-feed .signal-lost {
-  font-size: 0.8em;
 }
 button.preview-fill {
   position: absolute;
@@ -1104,19 +1307,68 @@ button.preview-fill {
 button.preview-fill:hover,
 button.preview-fill:focus-visible {
   opacity: 1;
-  background: #0004;
+  background: #0d101366;
 }
 .preview-fill svg.lucide {
   width: 3em;
   height: 3em;
 }
+
+/* Notices */
+.camera-notices {
+  display: grid;
+  gap: 0.4em;
+  position: absolute;
+  left: 50%;
+  top: 9cqw;
+  transform: translateX(-50%);
+  justify-items: center;
+  text-align: center;
+  pointer-events: none;
+  z-index: 8;
+  font-size: clamp(12px, 1.3cqw, 21px);
+}
+.camera-notices:empty {
+  display: none;
+}
+.camera-notices > span,
+.map-unavailable {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  background: #0d1013ee;
+  padding: 0.5em 1.1em;
+  white-space: nowrap;
+  font-weight: 700;
+}
+.camera-notices .warning {
+  color: var(--signal);
+  box-shadow: inset 0 0 0 2px var(--signal);
+}
+.camera-notices .critical {
+  background: var(--signal);
+  color: var(--on-signal);
+}
+.camera-notices .round-end {
+  font-size: 1.42em;
+  background: var(--alloy);
+  color: var(--on-plate);
+}
+.map-space > .camera-notices {
+  top: 0.9em;
+}
+
+/* Focus */
 .focus-mode .station-workspace {
   position: absolute;
   inset: 0;
   z-index: 5;
-  display: block;
   padding: 0;
   background: #000;
+}
+.focus-mode:not(.layout-standby) .station-workspace {
+  display: block;
 }
 .focus-mode
   :is(
@@ -1125,40 +1377,73 @@ button.preview-fill:focus-visible {
     .operator-deck,
     .station-footer,
     .tactical-panel,
-    .squad-panel
+    .squad-panel,
+    .event-feed
   ) {
+  display: none;
+}
+.layout-standby.focus-mode .station-workspace {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  grid-template-areas: "clock" "map" "unit";
+  gap: 0;
+  background: var(--floor);
+}
+.layout-standby.focus-mode .tactical-panel {
+  display: grid;
+}
+.layout-standby .focus-clock {
+  grid-area: clock;
+}
+.layout-standby.focus-mode .main-video {
   display: none;
 }
 .focused.main-video {
   height: 100%;
-  border: 0;
-  border-radius: 0;
 }
 .focused .video-stage {
   max-width: 177.778dvh;
   margin: auto;
 }
+.focus-mode:not(.layout-standby) .focus-clock {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 0.9em) 100%, 0.9em 100%);
+}
+.focused .bearing {
+  top: calc(clamp(48px, 6.4vh, 92px) + 2.2em);
+}
+.focused .camera-notices {
+  top: calc(clamp(48px, 6.4vh, 92px) + 2.2em + 5.4cqw);
+}
 .focus-controls {
   position: absolute;
-  bottom: 0.45cqw;
+  bottom: 11cqw;
   left: 50%;
   transform: translateX(-50%);
   display: flex;
   align-items: center;
-  gap: 1.5em;
+  gap: 1.2em;
   font-size: 0.88em;
 }
+.unit-console .focus-controls {
+  position: static;
+  transform: none;
+}
 .focus-controls span {
-  color: #dfebed;
   display: flex;
   align-items: center;
   gap: 0.6em;
 }
 .focus-controls button {
-  height: 1.8em;
+  height: 2.2em;
   font-size: 1em;
 }
 
+/* Tactical map */
 .tactical-panel {
   grid-area: map;
   display: flex;
@@ -1169,14 +1454,58 @@ button.preview-fill:focus-visible {
   height: fit-content;
 }
 .tactical-panel.expanded {
-  background: radial-gradient(ellipse at center, #222c36, #111419 78%);
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr) auto auto;
+  grid-template-rows: var(--heading) minmax(0, 1fr);
+  grid-template-areas: "title legend hint tools actions" "map map map map map";
+}
+.expanded > :is(.rail-title, .map-options) {
+  display: contents;
+}
+.expanded > .rail-title > h2 {
+  grid-area: title;
+  padding-left: 0.9em;
+}
+.expanded > .rail-title > .row-actions {
+  grid-area: actions;
+  padding-right: 0.9em;
+}
+.expanded > .map-options > .map-legend {
+  grid-area: legend;
+  padding-left: 1.3em;
+}
+.expanded > .map-options > .row-actions {
+  grid-area: tools;
+}
+.expanded > .map-hint {
+  grid-area: hint;
+  justify-content: flex-end;
+  gap: 1em;
+  min-width: 0;
+}
+.expanded > .map-hint > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.expanded > .map-hint,
+.expanded > .rail-title > :is(h2, .row-actions),
+.expanded > .map-options > :is(.map-legend, .row-actions) {
+  background: var(--metal);
+  box-shadow: 0 1px 0 #000;
+  height: 100%;
+  display: flex;
+  align-items: center;
+}
+.expanded > .map-space {
+  grid-area: map;
 }
 button.orientation,
 button.place-mark {
   color: var(--muted);
-  font-size: 0.87em;
-  padding: 0.36em 0.5em;
-  border-radius: 4px;
+  font-size: 0.88em;
+  padding: 0.3em 0.5em;
+  border-radius: 2px;
 }
 .orientation svg.lucide,
 .place-mark svg.lucide {
@@ -1186,14 +1515,12 @@ button.place-mark {
 .map-space {
   display: grid;
   place-items: center;
-  margin: 0 0.82em;
   position: relative;
 }
 .expanded .map-space {
-  flex: 1;
   container-type: size;
   min-height: 0;
-  margin-inline: 1.5em;
+  margin: 1.1em 1.2em;
 }
 .battle-map {
   position: relative;
@@ -1201,15 +1528,43 @@ button.place-mark {
   aspect-ratio: 28/15;
   isolation: isolate;
   user-select: none;
-  --marker: clamp(17px, 6.3cqw, 36px);
+  --marker: clamp(16px, 6cqw, 34px);
   cursor: default;
   outline-offset: 3px;
 }
+/* Perimeter wall of the arena. Its lamps show which end belongs to whom. */
+.expanded .battle-map {
+  box-shadow:
+    0 0 0 1px #000,
+    0 0 0 0.5em #2c3137,
+    0 0 0 calc(0.5em + 1px) #4d565f,
+    0 1em 2.4em #000c;
+}
+.expanded .battle-map::before,
+.expanded .battle-map::after {
+  content: "";
+  position: absolute;
+  top: 6%;
+  bottom: 6%;
+  width: 0.2em;
+  pointer-events: none;
+}
+.expanded .battle-map::before,
+.expanded .mirrored.battle-map::after {
+  inset-inline: -0.35em auto;
+  background: var(--red-lit);
+}
+.expanded .battle-map::after,
+.expanded .mirrored.battle-map::before {
+  inset-inline: auto -0.35em;
+  background: var(--blue-lit);
+}
 .expanded .battle-map {
   width: min(100%, 186.6667cqh);
-  --marker: clamp(23px, 3.5cqw, 44px);
+  --marker: clamp(20px, 3.1cqw, 46px);
 }
 .field-art,
+.holdings,
 .map-route {
   display: block;
   position: absolute;
@@ -1218,7 +1573,24 @@ button.place-mark {
   height: 100%;
   pointer-events: none;
   z-index: -2;
-  border-radius: 4px;
+}
+.holdings path {
+  fill: color-mix(in srgb, var(--team-lit) 34%, transparent);
+  stroke: var(--team-ink);
+  stroke-width: 2;
+}
+.holdings pattern path {
+  stroke: var(--team-lit);
+  stroke-width: 12;
+  stroke-opacity: 0.62;
+}
+.holdings path[fill] {
+  fill: revert-layer;
+}
+.holdings path.unknown {
+  fill: none;
+  stroke: var(--quiet);
+  stroke-dasharray: 6 5;
 }
 .map-route {
   overflow: visible;
@@ -1226,9 +1598,9 @@ button.place-mark {
 }
 .map-route polyline {
   fill: none;
-  stroke: #e7f5ffb3;
-  stroke-width: 1.5;
-  stroke-dasharray: 4 3;
+  stroke: var(--plate);
+  stroke-width: 2;
+  stroke-dasharray: 5 4;
   stroke-linejoin: round;
 }
 .battle-map.marking {
@@ -1248,123 +1620,144 @@ button.place-mark {
   transform: translate(-50%, -50%);
   width: var(--marker);
   height: var(--marker);
-  font: 700 calc(var(--marker) * 0.72)/1 var(--digits);
+  font: 700 calc(var(--marker) * 0.8) / 1 var(--digits);
   padding: 0;
 }
+.place-name {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  z-index: -1;
+  color: #dfe2e5;
+  text-shadow:
+    0 0 3px #000,
+    0 1px 2px #000;
+  font-size: clamp(10px, 1.08cqw, 17px);
+  line-height: 1;
+  white-space: nowrap;
+  pointer-events: none;
+}
 .battle-map .objective {
-  color: #a0acbd;
-  pointer-events: auto;
-  width: calc(var(--marker) * 0.9);
-  height: calc(var(--marker) * 0.9);
-  border: 1.5px solid currentColor;
-  border-radius: 28%;
-  background: #11171fbb;
+  width: calc(var(--marker) * 0.86);
+  height: calc(var(--marker) * 0.86);
+  color: #fff;
+  background: var(--team);
+  box-shadow:
+    inset 0 0 0 1px #ffffff52,
+    0 2px 5px #000b;
   z-index: 0;
 }
-.battle-map .objective:is(.red, .blue) {
-  color: var(--team);
-  background: color-mix(in srgb, var(--team) 18%, #101418);
+/* The large map already shows the towers themselves. */
+.expanded .objective {
+  background: none;
+  box-shadow: none;
 }
-.battle-map .objective.temporary {
-  border-style: dashed;
+.expanded .objective svg {
+  display: none;
 }
 .objective svg {
   width: calc(var(--marker) * 0.6);
   fill: currentColor;
 }
-.objective small.above {
-  top: auto;
-  bottom: 120%;
-}
 .objective small {
   position: absolute;
-  top: 120%;
-  font:
-    600 clamp(10px, 1.25cqw, 19px)/1.2 "Segoe UI",
-    "Microsoft YaHei UI",
-    sans-serif;
-  white-space: nowrap;
+  top: 114%;
   left: 50%;
   transform: translateX(-50%);
-  text-shadow: 0 1px 4px black;
+  font-family: "Segoe UI", "Microsoft YaHei UI", "PingFang SC", sans-serif;
+  font-size: clamp(11px, 1.14cqw, 18px);
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
   pointer-events: none;
-  background: #101520d9;
-  border-radius: 3px;
-  padding: 0.2em 0.35em;
+  background: #0d1013eb;
+  padding: 0.16em 0.5em 0.24em;
+  box-shadow: 0 2px 5px #0009;
+}
+.objective small > i {
+  display: block;
+  height: 0.24em;
+  margin-top: 0.12em;
+  background: #000;
+}
+.objective small em {
+  display: block;
+  height: 100%;
+  background: var(--team-lit);
+}
+.objective small b {
+  font: 700 1.14em/1 var(--digits);
+}
+.objective small.above {
+  top: auto;
+  bottom: 114%;
 }
 .battle-map button {
-  --color: var(--team);
   border-radius: 50%;
-  border: 1.5px solid #ffffff90;
-  color: white;
-  background: color-mix(in srgb, var(--color) 92%, #101217);
-  box-shadow:
-    0 1px 4px #000b,
-    0 0 0.5em color-mix(in srgb, var(--color) 30%, transparent);
-  text-shadow: 0 1px 2px #0005;
+  border: 2px solid #fff;
+  color: #fff;
+  background: var(--team);
+  box-shadow: 0 2px 6px #000c;
   z-index: 1;
 }
 .battle-map button.enemy-unit {
-  border-radius: 25%;
+  border-radius: 0;
   transform: translate(-50%, -50%) rotate(45deg);
-  width: calc(var(--marker) * 0.84);
-  height: calc(var(--marker) * 0.84);
+  width: calc(var(--marker) * 0.82);
+  height: calc(var(--marker) * 0.82);
 }
 .enemy-unit span {
   transform: rotate(-45deg);
 }
 .battle-map .map-unit i {
   position: absolute;
-  inset: -1px;
+  inset: -2px;
 }
 .map-unit i:after {
   content: "";
   position: absolute;
-  top: -0.42em;
-  left: calc(50% - 0.3em);
-  width: 0.6em;
-  height: 0.42em;
-  clip-path: polygon(50% 0, 100% 100%, 0 100%);
-  background: var(--color);
+  top: -0.62em;
+  left: calc(50% - 0.26em);
+  width: 0.52em;
+  height: 0.78em;
+  clip-path: polygon(50% 0, 100% 100%, 50% 84%, 0 100%);
+  z-index: -1;
+  background: #fff;
 }
 .battle-map button.selected {
-  --color: var(--lime);
-  color: #101510;
-  text-shadow: none;
-  border-color: #f1ffc6;
+  color: var(--on-plate);
+  background: var(--plate);
+  border-color: var(--plate);
   z-index: 2;
   box-shadow:
-    0 0 0 2px #0f1317,
-    0 0 0 3.5px var(--lime),
-    0 0 14px #baf95570;
+    0 0 0 3px var(--team),
+    0 2px 8px #000b;
 }
 .battle-map button.selected i {
-  inset: -0.32em;
+  inset: -6px;
 }
 .battle-map button.target,
 .battle-map button:hover {
   z-index: 4;
-  outline: 2px solid white;
-  outline-offset: 2px;
+  outline: 2px solid var(--plate);
+  outline-offset: 3px;
 }
 .battle-map button.offline {
-  background: #363d48;
-  color: #a6afbb;
-  opacity: 0.83;
+  background: var(--edge);
+  border-color: var(--quiet);
+  color: var(--muted);
 }
 .map-waypoint,
 .server-point {
   z-index: 6;
-  color: #ffe968;
-  filter: drop-shadow(0 1px 2px black);
+  color: var(--on-plate);
   pointer-events: none;
 }
-.server-point {
-  color: white;
-}
-.map-waypoint svg,
-.server-point svg {
-  fill: #1c222d;
+.map-waypoint svg.lucide,
+.server-point svg.lucide {
+  width: calc(var(--marker) * 0.86);
+  height: calc(var(--marker) * 0.86);
+  fill: var(--plate);
+  filter: drop-shadow(0 1px 2px #000);
 }
 .map-unavailable {
   position: absolute;
@@ -1372,7 +1765,7 @@ button.place-mark {
   top: 50%;
   transform: translate(-50%, -50%);
   pointer-events: none;
-  font-size: 0.93em;
+  font-size: 0.95em;
 }
 .map-options,
 .map-legend,
@@ -1384,116 +1777,94 @@ button.place-mark {
 .map-options,
 .map-hint {
   justify-content: space-between;
-  margin: 0 1em;
-  gap: 0.48em;
+  padding: 0 0.9em;
+  gap: 0.6em;
 }
 .map-options {
   min-height: calc(var(--heading) * 0.92);
 }
 .map-legend {
-  gap: 1.2em;
-  font-size: 0.86em;
-  color: #b3bdca;
+  gap: 1.1em;
+  font-size: 0.88em;
+  color: var(--muted);
 }
 .map-legend > * {
-  gap: 0.5em;
+  gap: 0.45em;
 }
 .map-legend button[aria-pressed="false"] {
-  opacity: 0.45;
+  opacity: 0.5;
 }
 .map-legend i {
-  width: 0.76em;
-  height: 0.76em;
+  width: 0.8em;
+  height: 0.8em;
   border-radius: 50%;
   background: var(--team);
 }
 .map-legend button i {
-  border-radius: 1px;
+  border-radius: 0;
   transform: rotate(45deg);
-  width: 0.65em;
-  height: 0.65em;
+  width: 0.64em;
+  height: 0.64em;
 }
 .map-legend .tracked i {
-  background: var(--lime);
-  box-shadow:
-    0 0 0 1px #111,
-    0 0 0 2px var(--lime);
-  width: 0.58em;
-  height: 0.58em;
+  background: var(--plate);
+  box-shadow: 0 0 0 2px var(--own);
+  width: 0.62em;
+  height: 0.62em;
 }
 button.place-mark {
-  background: #1c2229;
-  color: #c9d1da;
-  font-size: 0.85em;
-  padding: 0.33em 0.68em;
-  border: 1px solid #303844;
+  color: var(--text);
+  padding: 0.24em 0.68em;
+  border: 1px solid var(--edge);
 }
 button.place-mark[aria-pressed="true"] {
-  color: var(--lime);
-  border-color: #c1fa5466;
+  color: var(--on-plate);
+  background: var(--plate);
 }
 .map-hint {
-  color: #b7c1cc;
-  font-size: 0.85em;
-  margin: 0 1.12em 0.7em;
+  color: var(--quiet);
+  font-size: 0.84em;
 }
 .map-hint button {
-  color: var(--lime);
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
 }
 .tactical-panel:not(.expanded) .map-hint {
   position: absolute;
   left: 0;
   top: var(--heading);
-  background: #0c1017ef;
+  min-height: 0;
+  background: #0d1013ee;
+  color: var(--text);
   padding: 0.45em 0.7em;
-  border-radius: 4px;
   pointer-events: none;
   z-index: 7;
 }
-.expanded .map-options {
-  padding-top: 0.4em;
-  min-height: 3.4em;
-}
-.expanded .map-legend,
-.expanded .place-mark {
-  font-size: 0.97em;
-}
-.compass-badge {
-  position: absolute;
-  right: 2%;
-  top: 4%;
-  display: flex;
-  gap: 0.38em;
-  align-items: center;
-  color: white;
-  font: 700 1.1em/1 var(--digits);
-}
+
+/* Roster */
 .squad-panel {
   grid-area: squad;
   display: flex;
   flex-direction: column;
 }
-.squad-panel .rail-title {
-  border-bottom: 1px solid var(--fine);
-}
 .roster-toggle {
   display: flex;
-  background: #0c0f13;
-  border-radius: 5px;
-  padding: 3px;
-  gap: 2px;
-  align-items: center;
+  align-self: stretch;
+  margin-right: -0.9em;
 }
 .roster-toggle button {
   color: var(--muted);
-  padding: 0.25em 0.84em;
-  font-size: 0.82em;
-  border-radius: 3px;
+  padding: 0 1em;
+  font-size: 0.92em;
+  font-weight: 600;
+}
+.roster-toggle button:not([aria-pressed="true"]):hover {
+  color: var(--text);
 }
 .roster-toggle button[aria-pressed="true"] {
-  background: #282e36;
-  color: #f1f4f9;
-  font-weight: 600;
+  background: var(--alloy);
+  color: var(--on-plate);
 }
 .squad-list {
   flex: 1;
@@ -1502,39 +1873,41 @@ button.place-mark[aria-pressed="true"] {
   flex-direction: column;
   overflow: auto;
   scrollbar-width: thin;
-  scrollbar-color: #4d5460 transparent;
-  padding: 0.22em 0;
+  scrollbar-color: var(--edge) transparent;
 }
 button.squad-row {
   flex: 1;
   min-height: 35px;
   width: 100%;
-  padding: 0 0.94em;
-  gap: 0.84em;
+  padding: 0 0.95em 0 0;
+  gap: 0.75em;
   position: relative;
   justify-content: flex-start;
-  border-top: 1px solid #ffffff09;
+  border-bottom: 1px solid var(--fine);
   text-align: left;
 }
-button.squad-row:first-child {
-  border-top-color: transparent;
-}
 button.squad-row:hover {
-  background: #ffffff06;
-}
-.squad-row .unit-icon {
-  width: 2.02em;
-  color: #c3cdd7;
+  background: var(--raised);
 }
 .squad-number {
-  font: 700 1.25em/1 var(--digits);
-  letter-spacing: 0.01em;
-  color: #818b99;
+  align-self: stretch;
+  display: grid;
+  place-items: center;
+  width: 1.75em;
+  font: italic 700 1.7em/1 var(--digits);
+  color: var(--team-ink);
+}
+.squad-row .portrait {
+  width: clamp(72px, 5.1em, 132px);
+  max-height: calc(100% - 10px);
+  color: var(--muted);
+  background: radial-gradient(closest-side, #4a525b, transparent);
 }
 .squad-info {
   display: grid;
-  gap: 0.38em;
+  gap: 0.36em;
   flex: 1;
+  min-width: 0;
 }
 .squad-head {
   display: flex;
@@ -1543,82 +1916,77 @@ button.squad-row:hover {
   line-height: 1.25;
 }
 .squad-head .squad-name {
-  font-size: 0.95em;
-  color: #ebeef3;
-  font-weight: 550;
+  font-weight: 600;
 }
 .squad-head > small,
 .hp-value small {
   color: var(--muted);
-  font: 600 0.89em/1 var(--digits);
+  font: 600 0.94em/1 var(--digits);
   white-space: nowrap;
 }
 .hp-value {
   margin-left: auto;
-  font: 700 1.28em/1 var(--digits);
+  font: 700 1.46em/1 var(--digits);
   display: flex;
   align-items: baseline;
   gap: 0.25em;
 }
 .hp-value small {
-  font-size: 0.74em;
+  font-size: 0.7em;
 }
 .squad-track {
-  height: clamp(3px, 0.45vh, 6px);
-  background: #343a41;
-  border-radius: 1px;
+  width: 100%;
+  height: clamp(6px, 0.94vh, 14px);
 }
-.squad-track span {
-  background: #a1afbe;
-}
-.squad-track.no-limit {
-  background: repeating-linear-gradient(-45deg, #434950 0 2px, #252a32 2px 4px);
+.squad-track > :is(s, span) {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: var(--team-lit);
+  box-shadow: inset -2px 0 var(--plate);
+  transition: width 180ms linear;
 }
 .squad-status {
   display: grid;
   place-items: center;
   width: 1.02em;
-  color: #85919c;
+  color: var(--quiet);
 }
 .squad-status i {
-  width: 0.48em;
-  height: 0.48em;
-  background: #62dcab;
-  border-radius: 50%;
+  display: none;
 }
 .squad-status svg.lucide {
   width: 1.12em;
   height: 1.12em;
 }
-.squad-row.selected {
-  background: linear-gradient(90deg, #c0fa541a, #c0fa5408);
+button.squad-row.selected {
+  background: #2a3037;
 }
-.squad-row.selected:before {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  width: 3px;
-  background: var(--lime);
+.squad-row.selected .squad-number {
+  background: var(--alloy);
+  color: var(--on-plate);
 }
-.squad-row.selected :is(.squad-number, .squad-name, .unit-icon, .squad-status) {
-  color: var(--lime);
+.squad-row.selected .squad-status {
+  color: var(--text);
 }
-.squad-row.selected .squad-track span {
-  background: var(--lime);
-}
-.squad-row.low .squad-track span {
-  background: var(--red);
+.squad-row.low .squad-track > span {
+  background: var(--signal);
 }
 .squad-row.low .hp-value {
-  color: var(--red);
+  color: var(--signal);
 }
-.squad-row.down .squad-info {
-  opacity: 0.55;
+.squad-row.down:not(.selected) .squad-number,
+.squad-row.down .squad-name {
+  color: var(--quiet);
 }
-.squad-row.down .squad-status {
-  color: var(--red);
+.squad-row.down :is(.hp-value, .squad-head > small) {
+  color: var(--signal);
+}
+.unit-console.down .pilot-badge {
+  background: var(--lip), var(--grain), #2a2f35;
+}
+.unit-console.down .portrait,
+.squad-row.down .portrait {
+  filter: grayscale(1) brightness(0.6);
 }
 .legacy .squad-row {
   min-height: 32px;
@@ -1626,121 +1994,145 @@ button.squad-row:hover {
 .legacy .squad-info {
   gap: 2px;
 }
+
+:is(.layout-standby, .no-picture) button.squad-row {
+  flex: none;
+  height: clamp(44px, 7vh, 96px);
+}
+.event-feed {
+  grid-area: log;
+  display: flex;
+  flex-direction: column;
+}
+.event-feed ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-flow: column wrap;
+  overflow: hidden;
+}
+.event-feed li {
+  width: 100%;
+  display: flex;
+  align-items: baseline;
+  gap: 0.9em;
+  padding: 0.52em 0.95em;
+  border-bottom: 1px solid var(--fine);
+  font-size: 0.92em;
+}
+.event-feed li:is(.warning, .critical) time {
+  color: var(--signal);
+}
+.event-feed time {
+  flex: 0 0 2.5em;
+  font: 600 1.1em/1 var(--digits);
+  color: var(--muted);
+}
+.event-feed p {
+  padding: 0.8em 0.95em;
+  color: var(--quiet);
+}
+
+/* Lower band */
 .operator-deck,
 .replay-strip {
   display: flex;
   align-items: stretch;
-  margin: 0 var(--pad);
-  gap: var(--gap);
   min-width: 0;
+  background: var(--metal);
 }
-button.event-preview,
-button.resources,
-.replay-strip {
-  background: var(--slab);
-  border: 1px solid var(--edge);
-  border-radius: var(--radius);
-  overflow: hidden;
+.operator-deck {
+  padding-left: var(--pad);
 }
 button.event-preview {
   flex: 1;
   min-width: 0;
   justify-content: flex-start;
-  gap: 0.92em;
-  padding: 0 1.1em;
-  --level: var(--lime);
+  gap: 0.9em;
+  --level: var(--muted);
 }
 button.event-preview:hover,
 button.resources:hover {
   background: var(--raised);
 }
-button.event-preview.warning {
-  --level: var(--gold);
-}
-button.event-preview.critical {
-  --level: var(--red);
+button.event-preview:is(.warning, .critical) {
+  --level: var(--signal);
 }
 .ticker-symbol {
   color: var(--level);
   display: flex;
 }
 .event-name {
-  color: #f0f3f6;
-  font-weight: 600;
+  font-weight: 700;
 }
 .event-preview time {
-  color: var(--quiet);
-  font: 600 1.08em/1 var(--digits);
+  color: var(--muted);
+  font: 600 1.16em/1 var(--digits);
 }
 .event-text {
   overflow: hidden;
   text-overflow: ellipsis;
-  color: #d6dce3;
   max-width: 100%;
+}
+.event-preview.critical .event-text {
+  color: var(--signal);
 }
 .event-preview > svg.lucide {
   color: var(--quiet);
-  margin-left: auto;
+  margin: 0 1em 0 auto;
   width: 1.18em;
 }
 button.resources {
   align-items: center;
-  padding-inline: 1.32em;
-  gap: 1.36em;
+  padding-inline: 1.4em;
+  gap: 1.7em;
+  border-left: 1px solid var(--edge);
 }
 .resources span {
   display: inline-flex;
-  align-items: center;
+  align-items: baseline;
   gap: 0.5em;
 }
-.resources span + span {
-  padding-left: 1.38em;
-  border-left: 1px solid #30363e;
-}
 .resources span svg.lucide {
-  color: var(--gold);
-  width: 1.32em;
-  height: 1.32em;
-}
-.resources span:nth-child(2) svg.lucide {
-  color: #74b5ff;
-}
-.resources .rune-state svg.lucide {
-  color: var(--lime);
+  display: none;
 }
 .resources span small {
-  color: #b2bcc8;
-  font-size: 0.9em;
+  color: var(--muted);
+  font-size: 0.92em;
 }
 .resources b {
-  font: 700 1.45em/1 var(--digits);
+  font: 700 1.62em/1 var(--digits);
 }
 .resources .rune-state b {
-  font:
-    600 0.92em/1.5 "Microsoft YaHei UI",
-    sans-serif;
-}
-button.command-trigger,
-.operator-station .primary-action {
-  background: var(--lime);
-  color: #131908;
-  border-radius: var(--radius);
   font-weight: 700;
-  padding: 0 1.5em;
-  gap: 0.72em;
+  font-size: 1em;
+  line-height: 1.4;
+  font-family: inherit;
 }
 button.command-trigger {
-  font-size: 1.04em;
-  min-width: 13.3vw;
+  background: var(--alloy);
+  color: var(--on-plate);
+  font-size: 1.05em;
+  font-weight: 700;
+  gap: 0.6em;
+  min-width: calc(var(--rail) * 0.5 + var(--pad));
+  padding: 0 1.6em;
 }
-button.command-trigger:hover:not(:disabled),
-.operator-station .primary-action:hover:not(:disabled) {
-  background: #d3ff83;
+button.command-trigger:is(:hover, :focus-visible):not(:disabled) {
+  background: #cfd3d7;
+}
+button.command-trigger:disabled {
+  opacity: 1;
+  background: var(--raised);
+  color: var(--quiet);
 }
 .command-trigger kbd {
-  background: #0000000d;
-  color: #1c290c;
-  border-color: #23350c55;
+  background: none;
+  color: inherit;
+  border-color: currentColor;
   margin-left: 0.3em;
   font-weight: 700;
 }
@@ -1751,105 +2143,63 @@ button.command-trigger:hover:not(:disabled),
   align-items: center;
 }
 .station-footer {
-  margin: 0 var(--pad);
+  padding: 0 var(--pad);
   justify-content: space-between;
   color: var(--quiet);
-  font-size: 0.85em;
+  font-size: 0.8em;
 }
 .station-footer > div {
-  gap: 1.5em;
+  gap: 1.4em;
 }
 .station-footer .divider {
   height: 1.1em;
 }
 .station-footer button:hover {
-  color: #edf0f4;
+  color: var(--text);
 }
 .station-footer button {
-  gap: 0.56em;
+  gap: 0.5em;
 }
 .station-footer button svg.lucide {
-  width: 1.23em;
-  height: 1.23em;
-}
-.station-footer button:first-child svg {
-  color: var(--lime);
+  width: 1.2em;
+  height: 1.2em;
 }
 .station-footer button.link-warning,
 .station-footer button.link-warning svg,
 .source-badge.bad svg.lucide:first-child,
 .source-options button.link-warning > svg.lucide:first-child,
 .source-options button.link-warning b {
-  color: var(--gold);
-}
-.station-footer kbd {
-  font-size: 0.94em;
+  color: var(--signal);
 }
 .station-notice {
   position: fixed;
   z-index: 30;
   left: 50%;
-  top: 10vh;
+  top: 25vh;
   transform: translateX(-50%);
-  padding: 0.85em 1.3em !important;
-  color: #ffdc9e !important;
-  background: #282017 !important;
-  border: 1px solid #4a3d25 !important;
-  border-radius: 6px;
+  max-width: 92%;
+  white-space: normal !important;
+  padding: 0.75em 1.2em !important;
+  color: var(--on-plate) !important;
+  background: var(--plate) !important;
+  font-weight: 600;
+  box-shadow: 0 6px 24px #0008;
 }
 
-.role-hud {
-  position: absolute;
-  top: 17%;
-  left: 3cqw;
+/* Custom fields sent by the robot */
+.link-tile .byte-hud {
+  position: static;
+  width: auto;
   display: grid;
-  justify-items: start;
-  gap: 0.67em;
-  padding: 0.79em 0.98em;
-  border-radius: 5px;
-  border-left: 2px solid var(--lime);
-  background: #0c1119bd;
-  color: #e6ecf3;
-  backdrop-filter: blur(6px);
-  font-size: clamp(11px, 1.38cqw, 21px);
-  pointer-events: none;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: var(--fine);
+  border-top: 1px solid var(--fine);
+  text-shadow: none;
 }
-.role-hud span,
-.role-hud div {
-  display: flex;
-  align-items: center;
-  gap: 0.74em;
-}
-.role-hud span svg.lucide,
-.role-hud b,
-.role-hud i[data-on="true"] {
-  color: var(--lime);
-}
-.role-hud[data-alert="true"] {
-  --lime: var(--gold);
-}
-.role-hud i {
-  font-style: normal;
-  font-size: 0.92em;
-  color: #b6bfcd;
-}
-@container (max-width:650px) {
-  .role-hud {
-    top: 24%;
-    font-size: 10px;
-    gap: 0.28em;
-    padding: 0.4em 0.62em;
-  }
-  .role-hud div {
-    gap: 0.44em;
-  }
-}
-@container (max-width:460px) {
-  .role-hud {
-    top: 23%;
-  }
-  .role-hud div,
-  .role-hud span + span {
-    display: none;
-  }
+.link-tile .byte-hud > div {
+  margin: 0;
+  border: 0;
+  background: var(--slab);
+  padding: 0.5em 0.9em;
 }

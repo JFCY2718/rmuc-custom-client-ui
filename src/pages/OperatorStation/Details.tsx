@@ -1,19 +1,11 @@
 import { useEffect, useRef, useState } from "react";
-import {
-  AlertTriangle,
-  ArrowDownToLine,
-  ChevronRight,
-  Clock3,
-  Info,
-  Shield,
-  Siren,
-  Swords,
-} from "lucide-react";
+import { ArrowDownToLine, ChevronRight, Clock3, Shield, Swords } from "lucide-react";
 import {
   BUFFS,
   DART_TARGETS,
   fieldPacket,
   numeric,
+  otherSide,
   SIDE_NAMES,
 } from "../../state/live/season27Telemetry";
 import type { GameEvent } from "../../state/game/gameState";
@@ -30,7 +22,7 @@ import {
 import { matchClock } from "./operatorModel";
 import { downloadJsonFile, makeExportFilename } from "../../utils/fileTransfer";
 import { RoleDetails } from "./RoleReadout";
-import { UnitIcon } from "./MatchPanels";
+import { Portrait, TeamText } from "./Artwork";
 
 export function EventList({
   events,
@@ -109,14 +101,9 @@ export function EventList({
                     ? matchClock(elapsed / 1000)
                     : new Date(e.timestamp).toLocaleTimeString("zh-CN", { hour12: false })}
                 </time>
-                {e.level === "critical" ? (
-                  <Siren />
-                ) : e.level === "warning" ? (
-                  <AlertTriangle />
-                ) : (
-                  <Info />
-                )}
-                <span>{e.text}</span>
+                <span>
+                  <TeamText text={e.text} />
+                </span>
                 {seek && <ChevronRight />}
               </>
             );
@@ -275,7 +262,8 @@ export function MatchInfo({ frame: f }: { frame: StationFrame }) {
             </div>
           )}
           <p>
-            同时控制两处前哨阵地每秒增加 1 控制度，同时控制两处基地阵地每秒增加 3
+            前哨阵地包括前哨站增益点和中央高地增益点，基地阵地只有基地增益点。同时控制两处前哨阵地每秒增加
+            1 控制度，同时控制两处基地阵地每秒增加 3
             控制度。比赛结束时先判基地，再依次比较控制度、总伤害与总剩余血量。
           </p>
         </>
@@ -321,7 +309,7 @@ export function UnitInfo({
   return (
     <div className="detail-body">
       <h3 className="unit-title">
-        <UnitIcon kind={u.icon} />
+        <Portrait id={u.id} team={enemy ? otherSide(f.config.team) : f.config.team} icon={u.icon} />
         {enemy ? "对方" : "己方"} {u.number} · {u.name}
         <span>{enemy ? "对方态势" : owned ? "当前机体" : "观察机体"}</span>
       </h3>

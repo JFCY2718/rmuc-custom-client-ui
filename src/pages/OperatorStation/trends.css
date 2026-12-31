@@ -3,11 +3,11 @@
 }
 .operator-station .trend-panel select {
   font: inherit;
-  color: #c9d3df;
-  background: #1c222a;
+  color: var(--muted);
+  background: var(--raised);
   font-size: 0.9em;
   border: 1px solid var(--edge);
-  border-radius: 5px;
+  border-radius: var(--radius);
   padding: 0.25em;
   min-width: 0;
 }
@@ -32,30 +32,30 @@
   color: var(--muted);
   font-size: 0.88em;
   padding: 0.35em 0.57em;
-  border-radius: 5px;
+  border-radius: var(--radius);
 }
 .squad-panel .trend-toggle {
-  background: #20282d;
+  background: var(--raised);
   gap: 0.34em;
-  color: var(--lime);
+  color: var(--text);
 }
 .trend-choices [aria-pressed="true"],
 .trend-choices button:hover,
 .trend-extrema button:hover,
 .trend-toggle:hover {
-  color: var(--lime);
-  background: #c3ff5514;
+  color: var(--text);
+  background: var(--raised);
 }
 .trend-choices b {
   margin-left: auto;
   font: 700 1.5em/1 var(--digits);
-  color: var(--lime);
+  color: var(--text);
 }
 .trend-plot {
   position: relative;
   min-height: 36px;
   flex: 1;
-  color: var(--lime);
+  color: var(--text);
   background: linear-gradient(90deg, transparent 49%, #ffffff06 49% 50%, transparent 50%);
   background-size: 20%;
 }
@@ -72,14 +72,13 @@
   cursor: crosshair;
 }
 .trend-plot:focus-within {
-  outline: 1px solid var(--lime);
+  outline: 1px solid var(--plate);
 }
 .trend-plot i {
   position: absolute;
   inset-block: 0;
   width: 1px;
   background: #fff;
-  box-shadow: 0 0 5px #b1ff4444;
 }
 .trend-plot i::after {
   content: "";
@@ -91,7 +90,7 @@
 }
 .trend-caption {
   font: 600 0.98em/1 var(--digits);
-  color: #9eacbd;
+  color: var(--muted);
   justify-content: space-between;
 }
 .trend-caption span:nth-child(2) {
@@ -106,14 +105,14 @@
   flex: 1;
   font-size: 0.86em;
   color: var(--muted);
-  background: #171c22;
+  background: var(--slab);
   padding: 0.54em 0.56em;
-  border-radius: 5px;
+  border-radius: var(--radius);
 }
 .trend-extrema b,
 .trend-extrema time {
   font: 600 1.18em/1 var(--digits);
-  color: #ebf2fc;
+  color: var(--text);
 }
 .trend-extrema time {
   margin-left: auto;

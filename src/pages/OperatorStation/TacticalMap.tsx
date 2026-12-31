@@ -1,6 +1,5 @@
-import { useRef, useState, type KeyboardEvent, type MouseEvent } from "react";
+import { useRef, useState, type KeyboardEvent, type MouseEvent, type ReactNode } from "react";
 import {
-  Compass,
   Flag,
   MapPinned,
   Maximize2,
@@ -14,9 +13,38 @@ import type { RobotId } from "../../state/game/gameState";
 import { otherSide, SIDE_NAMES, type MapPoint } from "../../state/live/season27Telemetry";
 import { display, type StationFrame } from "./stationModel";
 import { projectCalibration, type CalibrationFit } from "./calibration";
-import { mapPoint, objectiveCaption } from "./operatorModel";
-import field from "../../assets/season27/field.svg";
+import { mapPoint, objectiveCaption, ratio } from "./operatorModel";
+import field from "../../assets/season27/field.webp";
 import legacyField from "../../assets/official-2026/field-v2.2.0.png";
+
+// Figure 5-23 of the rule manual, in map units of 40 per metre. An outpost
+// position is the highland strip plus the outpost point. A base position is its base point only.
+const HOLDINGS = [
+  { name: "红方基地阵地", d: "M32 252 88 222l54 31.500h72v95h-72L88 381l-56-31z" },
+  {
+    name: "红方前哨阵地",
+    d: "M504 106v53l-58 77v147l26 70v17l-24 22h-25l5-20-3-57-11-24V223z",
+  },
+  {
+    name: "蓝方前哨阵地",
+    d: "M616 494v-53l58-77V217l-26-70v-17l24-22h25l-5 20 3 57 11 24v168z",
+  },
+  { name: "蓝方基地阵地", d: "M1088 348l-56 30-54-31.500h-72v-95h72l54-32.500 56 31z" },
+];
+const PINS = [
+  { x: 8.61, y: 50, label: "基地" },
+  { x: 39.2, y: 76, label: "前哨站" },
+  { x: 60.8, y: 24, label: "前哨站" },
+  { x: 91.39, y: 50, label: "基地" },
+];
+const PLACES: [string, number, number][] = [
+  ["梯形高地", 19.5, 13.5],
+  ["制高点", 4.7, 19],
+  ["堡垒", 23.6, 50.1],
+  ["公路", 22.9, 93],
+  ["补给区", 7.2, 87],
+  ["中央高地", 50, 78.5],
+];
 
 export function TacticalMap({
   frame,
@@ -24,6 +52,8 @@ export function TacticalMap({
   selected,
   onSelect,
   expanded,
+  full,
+  notice,
   toggle,
   mirrored,
   onMirror,
@@ -37,7 +67,11 @@ export function TacticalMap({
   calibration: CalibrationFit | null;
   selected: RobotId;
   onSelect: (id: RobotId) => void;
+  /** The map holds the main area, either on request or because no picture is available. */
   expanded: boolean;
+  /** The operator chose the map view, so the toggle leads back to the battle view. */
+  full: boolean;
+  notice?: ReactNode;
   toggle: () => void;
   mirrored: boolean;
   onMirror: () => void;
@@ -154,17 +188,14 @@ export function TacticalMap({
     frame.blue.outpostControl,
     frame.blue.baseControl,
   ];
-  const objectiveNames = ["R 基地", "R 前哨", "B 前哨", "B 基地"];
+  const labels = expanded && modern;
   return (
     <section
       className={"tactical-panel station-panel" + (expanded ? " expanded" : "")}
       aria-label="战术地图"
     >
       <header className="rail-title">
-        <h2>
-          <MapPinned />
-          战术地图
-        </h2>
+        <h2>战术地图</h2>
         <div className="row-actions">
           <button
             className="orientation"
@@ -177,18 +208,19 @@ export function TacticalMap({
           </button>
           <button
             className="icon-btn"
-            title={expanded ? "返回作战视图 (V)" : "放大地图 (V)"}
-            aria-label={expanded ? "缩小地图" : "放大战术地图"}
+            title={full ? "返回作战视图 (V)" : "放大地图 (V)"}
+            aria-label={full ? "缩小地图" : "放大战术地图"}
             onClick={toggle}
           >
-            {expanded ? <Minimize2 /> : <Maximize2 />}
+            {full ? <Minimize2 /> : <Maximize2 />}
           </button>
         </div>
       </header>
       <div className="map-space">
+        {notice}
         <div
           ref={area}
-          className={"battle-map" + (marking ? " marking" : "")}
+          className={"battle-map" + (marking ? " marking" : "") + (mirrored ? " mirrored" : "")}
           tabIndex={0}
           role="group"
           aria-label={marking ? "地图标记：方向键移动，Enter 放置" : "赛场地图"}
@@ -212,12 +244,69 @@ export function TacticalMap({
             draggable={false}
             alt={modern ? "RMUC 2027 战场俯视示意图" : "2026 赛季场地示意图"}
           />
-          {expanded && (
-            <div className="compass-badge">
-              <Compass style={{ transform: mirrored ? "rotate(180deg)" : undefined }} />{" "}
-              {mirrored ? "S" : "N"}
-            </div>
+          {modern && (
+            <svg
+              className="holdings"
+              viewBox="0 0 1120 600"
+              style={{ transform: mirrored ? "rotate(180deg)" : undefined }}
+              aria-hidden="true"
+            >
+              <defs>
+                {(["red", "blue"] as const).map((color) => (
+                  <pattern
+                    key={color}
+                    id={"contested-" + color}
+                    className={color}
+                    width="14"
+                    height="14"
+                    patternUnits="userSpaceOnUse"
+                    patternTransform="rotate(45)"
+                  >
+                    <path d="M0 0v14" />
+                  </pattern>
+                ))}
+                {/* The towers keep their own colours whoever holds the ground around them. */}
+                <mask id="around-towers">
+                  <path d="M0 0h1120v600H0z" fill="#fff" />
+                  {PINS.map(({ x, y }) => (
+                    <circle key={x} cx={x * 11.2} cy={y * 6} r="22" />
+                  ))}
+                </mask>
+              </defs>
+              <g mask="url(#around-towers)">
+                {HOLDINGS.map(({ name, d }, i) => {
+                  const c = teamControls[i];
+                  return (
+                    <path
+                      key={name}
+                      d={d}
+                      className={c?.owner ?? "unknown"}
+                      fill={c?.temporary ? "url(#contested-" + c.owner + ")" : undefined}
+                    />
+                  );
+                })}
+              </g>
+            </svg>
           )}
+          {labels &&
+            PLACES.flatMap(([name, x, y]) =>
+              (x === 50
+                ? [[x, y]]
+                : [
+                    [x, y],
+                    [100 - x, 100 - y],
+                  ]
+              ).map(([px, py]) => (
+                <span
+                  key={name + px}
+                  className="place-name"
+                  style={position({ x: px, y: py }, true)}
+                  aria-hidden="true"
+                >
+                  {name}
+                </span>
+              ))
+            )}
           {path && route.length > 1 && projectedRoute.every((p) => p !== undefined) && (
             <svg
               className="map-route"
@@ -237,22 +326,19 @@ export function TacticalMap({
             </svg>
           )}
           {modern &&
-            [8.6, 23.47, 76.53, 91.4].map((x, i) => {
+            PINS.map(({ label, ...pin }, i) => {
               const c = teamControls[i];
-              const caption = objectiveCaption(mirrored ? 100 - x : x, visiblePoints);
+              const team = i < 2 ? frame.red : frame.blue;
+              const caption = objectiveCaption(mapPoint(pin.x, pin.y, mirrored), visiblePoints);
+              const base = i === 0 || i === 3;
+              const hp = base ? team.base : team.outpost;
               return (
                 <div
-                  key={i}
-                  className={
-                    "objective pin-" +
-                    i +
-                    " " +
-                    (c?.owner ?? "unknown") +
-                    (c?.temporary ? " temporary" : "")
-                  }
-                  style={position({ x, y: 50 }, true)}
+                  key={HOLDINGS[i].name}
+                  className={"objective " + team.side}
+                  style={position(pin, true)}
                   title={
-                    objectiveNames[i] +
+                    HOLDINGS[i].name +
                     " · " +
                     (c ? SIDE_NAMES[c.owner] + (c.temporary ? "临时控制" : "完全控制") : "待同步")
                   }
@@ -260,14 +346,20 @@ export function TacticalMap({
                   <svg viewBox="0 0 24 24">
                     <path
                       d={
-                        i === 0 || i === 3
+                        base
                           ? "M3 19h18v3H3zM5 16V5h3V2h2v3h4V2h2v3h3v11h-5v-5h-4v5z"
                           : "M5 6h14l-3 4H8zM10 11h4v6l4 2v2H6v-2l4-2zM11 1h2v4h-2z"
                       }
                     />
                   </svg>
                   {expanded && caption !== "hidden" && (
-                    <small className={caption}>{objectiveNames[i]}</small>
+                    <small className={caption}>
+                      <span>{label} </span>
+                      <b>{display(hp)}</b>
+                      <i>
+                        <em style={{ width: ratio(hp ?? 0, base ? 10000 : 1000) + "%" }} />
+                      </i>
+                    </small>
                   )}
                 </div>
               );

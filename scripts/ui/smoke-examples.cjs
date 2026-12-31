@@ -38,7 +38,6 @@ const path = require("node:path");
     assert.equal(await input("字段 1 标签").count(), 0);
     await click("应用数据布局");
     await click("关闭面板");
-    await page.locator(".reticle.cross").waitFor();
     await page.locator(".byte-hud").filter({ hasText: "协议标记" }).waitFor();
     await click("赛事复盘");
     await input("导入遥测文件").setInputFiles(file("sample-replay.zip", "示例复盘.zip"));

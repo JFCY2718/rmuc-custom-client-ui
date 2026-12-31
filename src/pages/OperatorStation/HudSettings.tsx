@@ -21,7 +21,7 @@ import type { StationFrame, VideoController } from "./stationModel";
 import { SIDE_NAMES } from "../../state/live/season27Telemetry";
 import { downloadJsonFile, makeExportFilename, readTextFile } from "../../utils/fileTransfer";
 import { Sight } from "./Sight";
-import picture from "../../assets/season27/arena.png";
+import { Slider } from "./Slider";
 
 type Props = {
   options: DisplayOptions;
@@ -31,10 +31,14 @@ type Props = {
   canvas: RefObject<HTMLCanvasElement | null>;
   video: VideoController;
 };
-function SightPreview({ canvas, video, frame, options: o, setOptions: set }: Props) {
+function SightPreview({
+  canvas,
+  video,
+  options: o,
+  setOptions: set,
+}: Omit<Props, "scope" | "frame">) {
   const screen = useRef<HTMLCanvasElement>(null);
   const live = video.status === "playing" && video.stats.width > 0 && video.stats.height > 0;
-  const demo = frame.source === "demo" && video.status === "idle" && video.source === "simulator";
   const aspect = live ? video.stats.width / video.stats.height : 16 / 9;
   useEffect(() => {
     const preview = screen.current,
@@ -102,10 +106,10 @@ function SightPreview({ canvas, video, frame, options: o, setOptions: set }: Pro
             height={Math.max(1, Math.round(640 / aspect))}
             aria-hidden="true"
           />
-        ) : demo ? (
-          <img src={picture} draggable={false} alt="离线场景示意" />
-        ) : null}
-        <span>{live ? "图传预览" : demo ? "场景示意" : "位置参考"}</span>
+        ) : (
+          <em aria-hidden="true" />
+        )}
+        <span>{live ? "图传预览" : "亮暗对照"}</span>
         <i aria-hidden="true" />
         {o.reticle ? <Sight options={o} /> : <b>准星已隐藏</b>}
       </div>
@@ -122,7 +126,7 @@ function SightPreview({ canvas, video, frame, options: o, setOptions: set }: Pro
   );
 }
 const sightLabels = { range: "刻度", ring: "环形", cross: "十字", dot: "中心点" };
-const colorLabels = ["荧光绿", "白色", "琥珀", "青色", "红色"];
+const colorLabels = ["绿色", "白色", "琥珀", "青色", "红色"];
 function DisplayFiles({
   options,
   setOptions,
@@ -273,8 +277,7 @@ export function HudSettings(props: Props) {
     return (
       <label key={key}>
         <span>{label}</span>
-        <input
-          type="range"
+        <Slider
           aria-label={label}
           aria-valuetext={value + unit}
           value={o[key]}

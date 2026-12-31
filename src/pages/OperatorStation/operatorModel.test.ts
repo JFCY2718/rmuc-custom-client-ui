@@ -1,6 +1,14 @@
 import { describe, expect, it } from "vitest";
-import { buffLevel, postureEffect, groundStatus, LINEUP_27 } from "./stationModel";
-import { matchClock, mapPoint, ratio, objectiveCaption } from "./operatorModel";
+import {
+  buffLevel,
+  groundStatus,
+  LINEUP_27,
+  PICTURE_HOLD_MS,
+  pictureOnStage,
+  postureEffect,
+  sourceMismatch,
+} from "./stationModel";
+import { eventClock, matchClock, mapPoint, ratio, objectiveCaption } from "./operatorModel";
 
 describe("operator presentation", () => {
   it("counts only fresh ground HP and excludes both air slots even if radar includes them", () => {
@@ -24,15 +32,19 @@ describe("operator presentation", () => {
     expect(ratio(NaN, 100)).toBe(0);
   });
   it("keeps objective labels clear of the moving units without displacing a map coordinate", () => {
-    expect(objectiveCaption(23, [])).toBe("below");
-    expect(objectiveCaption(23, [{ x: 20, y: 61 }])).toBe("above");
+    const base = { x: 8.6, y: 50 };
+    expect(objectiveCaption(base, [])).toBe("below");
+    expect(objectiveCaption(base, [{ x: 6, y: 61 }])).toBe("above");
     expect(
-      objectiveCaption(23, [
-        { x: 20, y: 61 },
-        { x: 26, y: 43 },
+      objectiveCaption(base, [
+        { x: 6, y: 61 },
+        { x: 12, y: 43 },
       ])
     ).toBe("hidden");
-    expect(objectiveCaption(77, [{ x: 20, y: 61 }])).toBe("below");
+    expect(objectiveCaption({ x: 91.4, y: 50 }, [{ x: 6, y: 61 }])).toBe("below");
+    // Outposts sit off the centre line, so the caption follows the pin's own height.
+    expect(objectiveCaption({ x: 39.2, y: 76 }, [{ x: 38, y: 61 }])).toBe("below");
+    expect(objectiveCaption({ x: 39.2, y: 76 }, [{ x: 38, y: 85 }])).toBe("above");
   });
   it("shows signed modifiers with their protocol units and independent posture flags", () => {
     expect(buffLevel(1, 25)).toBe("25%");
@@ -50,5 +62,33 @@ describe("operator presentation", () => {
     expect(mapPoint(displayed.x, displayed.y, true)).toEqual(original);
     expect(mapPoint(-10, 101, false)).toEqual({ x: 0, y: 100 });
     expect(mapPoint(NaN, Infinity, false)).toEqual({ x: 0, y: 0 });
+  });
+  it("times events from the start of the run, or by wall clock without one", () => {
+    expect(eventClock(154000, 0)).toBe("02:34");
+    expect(eventClock(1000, 5000)).toBe("00:00");
+    expect(eventClock(0)).toMatch(/^\d{2}:\d{2}:\d{2}$/);
+  });
+  it("gives the main area to the camera only while it has a recent picture", () => {
+    type Video = Parameters<typeof pictureOnStage>[0];
+    const video = (status: Video["status"], frameAgeMs?: number, running = true) =>
+      pictureOnStage({ status, running, stats: { frameAgeMs } as Video["stats"] });
+    expect(video("playing")).toBe(true);
+    expect(video("stalled", PICTURE_HOLD_MS - 1)).toBe(true);
+    expect(video("stalled", PICTURE_HOLD_MS)).toBe(false);
+    expect(video("waiting")).toBe(false);
+    expect(video("stalled", 100, false)).toBe(false);
+    expect(video("idle")).toBe(false);
+  });
+  it("never reads a picture and telemetry from different links as one robot", () => {
+    type Args = Parameters<typeof sourceMismatch>;
+    const check = (source: Args[0]["source"], sourceLive: boolean, link: string, video: object) =>
+      sourceMismatch({ source, sourceLive, config: { source: link } } as Args[0], video as Args[1]);
+    expect(check("demo", false, "simulator", { status: "playing", source: "simulator" })).toBe(
+      true
+    );
+    expect(check("demo", false, "simulator", { status: "idle", source: "referee" })).toBe(false);
+    const referee = { status: "playing", source: "referee" };
+    expect(check("development", true, "simulator", referee)).toBe(true);
+    expect(check("development", true, "referee", referee)).toBe(false);
   });
 });

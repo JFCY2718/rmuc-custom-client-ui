@@ -20,24 +20,24 @@
 .topic-toolbar label {
   padding: 0 0.8em;
   border: 1px solid var(--edge);
-  border-radius: 6px;
-  background: #101318;
+  border-radius: var(--radius);
+  background: var(--slab);
   max-width: 100%;
 }
 .topic-toolbar label:focus-within {
-  border-color: var(--lime);
+  border-color: var(--plate);
 }
 .topic-toolbar svg {
   width: 1em;
   height: 1em;
-  color: #acb7c9;
+  color: var(--muted);
 }
 .topic-toolbar label input[type="search"] {
   min-width: 0;
   width: 11em;
   border: none;
   background: none;
-  color: #e4ebf6;
+  color: var(--text);
   font: inherit;
   padding: 0.58em 0;
   outline: none;
@@ -50,10 +50,10 @@
   text-align: right;
 }
 .topic-heading {
-  background: #101419;
+  background: var(--slab);
   padding: 0.72em 0.18em;
   font-size: 0.94em;
-  color: #a2afbc;
+  color: var(--muted);
 }
 .topic-heading span:first-child,
 .packet-topic {
@@ -87,19 +87,19 @@
   transform: rotate(45deg);
 }
 .packet-topic small {
-  color: #94a3b4;
+  color: var(--muted);
   font-size: 0.88em;
 }
 .packet-topic b {
   overflow-wrap: anywhere;
   font-family: Consolas, monospace;
   font-weight: 500;
-  color: #e9f1f8;
+  color: var(--text);
 }
 .packet summary:hover b,
 .packet[open] b,
 .packet .has-data {
-  color: var(--lime);
+  color: var(--text);
 }
 .packet pre {
   overflow-wrap: anywhere;

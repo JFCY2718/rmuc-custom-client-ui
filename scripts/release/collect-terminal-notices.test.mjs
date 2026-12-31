@@ -135,8 +135,6 @@ test(
     assert.equal(index.packages.filter((pkg) => pkg.upstreamProvenance).length, 12);
     for (const name of [
       "@fontsource/barlow-condensed",
-      "@fontsource/chakra-petch",
-      "@fontsource/rajdhani",
       "lucide-react",
       "protobufjs",
       "react",
